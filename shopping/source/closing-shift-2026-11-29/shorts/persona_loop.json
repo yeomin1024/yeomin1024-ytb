@@ -100,20 +100,51 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 4,
+      "at": "2026-11-29T16:13:02Z",
+      "sha": "4cc783f827802ac1",
+      "reviewers": [
+       {
+        "reviewer": "E4-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 10,
+          "why": "뻔함 — 설거지 먼저, 식탁, 바닥 순서는 수십 년 매일 밤 해 온 거라 새로 얻는 게 없어 잠깐 넘기고 싶어짐 (바로 뒤 11·12번 줄 팁이 있어 끄지는 않음)"
+         }
+        ],
+        "hard_words": [],
+        "keep_watching": true,
+        "best": "7 — '울리면 다 못 했어도 거기서 멈추면 된다'는 말이 밤마다 끝까지 붙잡고 있던 나한테 처음 듣는 허락이라 마음이 놓임",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [10]"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "순서 나열 줄(설거지·식탁·바닥)을 뺌 — '아침에 먼저 보이는 싱크대만 먼저'라는 기준 한 줄",
+      "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_4.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
     "pending": {
-     "n": 4,
-     "sha": "4cc783f827802ac1",
+     "n": 5,
+     "sha": "bffcd3a2f7de5a50",
      "reviewers": [
-      "E4-P1"
+      "E5-P1"
      ],
-     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_4.md",
-     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_exit_4",
+     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_5.md",
+     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_exit_5",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T16:11:29Z"
+     "at": "2026-11-29T16:13:17Z"
     }
    },
    "script_rebuttal": {
@@ -294,20 +325,81 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 4,
+      "at": "2026-11-29T16:13:02Z",
+      "sha": "4cc783f827802ac1",
+      "reviewers": [
+       {
+        "reviewer": "K4-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 7,
+          "text": "타이머 울리면 다 못 했어도 멈추라면서요? 설거지 반만 하고 멈추면 아침에 또 그릇 쌓여 있는 건 똑같잖아요 (2번 줄 고민이 그대로).",
+          "fix": "멈춰도 되는 건 뒤 순서(바닥 등)이고, 싱크대만은 먼저 끝낸다고 한 문장으로 못 박기 — 10·14번 줄과 맞춤"
+         },
+         {
+          "level": "중",
+          "k": "K6",
+          "line": 13,
+          "text": "식구한테 하나씩 맡기는 게 제일 어려운 일인데요, 말 안 들으면 결국 제가 다 해요.",
+          "fix": "맡기기 어려운 집은 혼자 싱크대 하나만 해도 된다고 받아 주거나, 맡길 때 쉬운 일 하나(예: 자기 컵 씻기)로 구체적으로"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 14,
+          "text": "핵심은 끝나는 시간 정하기라더니 마지막엔 설거지를 끝내라네요, 시간을 정하라는 거예요 일을 끝내라는 거예요?",
+          "fix": "마지막 당부에 타이머를 같이 넣기 — '타이머 맞추고 싱크대 설거지부터 끝내 보세요' 꼴"
+         },
+         {
+          "level": "하",
+          "k": "K6",
+          "line": 5,
+          "text": "퇴근하고 지쳤는데 매일 밤 20~30분이면 결국 집안일 하나 더 느는 거 아닌가요?",
+          "fix": "처음엔 더 짧게 시작해도 된다는 말 한 마디로 부담을 낮추기(새 숫자는 넣지 않음)"
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 12,
+          "text": "'한 정리 전문가'가 누군데요? 이름 없으면 그냥 지어낸 말 같아요.",
+          "fix": "출처는 설명란에 밝히고, 대본은 '정리 전문가들은 …도 권하죠'처럼 일반 문장으로"
+         }
+        ],
+        "answer_clear": true,
+        "summary": "결론(싱크대부터·끝나는 시간 정하기)은 분명하고 숫자 문제는 없지만, '다 못 해도 멈춘다'와 '설거지는 끝낸다'가 부딪히는 점과 식구에게 맡기기의 현실성이 반박을 부를 빈틈이다.",
+        "pass": false,
+        "why": [
+         "중 2 > 1"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "싱크대 설거지만은 먼저 끝내고 나머지는 울리면 멈춤 · 식구 = 자기 컵 씻기 하나씩 · 끝 권유에 타이머 · 처음엔 더 짧게 · '…라는 정리 전문가들도 있고요'",
+      "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_4.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
     "pending": {
-     "n": 4,
-     "sha": "4cc783f827802ac1",
+     "n": 5,
+     "sha": "bffcd3a2f7de5a50",
      "reviewers": [
-      "K4-반론"
+      "K5-반론"
      ],
-     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_4.md",
-     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_rebuttal_4",
+     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_5.md",
+     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_rebuttal_5",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T16:11:29Z"
+     "at": "2026-11-29T16:13:17Z"
     }
    }
   }

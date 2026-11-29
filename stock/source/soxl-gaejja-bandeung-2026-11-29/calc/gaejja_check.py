@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.12 — 2026-11-29 — 반론 검토 13회차 '저점 깨지면 다음 날 판다 — 이번 11월 20일 뒤엔 39.9% 올랐잖아': 저점 깬 날 다음 거래일 장 시작 값 (break_next_open — SOXL_ohlc.csv 시가) · 이번 폭락 가짜 반등 공포 지수 (vix_confirm_fake_now_episode 로그).
+# VERSION: v1.13 — 2026-11-29 — 사용자 지시 "…진짜 반등을 위해 필요한 건 폭락을 이끈 주요 악재 해소 여부 이게 맞는지 확인하고…": 큰 반등마다 '그 폭락의 주요 악재가 풀렸나' (CAUSE_CHECK — research.md 2·2-1번 표 사건만 · 저점 ~ 확인일 뒤 5거래일) → 진짜·가짜별 셈 (separate.cause_check) · 지금 주요 악재 셋의 상태 (NOW_BAD).
+# 이전 v1.12 — 2026-11-29 — 반론 검토 13회차 '저점 깨지면 다음 날 판다 — 이번 11월 20일 뒤엔 39.9% 올랐잖아': 저점 깬 날 다음 거래일 장 시작 값 (break_next_open — SOXL_ohlc.csv 시가) · 이번 폭락 가짜 반등 공포 지수 (vix_confirm_fake_now_episode 로그).
 # 이전 v1.11 — 2026-11-29 — 반론 검토 12회차 '지금 깊이는 2022 바닥과 같은데 가짜는 얕은 저점': 반등마다 시작 저점이 1년 최고 종가보다 몇 % 아래 (low_from_1y_high_pct) · 진짜·가짜·지금 깊이 (separate.depth).
 # 이전 v1.10 — 2026-11-29 — 반론 검토 8회차 '조금씩이 몇 %인지': sell_ladder (지금 값과 가짜 반등 최소 높이 값 사이를 셋으로 — 예시일 뿐, 예측 아님).
 # 이전 v1.9 — 2026-11-29 — 이탈 검토 6회차 '값이 깎이는 숫자 예': decay_example (지수 −10% 뒤 다음 날 제자리 → 세 배 상품은 어디에).
@@ -50,7 +51,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.12"
+VERSION = "v1.13"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -66,6 +67,26 @@ CAUSE_EVENTS = {
 
 # v1.5 가짜 반등 안에서 나온 '좋은 신호' (research.md 2번 표) — 그날 샀다면 그 뒤 (그 폭락의 바닥까지) 가장 낮을 때
 FAILED_SIGNALS = [("2022", "2022-07-27", "파월 '언젠가 인상 속도를 늦출 수 있다' (검색 요약 여러 곳)"), ("2022", "2022-08-10", "7월 물가 8.5% — 예상 8.7%보다 낮음")]
+
+# v1.13 큰 반등마다 그 폭락의 '주요 악재'가 풀렸나 — 사건은 research.md 2·2-1번 표 (출처 확인한 것만) · 보는 때 = 반등 저점 ~ 확인일 뒤 5거래일
+#   kind: main = 주요 악재를 누그러뜨리는 실제 정책·결정 · words = 말·좋은 숫자뿐 (결정은 반대) · side = 주요 악재가 아닌 다른 악재가 풀림 · none = 풀린 것 없음
+#   (분류는 사람이 사건 표로 정함 — 결과를 본 뒤 고른 것이라 표본 9번의 '설명'이지 검증된 신호가 아님)
+CAUSE_CHECK = {
+    ("2020", "2020-03-20"): ("코로나 공황 · 돈이 마름", "main", "03-23 연준 '필요한 만큼' 자산 매입 → 다음 날 확인"),
+    ("2022", "2022-01-27"): ("물가 · 금리 인상", "none", "첫 인상(03-16) 전 · 풀린 것 없음"),
+    ("2022", "2022-03-14"): ("물가 · 금리 인상", "none", "확인일 03-16 = 첫 금리 인상 날 (악재가 예정대로 나옴)"),
+    ("2022", "2022-05-24"): ("물가 · 금리 인상", "none", "풀린 것 없음 → 06-10 5월 물가 8.6% 날 저점 깸"),
+    ("2022", "2022-07-01"): ("물가 · 금리 인상", "words", "07-27 '늦출 수 있다' 말 · 08-10 물가 예상보다 낮음 → 09-21 또 +0.75%p 날 저점 깸"),
+    ("2022", "2022-10-14"): ("물가 · 금리 인상", "main", "10-21 인상 폭 줄이는 논의 보도 → 11-02 늦출 수 있다 → 12-14 실제로 덜 올림"),
+    ("2025", "2024-08-07"): ("AI 수요 의구심 (뒤에 관세)", "none", "풀린 것 없음 → 09-03 AI 투자 의구심 급락 뒤 09-06 저점 깸"),
+    ("2025", "2024-09-06"): ("AI 수요 의구심 (뒤에 관세)", "side", "09-18 연준 0.5%p 인하 (금리는 이 폭락의 주요 악재 아님) → 2025-01-27 딥시크 충격 날 저점 깸"),
+    ("2025", "2025-04-08"): ("관세 (그 전 AI 수요 의구심)", "main", "04-09 관세 90일 유예 발표 → 같은 날 확인"),
+    ("now", "2026-10-22"): ("금리 인상 · 유가(이란 전쟁) · AI 투자 의구심", "words", "확인일 10-28 = 연준 동결 날 — 더 올리자는 반대 2표 · '쉬어 간 동결' 분석 → 10-30 저점 깸"),
+}
+# v1.13 지금 주요 악재 셋 (research.md 3·3-2번) — 상태는 사람이 사건 표로 정함 · 숫자는 계산 출력
+NOW_BAD = [("금리 인상", "안 풀림", "9월 인상 · 10월 동결(반대 2) · 12월 인상 확률 95% 넘게 · 다음 확인 12-09 → 2027-01-27"),
+           ("유가 · 이란 전쟁", "안 풀림 — 유가는 1년 꼭대기보다 내려왔지만 1년 전보다 여전히 비싸고, 11-23 뒤 다시 오름 (숫자 = now.state_last · since_confirm)", "협상 중(카타르·오만·파키스탄 중재) · 일정 없음"),
+           ("AI 투자 의구심", "안 풀림", "11-05 반도체 지수 −12.2% · 11-12 엔비디아 최고경영자 사임 · 다음 확인 12-09 브로드컴 · 12-17 마이크론 실적")]
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -499,6 +520,28 @@ def build() -> dict:
     log("LADDER", last=round(C[-1], 2), ladder=ladder, ladder_pct=ladder_pct)
     log("LEVEL", now_low=low_now, fake_min_top_pct=min(ftl), price_level=level, confirm_close=round(soxl.at(nr["confirm_date"]), 2), last=round(C[-1], 2),
         last_to_level_pct=round((level / C[-1] - 1) * 100, 1))
+    # v1.13 주요 악재가 풀렸나 — 진짜·가짜별 셈
+    cc_rows = []
+    for e in eps:
+        for r in e["rallies"]:
+            k = (e["tag"], r["low_date"])
+            if k in CAUSE_CHECK:
+                bad, kind, note = CAUSE_CHECK[k]
+                cc_rows.append({"tag": e["tag"], "low": r["low_date"], "confirm": r["confirm_date"], "result": "가짜" if r["broken"] else ("진짜" if not e["ongoing"] else "지금"),
+                                "broken": r["broken"], "main_bad": bad, "kind": kind, "note": note})
+    past = [x for x in cc_rows if x["tag"] != "now"]
+    cnt = lambda res, kd: sum(1 for x in past if x["result"] == res and x["kind"] == kd)
+    sep["cause_check"] = {"rows": cc_rows,
+                          "true_n": sum(1 for x in past if x["result"] == "진짜"), "true_main": cnt("진짜", "main"),
+                          "fake_n": sum(1 for x in past if x["result"] == "가짜"), "fake_main": cnt("가짜", "main"),
+                          "fake_words": cnt("가짜", "words"), "fake_side": cnt("가짜", "side"), "fake_none": cnt("가짜", "none"),
+                          "now_bad": [{"bad": a, "state": b, "note": c} for a, b, c in NOW_BAD],
+                          "note": "분류 = research.md 사건 표 · 결과를 본 뒤 정한 것 (표본 9번) — 검증된 신호 아님"}
+    ccs = sep["cause_check"]
+    log("CAUSE", true=f"{ccs['true_main']}/{ccs['true_n']} 주요 악재 풀림", fake=f"main {ccs['fake_main']}/{ccs['fake_n']} · words {ccs['fake_words']} · side {ccs['fake_side']} · none {ccs['fake_none']}",
+        now=" | ".join(f"{a}={b}" for a, b, _ in NOW_BAD))
+    for x in cc_rows:
+        log("CAUSE", tag=x["tag"], low=x["low"], confirm=x["confirm"], result=x["result"], kind=x["kind"], note=x["note"][:60])
     now_info = {"last_date": last, "soxl_last": round(C[-1], 2), "rally_low": nr["low"], "rally_low_date": nr["low_date"],
                 "rally_confirm": nr["confirm_date"], "last_vs_low_pct": round((C[-1] / nr["low"] - 1) * 100, 1),
                 "last_vs_confirm_pct": round((C[-1] / soxl.at(nr["confirm_date"]) - 1) * 100, 1),

@@ -1,6 +1,7 @@
 # SOXL 폭락 후 반등은 개미 꼬시기? — 자료 조사 (대본 근거)
 
-VERSION: v1.8 — 2026-11-29 — 사용자 지시 "A로 해 매도 대목 줄이고 검증 돌려": 대본 v18 에서 뺀 팔 값 예·다음 날 시가를 5번 설명란으로.
+VERSION: v1.9 — 2026-11-29 — 사용자 지시 "3장을 2장보다 먼저 … 진짜 반등을 위해 필요한 건 폭락을 이끈 주요 악재 해소 여부 이게 맞는지 확인 …": 2-1 (2024~25 가짜 반등 사건) · 3-2 (지금 주요 악재 셋 · 확인 일정 · 2027-01-27) · 계산 v1.13.
+이전 v1.8 — 2026-11-29 — 사용자 지시 "A로 해 매도 대목 줄이고 검증 돌려": 대본 v18 에서 뺀 팔 값 예·다음 날 시가를 5번 설명란으로.
 이전 v1.7 — 2026-11-29 — 반론 16회차: 2022-11-02 도 같은 폭(0.75%포인트) 인상 — 대본 v17 '진짜 반등 뒤엔 11월에도 같은 폭으로 올렸지만, 12월엔 폭을 줄였다'.
 이전 v1.6 — 2026-11-29 — 반론 13회차: 저점 깬 다음 거래일 시가 (계산 v1.12 separate.break_next_open).
 이전 v1.5 — 2026-11-29 — 반론 12회차: 큰 반등 시작 저점 깊이 (계산 v1.11 separate.depth).
@@ -62,6 +63,18 @@ VERSION: v1.8 — 2026-11-29 — 사용자 지시 "A로 해 매도 대목 줄이
 | 2020-03-23 | 연준 "in the amounts needed" 자산 매입 — SOXL 큰 반등 확인 03-24 (계산) | 대본: '돈을 필요한 만큼 풀겠다고 한 다음 날' | 기사 (성명 인용) | [Yahoo Finance](https://finance.yahoo.com/news/know-feds-limitless-asset-purchase-133104030.html) |
 | 2025-04-09 | 관세 90일 유예 (중국 빼고) · 나스닥 +12.16% — SOXL 큰 반등 확인 04-09 (계산) | | 기사 | [CNN](https://www.cnn.com/2025/04/09/investing/global-stock-market-reciprocal-tariffs-hnk-intl) |
 
+### 2-1. 2024~25 폭락의 가짜 반등 · 주요 악재 (웹 2026-11-29 — 계산 v1.13 CAUSE_CHECK)
+
+| 날짜(미국) | 무엇 | 확실한 정도 | 출처 |
+|---|---|---|---|
+| 2024-09-03 | AI 투자 의구심 · 엔비디아 −9.5% (하루 시가총액 감소 미국 최대) · 반도체 지수 약 −7.5~8% — SOXL 저점 깬 날 09-06 (계산) 앞 | 기사 여러 곳 (숫자는 곳마다 조금 다름) | [Fortune](https://www.fortune.com/2024/09/04/nvidia-stock-drop-ai-investors) · [BNN Bloomberg](https://bnnbloomberg.ca/business/company-news/2024/09/03/nvidias-240-billion-swoon-leads-rout-in-semiconductor-stocks) |
+| 2024-09-18 | 연준 0.5%p 인하 · 다음 날 반도체 강세 (반도체 지수 +3.6%) — SOXL 큰 반등 확인 09-19 (계산) · 금리는 이 폭락의 주요 악재가 아님 | 기사 여러 곳 (그날 등락은 곳마다 다름) | [Kitco(Reuters)](https://www.kitco.com/news/off-the-wire/2024-09-19/wall-st-gears-rally-after-fed-kicks-easing-cycle) · [Motley Fool](https://www.fool.com/investing/2024/09/19/why-artificial-intelligence-ai-stocks-broadcom-tsm) |
+| 2025-01-27 | 딥시크 충격 — 엔비디아 약 −17% · 반도체 지수 약 −10% (AI 반도체 수요 의구심) — SOXL 9월 저점 깬 날 (계산) | 기사 여러 곳 | [Fortune](https://fortune.com/2025/01/27/nvidia-deepseek-rout-tech-stocks/) · [Axios](https://www.axios.com/2025/01/27/nvidia-shares-deepseek-china-ai) |
+| 2024-08 | 엔 캐리 청산 급락(08-05) 뒤 빠른 반등 · 08-28 엔비디아 실적은 예상 웃돌았지만 주가 하락 | 기사·요약 | [Benzinga](https://www.benzinga.com/markets/equities/24/08/40188627/nvidia-leads-chip-stocks-higher-after-3-session-sell-off-whats-going-on) · [UBS](https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/house-view/daily/2024/latest-29082024.html) |
+
+- 분류 (계산 v1.13): 진짜 3번 = 모두 그 폭락의 주요 악재를 누그러뜨리는 정책·결정 (2020 돈 풀기 · 2022 인상 폭 줄임 보도 → 실제로 덜 올림 · 2025 관세 유예) / 가짜 6번 = 0번 — 말·좋은 숫자뿐 1 (2022 여름) · 다른 악재만 풀림 1 (2024-09 금리 인하) · 없음 4 · 이번 폭락 10-28 연준 동결 날 반등도 이틀 뒤 깸.
+- 한계: 분류는 결과를 본 뒤 사건 표로 정함 · 표본 9번 · '해소'는 악재가 사라진 게 아니라 정책이 그 악재를 누그러뜨린 것 (코로나·관세·인상은 그 뒤에도 남음).
+
 ## 3. 지금 시장 (앞 편 research.md 에서 — 출처는 그 표)
 
 - 연준 9-16 인상 (3.75~4.00%) · 12월 인상 확률 95%~100% (곳마다) → 대본 '95% 넘게' · 10월 물가 한 달 +0.4% (예상보다 높음) · 이란 휴전 7월에 깨짐, 협상 진전 없음 · AI 의구심 (11-05 반도체 지수 −12.2%) · 일정 12-04 고용 · 12-09 금리 결정 · 12-09 장 뒤 브로드컴 · 12-10 11월 물가 · 12-17 마이크론.
@@ -83,6 +96,17 @@ VERSION: v1.8 — 2026-11-29 — 사용자 지시 "A로 해 매도 대목 줄이
 
 - 계산 v1.10 팔 값 예시: 지금 36.57달러와 42.37달러(가짜 반등 최소 높이) 사이를 셋으로 — 38.5 · 40.44 · 42.37달러 (+5.3 · +10.6 · +15.9%) · 예시일 뿐 예측 아님 · `now.sell_ladder`
 - 계산 v1.9 값 깎임 예: 지수 −10% → +11.1% (제자리) · 세 배 −30% → +33.3% = −6.7% · `decay_example`
+
+### 3-2. 지금 주요 악재 셋 — 풀렸나 · 언제 확인 (웹 2026-11-29 · 계산 v1.13)
+
+| 주요 악재 | 지금 | 다음 확인 (미국 시간) | 출처 |
+|---|---|---|---|
+| 금리 인상 | 9월 인상 · 10월 동결(반대 2) · 12월 인상 확률 95% 넘게 · 10년 금리 4.94% (1년 전보다 +0.93%p — 계산) | 12-04 고용 · 12-09 금리 결정 · 12-10 11월 물가 · **2027-01-26~27 금리 결정** (연준 11-12 수정 일정) | 앞 편 research 1번·6-2번 · [연준 일정](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) · [연준 11-12 발표](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm) |
+| 유가 · 이란 전쟁 | 브렌트유 95.44달러 — 1년 전보다 +52.8%, 1년 꼭대기보다 −19.4%, 11-23 뒤 +6.8% (계산) · 협상: 이란 '미국 답이 설득력 없음'(11-04) · 단계적 합의안(해협 재개 ↔ 봉쇄 해제) 논의 · 11-27 봉쇄 사격 | 일정 없음 | [Al Jazeera 11-04](https://aljazeera.com/news/2026/11/4/iran-says-us-reply-to-hormuz-plan-unconvincing-trump-confirms-strikes) · [Boston Globe 11-02](https://www.bostonglobe.com/2026/11/02/world/iran-says-it-would-reopen-strait-hormuz-2-days-part-us-deal/) · 앞 편 6-3번 |
+| AI 투자 의구심 | 11-05 반도체 지수 −12.2% · 11-12 엔비디아 최고경영자 사임 · 11-17 실적 예상 웃돎(주가는 약함) · 이사회 '복귀시킬 뜻 없음'(11-17) · 메모리 값 전망 꺾임(11-27) | 12-09 브로드컴 실적 · 12-17 마이크론 실적 | [NVIDIA 보도자료](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition) · [SCMP](https://www.scmp.com/tech/article/3374812/nvidia-board-says-it-has-no-plans-reinstate-jensen-huang-ceo) · 앞 편 3번 |
+
+- 11-23 엔비디아 +31.5% (계산 — 웹 가격 11-05 181.60·11-17 155.46 달러와 자료가 같음) 의 까닭은 이번 검색에서도 못 찾음 · 앞 편 research 의 '11-23 이사회 복귀 결정(8-K)'은 11-17 이사회 발언과 어긋나 **쓰지 않음** → 대본 '보도가 엇갈림' 유지.
+- 판단(요약본 v2): 주요 악재 셋 모두 '누그러뜨리는 결정'이 아직 없음 → 진짜 반등 조건 못 채움 · 첫 확인은 12-09~12-17 에 몰림 · 금리 쪽은 시장 예상대로면 2027-01-27 이 더 현실적인 첫 기회.
 
 ## 4. 한계 (대본에 '몇 번뿐'으로 말함)
 

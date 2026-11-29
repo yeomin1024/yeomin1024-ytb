@@ -1,4 +1,5 @@
-# VERSION: v0.9.0 — 2026-11-29 — 협력자 교섭(왕이 고를 때, 안 보일 때 시작 · 보이면 대담함만큼 계속) · 협력자 보기(교섭됐으면 · 의심 불이면 대담함만큼) · 왕: 무작위는 고를 때 · 낸 뒤 가리기·바꿔치기 · 노예가 이쪽을 볼 때 뒤돌아보기(의심 불이면 자주) · 몸 수색 없앰 — 웹판 v0.9.0-web.1 과 같음
+# VERSION: v0.10.0 — 2026-11-29 — 행동 켜기·끄기(allow · allowed · set_allowed — 난수 수는 같게) · 왕 가리기·바꿔치기·무작위는 고르는 중(경고 뒤) · 정직 왕 [0.4, 0.25, 0.3, 0.7] — 웹판 v0.10.0-web.1 과 같음
+# 이전 VERSION: v0.9.0 — 2026-11-29 — 협력자 교섭(왕이 고를 때, 안 보일 때 시작 · 보이면 대담함만큼 계속) · 협력자 보기(교섭됐으면 · 의심 불이면 대담함만큼) · 왕: 무작위는 고를 때 · 낸 뒤 가리기·바꿔치기 · 노예가 이쪽을 볼 때 뒤돌아보기(의심 불이면 자주) · 몸 수색 없앰 — 웹판 v0.9.0-web.1 과 같음
 # 이전 VERSION: v0.8.0 — 2026-11-26 — 제스처 없앰 · 협력자 부르기(안 보일 때 시작, 보이면 대담함만큼 계속) · 왕: 낸 뒤 방어 · 판단 때 '!' 물건 확인·협력자 가능성으로 몸 수색
 # 이전 VERSION: v0.5.0 — 2026-11-26 — 역할별 AI: 노예(물건 고정 엿보기·협력자·미끼·시선 끌기·제스처) / 왕(지켜보기·가리기·무작위·바꿔치기·밝혀내기)
 # 이전 VERSION: v0.4.0 — 2026-11-26 — 뒤돌아보기 시선 · 라이터 놓기·카드 덮개·블러핑 결정 · 준비 동작을 보면 의심
@@ -39,13 +40,14 @@ var paranoia := 1.0
 var objects: Array = []      # 사전 설정 물건
 var suspicion := PRIOR_LOGODDS
 var force_watch := ""        # 시험용: 지켜보는 곳 고정
+var allow := {}              # 행동 켜기·끄기 — 없거나 true = 켬 (CheatRules.AI_ACTIONS)
 
 
 func configure(kind: String) -> void:
 	display_name = kind
 	match kind:
 		"honest":
-			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.3, 0.1, 0.2, 0.6], 1.0, 1.0, ["glass"])
+			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.4, 0.25, 0.3, 0.7], 1.0, 1.0, ["glass"])
 		"cheater":
 			_apply([0.7, 0.4, 0.3, 0.5, 0.3], [0.2, 0.05, 0.2, 0.5], 0.8, 0.8, ["lighter", "lighter_plain"])
 		"watcher":
@@ -56,7 +58,7 @@ func configure(kind: String) -> void:
 			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], 0.0, 0.0, [])
 		_:
 			push_warning("[AI] unknown preset=%s → honest" % kind)
-			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.3, 0.1, 0.2, 0.6], 1.0, 1.0, ["glass"])
+			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.4, 0.25, 0.3, 0.7], 1.0, 1.0, ["glass"])
 
 
 ## slave = [cheat, acc, bluff, attention, boldness] · king = [cover, random, fake, expose]
@@ -79,6 +81,15 @@ func reaction() -> float:
 	return 0.35 / clampf(perception, 0.3, 2.0)
 
 
+func allowed(key: String) -> bool:
+	return bool(allow.get(key, true))
+
+
+func set_allowed(key: String, on: bool) -> void:
+	allow[key] = on
+	print("[AI] event=allow key=%s on=%s" % [key, on])
+
+
 func _extra() -> float:
 	return maxf(suspicion - PRIOR_LOGODDS, 0.0)
 
@@ -93,6 +104,8 @@ func idle_segment(rng: RandomNumberGenerator) -> Dictionary:
 	var target := "face"
 	if r >= 0.4:
 		target = "own_card" if r < 0.75 else "away"
+	if target == "face" and not allowed("watch"):
+		target = "own_card"   # 지켜보기 끔
 	return {"target": target, "dur": rng.randf_range(0.6, 1.8)}
 
 
@@ -113,6 +126,8 @@ func watch_segment(rng: RandomNumberGenerator, opp_strikes: int) -> Dictionary:
 		elif rest < 0.65:
 			target = "own_card"
 	var dur := rng.randf_range(0.6, 1.6) if target == "face" else rng.randf_range(0.7, 2.2)
+	if (target == "face" or target == "hands") and not allowed("watch"):
+		target = "own_card"   # 지켜보기 끔 (난수 수는 같게)
 	dur /= clampf(0.6 + 0.4 * perception, 0.5, 1.5)
 	return {"target": target, "dur": dur}
 
@@ -126,17 +141,17 @@ func king_think(rng: RandomNumberGenerator) -> float:
 ## 고르는 중 무작위로 낼지 — 늘 난수 하나를 씀
 func decide_random(rng: RandomNumberGenerator, threat: bool, random_left: int) -> bool:
 	var r := rng.randf()
-	return threat and random_left > 0 and r < random_rate + 0.05 * _extra() * paranoia
+	return allowed("random") and threat and random_left > 0 and r < random_rate + 0.05 * _extra() * paranoia
 
 
-## 낸 뒤에 쓸 방어 (가리기·바꿔치기) — 늘 난수 두 개를 씀 (재현성)
+## 고르는 중(속임수 경고가 뜬 뒤) 가리기·바꿔치기 — 늘 난수 두 개를 씀 (재현성)
 func king_defense(rng: RandomNumberGenerator, ctx: Dictionary) -> Dictionary:
 	var threat: bool = int(ctx["opp_objects"]) > 0 or bool(ctx["lamp"])
 	var ex := 0.1 * _extra() * paranoia
 	var r2 := rng.randf()
 	var r3 := rng.randf()
-	var use_cover: bool = int(ctx["opp_objects"]) > 0 and int(ctx["cover_left"]) > 0 and r2 < cover_rate + ex
-	var use_fake: bool = threat and int(ctx["fake_left"]) > 0 and r3 < fake_rate + ex * 0.5
+	var use_cover: bool = allowed("cover") and int(ctx["opp_objects"]) > 0 and int(ctx["cover_left"]) > 0 and r2 < cover_rate + ex
+	var use_fake: bool = allowed("fake") and threat and int(ctx["fake_left"]) > 0 and r3 < fake_rate + ex * 0.5
 	return {"cover": use_cover, "fake": use_fake}
 
 
@@ -144,6 +159,8 @@ func king_defense(rng: RandomNumberGenerator, ctx: Dictionary) -> Dictionary:
 func decide_inspect(rng: RandomNumberGenerator, marked: Array, unchecked: Array) -> int:
 	var r1 := rng.randf()
 	var r2 := rng.randf()
+	if not allowed("inspect"):
+		return -1
 	if not marked.is_empty():
 		var p := clampf(expose_rate + 0.08 * _extra() * paranoia, 0.0, 0.95)
 		if r1 < p:
@@ -161,7 +178,7 @@ func decide_inspect(rng: RandomNumberGenerator, marked: Array, unchecked: Array)
 func decide_turnaround(rng: RandomNumberGenerator, lamp: bool) -> bool:
 	var r := rng.randf()
 	var mult := TURN_LAMP if lamp else TURN_NO_LAMP
-	return r < clampf(expose_rate * mult + 0.03 * _extra() * paranoia, 0.0, 0.9)
+	return allowed("turnaround") and r < clampf(expose_rate * mult + 0.03 * _extra() * paranoia, 0.0, 0.9)
 
 
 func on_seen(kind: String) -> float:
@@ -180,7 +197,8 @@ func on_expose_result(hit: bool) -> void:
 # ───────── 노예 ─────────
 
 func decide_negotiate(rng: RandomNumberGenerator, strikes: int) -> bool:
-	return rng.randf() < acc_rate * (CAUTION if strikes >= 1 else 1.0)
+	var r := rng.randf()
+	return allowed("negotiate") and r < acc_rate * (CAUTION if strikes >= 1 else 1.0)
 
 
 ## 노예 턴 계획 — 늘 난수 네 개 + commit_at (재현성)
@@ -203,13 +221,13 @@ func slave_plan(rng: RandomNumberGenerator, ctx: Dictionary) -> Dictionary:
 	var r_bait := rng.randf()
 	var r_att := rng.randf()
 	var r_acc := rng.randf()
-	if can_peek and r_peek < rate:
+	if can_peek and r_peek < rate and allowed("peek"):
 		plan["peek_obj"] = mirror_idx
-	if can_acc and r_acc < acc_rate_now:
+	if can_acc and r_acc < acc_rate_now and allowed("acc_look"):
 		plan["acc_look"] = true
-	if decoy_idx >= 0 and r_bait < bluff_rate:
+	if decoy_idx >= 0 and r_bait < bluff_rate and allowed("bait"):
 		plan["bait_obj"] = decoy_idx
-	plan["attention"] = r_att < attention_rate and int(ctx["attention_left"]) > 0
+	plan["attention"] = r_att < attention_rate and int(ctx["attention_left"]) > 0 and allowed("attention")
 	plan["commit_at"] = rng.randf_range(5.0, 12.0)
 	return plan
 

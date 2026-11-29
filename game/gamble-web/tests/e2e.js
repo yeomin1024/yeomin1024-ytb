@@ -1,4 +1,5 @@
-// VERSION: v0.9.0-web.1 — 2026-11-29 — 확인 바꿈: [상대 보기] 켜고 끄기 · 단계마다 보이는 버튼 · 뒤돌아보기 · 협력자 교섭·협력자 보기 누르고 있기 (부르기 확인은 지움)
+// VERSION: v0.10.0-web.1 — 2026-11-29 — 확인 바꿈: 고르는 중 버튼 5개(방어는 경고 전 잠김) · 뒤돌아보기 켜고 끄기(뒤 화면) · 상대 행동 창(O) 체크·모두 켜기 · AI 왕이 뒤를 볼 때 화면
+// 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 확인 바꿈: [상대 보기] 켜고 끄기 · 단계마다 보이는 버튼 · 뒤돌아보기 · 협력자 교섭·협력자 보기 누르고 있기 (부르기 확인은 지움)
 // 이전 VERSION: v0.8.2-web.1 — 2026-11-29 — 확인 더함: '턴 시간 제한' 기본 꺼짐 → 내 왕 턴·내 판단이 시간이 지나도 기다리는지
 // 이전 VERSION: v0.8.0-web.1 — 2026-11-27 — 브라우저(Playwright Chromium)에서 실제로 한 매치를 눌러 보며 확인 + 화면 찍기
 // 실행: node game/gamble-web/tests/e2e.js [화면 저장 폴더]
@@ -25,6 +26,8 @@ const fs = require("fs");
     return { phase: g.phase, king: g.king, slave: g.slave, actor: g.actor(), committed: g.committed.slice(), hand: g.hands[0].slice(),
       objects0: g.objects[0].slice(), objects1: g.objects[1].slice(), marks: g.marks.slice(), over: g.is_over(), result: !document.getElementById("result").hidden,
       view: window.__gm.view.mode, peekOpp: window.__gm.view.peek_opp, scores: g.scores.slice(), strikes: g.strikes.slice(), round: g.round_index,
+      lookingBack0: g.looking_back[0], lookingBack1: g.looking_back[1], alerted0: g.alerted[0],
+      coverDisabled: document.getElementById("act-cover").disabled, coverSub: document.querySelector("#act-cover .sub").textContent,
       negotiating: g.negotiating[0], deal: g.acc_deal[0], lamp0: g.acc_lamp[0], lamp1: g.acc_lamp[1], sealedAcc: g.sealed[0].acc,
       info: g.info_done, infoSource: g.info_source, gaze0: g.gaze[0], gaze1: g.gaze[1],
       buttons: Array.from(document.querySelectorAll("#act-list .act")).filter((b) => !b.hidden).map((b) => b.id.slice(4)) };
@@ -39,7 +42,7 @@ const fs = require("fs");
   const M_OBJ = [[430, 440], [640, 420], [850, 440]], T_OBJ = [[850, 600], [960, 610], [1070, 600]];
   const P = { IDLE: 0, KT: 1, ST: 2, JUDGE: 3, REVEALED: 4, OVER: 5 };
   const btnCheck = {}; // 단계마다 보이는 버튼 = 기대값
-  const WANT = { "king,1": "view_opp,random", "king,2": "cover,fake,inspect,turnaround", "king,3": "inspect,judge_done",
+  const WANT = { "king,1": "view_opp,turnaround,random,cover,fake", "king,2": "turnaround,inspect", "king,3": "turnaround,inspect,judge_done",
     "slave,1": "lighter,lighter_plain,negotiate,attention", "slave,2": "lighter,lighter_plain,acc_look,attention" };
   const noteButtons = (s) => {
     const key = `${s.king === 0 ? "king" : "slave"},${s.phase}`;
@@ -67,6 +70,27 @@ const fs = require("fs");
   const untimedOk = !timeChecked && s.phase === P.KT && timerText === "제한 없음";
   console.log(`[E2E] untimed_king_wait checkbox=${timeChecked} phase=${s.phase} timer="${timerText}" ok=${untimedOk}`);
   noteButtons(s);
+  const lockedOk = s.coverDisabled && !s.alerted0;
+  console.log(`[E2E] defense_locked_before_alert disabled=${s.coverDisabled} sub="${s.coverSub}" ok=${lockedOk}`);
+  // 상대 행동 창 (O): 열기 → '반사경 엿보기' 끄기 → AI 에 바로 적용 → 모두 켜기 → 닫기
+  await page.keyboard.press("KeyO"); await page.waitForTimeout(300);
+  await shot("02b_opts");
+  await page.click('#opts input[data-key="peek"]'); await page.waitForTimeout(100);
+  const peekOff = await page.evaluate(() => window.__gm.game.brains[1].allow.peek === false && window.__gm.oppAllow.peek === false);
+  await page.click("#btn-opts-all"); await page.waitForTimeout(100);
+  const allOn = await page.evaluate(() => Object.values(window.__gm.game.brains[1].allow).every((v) => v !== false) && document.querySelectorAll("#opts input:checked").length === 11);
+  await page.click("#btn-opts-close"); await page.waitForTimeout(200);
+  const optsOk = peekOff && allOn && (await page.isHidden("#opts"));
+  console.log(`[E2E] opts peek_off=${peekOff} all_on=${allOn} ok=${optsOk}`);
+  // 고르는 중 뒤돌아보기 (W) → 뒤 화면 → 다시 W → 내 카드
+  await page.keyboard.press("KeyW"); await page.waitForTimeout(500);
+  s = await st();
+  const backChoosing = s.view === "back" && s.lookingBack0;
+  await shot("02c_king_back_choosing");
+  await page.keyboard.press("KeyW"); await page.waitForTimeout(300);
+  s = await st();
+  const backChoosingOk = backChoosing && s.view === "mine" && !s.lookingBack0;
+  console.log(`[E2E] back_while_choosing ok=${backChoosingOk}`);
   // [상대 보기] 켜기 → 상대 테이블 (내 시선 = 상대를 봄) → 끄기 → 내 카드
   await page.keyboard.press("KeyV"); await page.waitForTimeout(500);
   s = await st();
@@ -77,21 +101,23 @@ const fs = require("fs");
   const viewOk = viewOn && s.view === "mine" && !s.peekOpp;
   console.log(`[E2E] view_opp on=${viewOn} back=${s.view} ok=${viewOk} lamp1=${s.lamp1}`);
   await clickStage(cardX(0, s.hand.length), 728);
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(300);
   s = await st();
   console.log(`[E2E] after_commit phase=${s.phase} view=${s.view} gaze1=${s.gaze1}`);
   noteButtons(s);
   await moveStage(640, 190); // 상대 얼굴 위 — '클릭: 뒤돌아보기'
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(250);
   await shot("04_watch_ai_hover_turn");
   let turned = false;
   s = await st();
   if (s.phase === P.ST) {
-    await clickStage(640, 190); turned = true; await page.waitForTimeout(400);
-    await shot("05_after_turnaround");
-    const ev = await page.evaluate(() => window.__gm.game.events.filter((e) => e.type === "expose" && e.kind === "turnaround").length);
-    console.log(`[E2E] turnaround_clicked events=${ev}`);
-    turned = ev > 0;
+    await clickStage(640, 190); await page.waitForTimeout(500);
+    s = await st();
+    const ev = await page.evaluate(() => window.__gm.game.events.filter((e) => e.type === "turn_back").length);
+    await shot("05_king_back_after_commit");
+    turned = ev > 0 && (s.view === "back" || s.phase === P.KT); // 적중이면 무효 → 다시 고름
+    if (s.view === "back") { await clickStage(640, 400); await page.waitForTimeout(300); s = await st(); turned = turned && s.view !== "back"; }
+    console.log(`[E2E] turnaround_clicked turn_back=${ev} view_after=${s.view} ok=${turned}`);
   }
   // '!' 가 뜨면 그 물건을 확인, 아니면 판단 시간에 Enter
   let inspected = false, judgeWaitChecked = false, judgeWaitOk = true;
@@ -120,7 +146,7 @@ const fs = require("fs");
   if (s.result) { await shot("08_result"); }
   // 나머지는 4배속으로 끝까지
   await page.evaluate(() => window.__gm.setSpeed(4));
-  let peekShot = false, negShot = false, accShot = false, mineSlaveShot = false, steps = 0, negLog = "", accLog = "";
+  let peekShot = false, negShot = false, accShot = false, mineSlaveShot = false, aiBackShot = false, steps = 0, negLog = "", accLog = "";
   const t0 = Date.now();
   const hold = async (id, ms1, name, ms2) => {
     const loc = page.locator("#act-" + id);
@@ -140,6 +166,7 @@ const fs = require("fs");
     steps++;
     if (s.result) { await page.click("#btn-result"); await page.waitForTimeout(150); continue; }
     noteButtons(s);
+    if (s.slave === 0 && s.lookingBack1 && !aiBackShot) { await page.evaluate(() => window.__gm.setSpeed(1)); await shot("17_ai_king_back"); aiBackShot = true; await page.evaluate(() => window.__gm.setSpeed(4)); }
     const myTurn = (s.phase === P.KT || s.phase === P.ST) && s.actor === 0 && s.committed[0] === -1;
     if (s.phase === P.KT && s.slave === 0 && !negShot && !s.deal && !s.sealedAcc) {
       // 상대(왕)가 고르는 중 — 협력자 교섭 버튼을 2.5초 넘게 누르고 있기
@@ -186,7 +213,7 @@ const fs = require("fs");
   await shot("15_phone_width");
   console.log(`[E2E] phone_horizontal_overflow=${overflow}`);
   const buttonsOk = Object.values(btnCheck).every(Boolean) && Object.keys(btnCheck).length >= 4;
-  console.log(`[E2E] summary view_opp=${viewOk} turnaround=${turned} buttons=${buttonsOk} (${Object.keys(btnCheck).length} phases) negotiate=${negShot}(${negLog}) acc_look=${accShot}(${accLog})`);
+  console.log(`[E2E] summary locked=${lockedOk} opts=${optsOk} back_choosing=${backChoosingOk} ai_king_back_seen=${aiBackShot} view_opp=${viewOk} turnaround=${turned} buttons=${buttonsOk} (${Object.keys(btnCheck).length} phases) negotiate=${negShot}(${negLog}) acc_look=${accShot}(${accLog})`);
   await browser.close();
-  process.exit(errors.length === 0 && s.over && !overflow && untimedOk && judgeWaitOk && viewOk && turned && buttonsOk && negShot ? 0 : 1);
+  process.exit(errors.length === 0 && s.over && !overflow && untimedOk && judgeWaitOk && viewOk && turned && buttonsOk && negShot && lockedOk && optsOk && backChoosingOk ? 0 : 1);
 })();

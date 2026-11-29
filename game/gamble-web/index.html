@@ -1,6 +1,6 @@
 <title>Gamble Mind</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- VERSION: v0.9.0-web.1 — 2026-11-29 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
+<!-- VERSION: v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -122,6 +122,19 @@
   #setup select { font: 500 16px var(--font-body); color: var(--text); background: #1d1b24; border: 1px solid var(--line); border-radius: 8px; height: 40px; padding: 0 8px; }
   #setup .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
   #setup .row { display: flex; justify-content: center; margin-top: 12px; }
+  #opts { left: 200px; top: 110px; width: 880px; height: 480px; padding: 16px 26px; }
+  #opts h2 { font-family: var(--font-display); font-size: 30px; margin: 0 0 10px; font-weight: 400; }
+  .opts-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .opts-head { font-size: 16px; font-weight: 700; margin: 6px 0 4px; color: #ffe080; }
+  .opts-head.s { color: var(--slave); }
+  .opts-head.k { color: var(--king); }
+  .opts-group { display: grid; gap: 4px; }
+  .opts-group label { display: flex; align-items: center; gap: 10px; font-size: 17px; min-height: 34px; cursor: pointer; }
+  .opts-group input { width: 20px; height: 20px; accent-color: var(--brass); }
+  .opts-note { font-size: 13px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+  .opts-row { gap: 12px; margin-top: 18px; display: flex; justify-content: center; }
+  .sub-btn { background: #3a3446; color: var(--text); font-size: 17px; height: 46px; padding: 0 22px; }
+  .sub-btn:hover { background: #4a4258; }
   @media (prefers-reduced-motion: reduce) { .act.pulse { animation: none; box-shadow: 0 0 0 4px rgba(255, 200, 61, 0.6); } .toast { transition: none; } }
 </style>
 
@@ -140,7 +153,8 @@
       <button id="btn-new" type="button">새 매치</button>
       <label><input id="chk-spot" type="checkbox"> 시야 제한</label>
       <button id="btn-help" type="button">규칙 (H)</button>
-      <label class="wide" title="끄면 내 차례·내 판단은 내가 고를 때까지 기다림"><input id="chk-time" type="checkbox"> 턴 시간 제한 (30초)</label>
+      <label title="끄면 내 차례·내 판단은 내가 고를 때까지 기다림"><input id="chk-time" type="checkbox"> 턴 시간 제한 30초</label>
+      <button id="btn-opts" type="button" title="상대(AI)가 할 수 있는 행동을 하나씩 켜고 끔">상대 행동 (O)</button>
     </div>
     <div class="panel ui" id="suspect">
       <div id="sus-title">의심 표시</div>
@@ -170,6 +184,16 @@
       </div>
       <div class="note" id="setup-note"></div>
       <div class="row"><button class="big-btn" id="btn-start" type="button">시작 ▶</button></div>
+    </div>
+    <div class="overlay ui" id="opts" hidden>
+      <h2>상대 행동 켜기·끄기 <span style="font: 500 15px var(--font-body); color: var(--muted)">(보는 동안 시간 멈춤 · 바로 적용 · 다음 매치에도 그대로)</span></h2>
+      <div class="opts-cols">
+        <div><div class="opts-head">공통</div><div class="opts-group" id="opts-both"></div>
+          <div class="opts-head s">상대가 노예일 때</div><div class="opts-group" id="opts-slave"></div></div>
+        <div><div class="opts-head k">상대가 왕일 때</div><div class="opts-group" id="opts-king"></div>
+          <div class="opts-note">끈 행동은 상대 AI 가 하지 않아요. 시험하고 싶은 행동만 남겨 두세요. 사람(나)의 행동엔 영향 없음.</div></div>
+      </div>
+      <div class="row opts-row"><button class="big-btn sub-btn" id="btn-opts-all" type="button">모두 켜기</button><button class="big-btn sub-btn" id="btn-opts-none" type="button">모두 끄기</button><button class="big-btn" id="btn-opts-close" type="button">닫기</button></div>
     </div>
     <div class="overlay ui" id="help" hidden>
       <h2>규칙 한눈에 <span style="font: 500 15px var(--font-body); color: var(--muted)">(보는 동안 시간 멈춤)</span></h2>

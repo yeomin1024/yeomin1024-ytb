@@ -38,20 +38,51 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 2,
+      "at": "2026-11-29T16:08:57Z",
+      "sha": "8b8fc8632a6e6995",
+      "reviewers": [
+       {
+        "reviewer": "E2-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 8,
+          "why": "뻔함 — '어떤 순서로 할까요?' 하고 기대했는데 식탁 비우고 설거지 끝내기는 살림 수십 년 한 사람이면 다 아는 얘기라 여기서 넘기고 싶어짐 (10번 한국 집 팁이 바로 나와서 겨우 붙잡힘)"
+         }
+        ],
+        "hard_words": [],
+        "keep_watching": true,
+        "best": "2번 — 아침에 싱크대에 그릇 쌓여 있으면 하루가 무겁다는 말이 딱 내 얘기라 처음부터 붙잡힘 (다음은 10번 음식물 쓰레기 팁이 실제로 써먹을 만한 꿀팁)",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [8]"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "핵심을 '끝나는 시간을 정하기 · 타이머가 울리면 멈춤'으로 · 순서 질문을 '20분 동안 무엇부터'로",
+      "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_2.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
     "pending": {
-     "n": 2,
-     "sha": "8b8fc8632a6e6995",
+     "n": 3,
+     "sha": "474f0a199ea30647",
      "reviewers": [
-      "E2-P1"
+      "E3-P1"
      ],
-     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_2.md",
-     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_exit_2",
+     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_3.md",
+     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_exit_3",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T16:07:03Z"
+     "at": "2026-11-29T16:09:08Z"
     }
    },
    "script_rebuttal": {
@@ -116,20 +147,68 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 2,
+      "at": "2026-11-29T16:08:58Z",
+      "sha": "8b8fc8632a6e6995",
+      "reviewers": [
+       {
+        "reviewer": "K2-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "상",
+          "k": "K1",
+          "line": 10,
+          "text": "음식물 쓰레기를 밤새 현관에 두라고요? 뚜껑 있어도 냄새 나고 여름엔 초파리 생겨요. 아파트는 밤에도 수거함에 버릴 수 있는데 왜 아침까지 두나요?",
+          "fix": "'현관에 두고 아침에 버리세요' 단정 명령을 빼고 조건을 먼저 — 예: '음식물 쓰레기는 자기 전에 내다 버리고, 못 버리면 뚜껑을 꼭 닫은 통에 담아 두세요.' 아침까지 두는 까닭이 없으면 '아침에'를 넣지 않음"
+         },
+         {
+          "level": "하",
+          "k": "K4",
+          "line": 9,
+          "text": "조리대는 비우기만 하고 안 닦나요? 가스레인지 주변이 제일 지저분한데요.",
+          "fix": "8번에서 비운 조리대를 9번 닦는 곳에 같이 — '싱크대와 조리대, 식탁을 닦고'"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 9,
+          "text": "바닥 쓸면 '마감'이라더니 뒤에 음식물 쓰레기랑 컵 꺼내 두기가 또 나오네요.",
+          "fix": "9번 끝 '마감이죠'를 '주방은 끝이죠' 꼴로 바꾸거나, 10·11번을 '여기에 하나 더 하면' 처럼 덧붙이는 말로 이어 줌"
+         }
+        ],
+        "answer_clear": false,
+        "summary": "순서(8~9)와 마무리(12~13)는 분명하고 과장도 없지만, 10번 음식물 쓰레기를 밤새 현관에 두라는 말은 사는 곳·배출 방식에 따라 맞고 틀림이 갈리고 위생 반박을 많이 받을 자리라 고쳐야 함.",
+        "pass": false,
+        "why": [
+         "상 1 (줄 [10])",
+         "옳은 선택이 분명하지 않음"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "음식물 쓰레기 = 자기 전에 내다 버림 · 못 버리면 뚜껑 꼭 닫기 (밤새 현관 ✗) · 닦는 곳에 조리대 · '주방은 끝이죠' + '여기에 하나 더'",
+      "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_2.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
     "pending": {
-     "n": 2,
-     "sha": "8b8fc8632a6e6995",
+     "n": 3,
+     "sha": "474f0a199ea30647",
      "reviewers": [
-      "K2-반론"
+      "K3-반론"
      ],
-     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_2.md",
-     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_rebuttal_2",
+     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_3.md",
+     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_rebuttal_3",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T16:07:04Z"
+     "at": "2026-11-29T16:09:08Z"
     }
    }
   }

@@ -1104,20 +1104,63 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 29,
+      "at": "2026-11-29T16:08:46Z",
+      "sha": "545720f3e8a7c622",
+      "reviewers": [
+       {
+        "reviewer": "E29-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 43,
+          "why": "'11월 2일엔 한 번 더 크게 올렸지만' — 앞 줄 주어가 SOXL이라 SOXL이 또 올랐다는 건지 중앙은행이 금리를 또 올렸다는 건지 헷갈려서 흐름을 놓침 (어려운 말·주어 빠짐)"
+         },
+         {
+          "line": 60,
+          "why": "'발표가 곧 결정이었고, 보도 뒤 12월 결정이 그대로 나왔죠' — 발표·결정·보도가 한 문장에 섞여 무슨 차이인지 따라가기 힘들어 잠깐 지침 (어려운 말)"
+         },
+         {
+          "line": 87,
+          "why": "'금리에 돈을 거는 시장 가격' — 처음 듣는 말이라 95%가 어디서 나온 숫자인지 몰라 믿음이 덜 감 (어려운 말)"
+         }
+        ],
+        "hard_words": [
+         "금리에 돈을 거는 시장 가격",
+         "11월 2일엔 한 번 더 크게 올렸지만 (무엇을 올렸는지)"
+        ],
+        "keep_watching": true,
+        "best": "23~25줄 — '여러분이라면 진짜로 보시겠습니까' 하고 묻고 바로 '이날 샀다면 68.6% 빠졌다'로 답해서, 내 하이닉스 반등도 이럴 수 있겠다 싶어 끝까지 보게 됨",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [43, 60, 87]",
+         "모르는 말 ['금리에 돈을 거는 시장 가격', '11월 2일엔 한 번 더 크게 올렸지만 (무엇을 올렸는지)']"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "→ v30: 말만 고침 (주어·발표/결정 나눔·95% 출처)",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_29.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 29,
-     "sha": "545720f3e8a7c622",
+     "n": 30,
+     "sha": "079e60980f08c56a",
      "reviewers": [
-      "E29-P1"
+      "E30-P1"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_29.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_29",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_30.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_30",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T16:02:32Z"
+     "at": "2026-11-29T16:08:46Z"
     }
    },
    "script_rebuttal": {
@@ -3383,20 +3426,107 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 29,
+      "at": "2026-11-29T16:08:46Z",
+      "sha": "545720f3e8a7c622",
+      "reviewers": [
+       {
+        "reviewer": "K29-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 116,
+          "text": "96줄에선 엔비디아 실적이 예상보다 좋았는데도 사흘 뒤 저점이 왔다며 좋은 숫자 하나로는 안 풀린다더니, 마이크론 숫자를 'AI 의심의 다음 확인'이라고 함. 엔비디아랑 뭐가 달라야 풀린 건지 말이 없고, 121줄에선 금리 신호 하나도 부족할 수 있다니 결국 12월에 무엇이 나와야 판단을 바꾸는지 기준이 없음",
+          "fix": "116줄에 '마이크론 숫자도 엔비디아처럼 하나로는 부족할 수 있어, 발표 뒤에도 11월 20일 저점이 다시 오지 않는지까지 봐야 한다'처럼 엔비디아 때와 다른 확인 방법을 한 줄로 못 박고, 108~122줄 끝에 금리·마이크론·전쟁 중 무엇이 어떻게 나오면 판단을 바꾸는지 한 문장으로 묶기"
+         },
+         {
+          "level": "하",
+          "k": "K3",
+          "line": 112,
+          "text": "기다린 대가는 147.1%→76.0%로 숫자까지 보여 주면서, 피한 위험은 '그만큼 줄였다'는 말뿐 — 한쪽만 숫자",
+          "fix": "같은 자료로 '12월 결정까지 기다렸다면 가짜 여섯 번엔 한 번도 사지 않았죠'처럼 피한 쪽도 대본 안 숫자(꼭대기 기준 68.6~86.4% 손실)로 붙이기"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 9,
+          "text": "'가장 비슷한 때는 2022년'이라고 시작했는데 84줄에선 진짜·가짜를 가르는 바닥 직전 악재가 2024년과 같다고 함 — 그럼 기준대로면 2024년이 더 비슷한 것 아닌가",
+          "fix": "9줄을 12줄·84줄과 맞춰 '배경이 가장 비슷한 때는 2022년입니다'로 (6줄 '가장 비슷한 과거에서'도 '비슷했던 과거 폭락에서'로)"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 61,
+          "text": "바로 앞 줄에서 2020년·2025년은 발표가 곧 결정이었다면서 '그래서 반등 첫날 바로 알 수는 없다'고 하니 이어지지 않음",
+          "fix": "'그래서 말만 나온 때는 첫날 바로 알 수 없고, 그다음 결정이 말과 같은지로 확인됩니다'로 — 119~120줄(12월 말 → 1월 27일 결정)과도 맞음"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 62,
+          "text": "가짜 반등에선 그런 일이 한 번도 없었다는데, 19줄 2022년 8월에도 의장이 인상 속도를 늦출 수 있다고 했음 — 정책 소식은 있었던 것",
+          "fix": "'말과 같은 결정까지 나온 일은 한 번도 없었죠'로 바꿔 65~66줄 설명과 바로 이어지게"
+         },
+         {
+          "level": "하",
+          "k": "K2",
+          "line": 63,
+          "text": "'악재가 그대로면 반등은 다음 나쁜 소식 하나에 무너집니다' — 여섯 번 사례로 앞으로도 그렇다는 단정",
+          "fix": "'무너졌습니다'(과거형)로"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 81,
+          "text": "57줄에선 주요 악재를 '크게 빠진 날 나온 소식'으로 정한다면서, 11월 5일·20일에 무슨 소식이 나왔는지는 없이 날짜와 낙폭만 — AI 의심이라는 근거가 기준대로 안 보임",
+          "fix": "11월 5일·20일 그날 나온 AI 관련 소식을 한 마디씩 (102줄 '셋 중 무엇을 봐도 결론 같음'은 그대로 두되 121줄 계획이 AI 의심에 기대므로)"
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 126,
+          "text": "'지수가 10% 빠졌다 제자리로 와도 6.7% 아래' — 하루 빠지고 다음 날 돌아온 경우에만 딱 그 숫자, 여러 날이면 달라짐",
+          "fix": "'지수가 하루 10% 빠졌다가 다음 날 제자리로 와도'로 조건을 붙이기"
+         },
+         {
+          "level": "하",
+          "k": "K8",
+          "line": 5,
+          "text": "'개미를 꼬시는'이라 누가 일부러 끌어들이는 얘긴 줄 알았는데 내용은 금리·AI 의심 얘기 — 말이 내용보다 셈",
+          "fix": "썸네일·제목 연결 때문에 그대로 쓸 거면 두되, 대본은 '개미가 속기 쉬운 가짜 반등'처럼 내용과 맞는 말도 검토"
+         }
+        ],
+        "answer_clear": true,
+        "summary": "숫자는 대본 안에서 다 맞고(36.57달러 = 저점 +18.4%·11월 23일 -15.4%, 49.6%, 6.7%, 76.0/147.1 = 절반쯤) 표본·회사 숫자 사례 없음 등 한계도 스스로 밝혀 결론을 뒤집을 반박은 없음 — 남은 빈틈은 이번 주요 악재(AI 의심)를 무엇으로 확인할지 하나(엔비디아 숫자도 소용없었다면서 마이크론 숫자를 다음 확인으로 든 점, 중)이고 나머지는 말 다듬기.",
+        "pass": true,
+        "why": []
+       }
+      ],
+      "pass": true,
+      "fixed_after": "✅ 상 0·중 1 — v30 은 이탈 지적 말만 고침",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_29.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 29,
-     "sha": "545720f3e8a7c622",
+     "n": 30,
+     "sha": "079e60980f08c56a",
      "reviewers": [
-      "K29-반론"
+      "K30-반론"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_29.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_29",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_30.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_30",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T16:02:32Z"
+     "at": "2026-11-29T16:08:46Z"
     }
    }
   }

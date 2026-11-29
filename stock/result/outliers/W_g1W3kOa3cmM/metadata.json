@@ -1,0 +1,95 @@
+{
+ "id": "g1W3kOa3cmM",
+ "title": "“SOXL 7달러 간다”…4조 원 든 서학개미, 계산해 보니",
+ "channel": "월가의 진실",
+ "channel_id": "UC6x493QaSQZciWbcWStQAIg",
+ "subs": 3650,
+ "views": 79427,
+ "ratio": 21.76,
+ "age_days": 4,
+ "views_per_day": 24079.2,
+ "minutes": 11.1,
+ "likes": 597,
+ "comments": 234,
+ "published": "2026-11-25",
+ "queries": "검색:서학개미 | 검색:SOXL",
+ "url": "https://www.youtube.com/watch?v=g1W3kOa3cmM",
+ "flag": "",
+ "published_at": "2026-11-25T02:37:42Z",
+ "rank": "W5",
+ "set": "web",
+ "folder": "W_g1W3kOa3cmM",
+ "sources": [
+  "검색:서학개미",
+  "검색:SOXL"
+ ],
+ "source": "web",
+ "tags": [
+  "미국주식",
+  "해외주식",
+  "서학개미",
+  "팩트체크",
+  "월가의 진실",
+  "SOXL",
+  "속슬",
+  "7달러",
+  "반도체 3배",
+  "레버리지 ETF"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "“SOXL 7달러 간다”는 말"
+  },
+  {
+   "start": 61,
+   "title": "퍼진 말 다섯 가지"
+  },
+  {
+   "start": 82,
+   "title": "① SOXL 7달러 간다"
+  },
+  {
+   "start": 233,
+   "title": "② 작년 4월에도 7달러 다녀왔다"
+  },
+  {
+   "start": 293,
+   "title": "③ 젠슨 황 효과 하루 만에 끝났다"
+  },
+  {
+   "start": 401,
+   "title": "중간 정리"
+  },
+  {
+   "start": 412,
+   "title": "④ 관세 쇼크에 폭락했다"
+  },
+  {
+   "start": 520,
+   "title": "⑤ 폭락 주에도 1.2조 원 더 샀다"
+  },
+  {
+   "start": 591,
+   "title": "판정표"
+  },
+  {
+   "start": 618,
+   "title": "7달러까지 거리를 직접 재는 법"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 245,
+ "comments_top_level": 142,
+ "comments_replies": 103,
+ "comments_by_creator": 14,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 234,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:02:00",
+ "approved": "2026-11-29T18:02+09:00"
+}

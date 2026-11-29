@@ -1,0 +1,116 @@
+{
+ "id": "XwJC_EOTMoM",
+ "title": "9월 경상수지 해외반응 “한국 경제를 생각보다 더 본다” 미 연준 의장의 한마디, 한 달 614억 달러 남기고도 주가가 무너진 이유",
+ "channel": "세계열광",
+ "channel_id": "UCWdMQsRO_phChfsyD2DgSKw",
+ "subs": 2040,
+ "views": 58090,
+ "ratio": 28.48,
+ "age_days": 23,
+ "views_per_day": 2488.8,
+ "minutes": 13.0,
+ "likes": 562,
+ "comments": 73,
+ "published": "2026-11-06",
+ "queries": "주소",
+ "url": "https://www.youtube.com/watch?v=XwJC_EOTMoM",
+ "flag": "",
+ "published_at": "2026-11-06T01:00:09Z",
+ "rank": "W1",
+ "set": "web",
+ "folder": "W_XwJC_EOTMoM",
+ "sources": [
+  "주소"
+ ],
+ "source": "web",
+ "tags": [
+  "경상수지",
+  "9월 경상수지",
+  "경상흑자",
+  "경상수지 해외반응",
+  "614억 달러",
+  "600억 달러",
+  "케빈 워시",
+  "연준 의장",
+  "미국 연준",
+  "코스피",
+  "코스피 급락",
+  "반도체 수출",
+  "삼성전자",
+  "SK하이닉스",
+  "한국 수출",
+  "독일 일본 합계",
+  "IMF 전망",
+  "해외반응",
+  "외국인반응",
+  "일본반응",
+  "독일반응",
+  "한국 위상",
+  "세계열광",
+  "한국 경제"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "미국 연준 의장의 한마디"
+  },
+  {
+   "start": 50,
+   "title": "9월 한 달 614.6억 달러"
+  },
+  {
+   "start": 78,
+   "title": "작년 1년 치를 한 분기에"
+  },
+  {
+   "start": 124,
+   "title": "1964년 1억 달러의 기억"
+  },
+  {
+   "start": 151,
+   "title": "왜 연준이 한국을 보나"
+  },
+  {
+   "start": 212,
+   "title": "해외 언론과 일본 댓글"
+  },
+  {
+   "start": 334,
+   "title": "1년 전 '별것 없던' 한국"
+  },
+  {
+   "start": 420,
+   "title": "독일과 일본, 그리고 대만"
+  },
+  {
+   "start": 526,
+   "title": "세계에서 달라진 것"
+  },
+  {
+   "start": 548,
+   "title": "그날 코스피 5% 급락"
+  },
+  {
+   "start": 617,
+   "title": "물량 30%, 가격 180%"
+  },
+  {
+   "start": 733,
+   "title": "비행기와 배"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 73,
+ "comments_top_level": 66,
+ "comments_replies": 7,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 73,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:12:29",
+ "approved": "2026-11-29T18:12+09:00"
+}

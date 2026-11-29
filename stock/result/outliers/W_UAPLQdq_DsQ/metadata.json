@@ -1,0 +1,88 @@
+{
+ "id": "UAPLQdq_DsQ",
+ "title": "JP모건 다이먼 경고 \"언젠가 하락장 온다\" vs 모건스탠리 \"비관할 때 아니다\"…반도체 폭락, 바닥일까?",
+ "channel": "월가스트랩",
+ "channel_id": "UCiwvSP6j_vvRLfxcHIyhbvQ",
+ "subs": 666,
+ "views": 20697,
+ "ratio": 31.08,
+ "age_days": 15,
+ "views_per_day": 1372.1,
+ "minutes": 8.2,
+ "likes": 129,
+ "comments": 17,
+ "published": "2026-11-14",
+ "queries": "채널:월가스트랩 | 주소",
+ "url": "https://www.youtube.com/watch?v=UAPLQdq_DsQ",
+ "flag": "",
+ "published_at": "2026-11-14T07:00:20Z",
+ "rank": "W12",
+ "set": "web",
+ "folder": "W_UAPLQdq_DsQ",
+ "sources": [
+  "채널:월가스트랩",
+  "주소"
+ ],
+ "source": "web",
+ "tags": [
+  "JP모건",
+  "다이먼 경고",
+  "마이크 윌슨",
+  "모건스탠리",
+  "미국 주식 하락",
+  "미국 증시",
+  "미국 증시 전망",
+  "미국 증시 폭락",
+  "미국주식",
+  "반도체 폭락",
+  "연준",
+  "월가",
+  "월가스트랩",
+  "제이미 다이먼",
+  "하락장"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "다이먼 경고 \"언젠가 하락기는 온다\""
+  },
+  {
+   "start": 41,
+   "title": "미국 증시 하락장, 결론부터"
+  },
+  {
+   "start": 59,
+   "title": "제이미 다이먼 인터뷰 · 가장 큰 위험 · 반도체 공급망 · 물가"
+  },
+  {
+   "start": 217,
+   "title": "반전 · \"날짜는 아무도 못 맞힌다\" · AI는 빙산의 일각"
+  },
+  {
+   "start": 286,
+   "title": "모건스탠리 마이크 윌슨 · 반도체 40% 하락, 바닥이 보인다"
+  },
+  {
+   "start": 433,
+   "title": "지켜볼 신호 세 가지 · 지난주 저점 · 연준 · 기업 이익"
+  },
+  {
+   "start": 456,
+   "title": "정리"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 17,
+ "comments_top_level": 16,
+ "comments_replies": 1,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 17,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:10:22",
+ "approved": "2026-11-29T18:10+09:00"
+}

@@ -1,0 +1,71 @@
+{
+ "id": "lLZx1ngyYcw",
+ "title": "삼성전자 4,601원 배당금 지급, 그런데... 뭔가 이상합니다?",
+ "channel": "주식경제플러스",
+ "channel_id": "UC5YOqI6dmwfSwjPUUenr_Mw",
+ "subs": 1510,
+ "views": 91801,
+ "ratio": 60.8,
+ "age_days": 2,
+ "views_per_day": 59750.2,
+ "minutes": 18.5,
+ "likes": 951,
+ "comments": 97,
+ "published": "2026-11-26",
+ "queries": "검색:삼성전자",
+ "url": "https://www.youtube.com/watch?v=lLZx1ngyYcw",
+ "flag": "",
+ "published_at": "2026-11-26T22:28:05Z",
+ "rank": "W2",
+ "set": "web",
+ "folder": "W_lLZx1ngyYcw",
+ "sources": [
+  "검색:삼성전자"
+ ],
+ "source": "web",
+ "tags": null,
+ "chapters": [
+  {
+   "start": 0,
+   "title": "오늘 들어오는 4,601원, 작년의 12배"
+  },
+  {
+   "start": 58,
+   "title": "입금 알림 앞에서: '곱하기 4'라는 착각"
+  },
+  {
+   "start": 335,
+   "title": "무료 종목분석기 안내"
+  },
+  {
+   "start": 430,
+   "title": "결론은 두 칸짜리 돈: 예년 숫자 · 특별배당 · 1월 이사회"
+  },
+  {
+   "start": 672,
+   "title": "판단 기준 세 가지(반복 · 출처 · 날짜)"
+  },
+  {
+   "start": 786,
+   "title": "사례 셋(오늘 4,601원 · 4월 자사주 소각 · 30조 원의 길)과 어제 장"
+  },
+  {
+   "start": 967,
+   "title": "오늘 생긴 돈의 쓰임 정하기와 정리, 전자책 안내"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 99,
+ "comments_top_level": 71,
+ "comments_replies": 28,
+ "comments_by_creator": 1,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 97,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:01:54",
+ "approved": "2026-11-29T18:01+09:00"
+}

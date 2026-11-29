@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-28T21:13:37+09:00",
- "tool": "market_data.py v1.0",
+ "updated": "2026-11-29T18:15:25+09:00",
+ "tool": "market_data.py v1.0.1",
  "source": "Yahoo Finance chart API (close · 현지 날짜)",
  "range": "1y",
  "symbols": {
@@ -100,7 +100,7 @@
    "group": "risk",
    "file": "KRW_X.csv",
    "first": "2025-11-27",
-   "last": "2026-11-28",
+   "last": "2026-11-29",
    "days": 261,
    "last_close": 1333.9,
    "last_chg": -0.72,
@@ -161,5 +161,6 @@
    "worst_chg": -14.52
   }
  },
- "failed": []
+ "failed": [],
+ "stale": []
 }

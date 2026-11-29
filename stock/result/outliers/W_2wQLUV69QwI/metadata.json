@@ -1,0 +1,75 @@
+{
+ "id": "2wQLUV69QwI",
+ "title": "나스닥 2배, 3배 레버리지 ETF 장기투자 진짜 가능한가?",
+ "channel": "옵티쩡",
+ "channel_id": "UC5X_a3ZdnhMUTFWeAWBZJmQ",
+ "subs": 1710,
+ "views": 101317,
+ "ratio": 59.25,
+ "age_days": 4,
+ "views_per_day": 25189.1,
+ "minutes": 10.2,
+ "likes": 445,
+ "comments": 191,
+ "published": "2026-11-24",
+ "queries": "검색:TQQQ",
+ "url": "https://www.youtube.com/watch?v=2wQLUV69QwI",
+ "flag": "",
+ "published_at": "2026-11-24T09:15:39Z",
+ "rank": "W3",
+ "set": "web",
+ "folder": "W_2wQLUV69QwI",
+ "sources": [
+  "검색:TQQQ"
+ ],
+ "source": "web",
+ "tags": null,
+ "chapters": [
+  {
+   "start": 0,
+   "title": "QLD·TQQQ 장투, 자산이 늘긴 할까"
+  },
+  {
+   "start": 47,
+   "title": "01 한 번에 넣었다면 (QLD 81배 · TQQQ 281배)"
+  },
+  {
+   "start": 102,
+   "title": "02 견딜 수 있나 (30% 넘는 하락 13번)"
+  },
+  {
+   "start": 178,
+   "title": "03 횡보에 녹는 이유"
+  },
+  {
+   "start": 240,
+   "title": "04 구조대는 왔나 (2000년 고점이라면)"
+  },
+  {
+   "start": 330,
+   "title": "05 고점 · 매일 · 매달 (다섯 가지 매수 방식)"
+  },
+  {
+   "start": 407,
+   "title": "06 시작과 끝을 바꾸면 (10년 적립 374번)"
+  },
+  {
+   "start": 515,
+   "title": "07 장투, 가능한가 (질문 셋)"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 209,
+ "comments_top_level": 70,
+ "comments_replies": 139,
+ "comments_by_creator": 5,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 191,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:01:56",
+ "approved": "2026-11-29T18:01+09:00"
+}

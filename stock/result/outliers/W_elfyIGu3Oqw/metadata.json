@@ -1,0 +1,88 @@
+{
+ "id": "elfyIGu3Oqw",
+ "title": "SOXL·삼성전자, 반도체 바닥은 아직일까? | 30년간 13번 폭락, 바닥마다 반복된 신호 5가지",
+ "channel": "밸류노트 ValueNote",
+ "channel_id": "UCXh2Zs40HIrLZK5GTrHyYSQ",
+ "subs": 1990,
+ "views": 57007,
+ "ratio": 28.65,
+ "age_days": 6,
+ "views_per_day": 11233.4,
+ "minutes": 10.2,
+ "likes": 298,
+ "comments": 90,
+ "published": "2026-11-23",
+ "queries": "채널:밸류노트 ValueNote | 주소",
+ "url": "https://www.youtube.com/watch?v=elfyIGu3Oqw",
+ "flag": "",
+ "published_at": "2026-11-23T08:11:01Z",
+ "rank": "W10",
+ "set": "web",
+ "folder": "W_elfyIGu3Oqw",
+ "sources": [
+  "채널:밸류노트 ValueNote",
+  "주소"
+ ],
+ "source": "web",
+ "tags": [
+  "SK하이닉스",
+  "SOXL",
+  "SOXL 전망",
+  "SOXL 주가",
+  "TQQQ",
+  "레버리지 ETF",
+  "물타기",
+  "반도체 ETF",
+  "반도체 바닥",
+  "반도체 주가 전망",
+  "반도체주",
+  "삼성전자",
+  "삼성전자 주가",
+  "엔비디아",
+  "필라델피아 반도체지수"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "시작"
+  },
+  {
+   "start": 59,
+   "title": "반도체 30년, 폭락 13번"
+  },
+  {
+   "start": 125,
+   "title": "급락이 끝나는 신호 5가지"
+  },
+  {
+   "start": 235,
+   "title": "신호가 안 통했던 2000년"
+  },
+  {
+   "start": 373,
+   "title": "3배 상품은 더 오래 걸린다"
+  },
+  {
+   "start": 472,
+   "title": "이번은 어느 쪽인가"
+  },
+  {
+   "start": 567,
+   "title": "반도체 바닥 계기판"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 91,
+ "comments_top_level": 32,
+ "comments_replies": 59,
+ "comments_by_creator": 10,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 90,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:10:16",
+ "approved": "2026-11-29T18:10+09:00"
+}

@@ -1,0 +1,104 @@
+{
+ "id": "3jar1EyA6ec",
+ "title": "삼성전자 해외반응 “테크 기업 역사상 가장 큰 이익” 석 달에 107조, 2년 전 사과하던 삼성에 인도·일본·대만 방송이 주목한 이유",
+ "channel": "세계열광",
+ "channel_id": "UCWdMQsRO_phChfsyD2DgSKw",
+ "subs": 2040,
+ "views": 136337,
+ "ratio": 66.83,
+ "age_days": 29,
+ "views_per_day": 4647.0,
+ "minutes": 13.7,
+ "likes": 1341,
+ "comments": 174,
+ "published": "2026-10-31",
+ "queries": "검색(전체 기간):삼성전자",
+ "url": "https://www.youtube.com/watch?v=3jar1EyA6ec",
+ "flag": "",
+ "published_at": "2026-10-31T01:00:04Z",
+ "rank": "W14",
+ "set": "web",
+ "folder": "W_3jar1EyA6ec",
+ "sources": [
+  "검색(전체 기간):삼성전자"
+ ],
+ "source": "web",
+ "tags": [
+  "삼성전자",
+  "삼성전자 해외반응",
+  "삼성전자 실적",
+  "삼성전자 3분기",
+  "삼성전자 107조",
+  "영업이익 100조",
+  "삼성전자 주가",
+  "HBM",
+  "HBM4",
+  "반도체",
+  "메모리 반도체",
+  "SK하이닉스",
+  "엔비디아",
+  "TSMC",
+  "애플",
+  "도요타",
+  "키옥시아",
+  "일본반응",
+  "대만반응",
+  "인도반응",
+  "해외반응",
+  "한국 경제",
+  "세계열광",
+  "외국인반응"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "'테크 역사상 가장 큰 이익'"
+  },
+  {
+   "start": 117,
+   "title": "빅테크와 나란히 놓으면"
+  },
+  {
+   "start": 195,
+   "title": "대만이 바꿔 센 숫자"
+  },
+  {
+   "start": 290,
+   "title": "2년 전의 사과문"
+  },
+  {
+   "start": 380,
+   "title": "판을 뒤집은 HBM"
+  },
+  {
+   "start": 502,
+   "title": "일본 증시까지 움직이다"
+  },
+  {
+   "start": 585,
+   "title": "그런데 주가는 왜?"
+  },
+  {
+   "start": 708,
+   "title": "솔직한 온도차: 휴대폰 적자"
+  },
+  {
+   "start": 772,
+   "title": "사과하던 회사에서 기대받는 회사로"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 174,
+ "comments_top_level": 100,
+ "comments_replies": 74,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 174,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:10:27",
+ "approved": "2026-11-29T18:10+09:00"
+}

@@ -1,0 +1,97 @@
+{
+ "id": "GG3mICty9G0",
+ "title": "\"1999년 거품과 닮았다\" | 피터 틸의 짜여진 각본인가 | '엔비디아 전량 매도' 뒤 반도체 1위로 돌아온 돈 | 거스너 \"2000년 아니다\" SOXL -90% 하이닉스는",
+ "channel": "월가스트랩",
+ "channel_id": "UCiwvSP6j_vvRLfxcHIyhbvQ",
+ "subs": 666,
+ "views": 50086,
+ "ratio": 75.2,
+ "age_days": 6,
+ "views_per_day": 7392.3,
+ "minutes": 9.3,
+ "likes": 269,
+ "comments": 23,
+ "published": "2026-11-22",
+ "queries": "채널:월가스트랩 | 주소",
+ "url": "https://www.youtube.com/watch?v=GG3mICty9G0",
+ "flag": "",
+ "published_at": "2026-11-22T14:25:31Z",
+ "rank": "W8",
+ "set": "web",
+ "folder": "W_GG3mICty9G0",
+ "sources": [
+  "채널:월가스트랩",
+  "주소"
+ ],
+ "source": "web",
+ "tags": [
+  "13F",
+  "AI 반도체 거품",
+  "AI거품",
+  "Brad Gerstner",
+  "Peter Thiel",
+  "SOXL",
+  "SOXL 전망",
+  "SOXX",
+  "닷컴버블",
+  "미국주식",
+  "반도체",
+  "반도체 거품",
+  "반도체 거품론",
+  "반도체ETF",
+  "브래드거스너",
+  "삼성전자",
+  "서학개미",
+  "엔비디아",
+  "올인팟캐스트",
+  "월가",
+  "월가스트랩",
+  "피터 틸 인터뷰",
+  "피터틸",
+  "하이닉스"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "인트로: 1999년 닷컴버블과 닮은 현재 AI 증시"
+  },
+  {
+   "start": 70,
+   "title": "피터 틸의 행보와 엔비디아 전량 매도 분석"
+  },
+  {
+   "start": 185,
+   "title": "거스너의 반론: 2000년 거품과 지금이 다른 이유"
+  },
+  {
+   "start": 285,
+   "title": "다시 반도체 1위로 돌아오는 자금 흐름"
+  },
+  {
+   "start": 390,
+   "title": "SOXL 급등락 리스크와 반도체 변동성 진단"
+  },
+  {
+   "start": 470,
+   "title": "SK하이닉스 및 국내외 반도체주 투자 전략"
+  },
+  {
+   "start": 530,
+   "title": "요약 및 시장 대응 전략"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 23,
+ "comments_top_level": 20,
+ "comments_replies": 3,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 23,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:10:12",
+ "approved": "2026-11-29T18:10+09:00"
+}

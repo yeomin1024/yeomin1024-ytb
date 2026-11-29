@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v2.9 — 2026-11-29 — comments.jsonl 을 받은 뒤 같은 댓글 하나로 다시 씀 (compact_comments_jsonl) — 사용자 지시 2026-11-29 "댓글 중복 고치고".
+# VERSION: v2.11 — 2026-11-29 — success_metric: EARLY_CONFIRM 이고 올린 지 MIN_AGE_DAYS 안이면 점수 = 조회수 ÷ MIN_AGE_DAYS ÷ 구독자 (7일째에 확실한 바닥 값) —
+#          v2.10 만으로는 판정만 맞고 점수(성공 사례 순서·무게 1+log2)는 첫 며칠 부풀린 하루 조회수 그대로였음 (3일 된 4NGzvbVutsc 점수 64.95 → 무게 상한 10).
+# (v2.10) — 2026-11-29 — 성공 판정 조기 확정 (success_core · [success] EARLY_CONFIRM): 올린 지 7일이 안 된 영상도 지금 조회수 ÷ 7 ÷ 구독자 ≥ 경계면 성공 — 사용자 지시 2026-11-29 "그냥 다 넣어야지 다시 추가된것들에 대해 다른 사례 처럼 똑같이 분석해서 아티팩트에 업데이트해".
+# (v2.9) — 2026-11-29 — comments.jsonl 을 받은 뒤 같은 댓글 하나로 다시 씀 (compact_comments_jsonl) — 사용자 지시 2026-11-29 "댓글 중복 고치고".
 #          까닭: 인기 댓글 쪽(relevance)을 먼저 덧붙인 뒤 시간순 쪽을 모두 덧붙이는 설계라 인기 댓글이 파일에 두 번 (주식 사례 871 중 862 파일 ·
 #          442,721줄 중 105,565줄). read_comments_jsonl·comments.csv 는 원래 하나로 합쳐 읽었지만 줄 단위로 읽는 도구(daily_topic baseline)가 두 번 셌음.
 #          이어 받기(comments_state.json 의 쪽 표시)는 파일 내용과 따로라 그대로 이어짐. 함수 compact_comments_jsonl · fetch_all_comments 끝.
@@ -206,7 +209,7 @@ except ModuleNotFoundError:             # Python 3.10 → tomli (분석기가 �
     import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "v2.9"
+VERSION = "v2.11"
 LOG = logging.getLogger("outlier")
 HANGUL = re.compile(r"[가-힣]")
 SEARCH_TTL_HOURS = 168
@@ -615,7 +618,11 @@ def success_metric(x, S):
     if x.get("subs") is None:
         return None
     if float(S.get("MIN_VPD_SUBS") or 0) > 0:
-        return round((x.get("vpd") if x.get("vpd") is not None else x.get("views_per_day") or 0) / max(x["subs"], 100), 4)
+        vpd = x.get("vpd") if x.get("vpd") is not None else x.get("views_per_day") or 0
+        lo, age = float(S.get("MIN_AGE_DAYS") or 0), x.get("age_days")
+        if S.get("EARLY_CONFIRM") and lo > 0 and age is not None and age < lo and x.get("views") is not None:
+            vpd = min(vpd, x["views"] / lo)    # v2.11 7일 안 = 7일째 바닥 점수 (첫 며칠 하루 조회수 부풀림이 순서·무게에 안 들어가게)
+        return round(vpd / max(x["subs"], 100), 4)
     return x.get("ratio") or 0
 
 
@@ -637,7 +644,19 @@ def success_core(x, S, with_age=True):
         return False
     if m < (float(S["MIN_VPD_SUBS"]) if float(S.get("MIN_VPD_SUBS") or 0) > 0 else float(S["MIN_RATIO"])):
         return False
-    return not with_age or (x.get("age_days") is not None and float(S.get("MIN_AGE_DAYS") or 0) <= x["age_days"] <= S["MAX_AGE_DAYS"])
+    if not with_age:
+        return True
+    age = x.get("age_days")
+    if age is None or age > S["MAX_AGE_DAYS"]:
+        return False
+    lo = float(S.get("MIN_AGE_DAYS") or 0)
+    if age >= lo:
+        return True
+    # v2.10 조기 확정 (EARLY_CONFIRM): 올린 지 MIN_AGE_DAYS 가 안 돼도, 지금 조회수만으로 'MIN_AGE_DAYS 날의 점수'가 이미 경계를 넘으면 성공.
+    #   조회수는 줄지 않으므로 그날 점수 ≥ 지금 조회수 ÷ MIN_AGE_DAYS ÷ 구독자 — 첫 며칠 하루 조회수 부풀림과 상관없이 확정 (조회수 하한은 위에서 이미 봄).
+    if not S.get("EARLY_CONFIRM") or lo <= 0 or float(S.get("MIN_VPD_SUBS") or 0) <= 0:
+        return False
+    return (x.get("views") or 0) / lo / max(x["subs"], 100) >= float(S["MIN_VPD_SUBS"])
 
 
 def is_network_failure(status):

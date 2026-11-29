@@ -1,0 +1,76 @@
+{
+ "id": "bQmFIOAlwNA",
+ "title": "[ 삼성전자 ] 절대로 팔지 마세요. \"떼돈 벌 기회 왔다\" 오늘 딱 '이것'만 기억하세요",
+ "channel": "주식경제플러스",
+ "channel_id": "UC5YOqI6dmwfSwjPUUenr_Mw",
+ "subs": 1510,
+ "views": 50676,
+ "ratio": 33.56,
+ "age_days": 16,
+ "views_per_day": 3096.6,
+ "minutes": 17.7,
+ "likes": 718,
+ "comments": 16,
+ "published": "2026-11-13",
+ "queries": "채널:주식경제플러스 | 주소",
+ "url": "https://www.youtube.com/watch?v=bQmFIOAlwNA",
+ "flag": "",
+ "published_at": "2026-11-13T00:16:27Z",
+ "rank": "W13",
+ "set": "web",
+ "folder": "W_bQmFIOAlwNA",
+ "sources": [
+  "채널:주식경제플러스",
+  "주소"
+ ],
+ "source": "web",
+ "tags": null,
+ "chapters": [
+  {
+   "start": 0,
+   "title": "젠슨 황 사퇴, 삼성전자 주문도 바뀌었을까"
+  },
+  {
+   "start": 42,
+   "title": "경영진 교체와 엔비디아 발표, 주식시장 충격과 실제 장사 충격"
+  },
+  {
+   "start": 166,
+   "title": "GPU와 HBM, 삼성전자–AMD HBM4 협력과 고객 이동의 조건"
+  },
+  {
+   "start": 292,
+   "title": "어플라이드 머티어리얼즈 매출 53% 증가, 하루 사이 흔들리는 매도 계획"
+  },
+  {
+   "start": 417,
+   "title": "무료 전자책 「여섯 가지 실전 매매 투자법」 소개"
+  },
+  {
+   "start": 542,
+   "title": "주문이 그대로여도 주가가 내리는 이유, 수량·가격·납품 시기와 수율"
+  },
+  {
+   "start": 712,
+   "title": "오늘 장에서 확인할 세 가지"
+  },
+  {
+   "start": 841,
+   "title": "내 돈의 사정과 추가 매수 전 점검, 앞으로의 일정과 마무리"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 16,
+ "comments_top_level": 16,
+ "comments_replies": 0,
+ "comments_by_creator": 1,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 16,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:10:24",
+ "approved": "2026-11-29T18:10+09:00"
+}

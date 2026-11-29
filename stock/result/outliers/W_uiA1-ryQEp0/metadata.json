@@ -1,0 +1,93 @@
+{
+ "id": "uiA1-ryQEp0",
+ "title": "증안펀드 100조 \"10조는 안 된다\"… 이광수가 기업 돈을 끌어오자는 이유",
+ "channel": "흥미로운 경제학 개론",
+ "channel_id": "UCC2IcWxpCptqFrNdlTaSYKg",
+ "subs": 1450,
+ "views": 60515,
+ "ratio": 41.73,
+ "age_days": 3,
+ "views_per_day": 20422.0,
+ "minutes": 8.7,
+ "likes": 274,
+ "comments": 280,
+ "published": "2026-11-26",
+ "queries": "채널:흥미로운 경제학 개론 | 주소",
+ "url": "https://www.youtube.com/watch?v=uiA1-ryQEp0",
+ "flag": "",
+ "published_at": "2026-11-26T04:19:40Z",
+ "rank": "W1",
+ "set": "web",
+ "folder": "W_uiA1-ryQEp0",
+ "sources": [
+  "채널:흥미로운 경제학 개론",
+  "주소"
+ ],
+ "source": "web",
+ "tags": [
+  "증안펀드 100조",
+  "이광수",
+  "이광수 대표",
+  "이광수 증안펀드",
+  "이광수 주식",
+  "이광수 코스피",
+  "이광수 투자",
+  "증안펀드",
+  "박현주 증안펀드",
+  "12시에 만나요",
+  "박시동",
+  "권다영",
+  "증안펀드 20조",
+  "sk하이닉스 100조 주주환원",
+  "미국 금리인상 가능성",
+  "한은 금리",
+  "자사주 소각",
+  "시가총액 증발",
+  "경제 공부",
+  "흥미로운 경제학 개론"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "핵심 발언"
+  },
+  {
+   "start": 20,
+   "title": "1장 · \"산이 아니라 절벽\" 시총 3,600조 증발"
+  },
+  {
+   "start": 92,
+   "title": "2장 · SK하이닉스 100조 주주환원 \"안 하면 법적 문제\""
+  },
+  {
+   "start": 156,
+   "title": "3장 · 박현주 \"증안펀드 100조, 10조는 안 된다\""
+  },
+  {
+   "start": 270,
+   "title": "4장 · 방송 중 보도 \"2배로 확대 검토\""
+  },
+  {
+   "start": 351,
+   "title": "5장 · \"세 대까지 칠 수 있다\" 금리 인상 3연속 시나리오"
+  },
+  {
+   "start": 483,
+   "title": "세 줄 정리"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 280,
+ "comments_top_level": 146,
+ "comments_replies": 134,
+ "comments_by_creator": 123,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 280,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:09:54",
+ "approved": "2026-11-29T18:09+09:00"
+}

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.13.2 — 2026-11-29 — 주제 탐색 ① 결과에 실패 사례 문서 (STEP_DOCS t0 += result/next_topic/fail_why/*.md — tools/fail_reasons.py) — 사용자 지시 2026-11-29 "실패 사례 목록도 정리해서 하지말아야 될 것도 분석해".
+# VERSION: v1.13.4 — 2026-11-29 — 성공 사례 점수(vs — 판 ① 순서·success_reasons 순서) = orr.success_metric (7일 안은 조회수 ÷ 7 ÷ 구독자 바닥 값, orr v2.11) · selftest 7일 조건에 조기 확정 · 자료 받은 성공 사례의 점수 = 받은 때 하루 조회수(분석 판정과 같게 — y_mvodyrXhQ 가 오늘 날수로 0.091 이 돼 selftest 가 깨졌음).
+# (v1.13.3) — 2026-11-29 — 판의 성공 사례 목록도 outlier_research.success_core 로 (조기 확정 EARLY_CONFIRM — 7일 안 영상) — 사용자 지시 2026-11-29 "그냥 다 넣어야지 다시 추가된것들에 대해 다른 사례 처럼 똑같이 분석해서 아티팩트에 업데이트해".
+# (v1.13.2) — 2026-11-29 — 주제 탐색 ① 결과에 실패 사례 문서 (STEP_DOCS t0 += result/next_topic/fail_why/*.md — tools/fail_reasons.py) — 사용자 지시 2026-11-29 "실패 사례 목록도 정리해서 하지말아야 될 것도 분석해".
 # (v1.13.1) — 2026-11-29 — success_rows: ① 구독자 수를 숨긴 채널(compare.csv 구독자 0·빈칸)은 판정하지 않음 ② 자료 받은 성공 사례(analysis.json)가 compare.csv 옛 숫자로 빠지면 받은 때 숫자로 더함 (판 ① = 분석 성공 사례와 같게) — 0 이 100명으로 셈돼 점수가 부풀어 성공으로
 #          들어갔음 (예 fEG_fsoXFG8 · 자료 받은 사례 분석과 같게). 사용자 지시 2026-11-29 "왜 성공했는지 분석도 업데이트 했어?" 점검 중 찾음.
 # (v1.13.0) — 2026-11-28 — 저장소 기준 단계 통과(repo_gates) = 뒤 단계 결과물(음성·장면·영상·올린 기록)이 있는 옛 편만 앞 단계를 채움 · Claude 자기 점검(페르소나 통과·썸네일 파일·제목)으로는 대본·제목·썸네일을 넘기지 않음 — 사용자가 판에서 [통과]를 눌러야 (v1.12.1 은 페르소나 통과면 대본 통과로 쳐서 SOXL 대본이 대본 화면에 안 보이고 제목 단계로 감 — 사용자 지시 2026-11-28 "야 대본 칸에 안보이잖아 내가 확인할 수 있게 해야지"). 함수 repo_gates_of · selftest.
@@ -99,7 +101,7 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 
-VERSION = "v1.13.2"
+VERSION = "v1.13.4"
 import topic_state  # noqa: E402  v1.1 꺼 둔 주제
 import outlier_research as orr  # noqa: E402  v1.7.2 성공 판정 (조회수 구간 min_views_for)
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -724,7 +726,7 @@ def empty_refs(topic: str) -> dict:
 
 # ─────────────────────────────── v1.7 ① 성공 사례 — 기준을 넘는 영상 전부
 SUCCESS_DEFAULT = {"MIN_AGE_DAYS": 7, "MAX_AGE_DAYS": 180, "MAX_SUBS": 50000, "MIN_VPD_SUBS": 0.1, "MIN_RATIO": 3.0, "MIN_VIEWS": 10000, "MIN_MINUTES": 4.0,
-                   "CASES_PER_CHANNEL": 2, "VIEWS_TIERS": []}
+                   "CASES_PER_CHANNEL": 2, "VIEWS_TIERS": [], "EARLY_CONFIRM": False}   # v1.13.3 EARLY_CONFIRM
 HANGUL_RE = re.compile(r"[가-힣]")
 
 
@@ -802,9 +804,8 @@ def success_rows(folder: str, focus, refs: dict) -> tuple[list[dict], dict]:
                     continue
                 if sb <= 0:                                     # v1.13.1 구독자 수를 숨긴 채널(0·빈칸) = 모름 → 판정 안 함 (100명으로 셈해 점수가 부풀었음)
                     continue
-                vs = v / max(a, 1) / max(sb, 100)
-                ok_ratio = vs >= R["MIN_VPD_SUBS"] if R["MIN_VPD_SUBS"] else v >= sb * R["MIN_RATIO"]
-                if not (R["MIN_AGE_DAYS"] <= a <= R["MAX_AGE_DAYS"] and sb <= R["MAX_SUBS"] and v >= orr.min_views_for(R, sb) and m >= R["MIN_MINUTES"] and ok_ratio):
+                vs = orr.success_metric({"subs": sb, "views": v, "age_days": a, "views_per_day": v / max(a, 1)}, R)   # v1.13.4 7일 안 = 바닥 점수 (orr v2.11)
+                if not (m >= R["MIN_MINUTES"] and orr.success_core({"subs": sb, "views": v, "age_days": a, "views_per_day": v / max(a, 1)}, R)):   # v1.13.3 판정 한 곳(조기 확정 포함)
                     continue
                 t = r["title"]
                 if not R["foreign"] and not HANGUL_RE.search(t):       # v1.7.2 외국 영상을 안 쓰는 주제 — 한글 제목만
@@ -824,7 +825,7 @@ def success_rows(folder: str, focus, refs: dict) -> tuple[list[dict], dict]:
         if not cid or cid in seen or not c.get("subs"):
             continue
         t, a, v, sb = c.get("title", ""), float(c.get("age_days") or 0), float(c.get("views") or 0), float(c.get("subs") or 0)
-        row = {"id": cid, "t": t, "ch": c.get("channel", ""), "s": int(sb), "v": int(v), "vs": round(v / max(a, 1) / max(sb, 100), 3), "a": round(a),
+        row = {"id": cid, "t": t, "ch": c.get("channel", ""), "s": int(sb), "v": int(v), "vs": round(orr.success_metric({"subs": sb, "views": v, "age_days": a, "views_per_day": c.get("views_per_day") or v / max(a, 1)}, R) or 0, 3), "a": round(a),   # v1.13.4 받은 때 하루 조회수 (분석 판정과 같게)
                "p": str(c.get("published", ""))[:10], "m": round(float(c.get("minutes") or 0), 1), "th": c.get("theme", ""), "f": folder,
                "ko": bool(HANGUL_RE.search(t)), "us": bool(focus.search(t)) if focus else None, "x": cases.get(cid), "fresh": True}
         if cid in kw:
@@ -1277,7 +1278,7 @@ def selftest() -> int:
           and any(w["ch"] for g in sw["ko"] for w in g["words"]) and (sw["n_foreign"] > 0) == bool(sw["foreign_src"]))
     rs, cs = success_rows("stock", re.compile("나스닥|s&p", re.I), {})
     check("v1.7 성공 사례 = 기준을 모두 넘는 영상 (구독자 5만 이하 · 7~180일 · 조회수 1만+ · 4분+ · 구독자당 하루 0.1+)",
-          bool(rs) and all(r["s"] <= 50000 and 7 <= r["a"] <= 180 and r["v"] >= 10000 and r["m"] >= 4 and r["vs"] >= 0.1 for r in rs) and cs["cases"] <= len(rs))
+          bool(rs) and all(r["s"] <= 50000 and r["a"] <= 180 and (r["a"] >= 7 or r["v"] / 7 / max(r["s"], 100) >= 0.1) and r["v"] >= 10000 and r["m"] >= 4 and r["vs"] >= 0.1 for r in rs) and cs["cases"] <= len(rs))   # v1.13.4 7일 안 조기 확정
     kw, _ = explore_words("stock")
     check("v1.10 이번 검색어 = 탐색 sources 의 지금 keywords.txt 낱말만 · 성공 사례 셈 now", all(set(v["q"]) | set(v["qa"]) for v in kw.values())
           and cs["now"] == sum(1 for r in rs if r.get("q") or r.get("qa")) and all(r["id"] in kw for r in rs if r.get("q")), kw=len(kw), now=cs["now"])

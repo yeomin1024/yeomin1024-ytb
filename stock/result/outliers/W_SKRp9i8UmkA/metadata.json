@@ -1,0 +1,95 @@
+{
+ "id": "SKRp9i8UmkA",
+ "title": "“SOXL 가짜 반등이다”…1조 원 더 산 서학개미, 계산해 보니",
+ "channel": "월가의 진실",
+ "channel_id": "UC6x493QaSQZciWbcWStQAIg",
+ "subs": 3650,
+ "views": 137285,
+ "ratio": 37.61,
+ "age_days": 5,
+ "views_per_day": 31164.5,
+ "minutes": 11.3,
+ "likes": 629,
+ "comments": 371,
+ "published": "2026-11-24",
+ "queries": "검색:서학개미 | 검색:SOXL",
+ "url": "https://www.youtube.com/watch?v=SKRp9i8UmkA",
+ "flag": "",
+ "published_at": "2026-11-24T00:04:12Z",
+ "rank": "W4",
+ "set": "web",
+ "folder": "W_SKRp9i8UmkA",
+ "sources": [
+  "검색:서학개미",
+  "검색:SOXL"
+ ],
+ "source": "web",
+ "tags": [
+  "미국주식",
+  "해외주식",
+  "서학개미",
+  "팩트체크",
+  "월가의 진실",
+  "SOXL",
+  "속슬",
+  "가짜 반등",
+  "반도체 3배",
+  "레버리지 ETF"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "“SOXL 가짜 반등이다”는 말"
+  },
+  {
+   "start": 74,
+   "title": "퍼진 말 다섯 가지"
+  },
+  {
+   "start": 94,
+   "title": "① SOXL 가짜 반등이다"
+  },
+  {
+   "start": 240,
+   "title": "② 역대급 폭등이다"
+  },
+  {
+   "start": 347,
+   "title": "③ 40% 올라도 본전은 멀었다"
+  },
+  {
+   "start": 467,
+   "title": "중간 정리"
+  },
+  {
+   "start": 478,
+   "title": "④ 1조 원 산 개미 아직 물렸다"
+  },
+  {
+   "start": 558,
+   "title": "⑤ 다시 15달러 간다"
+  },
+  {
+   "start": 609,
+   "title": "판정표"
+  },
+  {
+   "start": 636,
+   "title": "반등을 직접 재는 법"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 369,
+ "comments_top_level": 153,
+ "comments_replies": 216,
+ "comments_by_creator": 161,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 371,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:01:58",
+ "approved": "2026-11-29T18:02+09:00"
+}

@@ -1,0 +1,54 @@
+삼성전자 해외반응 — 10월 29일 삼성전자가 3분기 연결 매출 195조 3천억 원, 영업이익 107조 4천억 원(약 804억 달러)의 확정 실적을 발표했습니다. 삼성은 '세계 테크 기업 최초로 분기 영업이익 100조 원을 넘었다'고 밝혔고, 인도 CNBC-TV18은 '테크 기업 역사상 가장 큰 이익', 일본 테레비도쿄는 '약 12조 6천억 엔'이라고 전했습니다. 그런데 같은 날 주가는 4.13% 떨어졌습니다. 2년 전 사과문에서 107조까지, 해외 방송·투자자 반응과 주가가 떨어진 이유, 휴대폰 적자까지 짚어 봤습니다.
+
+▪ 인도 CNBC-TV18 '테크 역사상 가장 큰 이익'
+▪ 최근 분기 영업이익: 삼성 804억 · 엔비디아 637억 · MS 459억 · 알파벳 406억 · 애플 357억 달러
+▪ 대만 중앙사·TVBS, 일본 테레비도쿄의 보도
+▪ 2024년 10월 사과문 → 2027년 HBM 완판
+▪ 일본 증시까지 움직인 삼성 실적
+▪ 사상 최대인데 주가 -4.13%: 순이익·주주환원·높은 기대
+▪ 온도차: 휴대폰·가전 8천억 원 적자
+
+■ 챕터
+00:00 '테크 역사상 가장 큰 이익'
+01:57 빅테크와 나란히 놓으면
+03:15 대만이 바꿔 센 숫자
+04:50 2년 전의 사과문
+06:20 판을 뒤집은 HBM
+08:22 일본 증시까지 움직이다
+09:45 그런데 주가는 왜?
+11:48 솔직한 온도차: 휴대폰 적자
+12:52 사과하던 회사에서 기대받는 회사로
+
+[출처]
+- 반응: YouTube CNBC-TV18 · テレ東BIZ · Bloomberg Television · 中央社 CNA · TVBS NEWS · WION · Reuters · Bloomberg Originals · stockvoice(松井証券 窪田朋一郎) · フジマナ(@fujimana) · Yahoo Finance · Schwab Network
+- 기사·자료: 삼성전자 뉴스룸(3분기 실적·컨퍼런스콜), Nikkei Asia, CNBC, Bloomberg, 로이터(일본어판), 교도통신, 니혼게이자이신문, 코리아중앙데일리, 코리아타임스, Investing.com, IBTimes UK, 야후 재팬 뉴스 댓글, 각 사 실적 발표(NVIDIA·Microsoft·Alphabet·Apple·TSMC·Toyota)
+- 화면: 삼성전자 반도체 뉴스룸 공식 영상, 아리랑 뉴스·NDTV Profit(로이터 제공)·블룸버그 화면 짧은 인용, 위키미디어 공용 사진(CC BY·CC BY-SA — 업로드정보에 저작자 표기)
+
+[반응 클립 출처]
+- @CNA_Taiwan
+- @CNBC-TV18
+- @Reuters
+- @SchwabNetwork
+- @TVBSNEWS01
+- @WION
+- @YahooFinance
+- @business
+- @fujimana
+- @markets
+- @stockvoice
+- @tvtokyobiz
+
+
+[사진 저작자 표기 — 위키미디어 공용]
+- Samsung headquarters.jpg — Oskar Alexanderson · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Samsung_headquarters.jpg
+- Seocho-gu Skyline from Han River — Dec 2023.jpg — SpaceshipMe · CC0 · https://commons.wikimedia.org/wiki/File:Seocho-gu_Skyline_from_Han_River_%E2%80%94_Dec_2023.jpg
+- Teheran Street, Gangnamgu, Seoul.jpg — Khkim2050 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Teheran_Street,_Gangnamgu,_Seoul.jpg
+- Apple Park 2022.jpg — InvadingInvader · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Apple_Park_2022.jpg
+- NVIDIA Headquarters.jpg — Coolcaesar · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg
+- Building92microsoft.jpg — Coolcaesar · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Building92microsoft.jpg
+- TSMC Fab 18 May 2025.jpg — 4300streetcar · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:TSMC_Fab_18_May_2025.jpg
+- TMC Headquarters Building, Toyota-cho Toyota 2019.jpg — Tomio344456 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:TMC_Headquarters_Building,_Toyota-cho_Toyota_2019.jpg
+- SAMSUNG Galaxy Z Fold 8 Ultra, SAMSUNG Galaxy Z Fold 8 & SAMSUNG Galaxy Z Flip 8.jpg — Dinkun Chen · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_Z_Fold_8_Ultra,_SAMSUNG_Galaxy_Z_Fold_8_%26_SAMSUNG_Galaxy_Z_Flip_8.jpg
+- Samsung Galaxy S25 Ultra.jpg — Jakub CA · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S25_Ultra.jpg
+
+#삼성전자 #해외반응 #반도체 #HBM #삼성전자주가 #일본반응

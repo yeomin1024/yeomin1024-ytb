@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v2.5 — 2026-10-28 — 사용자 지시 2026-10-28 "1은 그렇게하고 최근에 조회수가 높을수록 더 많이 반영되도록 해야해 3은 할당량 남으면
+# VERSION: v2.5.1 — 2026-11-29 — [success] EARLY_CONFIRM 을 읽음 (조기 확정) — 사용자 지시 2026-11-29 "그냥 다 넣어야지 다시 추가된것들에 대해 다른 사례 처럼 똑같이 분석해서 아티팩트에 업데이트해".
+# (v2.5) — 2026-10-28 — 사용자 지시 2026-10-28 "1은 그렇게하고 최근에 조회수가 높을수록 더 많이 반영되도록 해야해 3은 할당량 남으면
 #          진행하도록 해 나머지는 너가 추천하는 방향으로 하고" (값은 주제 analysis_rules.toml — 없으면 예전대로):
 #          · 탐색 목록 '성공' = 분석과 같은 규칙 (orr.success_core — [success] 구독자당 하루 조회수·나이 · 예전은 숫자를 코드에 박아 둠) ·
 #            하루 조회수 = 받은 때까지 날수로 (orr.views_per_day — 쇼츠 목록도).
@@ -165,7 +166,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pc_analysis as pc                 # noqa: E402  할당량 장부·키 찾기·GitHub 동기화·패키지 준비
 
 ROOT = pc.ROOT
-VERSION = "v2.5"
+VERSION = "v2.5.1"
 LOG = logging.getLogger("web")
 KST = timezone(timedelta(hours=9))
 TOKEN = secrets.token_urlsafe(18)        # 화면이 요청마다 보내는 열쇠 (다른 사이트가 이 PC 의 화면을 조작하지 못하게)
@@ -761,7 +762,7 @@ def ratio_key(r):
 
 
 LONG_SUCCESS_DEFAULT = {"MAX_AGE_DAYS": 180, "MAX_SUBS": 50000, "MIN_RATIO": 3.0, "MIN_VIEWS": 10000, "MIN_MINUTES": 4.0,
-                        "MIN_AGE_DAYS": 0, "MIN_VPD_SUBS": 0, "VIEWS_TIERS": []}          # success_analysis DEFAULT_RULES['success'] 와 같은 값 (2026-11-28 VIEWS_TIERS)
+                        "MIN_AGE_DAYS": 0, "MIN_VPD_SUBS": 0, "VIEWS_TIERS": [], "EARLY_CONFIRM": False}          # v2.5.1 EARLY_CONFIRM · success_analysis DEFAULT_RULES['success'] 와 같은 값 (2026-11-28 VIEWS_TIERS)
 
 
 def topic_rules(t, sec, dflt):

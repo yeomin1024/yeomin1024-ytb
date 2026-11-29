@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.9.0 — 2026-11-29 — 채널당 사례 한도(CASES_PER_CHANNEL) 0 = 제한 없음 (성공 사례·하루 조회수 상위·조회수 상위 · 승인 안 한 성공 후보의 '남은 자리'도) —
+# VERSION: v1.9.2 — 2026-11-29 — success_rule_text: 조기 확정(EARLY_CONFIRM)을 기준 글에 적음 (0번 표·로그가 '7~180일'만 보여 7일 안 사례가 왜 들었는지 안 보였음).
+# (v1.9.1) — 2026-11-29 — [success] EARLY_CONFIRM 을 읽음 (7일 안 영상 조기 확정 — outlier_research v2.10 success_core) — 사용자 지시 2026-11-29 "그냥 다 넣어야지 다시 추가된것들에 대해 다른 사례 처럼 똑같이 분석해서 아티팩트에 업데이트해".
+# (v1.9.0) — 2026-11-29 — 채널당 사례 한도(CASES_PER_CHANNEL) 0 = 제한 없음 (성공 사례·하루 조회수 상위·조회수 상위 · 승인 안 한 성공 후보의 '남은 자리'도) —
 #          사용자 지시 2026-11-29 "다 넣어야지 왜 제한 두는 거야 제한 두지마". 예전엔 0 이면 하나도 안 넣었음. 함수 channel_cap · cap_full · cap_text (글에 '채널 제한 없음').
 #          비교 집단 [compare] PER_CHANNEL(채널당 최근 5개)은 성공 사례를 고르는 한도가 아니라 성공 비율의 바탕이라 그대로.
 # (v1.8.0) — 2026-11-29 — [exclude] ON_TOPIC_IDS = 사용자가 주식 관련이라고 정한 영상 ID → '주제 밖(관련어 없음)' 판정만 건너뜀 (라이브·외국·뺀 주제 낱말·광고 의심은 그대로)
@@ -112,13 +114,13 @@ from outlier_stats import TITLE_FEATURES                          # noqa: E402  
 from weekly_analysis import _published, _write_atomic, clean_description   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "v1.9.0"
+VERSION = "v1.9.2"
 LOG = logging.getLogger("success")
 CASE_DIR_RX = re.compile(r"^(W_|P?\d\d_)")
 NON_VIDEO_CACHE = ("search_", "supply_", "uploads_", "channels.json", "autocomplete.json")   # 영상 정보가 아닌 캐시 파일
 DEFAULT_RULES = {
     "success": {"MAX_AGE_DAYS": 180, "MAX_SUBS": 50000, "MIN_RATIO": 3.0, "MIN_VIEWS": 10000, "MIN_MINUTES": 4.0, "CASES_PER_CHANNEL": 2,
-                "MIN_AGE_DAYS": 0, "MIN_VPD_SUBS": 0, "WEIGHT": "", "VIEWS_TIERS": []},    # v1.6: MIN_VPD_SUBS > 0 = 구독자당 하루 조회수 · WEIGHT "vpd" = 가중 성공 비율 · v1.6.1 VIEWS_TIERS
+                "MIN_AGE_DAYS": 0, "MIN_VPD_SUBS": 0, "WEIGHT": "", "VIEWS_TIERS": [], "EARLY_CONFIRM": False},    # v1.9.1 EARLY_CONFIRM (outlier_research v2.10) · v1.6: MIN_VPD_SUBS > 0 = 구독자당 하루 조회수 · WEIGHT "vpd" = 가중 성공 비율 · v1.6.1 VIEWS_TIERS
     "compare": {"MIN_AGE_DAYS": 7, "MAX_AGE_DAYS": 365, "MAX_SUBS": 50000, "MIN_MINUTES": 4.0, "PER_CHANNEL": 5, "MIN_GROUP": 15, "NOTABLE_DIFF": 0.10},
     "demand": {"RECENT_DAYS": 90, "AUTOCOMPLETE_TOP": 30, "GAP_VERIFY_N": 10,
                "AC_EXCLUDE": ["실시간", "라이브", "전망", "시황", "속보", "뉴스", "롤체", "자격증", "운용사", "주가"]},
@@ -1425,6 +1427,8 @@ def _share_txt(plain, weighted):
 def success_rule_text(S):
     """v1.6: 성공 기준 글 (0번 표·로그) — 구독자당 하루 조회수(MIN_VPD_SUBS) 또는 예전 배수(MIN_RATIO)."""
     age = f"{S['MIN_AGE_DAYS']:g}~{S['MAX_AGE_DAYS']}일" if float(S.get("MIN_AGE_DAYS") or 0) > 0 else f"{S['MAX_AGE_DAYS']}일 안"
+    if float(S.get("MIN_AGE_DAYS") or 0) > 0 and S.get("EARLY_CONFIRM") and float(S.get("MIN_VPD_SUBS") or 0) > 0:   # v1.9.2 조기 확정도 글에
+        age += f"(그 안은 조회수 ÷ {S['MIN_AGE_DAYS']:g} ÷ 구독자 ≥ {S['MIN_VPD_SUBS']:g} 이면 조기 확정)"
     score = (f"**구독자당 하루 조회수 ≥ {S['MIN_VPD_SUBS']:g}** (하루 조회수 ÷ 구독자)" if float(S.get("MIN_VPD_SUBS") or 0) > 0
              else f"조회수 ≥ 구독자 × {S['MIN_RATIO']:g}")
     tiers = sorted(S.get("VIEWS_TIERS") or [], key=lambda t: (int(t.get("subs_below") or 0) == 0, int(t.get("subs_below") or 0)))

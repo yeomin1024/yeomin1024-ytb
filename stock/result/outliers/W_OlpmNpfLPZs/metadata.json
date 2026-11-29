@@ -1,0 +1,93 @@
+{
+ "id": "OlpmNpfLPZs",
+ "title": "이광수 코스피 전망 \"18개월이면 9천\"… 4,600선 내 주식, 지금 버텨도 될까?",
+ "channel": "흥미로운 경제학 개론",
+ "channel_id": "UCC2IcWxpCptqFrNdlTaSYKg",
+ "subs": 1450,
+ "views": 87698,
+ "ratio": 60.48,
+ "age_days": 6,
+ "views_per_day": 14754.6,
+ "minutes": 8.8,
+ "likes": 348,
+ "comments": 259,
+ "published": "2026-11-23",
+ "queries": "채널:흥미로운 경제학 개론 | 주소",
+ "url": "https://www.youtube.com/watch?v=OlpmNpfLPZs",
+ "flag": "",
+ "published_at": "2026-11-23T04:47:42Z",
+ "rank": "W9",
+ "set": "web",
+ "folder": "W_OlpmNpfLPZs",
+ "sources": [
+  "채널:흥미로운 경제학 개론",
+  "주소"
+ ],
+ "source": "web",
+ "tags": [
+  "이광수 코스피 전망",
+  "이광수",
+  "이광수 대표",
+  "이광수 코스피",
+  "이광수 주식",
+  "이광수 투자",
+  "코스피 전망",
+  "12시에 만나요",
+  "박시동",
+  "권다영",
+  "코스피",
+  "코스피 4600",
+  "코스피 9000",
+  "삼성전자 영업이익",
+  "SK하이닉스",
+  "엔비디아",
+  "증안펀드",
+  "반도체 수출",
+  "경제 공부",
+  "흥미로운 경제학 개론"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "핵심 발언"
+  },
+  {
+   "start": 18,
+   "title": "1장 · 사이드카 이틀 연속, 코스피 4,600선"
+  },
+  {
+   "start": 40,
+   "title": "2장 · 박시동 \"엔비디아가 반토막이에요\""
+  },
+  {
+   "start": 134,
+   "title": "3장 · \"2028년을 누가 믿나\" 반도체 수출로 본 삼성 130조"
+  },
+  {
+   "start": 298,
+   "title": "4장 · 증안펀드 10조, 대만은 공매도부터 막았다"
+  },
+  {
+   "start": 389,
+   "title": "5장 · 이광수 코스피 전망 \"18개월에 9천, 87%\""
+  },
+  {
+   "start": 494,
+   "title": "세 줄 정리"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 259,
+ "comments_top_level": 140,
+ "comments_replies": 119,
+ "comments_by_creator": 106,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 259,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:10:14",
+ "approved": "2026-11-29T18:10+09:00"
+}

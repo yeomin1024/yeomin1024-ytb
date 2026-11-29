@@ -1,0 +1,75 @@
+{
+ "id": "4NGzvbVutsc",
+ "title": "SOXL −90%는 처음이 아니다: 2022년 바닥은 가짜 반등 7번 뒤에 왔다",
+ "channel": "월가원문",
+ "channel_id": "UC2D_92WE73mbhboLw5oPnDg",
+ "subs": 426,
+ "views": 83008,
+ "ratio": 194.85,
+ "age_days": 2,
+ "views_per_day": 41978.6,
+ "minutes": 6.0,
+ "likes": 269,
+ "comments": 65,
+ "published": "2026-11-26",
+ "queries": "검색:SOXL",
+ "url": "https://www.youtube.com/watch?v=4NGzvbVutsc",
+ "flag": "",
+ "published_at": "2026-11-26T10:20:16Z",
+ "rank": "W1",
+ "set": "web",
+ "folder": "W_4NGzvbVutsc",
+ "sources": [
+  "검색:SOXL"
+ ],
+ "source": "web",
+ "tags": null,
+ "chapters": [
+  {
+   "start": 0,
+   "title": "SOXL −89.7%, 처음이 아니다"
+  },
+  {
+   "start": 36,
+   "title": "2022년과 똑같은 숫자"
+  },
+  {
+   "start": 76,
+   "title": "바닥 전 일곱 번의 반등"
+  },
+  {
+   "start": 125,
+   "title": "바닥 이틀 전, 다이먼"
+  },
+  {
+   "start": 167,
+   "title": "바닥 뒤 1년: 챗GPT·버리·엔비디아"
+  },
+  {
+   "start": 235,
+   "title": "더 깊었던 때: 2000·2008·1929"
+  },
+  {
+   "start": 301,
+   "title": "3배 상품이 그때 있었다면"
+  },
+  {
+   "start": 326,
+   "title": "2022년이 남긴 숫자 세 개"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 85,
+ "comments_top_level": 43,
+ "comments_replies": 42,
+ "comments_by_creator": 1,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 65,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:01:52",
+ "approved": "2026-11-29T18:01+09:00"
+}

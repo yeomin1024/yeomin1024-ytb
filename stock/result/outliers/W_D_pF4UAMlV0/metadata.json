@@ -1,0 +1,139 @@
+{
+ "id": "D_pF4UAMlV0",
+ "title": "SOXL 적립식 장기투자? 운용사도 \"하루짜리 도구\" 경고 | 반도체 반등해도 원금 못 찾는 이유",
+ "channel": "월가스트랩",
+ "channel_id": "UCiwvSP6j_vvRLfxcHIyhbvQ",
+ "subs": 666,
+ "views": 18735,
+ "ratio": 28.13,
+ "age_days": 5,
+ "views_per_day": 3873.9,
+ "minutes": 26.5,
+ "likes": 104,
+ "comments": 20,
+ "published": "2026-11-23",
+ "queries": "검색:서학개미",
+ "url": "https://www.youtube.com/watch?v=D_pF4UAMlV0",
+ "flag": "",
+ "published_at": "2026-11-23T13:43:31Z",
+ "rank": "W6",
+ "set": "web",
+ "folder": "W_D_pF4UAMlV0",
+ "sources": [
+  "검색:서학개미"
+ ],
+ "source": "web",
+ "tags": [
+  "Dan Ives",
+  "Direxion",
+  "SOXL",
+  "SOXL 손실",
+  "SOXL 장기투자",
+  "SOXL 전망",
+  "TQQQ",
+  "TQQQ 장기투자",
+  "Tom Lee",
+  "댄나일스",
+  "댄아이브스",
+  "데이브나딕",
+  "디렉시온",
+  "디렉시온 반도체 3배",
+  "레버리지 ETF",
+  "레버리지 ETF 원리",
+  "레버리지 ETF 장기투자",
+  "미국주식",
+  "반도체 3배",
+  "반도체 ETF",
+  "변동성 손실",
+  "서학개미",
+  "서학개미 레버리지",
+  "월가",
+  "월가스트랩",
+  "톰리",
+  "필라델피아 반도체지수"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "서학개미가 SOXL에 몰리는 이유와 손실 규모"
+  },
+  {
+   "start": 54,
+   "title": "레버리지 ETF의 3가지 핵심 결론"
+  },
+  {
+   "start": 86,
+   "title": "미국 개미들도 레버리지에 빠진 이유"
+  },
+  {
+   "start": 194,
+   "title": "\"폭락 때 사서 버틴다?\" 개인들의 위험한 착각"
+  },
+  {
+   "start": 294,
+   "title": "ETF 분석가 데이브 나딕이 밝히는 첫 번째 함정 (수수료·비용)"
+  },
+  {
+   "start": 386,
+   "title": "가장 치명적인 두 번째 함정: 일일 리밸런싱과 변동성 잠식"
+  },
+  {
+   "start": 495,
+   "title": "하락장과 횡보장에 3배 레버리지가 무너지는 계산"
+  },
+  {
+   "start": 581,
+   "title": "반도체 지수 -40% vs SOXL -90%의 원금 회복 격차"
+  },
+  {
+   "start": 665,
+   "title": "빚내서 투자하는 것과 레버리지 ETF의 차이"
+  },
+  {
+   "start": 721,
+   "title": "\"SOXL 적립식 매수(DCA)는 어떨까?\" 전문가의 답변"
+  },
+  {
+   "start": 823,
+   "title": "월가 전문가들이 레버리지 ETF를 다루는 실제 방식"
+  },
+  {
+   "start": 926,
+   "title": "SOXL 운용사(디렉시온)가 밝힌 상품의 진짜 목적: \"단기 도구\""
+  },
+  {
+   "start": 1061,
+   "title": "만든 사람도 장기 보유를 말리는 구조적 이유"
+  },
+  {
+   "start": 1148,
+   "title": "기술주 낙관론자 댄 아이브스·톰 리가 경고한 '출렁임'"
+  },
+  {
+   "start": 1338,
+   "title": "닷컴버블과 비교해 본 반도체 지수의 반등 경로"
+  },
+  {
+   "start": 1447,
+   "title": "SOXL 보유자가 반드시 확인해야 할 4가지 기준"
+  },
+  {
+   "start": 1565,
+   "title": "요약 및 마무리: 반도체 회복과 SOXL 회복은 다르다"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 21,
+ "comments_top_level": 14,
+ "comments_replies": 7,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 20,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:02:03",
+ "approved": "2026-11-29T18:02+09:00"
+}

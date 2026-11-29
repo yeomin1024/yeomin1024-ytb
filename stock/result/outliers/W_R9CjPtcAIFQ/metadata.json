@@ -1,0 +1,115 @@
+{
+ "id": "R9CjPtcAIFQ",
+ "title": "12월 미국 금리 인상, 급락 온다? | 모건스탠리 \"바닥에서 살 마지막 기회\"",
+ "channel": "월가스트랩",
+ "channel_id": "UCiwvSP6j_vvRLfxcHIyhbvQ",
+ "subs": 666,
+ "views": 10221,
+ "ratio": 15.35,
+ "age_days": 4,
+ "views_per_day": 2301.9,
+ "minutes": 30.0,
+ "likes": 83,
+ "comments": 9,
+ "published": "2026-11-24",
+ "queries": "채널:월가스트랩 | 주소",
+ "url": "https://www.youtube.com/watch?v=R9CjPtcAIFQ",
+ "flag": "",
+ "published_at": "2026-11-24T22:28:11Z",
+ "rank": "W5",
+ "set": "web",
+ "folder": "W_R9CjPtcAIFQ",
+ "sources": [
+  "채널:월가스트랩",
+  "주소"
+ ],
+ "source": "web",
+ "tags": [
+  "12월 금리 인상",
+  "드러켄밀러",
+  "마이크 윌슨",
+  "모건스탠리",
+  "미국 금리 인상",
+  "미국 주식 폭락",
+  "미국주식",
+  "배리 냅",
+  "산타랠리",
+  "연준 금리인상 가능성",
+  "월가",
+  "월가스트랩",
+  "케빈 워시",
+  "트럼프"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "모건스탠리 마이크 윌슨의 경고, 12월 증시 급락 오나?"
+  },
+  {
+   "start": 111,
+   "title": "연준 12월 금리 인상 가능성과 미국 주식 시장 영향"
+  },
+  {
+   "start": 155,
+   "title": "마이크 윌슨이 분석한 증시 조정 배경과 지수 전망"
+  },
+  {
+   "start": 283,
+   "title": "금리 상승 속도와 기업 이익, 유가가 미치는 영향"
+  },
+  {
+   "start": 374,
+   "title": "S&P 500 바닥 구간(7,100~7,300)과 매수 타이밍"
+  },
+  {
+   "start": 505,
+   "title": "2026~2027 미국 증시 목표치와 유망 업종(산업재·AI 수혜주)"
+  },
+  {
+   "start": 678,
+   "title": "연준 의장 케빈 워시의 긴축 기조와 인플레이션 대응"
+  },
+  {
+   "start": 776,
+   "title": "트럼프 대통령 vs 연준, 금리 인하 압박과 독립성 논쟁"
+  },
+  {
+   "start": 892,
+   "title": "2018년 폭락장 재현? 배리 냅의 긴축 경고와 산타 랠리 실종론"
+  },
+  {
+   "start": 1165,
+   "title": "전설의 투자자 스탠리 드러켄밀러의 포트폴리오 전액 현금화 이유"
+  },
+  {
+   "start": 1367,
+   "title": "닷컴버블의 교훈과 FOMO 경계, 월가 투자자들의 현금 전략"
+  },
+  {
+   "start": 1440,
+   "title": "마이크 윌슨 전망의 한계와 드러켄밀러가 본 과매도 시그널"
+  },
+  {
+   "start": 1562,
+   "title": "12월 연준 회의(FOMO) 전 꼭 챙겨야 할 핵심 지표 및 일정 총정리"
+  },
+  {
+   "start": 1729,
+   "title": "결론: 12월 마지막 급락, 저가 매수 기회인가 더 큰 하락의 시작인가?"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 9,
+ "comments_top_level": 9,
+ "comments_replies": 0,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 9,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:10:05",
+ "approved": "2026-11-29T18:10+09:00"
+}

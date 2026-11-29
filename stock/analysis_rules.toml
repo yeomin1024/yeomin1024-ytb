@@ -1,5 +1,6 @@
 # 성공 사례 분석 규칙 — 주식 (tools/success_analysis.py · tools/shorts_analysis.py 가 읽음)
-# VERSION: v1.10 — 2026-11-29 — [fail]·[fail_words] 더함 (실패 사례 · 하지 말 것 — tools/fail_reasons.py v1.0) — 사용자 지시 2026-11-29 "실패 사례 목록도 정리해서 하지말아야 될 것도 분석해" ·
+# VERSION: v1.11 — 2026-11-29 — [success] EARLY_CONFIRM = true (올린 지 7일 안 영상도 지금 조회수로 7일째 기준을 넘으면 성공 — outlier_research v2.10) — 사용자 지시 2026-11-29 "그냥 다 넣어야지 …" · 비교 집단(성공 비율 바탕)의 7일 규칙은 그대로.
+# (v1.10) — 2026-11-29 — [fail]·[fail_words] 더함 (실패 사례 · 하지 말 것 — tools/fail_reasons.py v1.0) — 사용자 지시 2026-11-29 "실패 사례 목록도 정리해서 하지말아야 될 것도 분석해" ·
 #          같은 지시 "그것도 없애지 말고 그대로 둬" — 비교 집단 [compare] PER_CHANNEL 5 그대로 (사용자 결정).
 # (v1.9) — 2026-11-29 — 채널당 사례 한도 없앰: [success]·[vpd_top]·[views_top]·[shorts]·[shorts_vpd_top]·[shorts_views_top] CASES_PER_CHANNEL 2 → 0 (= 제한 없음 —
 #          success_analysis v1.9.0 · shorts_analysis v1.4) — 사용자 지시 2026-11-29 "다 넣어야지 왜 제한 두는 거야 제한 두지마". 비교 집단 [compare]·[shorts_compare] PER_CHANNEL 5 는 그대로
@@ -38,6 +39,7 @@
 
 [success]                 # 성공 사례 = 자료(설명·자막·댓글·썸네일)를 받은 영상 중 이 기준을 모두 넘는 것 (CLAUDE.md 지시사항 근거 기준)
 MIN_AGE_DAYS = 7          # v1.5: 올린 지 7일 뒤부터 (첫 며칠은 하루 조회수가 부풀어 — 비교 집단과 같음)
+EARLY_CONFIRM = true      # v1.11: 7일 안 영상도 '지금 조회수 ÷ 7 ÷ 구독자 ≥ MIN_VPD_SUBS'(= 7일째 점수의 하한)이고 조회수 하한을 넘으면 성공 — 조회수는 줄지 않아 부풀림과 상관없이 확정 (사용자 지시 2026-11-29 "그냥 다 넣어야지")
 MAX_AGE_DAYS = 180        # 올린 지 180일 안
 MAX_SUBS = 50000          # 구독자 5만 이하 (작은 채널 — 2026-11-28 사용자가 다시 확인: "구독자 수가 5만 이하여야 하는 것도")
 MIN_VPD_SUBS = 0.1        # v1.5: 구독자당 하루 조회수 ≥ 0.1 (하루 조회수 ÷ 구독자, 구독자 100 미만은 100) = 30일에 구독자 × 3 — 0 이면 아래 MIN_RATIO

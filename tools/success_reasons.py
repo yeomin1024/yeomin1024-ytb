@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.2.1 — 2026-11-29 — pool_rates: 구독자 수를 숨긴 채널(0·빈칸)은 비교 집단에서 뺌 (100명으로 셈돼 성공으로 들어갔음 · 판 ① 목록은 studio_board v1.13.1) —
+# VERSION: v1.2.2 — 2026-11-29 — 0번 자료 줄에 조기 확정(EARLY_CONFIRM) 표시 (성공 사례 196개 중 7일 안 사례가 왜 들었는지).
+# (v1.2.1) — 2026-11-29 — pool_rates: 구독자 수를 숨긴 채널(0·빈칸)은 비교 집단에서 뺌 (100명으로 셈돼 성공으로 들어갔음 · 판 ① 목록은 studio_board v1.13.1) —
 #          사용자 지시 2026-11-29 "왜 성공했는지 분석도 업데이트 했어?" 점검 중.
 # (v1.2) — 2026-11-28 — 국면 '폭락 뒤 반등' 따로 (마지막 거래일 반도체 ≥ +4% 또는 나스닥 ≥ +2% 이고 앞 5거래일 안 폭락) — 전에는 앞 2일에 폭락이 있으면
 #          반등 날도 '폭락 직후'로 묶여 반등 국면 영상(예 11-07 「데드캣 바운스일까 vs 대반등의 신호탄일까」)을 반등 근거로 못 씀 — 사용자 지시 2026-11-28 "왜 주제를 저렇게 정했어 … 주제를 찾는 과정에 문제가 있지 않은지 점검해".
@@ -38,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import market_data as md          # noqa: E402
 import outlier_research as orr    # noqa: E402
 
-VERSION = "v1.2.1"
+VERSION = "v1.2.2"
 ROOT = Path(__file__).resolve().parent.parent
 KST = dt.timezone(dt.timedelta(hours=9))
 HANGUL = re.compile(r"[가-힣]")
@@ -318,7 +319,7 @@ def write(folder: str, rows: list[dict], cnt: dict, rates: dict, M: dict) -> Pat
     A("※ 연구·교육용 — 투자 조언이 아님. 클릭률·시청 지속률·유입 경로는 공개 자료에 없음 → 시장 숫자·댓글·채널 평소 대비로 미루어 봄. 댓글 심리는 낱말 세기(사람 분류 아님).\n")
     A("## 0. 자료\n")
     n_c = sum(1 for x in rows if x["cm"]["n"])
-    A(f"- 성공 사례 **{len(rows)}개** (판 ① 목록과 같은 판정 — 구독자 5만 이하 · 구독자 구간별 조회수 하한 · 구독자당 하루 조회수 {S.get('MIN_VPD_SUBS')} 이상 · {S.get('MIN_AGE_DAYS')}~{S.get('MAX_AGE_DAYS')}일 · {S.get('MIN_MINUTES')}분 이상 · 외국·제외 뺌) · 댓글 받은 것 {n_c} · 비교 집단 {cnt.get('compare'):,}")
+    A(f"- 성공 사례 **{len(rows)}개** (판 ① 목록과 같은 판정 — 구독자 5만 이하 · 구독자 구간별 조회수 하한 · 구독자당 하루 조회수 {S.get('MIN_VPD_SUBS')} 이상 · {S.get('MIN_AGE_DAYS')}~{S.get('MAX_AGE_DAYS')}일{(' (7일 안은 조회수 ÷ %s ÷ 구독자 ≥ %s 면 조기 확정 · 점수도 그 바닥 값)' % (S.get('MIN_AGE_DAYS'), S.get('MIN_VPD_SUBS'))) if S.get('EARLY_CONFIRM') else ''} · {S.get('MIN_MINUTES')}분 이상 · 외국·제외 뺌) · 댓글 받은 것 {n_c} · 비교 집단 {cnt.get('compare'):,}")
     mm = read_json(ROOT / folder / "result/next_topic/market/market.json", {}) or {}
     A(f"- 시장 숫자: `tools/market_data.py` (Yahoo Finance 종가 · {mm.get('updated', '?')[:10]} 받음) — S&P500 · 나스닥 · 필라델피아 반도체(SOX) · 코스피 · VIX · 원/달러 · SOXL·TQQQ·엔비디아·테슬라·삼성전자·SK하이닉스")
     A(f"- 국면 = 올린 시각 바로 전 미국 장 마감(한국 다음 날 05~06시) 기준 앞 2거래일: **폭락 직후**(반도체 ≤ {CRASH_SOX:.0f}% 또는 나스닥 ≤ {CRASH_NDQ:.0f}%) · **급등 직후**(반도체 ≥ +{JUMP_SOX:.0f}% 또는 나스닥 ≥ +{JUMP_NDQ:.0f}%) · **공포**(VIX ≥ {FEAR_VIX:.0f}) · **조정**(나스닥 고점 대비 {CORR_NDQ:.0f}% 아래) · **평온**.\n")

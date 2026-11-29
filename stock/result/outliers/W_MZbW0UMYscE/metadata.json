@@ -1,0 +1,97 @@
+{
+ "id": "MZbW0UMYscE",
+ "title": "이광수 코스피 전망 \"엄청난 큰 실수\"… -46.6% 내 주식 버텨야 할까? 여러분이 가장 많이 물은 5가지",
+ "channel": "흥미로운 경제학 개론",
+ "channel_id": "UCC2IcWxpCptqFrNdlTaSYKg",
+ "subs": 1450,
+ "views": 89441,
+ "ratio": 61.68,
+ "age_days": 5,
+ "views_per_day": 17111.9,
+ "minutes": 8.7,
+ "likes": 279,
+ "comments": 277,
+ "published": "2026-11-23",
+ "queries": "채널:흥미로운 경제학 개론 | 주소",
+ "url": "https://www.youtube.com/watch?v=MZbW0UMYscE",
+ "flag": "",
+ "published_at": "2026-11-23T22:00:05Z",
+ "rank": "W6",
+ "set": "web",
+ "folder": "W_MZbW0UMYscE",
+ "sources": [
+  "채널:흥미로운 경제학 개론",
+  "주소"
+ ],
+ "source": "web",
+ "tags": [
+  "이광수 코스피 전망",
+  "이광수",
+  "이광수 대표",
+  "이광수 코스피",
+  "이광수 주식",
+  "이광수 투자",
+  "코스피 전망",
+  "12시에 만나요",
+  "박시동",
+  "권다영",
+  "코스피",
+  "코스피 4600",
+  "코스피 폭락",
+  "내 주식",
+  "손절 라인",
+  "외국인 매도",
+  "PBR",
+  "주식 대응",
+  "경제 공부",
+  "흥미로운 경제학 개론"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "핵심 발언 · 11월 23일"
+  },
+  {
+   "start": 10,
+   "title": "여러분이 가장 많이 물은 5가지"
+  },
+  {
+   "start": 31,
+   "title": "질문 1 · 11월 23일 · \"전망 또 해?\" 틀린 것 아닌가"
+  },
+  {
+   "start": 130,
+   "title": "질문 2 · 11월 23·20일 · 계속 버텨야 하나? \"결국 시간의 문제\""
+  },
+  {
+   "start": 244,
+   "title": "질문 3 · 11월 23일 · 바닥은 어디? \"회복까지 18개월\""
+  },
+  {
+   "start": 356,
+   "title": "질문 4 · 11월 23일 · 싸고 실적 좋은데 왜? 이광수 코스피 전망 \"배수는 심리\""
+  },
+  {
+   "start": 420,
+   "title": "질문 5 · 11월 20·23일 · 외국인은 왜 파나? \"팔아도 차익 남는 시장\""
+  },
+  {
+   "start": 473,
+   "title": "세 줄 정리"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 280,
+ "comments_top_level": 143,
+ "comments_replies": 137,
+ "comments_by_creator": 112,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 277,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:10:07",
+ "approved": "2026-11-29T18:10+09:00"
+}

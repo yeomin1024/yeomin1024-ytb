@@ -1,0 +1,93 @@
+{
+ "id": "QJk4fwRAyOQ",
+ "title": "공매도 금지 대만은 +3%, 한국은 -3%! 박근형 \"역대급 폭락 본 상태\"",
+ "channel": "흥미로운 경제학 개론",
+ "channel_id": "UCC2IcWxpCptqFrNdlTaSYKg",
+ "subs": 1450,
+ "views": 56693,
+ "ratio": 39.1,
+ "age_days": 4,
+ "views_per_day": 12047.4,
+ "minutes": 8.8,
+ "likes": 207,
+ "comments": 130,
+ "published": "2026-11-24",
+ "queries": "채널:흥미로운 경제학 개론 | 주소",
+ "url": "https://www.youtube.com/watch?v=QJk4fwRAyOQ",
+ "flag": "",
+ "published_at": "2026-11-24T10:30:19Z",
+ "rank": "W3",
+ "set": "web",
+ "folder": "W_QJk4fwRAyOQ",
+ "sources": [
+  "채널:흥미로운 경제학 개론",
+  "주소"
+ ],
+ "source": "web",
+ "tags": [
+  "공매도 금지",
+  "박근형",
+  "박근형 부장",
+  "박근형 증안펀드",
+  "박근형 주식",
+  "증안펀드",
+  "증안펀드 효과",
+  "증안펀드 가동",
+  "대만 공매도",
+  "대만 증시",
+  "코스피 폭락",
+  "코스피 고점 대비 50%",
+  "리먼 사태",
+  "MSCI 선진국 지수",
+  "대차거래",
+  "공매도 증거금",
+  "국가금융안정기금",
+  "수출 1조 달러",
+  "공매도 금지 안하는 이유",
+  "경제 공부"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "핵심 발언"
+  },
+  {
+   "start": 25,
+   "title": "1장 · \"대만은 3% 올랐다\"… 공매도 금지 온도 차이"
+  },
+  {
+   "start": 62,
+   "title": "2장 · 대만식 공매도 금지 \"전일 종가 밑으론 못 판다\""
+  },
+  {
+   "start": 158,
+   "title": "3장 · 빌릴 수 있는 주식 30%→1%, 그리고 40조 기금"
+  },
+  {
+   "start": 290,
+   "title": "4장 · \"고점 대비 -50%, 리먼 때 -55%\""
+  },
+  {
+   "start": 366,
+   "title": "5장 · 증안펀드 효과? \"3,900조 중 주식 0.06%\""
+  },
+  {
+   "start": 482,
+   "title": "세 줄 정리"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 130,
+ "comments_top_level": 73,
+ "comments_replies": 57,
+ "comments_by_creator": 52,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 130,
+ "tool": "outlier_research.py v2.10",
+ "collected": "2026-11-29T09:10:00",
+ "approved": "2026-11-29T18:10+09:00"
+}

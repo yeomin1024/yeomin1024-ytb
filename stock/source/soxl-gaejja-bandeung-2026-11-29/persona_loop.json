@@ -860,20 +860,51 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 22,
+      "at": "2026-11-29T14:27:27Z",
+      "sha": "7bc96fae6ac72b3b",
+      "reviewers": [
+       {
+        "reviewer": "E22-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 129,
+          "why": "125~129에 가진 분 규칙(절반 넘는 몫 나눠 팔기·종가로 저점 깨면 정리·절반 안 몫은 그대로)이 한꺼번에 몰려 머리가 복잡함 — 특히 '새로 사는 분처럼 저점이 깨져도 그대로 둡니다'는 앞의 새로 사는 분 규칙에 저점 얘기가 없었는데 '처럼'이라 앞뒤가 안 이어져 헷갈림 (끄기 직전까지 갔지만 정리를 들으려고 남음)"
+         }
+        ],
+        "hard_words": [],
+        "keep_watching": true,
+        "best": "32 — '많이 빠졌으니 바닥이겠지' 했는데, 이번 폭락에서도 과거 가짜 반등보다 더 깊은 저점이 11월 20일 다시 깨졌다는 실제 예라 물린 내 생각을 바로 찌름",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [129]"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "약한 이탈 1(129 '새로 사는 분처럼' 앞뒤 안 이어짐) · 모르는 말 0 → v23: '새로 사는 분처럼' 뺌 (그 낱말만)",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_22.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 22,
-     "sha": "7bc96fae6ac72b3b",
+     "n": 23,
+     "sha": "c7b8e2ce876bf9b4",
      "reviewers": [
-      "E22-P1"
+      "E23-P1"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_22.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_22",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_23.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_23",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T14:21:43Z"
+     "at": "2026-11-29T14:27:27Z"
     }
    },
    "script_rebuttal": {
@@ -2585,20 +2616,79 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 22,
+      "at": "2026-11-29T14:27:27Z",
+      "sha": "7bc96fae6ac72b3b",
+      "reviewers": [
+       {
+        "reviewer": "K22-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 110,
+          "text": "108줄에서 '갈린 건 말이 아니라 결정'이라고 해 놓고, 채우는 조건에는 '더 올리지 않겠다'는 말을 붙였네요. 게다가 이 말은 2022년 신호('늦출 수 있다', 87줄)보다 훨씬 셉니다. 연준이 그렇게 못 박는 일은 드물어서 신호가 2022년보다 한참 늦거나 아예 안 올 수 있고, 그러면 121줄의 '87.6% 놓침'보다 비용이 더 커집니다.",
+          "fix": "말의 세기를 2022년과 맞추고 겉으로 보이는 꼴로 정하세요. 예: '성명에서 더 올릴 수 있다는 문구가 빠지고 실제로 동결할 때'. 말은 10월처럼 쉬어 가는 동결(반대표 있음)을 거르는 데만 쓴다는 것도 한 문장으로 밝히세요."
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 116,
+          "text": "109줄에서 '채우는 때는 하나'라더니 물가·금리·달러 조건이 또 붙습니다. 81줄 잣대는 '함께 내리느냐'인데 여기서는 '함께 오르면'이라서, 둘 다 그대로일 때(83줄의 지금 상황)는 채우는 건지 기다리는 건지 모르겠습니다.",
+          "fix": "116줄을 조건이 아니라 설명으로 바꾸세요. 예: '그 사이 물가가 다시 높게 나오거나 금리와 달러 값이 함께 오르면, 그 동결은 더 멀어집니다.' 그러면 채우는 때가 하나로 남습니다."
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 115,
+          "text": "75줄에서 12월 인상 확률이 95%를 넘는다고 했으니 12월 9일에는 채울 일이 거의 없습니다. 86줄 말대로라면 실제 갈림은 그다음 결정인데, '첫 확인은 12월 9일'만 들으면 그날 답이 나오는 줄 압니다.",
+          "fix": "115줄 뒤에 한 구절을 더하세요. 예: '시장 예상대로 12월에 올리면, 진짜 갈림은 그다음 결정입니다.'"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 82,
+          "text": "56줄에서는 가짜 여섯 번 중 다섯 번이 금리·달러가 다시 올랐다고 하고, 82줄에서는 가짜 두 번이 함께 내렸다고 합니다. 5+2가 6을 넘어서 앞뒤가 다르게 들립니다. 보는 기간(꼭대기부터 저점이 깨질 때까지 / 큰 반등 뒤 한 달)이 다르다는 건 귀로 들어서는 잘 안 잡힙니다.",
+          "fix": "기간을 그 문장 안에 넣으세요. 예: '큰 반등 뒤 첫 한 달만 보면, 가짜 여섯 번 중 두 번도 그랬죠.'"
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 135,
+          "text": "132~134줄의 '날마다 세 배라 깎인다'는 비중과 상관없이, 오래 들고 있을수록 커지는 손실입니다. 그런데 '그래서 한도의 절반'으로 이어져 까닭과 결론이 맞물리지 않습니다.",
+          "fix": "135줄의 까닭을 '기다리는 동안 오래 들수록 깎이니, 오래 들 몫을 작게 둔다'로 바꾸세요."
+         }
+        ],
+        "answer_clear": true,
+        "summary": "대본 안의 숫자(18.4%·15.4%·2.2%·6.7%·9번 중 6번)는 모두 앞뒤가 맞고, 표본이 적다는 점·결과론·수수료와 세금·못 지키는 순간도 스스로 짚어 상 반박은 없습니다. 남은 빈틈은 '채우는 때'의 말 잣대가 2022년보다 세고, 116줄 조건과 12월 9일 확인이 '하나'라는 말과 엇갈리는 점입니다.",
+        "pass": true,
+        "why": []
+       }
+      ],
+      "pass": true,
+      "fixed_after": "✅ 상 0·중 1(채우는 말 잣대가 2022년보다 셈) — 기준 안 · v23 은 이탈 지적 낱말 하나만 고침",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_22.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 22,
-     "sha": "7bc96fae6ac72b3b",
+     "n": 23,
+     "sha": "c7b8e2ce876bf9b4",
      "reviewers": [
-      "K22-반론"
+      "K23-반론"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_22.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_22",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_23.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_23",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T14:21:43Z"
+     "at": "2026-11-29T14:27:27Z"
     }
    }
   }

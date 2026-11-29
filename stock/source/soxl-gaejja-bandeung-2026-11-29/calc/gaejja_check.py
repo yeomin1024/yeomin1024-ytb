@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.8 — 2026-11-29 — 사용자 지시 "네 가지 조사해서 고치고 검증 더 돌려": 11-23 그날 (엔비디아·나스닥·반도체 지수·SOXL 와 10년 금리·브렌트유·달러·공포 지수 — nov23) ·
+# VERSION: v1.9 — 2026-11-29 — 이탈 검토 6회차 '값이 깎이는 숫자 예': decay_example (지수 −10% 뒤 다음 날 제자리 → 세 배 상품은 어디에).
+# 이전 v1.8 — 2026-11-29 — 사용자 지시 "네 가지 조사해서 고치고 검증 더 돌려": 11-23 그날 (엔비디아·나스닥·반도체 지수·SOXL 와 10년 금리·브렌트유·달러·공포 지수 — nov23) ·
 #          가짜 반등이 바닥보다 오른 폭 (fake_top_from_low · 이번 바닥 기준 값) · 저점 깬 날 종가 → 그 뒤 가장 낮을 때 (break_to_later_low) · 큰 반등 문턱 25%·35% 더함.
 # 이전 v1.7 — 2026-11-29 — 반론 검토 4회차 '같은 구간으로': 가짜 6번도 큰 반등 확인 뒤 20거래일 금리·달러 (fake_after20) · 큰 반등 확인 뒤 더 오른 꼭대기 (confirm_to_top — 가짜 6번 전부).
 # 이전 v1.6 — 2026-11-29 — 반론 검토 3회차: 진짜 반등 확인 뒤 20거래일 10년 금리·달러 (rate_after) · 가짜 6번 꼭대기→깬 날 금리·달러 오른 수 (전부) · 큰 반등 문턱 40%·50% 로 바꿔도 (sensitivity) ·
@@ -21,6 +22,7 @@
 #   사용자 지시 2026-11-29 "현재 상황과 가장 비슷한 과거 사레에서 가짜 반등이 몇 번, 폭락 후 진짜 반등 어떤 상황 … 가짜 반등 사례에서 재폭락 전 어떤 상황
 #   … 비교해봤을 때 현재 상황은 어떤쪽에 더 가까운지 … 간단한 대응 방법(어느 시기에, 비중 얼마나?)".
 # CHANGELOG
+#   v1.9 2026-11-29  decay_example
 #   v1.8 2026-11-29  nov23 · fake_top_from_low · break_to_later_low · sensitivity 0.25·0.35 · SYMS NVDA·IXIC
 #   v1.7 2026-11-29  fake_after20 · fake_confirm_to_top
 #   v1.6 2026-11-29  rate_after · fake_up_all · sensitivity · plan_total
@@ -44,7 +46,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.8"
+VERSION = "v1.9"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -465,7 +467,13 @@ def build() -> dict:
                 "soxl_from_1y_high_pct": soxl.from_high(last), "state_last": now_state, "since_confirm": since,
                 "nov23": nov, "fake_min_top_level": level, "last_to_level_pct": round((level / C[-1] - 1) * 100, 1)}
     log("NOW", **{k: now_info[k] for k in ("last_date", "soxl_last", "last_vs_low_pct", "last_vs_confirm_pct", "soxl_from_1y_high_pct")})
-    return {"tool": f"gaejja_check.py {VERSION}", "made": dt.datetime.now().isoformat(timespec="seconds"), "last_date": last,
+    down = -0.10                                                   # v1.9 값 깎임 예 — 계산식만 (자료 아님)
+    back = 1 / (1 + down) - 1                                      # 지수가 제자리로 오려면 오를 폭
+    lev = (1 + 3 * down) * (1 + 3 * back) - 1                      # 세 배 상품: 이틀 뒤
+    decay = {"index_down_pct": round(down * 100, 1), "index_back_pct": round(back * 100, 1), "lev_down_pct": round(3 * down * 100, 1),
+             "lev_up_pct": round(3 * back * 100, 1), "lev_after_pct": round(lev * 100, 1)}
+    log("DECAY", **decay)
+    return {"tool": f"gaejja_check.py {VERSION}", "decay_example": decay, "made": dt.datetime.now().isoformat(timespec="seconds"), "last_date": last,
             "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",
             "rules": {"rally_up": RALLY_UP, "year_days": YEAR, "sim_keys": SIM_KEYS, "cmp_keys": CMP_KEYS,
                       "note": "그날 지표 = 그날 종가까지 · 진짜 = 반등 시작 저점을 구간 끝(새 1년 최고가)까지 안 깸 · 가짜 = 깸 · 지금 반등의 '안 깸'은 아직 모름"},

@@ -1,7 +1,8 @@
-// VERSION: v0.8.2-web.1 — 2026-11-29 — 확인 더함: '턴 시간 제한' 기본 꺼짐 → 내 왕 턴·내 판단이 시간이 지나도 기다리는지
+// VERSION: v0.9.0-web.1 — 2026-11-29 — 확인 바꿈: [상대 보기] 켜고 끄기 · 단계마다 보이는 버튼 · 뒤돌아보기 · 협력자 교섭·협력자 보기 누르고 있기 (부르기 확인은 지움)
+// 이전 VERSION: v0.8.2-web.1 — 2026-11-29 — 확인 더함: '턴 시간 제한' 기본 꺼짐 → 내 왕 턴·내 판단이 시간이 지나도 기다리는지
 // 이전 VERSION: v0.8.0-web.1 — 2026-11-27 — 브라우저(Playwright Chromium)에서 실제로 한 매치를 눌러 보며 확인 + 화면 찍기
 // 실행: node game/gamble-web/tests/e2e.js [화면 저장 폴더]
-// 확인: 페이지 오류 0 · 준비 → 왕(내 테이블) → 상대 테이블(불빛) → 판단 → 결과 → … → 매치 끝까지 · 엿보기 게이지·'!' · 협력자 부르기(누르고 있기)
+// 확인: 페이지 오류 0 · 준비 → 왕(내 테이블 ↔ 상대 보기) → 상대 테이블(불빛·뒤돌아보기) → 판단 → 결과 → … → 매치 끝까지 · 엿보기 게이지·'!' · 협력자 교섭·보기(누르고 있기)
 "use strict";
 const { chromium } = require("playwright");
 const path = require("path");
@@ -23,8 +24,10 @@ const fs = require("fs");
     const g = window.__gm.game;
     return { phase: g.phase, king: g.king, slave: g.slave, actor: g.actor(), committed: g.committed.slice(), hand: g.hands[0].slice(),
       objects0: g.objects[0].slice(), objects1: g.objects[1].slice(), marks: g.marks.slice(), over: g.is_over(), result: !document.getElementById("result").hidden,
-      view: window.__gm.view.mode, scores: g.scores.slice(), strikes: g.strikes.slice(), round: g.round_index, calling: g.calling[0],
-      connected: g.acc_connected[0], suspect0: g.acc_suspect[0], info: g.info_done, gaze1: g.gaze[1] };
+      view: window.__gm.view.mode, peekOpp: window.__gm.view.peek_opp, scores: g.scores.slice(), strikes: g.strikes.slice(), round: g.round_index,
+      negotiating: g.negotiating[0], deal: g.acc_deal[0], lamp0: g.acc_lamp[0], lamp1: g.acc_lamp[1], sealedAcc: g.sealed[0].acc,
+      info: g.info_done, infoSource: g.info_source, gaze0: g.gaze[0], gaze1: g.gaze[1],
+      buttons: Array.from(document.querySelectorAll("#act-list .act")).filter((b) => !b.hidden).map((b) => b.id.slice(4)) };
   });
   const toPage = async (x, y) => {
     const r = await page.evaluate(() => { const b = document.getElementById("stage").getBoundingClientRect(); return [b.left, b.top, b.width / 1280]; });
@@ -35,6 +38,15 @@ const fs = require("fs");
   const cardX = (i, n) => 640 + (i - (n - 1) / 2) * 106;
   const M_OBJ = [[430, 440], [640, 420], [850, 440]], T_OBJ = [[850, 600], [960, 610], [1070, 600]];
   const P = { IDLE: 0, KT: 1, ST: 2, JUDGE: 3, REVEALED: 4, OVER: 5 };
+  const btnCheck = {}; // 단계마다 보이는 버튼 = 기대값
+  const WANT = { "king,1": "view_opp,random", "king,2": "cover,fake,inspect,turnaround", "king,3": "inspect,judge_done",
+    "slave,1": "lighter,lighter_plain,negotiate,attention", "slave,2": "lighter,lighter_plain,acc_look,attention" };
+  const noteButtons = (s) => {
+    const key = `${s.king === 0 ? "king" : "slave"},${s.phase}`;
+    if (!WANT[key] || btnCheck[key] !== undefined) return;
+    btnCheck[key] = s.buttons.join(",") === WANT[key];
+    console.log(`[E2E] buttons ${key} = ${s.buttons.join(",")} ok=${btnCheck[key]}`);
+  };
 
   await shot("01_setup");
   await page.click("#btn-start");
@@ -54,13 +66,33 @@ const fs = require("fs");
   const timerText = await page.textContent("#timer-text");
   const untimedOk = !timeChecked && s.phase === P.KT && timerText === "제한 없음";
   console.log(`[E2E] untimed_king_wait checkbox=${timeChecked} phase=${s.phase} timer="${timerText}" ok=${untimedOk}`);
+  noteButtons(s);
+  // [상대 보기] 켜기 → 상대 테이블 (내 시선 = 상대를 봄) → 끄기 → 내 카드
+  await page.keyboard.press("KeyV"); await page.waitForTimeout(500);
+  s = await st();
+  const viewOn = s.view === "theirs" && s.peekOpp && s.gaze0 === "face";
+  await shot("03_king_view_opp");
+  await page.keyboard.press("KeyV"); await page.waitForTimeout(300);
+  s = await st();
+  const viewOk = viewOn && s.view === "mine" && !s.peekOpp;
+  console.log(`[E2E] view_opp on=${viewOn} back=${s.view} ok=${viewOk} lamp1=${s.lamp1}`);
   await clickStage(cardX(0, s.hand.length), 728);
   await page.waitForTimeout(1500);
   s = await st();
   console.log(`[E2E] after_commit phase=${s.phase} view=${s.view} gaze1=${s.gaze1}`);
-  await moveStage(640, 190); // 상대 얼굴 보기 (주시)
+  noteButtons(s);
+  await moveStage(640, 190); // 상대 얼굴 위 — '클릭: 뒤돌아보기'
   await page.waitForTimeout(1200);
-  await shot("03_watch_ai_theirs");
+  await shot("04_watch_ai_hover_turn");
+  let turned = false;
+  s = await st();
+  if (s.phase === P.ST) {
+    await clickStage(640, 190); turned = true; await page.waitForTimeout(400);
+    await shot("05_after_turnaround");
+    const ev = await page.evaluate(() => window.__gm.game.events.filter((e) => e.type === "expose" && e.kind === "turnaround").length);
+    console.log(`[E2E] turnaround_clicked events=${ev}`);
+    turned = ev > 0;
+  }
   // '!' 가 뜨면 그 물건을 확인, 아니면 판단 시간에 Enter
   let inspected = false, judgeWaitChecked = false, judgeWaitOk = true;
   for (let i = 0; i < 160; i++) {
@@ -69,11 +101,12 @@ const fs = require("fs");
     const mi = s.marks.findIndex(Boolean);
     if (!inspected && mi >= 0 && (s.phase === P.ST || s.phase === P.JUDGE)) {
       await moveStage(T_OBJ[mi][0], T_OBJ[mi][1] - 10); await page.waitForTimeout(250);
-      await shot("04_mark_hover_inspect");
+      await shot("06_mark_hover_inspect");
       await clickStage(T_OBJ[mi][0], T_OBJ[mi][1] - 10); inspected = true; await page.waitForTimeout(400);
-      await shot("05_after_inspect");
+      await shot("07_after_inspect");
     }
     if (s.phase === P.JUDGE && !judgeWaitChecked) {
+      noteButtons(s);
       // 제한 없음: 판단 시간도 내가 누를 때까지 (8배속 2초 = 16초)
       await page.evaluate(() => window.__gm.setSpeed(8)); await page.waitForTimeout(2000); await page.evaluate(() => window.__gm.setSpeed(1));
       const s2 = await st(); judgeWaitOk = s2.phase === P.JUDGE || s2.phase === P.KT; judgeWaitChecked = true;
@@ -84,36 +117,50 @@ const fs = require("fs");
     await page.waitForTimeout(150);
   }
   s = await st();
-  if (s.result) { await shot("06_result"); }
+  if (s.result) { await shot("08_result"); }
   // 나머지는 4배속으로 끝까지
   await page.evaluate(() => window.__gm.setSpeed(4));
-  let peekShot = false, callShot = false, mineSlaveShot = false, steps = 0;
+  let peekShot = false, negShot = false, accShot = false, mineSlaveShot = false, steps = 0, negLog = "", accLog = "";
   const t0 = Date.now();
+  const hold = async (id, ms1, name, ms2) => {
+    const loc = page.locator("#act-" + id);
+    if (!(await loc.isVisible()) || (await loc.isDisabled())) return false;
+    await page.evaluate(() => window.__gm.setSpeed(1));
+    const box = await loc.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down(); await page.waitForTimeout(ms1);
+    await shot(name); await page.waitForTimeout(ms2); await page.mouse.up();
+    await page.evaluate(() => window.__gm.setSpeed(4));
+    await page.waitForTimeout(150);
+    return true;
+  };
   while (Date.now() - t0 < 240000) {
     s = await st();
     if (s.over) break;
     steps++;
     if (s.result) { await page.click("#btn-result"); await page.waitForTimeout(150); continue; }
+    noteButtons(s);
     const myTurn = (s.phase === P.KT || s.phase === P.ST) && s.actor === 0 && s.committed[0] === -1;
-    if (s.phase === P.KT && s.slave === 0 && !callShot && !s.connected) {
-      // 상대(왕)가 고르는 중 — 협력자 부르기 버튼을 누르고 있기
-      const box = await page.locator("#act-call").boundingBox();
-      if (box && !(await page.locator("#act-call").isDisabled())) {
-        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-        await page.mouse.down(); await page.waitForTimeout(350);
-        await shot("08_calling_hold"); await page.waitForTimeout(500); await page.mouse.up();
-        callShot = true; await page.waitForTimeout(200);
-        s = await st(); console.log(`[E2E] call connected=${s.connected} suspect=${s.suspect0.toFixed(2)}`);
-        continue;
+    if (s.phase === P.KT && s.slave === 0 && !negShot && !s.deal && !s.sealedAcc) {
+      // 상대(왕)가 고르는 중 — 협력자 교섭 버튼을 2.5초 넘게 누르고 있기
+      if (await hold("negotiate", 900, "09_negotiate_hold", 1900)) {
+        negShot = true; s = await st(); negLog = `deal=${s.deal} lamp0=${s.lamp0}`; console.log(`[E2E] negotiate ${negLog}`); continue;
+      }
+    }
+    if (myTurn && s.phase === P.ST && s.deal && !accShot) {
+      // 내가 고르는 중 — 협력자 보기 1.8초 누르고 있기
+      if (!mineSlaveShot) { await moveStage(640, 600); await page.waitForTimeout(100); await shot("10_slave_mine_deal"); mineSlaveShot = true; }
+      if (await hold("acc_look", 900, "11_acc_look_hold", 1300)) {
+        accShot = true; s = await st(); accLog = `info=${s.infoSource} sealed=${s.sealedAcc} strikes=${s.strikes}`; console.log(`[E2E] acc_look ${accLog}`); continue;
       }
     }
     if (myTurn && s.phase === P.ST && !peekShot) {
       const mi = s.objects0.findIndex((k) => k === "lighter" || k === "cigcase");
       if (mi >= 0) {
-        if (!mineSlaveShot) { await moveStage(640, 600); await page.waitForTimeout(100); await shot("07_slave_mine"); mineSlaveShot = true; }
+        if (!mineSlaveShot) { await moveStage(640, 600); await page.waitForTimeout(100); await shot("10_slave_mine"); mineSlaveShot = true; }
         await moveStage(M_OBJ[mi][0], M_OBJ[mi][1] - 10); await page.waitForTimeout(200);
-        await shot("09_peek_gauge"); await page.waitForTimeout(500);
-        await shot("10_peek_done"); peekShot = true;
+        await shot("12_peek_gauge"); await page.waitForTimeout(500);
+        await shot("13_peek_done"); peekShot = true;
         s = await st(); console.log(`[E2E] peek info=${s.info}`);
       }
     }
@@ -127,7 +174,7 @@ const fs = require("fs");
   }
   s = await st();
   await page.waitForTimeout(300);
-  await shot("11_match_over");
+  await shot("14_match_over");
   const evc = await page.evaluate(() => { const c = {}; for (const e of window.__gm.game.events) c[e.type] = (c[e.type] || 0) + 1; return c; });
   console.log(`[E2E] over=${s.over} rounds=${s.round + 1} scores=${s.scores} strikes=${s.strikes} steps=${steps} secs=${((Date.now() - t0) / 1000).toFixed(1)}`);
   console.log(`[E2E] events=${JSON.stringify(evc)}`);
@@ -136,8 +183,10 @@ const fs = require("fs");
   await page.setViewportSize({ width: 400, height: 800 });
   await page.waitForTimeout(300);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-  await shot("12_phone_width");
+  await shot("15_phone_width");
   console.log(`[E2E] phone_horizontal_overflow=${overflow}`);
+  const buttonsOk = Object.values(btnCheck).every(Boolean) && Object.keys(btnCheck).length >= 4;
+  console.log(`[E2E] summary view_opp=${viewOk} turnaround=${turned} buttons=${buttonsOk} (${Object.keys(btnCheck).length} phases) negotiate=${negShot}(${negLog}) acc_look=${accShot}(${accLog})`);
   await browser.close();
-  process.exit(errors.length === 0 && s.over && !overflow && untimedOk && judgeWaitOk ? 0 : 1);
+  process.exit(errors.length === 0 && s.over && !overflow && untimedOk && judgeWaitOk && viewOk && turned && buttonsOk && negShot ? 0 : 1);
 })();

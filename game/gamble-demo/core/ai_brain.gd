@@ -1,9 +1,11 @@
-# VERSION: v0.8.0 — 2026-11-26 — 제스처 없앰 · 협력자 부르기(안 보일 때 시작, 보이면 대담함만큼 계속) · 왕: 낸 뒤 방어 · 판단 때 '!' 물건 확인·협력자 가능성으로 몸 수색
+# VERSION: v0.9.0 — 2026-11-29 — 협력자 교섭(왕이 고를 때, 안 보일 때 시작 · 보이면 대담함만큼 계속) · 협력자 보기(교섭됐으면 · 의심 불이면 대담함만큼) · 왕: 무작위는 고를 때 · 낸 뒤 가리기·바꿔치기 · 노예가 이쪽을 볼 때 뒤돌아보기(의심 불이면 자주) · 몸 수색 없앰 — 웹판 v0.9.0-web.1 과 같음
+# 이전 VERSION: v0.8.0 — 2026-11-26 — 제스처 없앰 · 협력자 부르기(안 보일 때 시작, 보이면 대담함만큼 계속) · 왕: 낸 뒤 방어 · 판단 때 '!' 물건 확인·협력자 가능성으로 몸 수색
 # 이전 VERSION: v0.5.0 — 2026-11-26 — 역할별 AI: 노예(물건 고정 엿보기·협력자·미끼·시선 끌기·제스처) / 왕(지켜보기·가리기·무작위·바꿔치기·밝혀내기)
 # 이전 VERSION: v0.4.0 — 2026-11-26 — 뒤돌아보기 시선 · 라이터 놓기·카드 덮개·블러핑 결정 · 준비 동작을 보면 의심
 #
 # 공정성 규칙: 상대 카드는 엿보기·협력자로 '보인 카드'(바꿔치기면 가짜)를 info["opp_card"] 로만 받는다.
-#   AI 가 아는 것 = 공개 정보뿐 (상대 시선·'!' 표시·협력자 가능성·책상 위 물건·판 결과). 물건 속 반사경 여부는 확인 전엔 모름.
+#   AI 가 아는 것 = 공개 정보뿐 (상대 시선·'!' 표시·'협력자 의심' 불·책상 위 물건·판 결과). 물건 속 반사경 여부는 확인 전엔 모름.
+#   왕 AI 는 노예가 자기를 보는지 협력자를 보는지 구분하지 못함 (is_toward 로만 봄).
 # 시뮬레이션에선 자리 0 도 같은 AI 로 돌림 (사람 대신).
 extends RefCounted
 
@@ -16,21 +18,23 @@ const SUSPICION_MAX := 6.0
 const CHEATER_MIX := 0.5
 const WATCH_FACE_BASE := 0.35
 const CAUTION := 0.15       # 경고 1개를 받은 뒤 속임수(엿보기·협력자) 확률 배수 — 시뮬레이션으로 정함
+const TURN_LAMP := 1.0      # 뒤돌아보기: '협력자 의심' 불이 켜졌을 때 확인 확률 배수 (× expose_rate)
+const TURN_NO_LAMP := 0.12  # 불이 꺼졌을 때
 
 var display_name := "AI"
 # 노예일 때
-var cheat_rate := 0.3        # 이번 노예 턴에 반사경으로 엿볼 확률
-var acc_rate := 0.2          # 왕 턴마다 협력자를 부르려 할 확률 (연결 안 됐을 때)
+var cheat_rate := 0.3        # 이번 노예 턴에 반사경으로 엿볼·협력자를 볼 확률
+var acc_rate := 0.2          # 왕 턴마다 협력자와 교섭하려 할 확률 (교섭 안 됐을 때)
 var bluff_rate := 0.2        # 미끼 물건을 1.5초 넘게 봐서 '!' 를 띄울 확률
 var attention_rate := 0.3    # 엿보기 직전에 시선 끌기를 쓸 확률
-var boldness := 0.1          # 부르는 중 상대가 보면 그래도 계속할 확률
+var boldness := 0.1          # 교섭 중 상대가 보면 그래도 계속할 확률 · 의심 불이 켜졌는데도 협력자를 볼 배수
 # 왕일 때
 var cover_rate := 0.3
-var random_rate := 0.1
+var random_rate := 0.1       # 고르는 중 무작위로 낼 확률 (위협이 있을 때)
 var fake_rate := 0.2
-var expose_rate := 0.5       # '!' 가 뜬 물건을 확인할 확률 (협력자 가능성이면 몸 수색에도 씀)
+var expose_rate := 0.5       # '!' 가 뜬 물건을 확인할 확률 · 뒤돌아보기 확률 기준
 # 공통
-var perception := 1.0        # 눈치: 보고 있을 때 협력자 가능성이 오르는 속도 배수 · 반응 속도
+var perception := 1.0        # 눈치: 반응 속도 · 지켜보는 시선 길이
 var paranoia := 1.0
 var objects: Array = []      # 사전 설정 물건
 var suspicion := PRIOR_LOGODDS
@@ -41,7 +45,7 @@ func configure(kind: String) -> void:
 	display_name = kind
 	match kind:
 		"honest":
-			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.3, 0.1, 0.2, 0.5], 1.0, 1.0, ["glass"])
+			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.3, 0.1, 0.2, 0.6], 1.0, 1.0, ["glass"])
 		"cheater":
 			_apply([0.7, 0.4, 0.3, 0.5, 0.3], [0.2, 0.05, 0.2, 0.5], 0.8, 0.8, ["lighter", "lighter_plain"])
 		"watcher":
@@ -52,7 +56,7 @@ func configure(kind: String) -> void:
 			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], 0.0, 0.0, [])
 		_:
 			push_warning("[AI] unknown preset=%s → honest" % kind)
-			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.3, 0.1, 0.2, 0.5], 1.0, 1.0, ["glass"])
+			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.3, 0.1, 0.2, 0.6], 1.0, 1.0, ["glass"])
 
 
 ## slave = [cheat, acc, bluff, attention, boldness] · king = [cover, random, fake, expose]
@@ -84,6 +88,8 @@ func _extra() -> float:
 ## 고르는 쪽·한가할 때: 상대 얼굴 / 자기 카드 / 딴 곳
 func idle_segment(rng: RandomNumberGenerator) -> Dictionary:
 	var r := rng.randf()
+	if force_watch != "":
+		return {"target": force_watch, "dur": 99.0}   # 시험용 (난수 수는 같게)
 	var target := "face"
 	if r >= 0.4:
 		target = "own_card" if r < 0.75 else "away"
@@ -117,17 +123,21 @@ func king_think(rng: RandomNumberGenerator) -> float:
 	return rng.randf_range(2.0, 6.0)
 
 
-## 낸 뒤에 쓸 방어 — 늘 난수 세 개를 씀 (재현성)
+## 고르는 중 무작위로 낼지 — 늘 난수 하나를 씀
+func decide_random(rng: RandomNumberGenerator, threat: bool, random_left: int) -> bool:
+	var r := rng.randf()
+	return threat and random_left > 0 and r < random_rate + 0.05 * _extra() * paranoia
+
+
+## 낸 뒤에 쓸 방어 (가리기·바꿔치기) — 늘 난수 두 개를 씀 (재현성)
 func king_defense(rng: RandomNumberGenerator, ctx: Dictionary) -> Dictionary:
-	var threat: bool = int(ctx["opp_objects"]) > 0 or bool(ctx["opp_acc"])
+	var threat: bool = int(ctx["opp_objects"]) > 0 or bool(ctx["lamp"])
 	var ex := 0.1 * _extra() * paranoia
-	var r1 := rng.randf()
 	var r2 := rng.randf()
 	var r3 := rng.randf()
-	var use_random: bool = threat and int(ctx["random_left"]) > 0 and r1 < random_rate + ex * 0.5
-	var use_cover: bool = not use_random and int(ctx["opp_objects"]) > 0 and int(ctx["cover_left"]) > 0 and r2 < cover_rate + ex
-	var use_fake: bool = not use_random and threat and int(ctx["fake_left"]) > 0 and r3 < fake_rate + ex * 0.5
-	return {"random": use_random, "cover": use_cover, "fake": use_fake}
+	var use_cover: bool = int(ctx["opp_objects"]) > 0 and int(ctx["cover_left"]) > 0 and r2 < cover_rate + ex
+	var use_fake: bool = threat and int(ctx["fake_left"]) > 0 and r3 < fake_rate + ex * 0.5
+	return {"cover": use_cover, "fake": use_fake}
 
 
 ## 판단 때 물건 확인 — '!' 물건 중 하나 (없으면 아주 의심될 때만 아무거나). 늘 난수 두 개를 씀
@@ -147,12 +157,11 @@ func decide_inspect(rng: RandomNumberGenerator, marked: Array, unchecked: Array)
 	return -1
 
 
-## 판단 때 몸 수색 — 협력자 가능성(0~1)이 높을수록. 늘 난수 하나를 씀
-func decide_search(rng: RandomNumberGenerator, acc_suspect: float) -> bool:
+## 노예가 이쪽(얼굴 또는 뒤)을 볼 때마다 한 번: 뒤돌아볼지 (의심 불이 켜졌으면 훨씬 자주) — 늘 난수 하나를 씀
+func decide_turnaround(rng: RandomNumberGenerator, lamp: bool) -> bool:
 	var r := rng.randf()
-	if acc_suspect <= 0.0:
-		return r < clampf(0.02 * _extra() * paranoia, 0.0, 0.2)
-	return r < clampf(acc_suspect * (0.4 + expose_rate) + 0.05 * _extra(), 0.0, 0.9)
+	var mult := TURN_LAMP if lamp else TURN_NO_LAMP
+	return r < clampf(expose_rate * mult + 0.03 * _extra() * paranoia, 0.0, 0.9)
 
 
 func on_seen(kind: String) -> float:
@@ -170,11 +179,11 @@ func on_expose_result(hit: bool) -> void:
 
 # ───────── 노예 ─────────
 
-func decide_call(rng: RandomNumberGenerator, strikes: int) -> bool:
+func decide_negotiate(rng: RandomNumberGenerator, strikes: int) -> bool:
 	return rng.randf() < acc_rate * (CAUTION if strikes >= 1 else 1.0)
 
 
-## 노예 턴 계획 — 늘 난수 네 개를 씀 (재현성)
+## 노예 턴 계획 — 늘 난수 네 개 + commit_at (재현성)
 func slave_plan(rng: RandomNumberGenerator, ctx: Dictionary) -> Dictionary:
 	var objs: Array = ctx["objects"]
 	var mirror_idx := -1
@@ -187,12 +196,17 @@ func slave_plan(rng: RandomNumberGenerator, ctx: Dictionary) -> Dictionary:
 			decoy_idx = i
 	var rate := cheat_rate * (CAUTION if int(ctx["strikes"]) >= 1 else 1.0)
 	var can_peek: bool = mirror_idx >= 0 and not bool(ctx["sealed_peek"]) and not bool(ctx["covered"]) and not bool(ctx["randomized"])
-	var plan := {"peek_obj": -1, "bait_obj": -1, "attention": false, "commit_at": 0.0}
+	var can_acc: bool = bool(ctx["acc_deal"]) and not bool(ctx["sealed_acc"]) and not bool(ctx["randomized"])
+	var acc_rate_now := rate * (boldness if bool(ctx["lamp"]) else 1.0)   # 의심 불이 켜졌으면 대담한 만큼만
+	var plan := {"peek_obj": -1, "bait_obj": -1, "acc_look": false, "attention": false, "commit_at": 0.0}
 	var r_peek := rng.randf()
 	var r_bait := rng.randf()
 	var r_att := rng.randf()
+	var r_acc := rng.randf()
 	if can_peek and r_peek < rate:
 		plan["peek_obj"] = mirror_idx
+	if can_acc and r_acc < acc_rate_now:
+		plan["acc_look"] = true
 	if decoy_idx >= 0 and r_bait < bluff_rate:
 		plan["bait_obj"] = decoy_idx
 	plan["attention"] = r_att < attention_rate and int(ctx["attention_left"]) > 0

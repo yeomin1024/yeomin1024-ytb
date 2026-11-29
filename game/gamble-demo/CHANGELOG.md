@@ -1,5 +1,33 @@
 # CHANGELOG — Gamble Mind Demo
 
+## v0.9.0 — 2026-11-29 — 협력자 = 왕 뒤에 선 사람 (교섭 → 협력자 보기 · 뒤돌아보기) · 무작위는 고르는 중 · 가리기·바꿔치기 매치 1번 · 단계별 버튼 (v0.8.2 → v0.9.0)
+
+사용자 지시: "왕 차례 일때 - 카드 선택 중 일 때 무작위 내기는 예외로 선택중 일때만 할 수 있다 내가 선택중일 때 상대쪽 버튼을 클릭하면 상대를 볼 수 있다 이 때 상대를 봤을 때 수상한 짓을 발각했을 때 협력자 의심에 불이 들어온다 (협력자 가능성을 없애) - 카드 선택 한 후(상대와 상대 테이블이 보인다) 밝혀내기 -> 물건이나 상대를 누르면 뒤돌아서 협력자 확인 가능, 상대가 딱 협력자를 보고 있을 때 써야 속임수 의심이 들때 가리기, 바꿔치기 가능(전체 한 게임당 1번씩만 사용 가능) 노예 차례 일때 - 상대가 카드 선택 중일 때 협력자 교섭하기(수상한 짓)는 상대가 카드를 먼저 고르고 있을 때 할 수 있다 상대한테 발각되지 않도록 버튼을 일정시간 동안 누르고 있어야한다 누르고 있을 때 - 내가 카드 선택 중일 때 협력자 보기 버튼을 일정 시간 눌러서 상대 카드 확인 가능, 간파당했을 경우 사용하지 못함 이 내용대로 추가해서 수정해봐"
+
+| 무엇 | 전 (v0.8.2) | 지금 (v0.9.0) |
+|---|---|---|
+| 협력자 | 원격 · '부르기' 2.5초(아무 때나) → 이어폰이 3초 뒤 카드 | **왕 뒤에 선 사람** · 왕이 고르는 중 **'협력자 교섭' 2.5초 누르고 있기** → 그 판 동안 교섭됨 → 내가 고르는 중 **'협력자 보기' 1.8초 누르고 있기** → 왕 카드 |
+| 들킴 표시 | 협력자 가능성 % (보고 있으면 0.4/초) | **'협력자 의심' 불** — 교섭 중 왕이 0.5초 넘게 보면 켜짐 (그 판 동안) · 가능성 % 없앰 |
+| 왕이 고르는 중 | 방어 없음 · 내 테이블 위쪽을 보면 주시 | **[상대 보기] 켜고 끄기**(V) = 상대 테이블을 지켜봄(시선 "face") · **[무작위로 내기]**만 (예외) |
+| 무작위 | 낸 뒤 '섞기'(낸 카드를 패와 섞음) | **고르는 중에만** — 안 보고 한 장 냄 (엿보기·협력자 막기, 왕도 모름) · 2번 |
+| 가리기 · 바꿔치기 | 3번 · 2번 | **매치당 1번씩** (사용자 규칙) |
+| 밝혀내기 | 물건 확인 · 몸 수색(이어폰) | 물건 확인 · **뒤돌아보기**(상대 클릭·W, 3번) — 노예가 **바로 그 순간** 협력자를 보고 있으면 적중 → **간파**(매치 동안 교섭·협력자 보기 못 함) |
+| 왕 눈에 보이는 것 | — | 노예가 왕을 보든 왕 뒤 협력자를 보든 **똑같이** "당신 쪽을 보는 중" (`CheatRules.is_toward`) → 노예는 왕을 쳐다봐서 뒤돌아보기를 빼낼 수 있음(미끼) |
+| 버튼 | 역할별 전부 | **지금 단계에 쓸 것만** (왕: 고르는 중 = 상대 보기·무작위 / 낸 뒤 = 가리기·바꿔치기·물건 확인·뒤돌아보기 / 판단 = 물건 확인·판단 끝 · 노예: 왕이 고르는 중 = 라이터·교섭·시선 끌기 / 내 차례 = 라이터·협력자 보기·시선 끌기) |
+
+| 파일 | 바뀐 곳 |
+|---|---|
+| `core/cheat_rules.gd` | `COVERS_PER_MATCH` 3→1 · `FAKES_PER_MATCH` 2→1 · 새 `TURNAROUNDS_PER_MATCH` 3 · `NEGOTIATIONS_PER_MATCH` 2 · `NEGOTIATE_SECONDS` 2.5 · `CATCH_SECONDS` 0.5 · `ACC_LOOK_SECONDS` 1.8 · `is_toward()` · 지움 `SEARCHES_PER_MATCH`·`ACC_CALLS_PER_MATCH`·`ACC_CALL_SECONDS`·`ACC_INFO_DELAY`·`ACC_SUSPECT_RATE` |
+| `core/ai_brain.gd` | `decide_random` (고를 때) · `king_defense` = 가리기·바꿔치기만 · `decide_turnaround`(`TURN_LAMP` 1.0 · `TURN_NO_LAMP` 0.12) · `decide_negotiate` · `slave_plan` 에 `acc_look` · 지움 `decide_search` · 정직 왕 확인 0.5→0.6 |
+| `core/match.gd` | `negotiating`·`negotiate_progress`·`acc_deal`·`acc_lamp`·`acc_looking`·`turnaround_left` · `start_negotiate`/`stop_negotiate` · `start_acc_look`/`stop_acc_look` · `turnaround()` · `why_not` 새 규칙 · `_randomize` = 고르는 중 아무 카드나 냄 · `_update_negotiations` · `_update_fixation` 에 협력자 1.8초 · `_ai_negotiate`·`_ai_turnaround` · 지움 `search`·`calling`·`acc_connected`·`acc_suspect`·`_update_calls`·`_update_acc_info` |
+| `scenes/main.gd` | 버튼 표(단계별) · [상대 보기] · 누르고 있기(`_hold_down`/`_hold_up`, 키 2) · 키 V·W · 의심 칸 = 불(`_set_lamp`) · 알림·안내 글 |
+| `scenes/table_view.gd` | 협력자 그림(`_draw_accomplice`, 상대 테이블 `ACC_T` · 내 테이블 `ACC_M`) · 상대 클릭 = "turn" · 협력자를 봐도 '당신 쪽을 보는 중' · AI 노예 교섭 손짓 · 왕이 고르는 중엔 내 테이블에 상대 시선 안 그림 |
+| `tests/run_tests.gd` | 27묶음 (웹판 `core.test.js` 와 같음 — AI 뒤돌아보기는 난수가 달라 시드 여러 개로 비율 확인) |
+| `tools/simulate.gd` | 칸: 교섭(neg)·거래(deal)·들킴(seen)·뒤돌아보기(turn·적중률) |
+
+- 밸런스: 웹판 `sim.js` 1,000 매치 — 모든 조합 41.0~59.0% · 두 번 들켜 짐 ≤ 0.7% (README 5번).
+- 확인: `gdparse` 7개 파일 통과 · 같은 규칙·시험을 웹판으로 이 환경에서 돌림 (91개 통과 · 브라우저 한 매치). ⚠️ Godot 실행은 PC 에서 (`run_tests.gd` · `simulate.gd`).
+
 ## v0.8.2 — 2026-11-29 — 턴 시간 제한 끄기 (시험용, 기본 꺼짐) (v0.8.1 → v0.8.2)
 
 사용자 지시: "일단 턴시간 제외해서 내가 선택해야 진행되게 해봐 테스트 좀 해보게". 웹판 v0.8.2-web.1 과 같은 고침.

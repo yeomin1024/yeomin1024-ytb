@@ -1,4 +1,5 @@
-# VERSION: v0.8.2 — 2026-11-29 — 설정에 '턴 시간 제한 (30초)' 체크 (기본 꺼짐 — 내 차례·내 판단은 내가 고를 때까지) · 꺼져 있으면 "제한 없음"
+# VERSION: v0.9.0 — 2026-11-29 — 왕: [상대 보기](V) 켜고 끄기 · 무작위는 고르는 중 · 상대 클릭 = 뒤돌아보기 · 노예: [협력자 교섭]·[협력자 보기] 누르고 있기(키 2) · 단계마다 그 단계 버튼만 · 의심 칸 = '협력자 의심' 불 — 웹판 v0.9.0-web.1 과 같음
+# 이전 VERSION: v0.8.2 — 2026-11-29 — 설정에 '턴 시간 제한 (30초)' 체크 (기본 꺼짐 — 내 차례·내 판단은 내가 고를 때까지) · 꺼져 있으면 "제한 없음"
 # 이전 VERSION: v0.8.1 — 2026-11-27 — 매치가 끝나면 행동 버튼을 숨김 (웹판에서 찍어 보고 찾음)
 # 이전 VERSION: v0.8.0 — 2026-11-26 — 내가 고를 땐 내 테이블 / 상대가 고를 땐 상대 테이블 · 상대 시선 불빛·게이지·'!' · 협력자 부르기 = 버튼·키 2 누르고 있기 · 밝혀내기 = 물건 클릭(확인)·상대 클릭(몸 수색) · 의심 표시 칸 · 제스처 없앰
 # 이전 VERSION: v0.7.0 — 2026-11-26 — 기록 창(채팅식) 없앰 → 가운데 알림·턴 결과 창·테이블 표시 · 점수판·지금 할 일·큰 시간 막대 · 큰 행동 버튼 · 버튼 위에선 시선 유지 · 규칙 창
@@ -7,11 +8,12 @@
 # 이전 VERSION: v0.4.0 — 2026-11-26 — 키 행동: 라이터 놓기 · 협력자 부르기 · 카드 덮개 · 블러핑 · 안내·기록
 #
 # 화면 구성 (1280×800):
-#   왼쪽 위 점수판 · 가운데 위 '지금 할 일' + 시간 막대 · 오른쪽 위 설정 · 오른쪽 '의심 표시'(내가 왕: 상대 '!'·협력자 가능성 / 내가 노예: 내 상태)
-#   왼쪽 큰 행동 버튼 (지금 역할 것만) · 왼쪽 아래 알림 · 공개되면 턴 결과 창
-#   테이블: 내가 고르는 중 = 내 테이블(mine), 그 밖 = 상대 테이블(theirs) — scenes/table_view.gd
-# 조작: 마우스 = 내 시선 · 카드 클릭 = 내기 · 상대 테이블에서 (내가 낸 뒤) 물건 클릭 = 물건 확인, 상대 클릭 = 몸 수색
-#   협력자 부르기 = 버튼이나 키 2 를 2.5초 누르고 있기 (떼면 실패) · 버튼·설정 위에선 시선이 마지막 자리 그대로
+#   왼쪽 위 점수판 · 가운데 위 '지금 할 일' + 시간 막대 · 오른쪽 위 설정 · 오른쪽 '의심 표시'(내가 왕: 상대 '!'·'협력자 의심' 불 / 내가 노예: 내 상태)
+#   왼쪽 큰 행동 버튼 (지금 역할·지금 단계 것만) · 왼쪽 아래 알림 · 공개되면 턴 결과 창
+#   테이블: 내가 고르는 중 = 내 테이블(mine — 왕은 [상대 보기]로 상대 테이블), 그 밖 = 상대 테이블(theirs) — scenes/table_view.gd
+#   협력자는 왕 뒤에 서 있음 (노예 화면에만 보임 — 왕 눈엔 노예가 협력자를 봐도 왕을 보는 것과 같음)
+# 조작: 마우스 = 내 시선 · 카드 클릭 = 내기 · 상대 테이블에서 (내가 낸 뒤) 물건 클릭 = 물건 확인, 상대 클릭 = 뒤돌아보기
+#   협력자 교섭(상대가 고르는 중)·협력자 보기(내가 고르는 중) = 버튼이나 키 2 누르고 있기 · 버튼·설정 위에선 시선이 마지막 자리 그대로
 # 버튼을 쓸 수 있는지는 core/match.gd why_not() 하나로 판정. 연구·교육용 데모 — 실제 돈과 관계없음.
 extends Control
 
@@ -26,25 +28,29 @@ const OPP_NAMES := {"cheater": "손버릇 나쁜 딜러", "watcher": "눈이 매
 const SETUP_KINDS := ["", "lighter", "lighter_plain", "cigcase", "cigcase_plain", "glass", "phone"]
 const SETUP_NAMES := ["없음", "라이터 (반사경)", "라이터 (빈 것)", "담뱃갑 (반사경)", "담뱃갑 (빈 것)", "술잔", "휴대폰"]
 const SETUP_DEFAULT := [1, 4, 0]
-## 행동 버튼: [id, 역할, 이름, 단축키, 짧은 설명]
+## 행동 버튼: [id, 역할, 이름, 단축키, 짧은 설명, 보이는 단계] — 그 단계에 쓸 수 있는 버튼만 보임 (1 = 왕 턴, 2 = 노예 턴, 3 = 판단)
 const ACTIONS := [
-	["lighter", "slave", "반사경 라이터 놓기", "1", "1.5초 보면 상대 카드"],
-	["lighter_plain", "slave", "빈 라이터 놓기", "3", "미끼 — '!' 만 뜸"],
-	["call", "slave", "협력자 부르기 (누르고 있기)", "2", "2.5초 귀 만지기 → 이어폰 연결"],
-	["attention", "slave", "시선 끌기", "F", "3초간 상대가 내 시선·행동을 못 봄"],
-	["cover", "king", "가리기", "C", "낸 카드 위 칩 — 반사경 막기"],
-	["random", "king", "섞기", "R", "낸 카드를 안 보고 섞음 — 둘 다 막기"],
-	["fake", "king", "바꿔치기", "X", "엿보면 가짜가 보임"],
-	["inspect", "king", "물건 확인", "Q", "물건을 클릭 — 반사경이면 적중"],
-	["search", "king", "몸 수색", "W", "이어폰이 있으면 적중"],
-	["judge_done", "king", "판단 끝 · 공개", "Enter", "바로 카드 공개"],
+	["view_opp", "king", "상대 보기 (켜고 끄기)", "V", "상대를 지켜봄 — 수상한 짓을 잡음", [1]],
+	["random", "king", "무작위로 내기", "R", "안 보고 한 장 — 엿보기·협력자 차단", [1]],
+	["cover", "king", "가리기", "C", "칩으로 덮기 — 반사경 막기", [2]],
+	["fake", "king", "바꿔치기", "X", "엿보면 가짜가 보임", [2]],
+	["inspect", "king", "물건 확인", "Q", "물건을 클릭 — 반사경이면 적중", [2, 3]],
+	["turnaround", "king", "뒤돌아보기", "W", "상대가 협력자를 보는 순간이면 적중", [2]],
+	["judge_done", "king", "판단 끝 · 공개", "Enter", "바로 카드 공개", [3]],
+	["lighter", "slave", "반사경 라이터 놓기", "1", "1.5초 보면 상대 카드", [1, 2]],
+	["lighter_plain", "slave", "빈 라이터 놓기", "3", "미끼 — '!' 만 뜸", [1, 2]],
+	["negotiate", "slave", "협력자 교섭 (누르고 있기)", "2", "2.5초 — 상대가 보면 의심 불", [1]],
+	["acc_look", "slave", "협력자 보기 (누르고 있기)", "2", "1.8초 — 상대가 뒤돌아보면 간파", [2]],
+	["attention", "slave", "시선 끌기", "F", "3초간 상대가 내 행동을 못 봄", [1, 2]],
 ]
+const HOLD_IDS := ["negotiate", "acc_look"]
 const RULES_BB := "[font_size=20][b]한 턴의 흐름[/b][/font_size]\n" \
-	+ "[color=#8cc8ff]왕[/color]이 카드를 고름 (내 테이블)  →  [color=#ffb35a]노예[/color]가 엿보고 고름  →  왕이 판단  →  공개   · 차례마다 30초\n" \
-	+ "내가 고를 땐 [b]내 테이블[/b], 상대가 고를 땐 [b]상대 테이블[/b]과 상대 시선([color=#ffdc73]불빛[/color])이 보여요.\n\n" \
-	+ "[color=#ffb35a][b]노예 (공격)[/b][/color]  반사경 물건을 [b]1.5초[/b] 계속 보면 상대 카드 — 그 물건에 게이지가 차고, 다 차면 상대에게 [color=#ffc81f][b]'!'[/b][/color]\n" \
-	+ "   협력자: [b]'협력자 부르기'를 2.5초 누르고 있기[/b](귀 만지기) → 이어폰으로 카드를 알려 줌. 상대가 보고 있으면 협력자 가능성 ↑\n" \
-	+ "[color=#8cc8ff][b]왕 (방어)[/b][/color]  카드를 [u]낸 뒤에만[/u] 방어: 가리기·섞기·바꿔치기 · [b]물건 클릭 = 물건 확인[/b] · [b]상대 클릭 = 몸 수색[/b]\n" \
+	+ "[color=#8cc8ff]왕[/color]이 카드를 고름  →  [color=#ffb35a]노예[/color]가 엿보고 고름  →  왕이 판단  →  공개   · 차례마다 30초(설정에서 끄기)\n" \
+	+ "[b]협력자[/b]는 왕 뒤에 서 있어요 — 왕은 협력자를 못 보고, 노예가 협력자를 봐도 왕 눈엔 [b]자기를 보는 것과 똑같아[/b] 보여요.\n\n" \
+	+ "[color=#ffb35a][b]노예 (공격)[/b][/color]  반사경 물건을 [b]1.5초[/b] 계속 보면 상대 카드 — 게이지가 차면 상대에게 [color=#ffc81f][b]'!'[/b][/color]\n" \
+	+ "   [b]왕이 고르는 동안[/b] '협력자 교섭'을 [b]2.5초[/b] 누르고 있기 — 왕이 0.5초 넘게 보면 왕 쪽 [color=#ff5a5a]'협력자 의심' 불[/color]\n" \
+	+ "   교섭이 되면 그 판 동안 [b]내가 고를 때[/b] '협력자 보기'를 [b]1.8초[/b] 누르고 있기 → 왕 카드 · 그때 왕이 뒤돌아보면 [color=#ff5a5a]간파[/color]\n" \
+	+ "[color=#8cc8ff][b]왕 (방어)[/b][/color]  고르는 중: [상대 보기]로 지켜보기 · [무작위로 내기]만  /  낸 뒤: 가리기·바꿔치기([u]매치당 1번씩[/u]) · [b]물건 클릭 = 물건 확인[/b] · [b]상대 클릭 = 뒤돌아보기[/b]\n" \
 	+ "밝혀내기 성공: 상대 [color=#ff5a5a]경고[/color] +1 · 그 속임수 봉인 · [b]그 턴 무효 → 다시 고름[/b] / 실패: 내 다음 차례 −10초\n\n" \
 	+ "[color=#ff5a5a][b]경고 2개 = 즉시 패배[/b][/color] · 카드: 왕 > 시민 > 암살자 > 왕 · 점수: 왕 측 승 +1, 노예 측 승 +4 · 6판\n" \
 	+ "[color=#aaaaaa]마우스 = 내 시선 · 버튼 위에선 시선이 그대로 · 연구·교육용 데모, 실제 돈과 무관[/color]"
@@ -77,6 +83,7 @@ var current_gaze := "table"
 var last_game_mouse := Vector2(640, 400)
 var clock := 0.0
 var pick_mode := false        # '물건 확인' 버튼을 눌러 물건 고르는 중
+var holding := ""             # 누르고 있는 버튼 (negotiate · acc_look)
 
 var spot: ColorRect
 var spot_mat: ShaderMaterial
@@ -88,8 +95,9 @@ var timer_label: Label
 var timer_fill: Dictionary = {}
 var sus_title: Label
 var sus_lines: Label
-var sus_bar: ProgressBar
-var sus_bar_label: Label
+var sus_lamp: Panel
+var sus_lamp_label: Label
+var _lamp_cache := -1
 var call_bar: ProgressBar
 var action_header: Label
 var action_buttons: Dictionary = {}
@@ -217,22 +225,16 @@ func _build_settings(ui: Control) -> void:
 	p.add_child(time_check)
 
 
-## 오른쪽 '의심 표시' — 내가 왕: 상대의 '!' 수·협력자 가능성 / 내가 노예: 상대가 본 것·이어폰 상태
+## 오른쪽 '의심 표시' — 내가 왕: 상대의 '!' 수·'협력자 의심' 불 / 내가 노예: 상대가 본 것·협력자 상태
 func _build_suspect(ui: Control) -> void:
 	var p := _panel(SUSPECT_RECT, Color(0, 0, 0, 0.6))
 	ui.add_child(p)
 	sus_title = _label(Vector2(12, 6), Vector2(282, 26), 18, Color.WHITE)
 	p.add_child(sus_title)
-	sus_bar_label = _label(Vector2(12, 36), Vector2(282, 22), 15, Color(0.9, 0.9, 0.9))
-	p.add_child(sus_bar_label)
-	sus_bar = ProgressBar.new()
-	sus_bar.position = Vector2(12, 60)
-	sus_bar.size = Vector2(280, 18)
-	sus_bar.show_percentage = false
-	sus_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sus_bar.add_theme_stylebox_override("background", _sb(Color(0.15, 0.15, 0.18), 5))
-	sus_bar.add_theme_stylebox_override("fill", _sb(Color(1.0, 0.45, 0.3), 5))
-	p.add_child(sus_bar)
+	sus_lamp = _panel(Rect2(12, 40, 26, 26), Color(0.23, 0.17, 0.17), Color(0.36, 0.28, 0.28), 2)   # '협력자 의심' 불
+	p.add_child(sus_lamp)
+	sus_lamp_label = _label(Vector2(48, 40), Vector2(240, 26), 15, Color(0.95, 0.95, 0.95))
+	p.add_child(sus_lamp_label)
 	sus_lines = _label(Vector2(12, 84), Vector2(282, 84), 15, Color(0.9, 0.9, 0.9))
 	sus_lines.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	p.add_child(sus_lines)
@@ -266,9 +268,9 @@ func _build_actions(ui: Control) -> void:
 		b.add_theme_stylebox_override("pressed", _sb(base.darkened(0.7), 10, Color.WHITE, 3))
 		b.add_theme_stylebox_override("disabled", _sb(Color(0.16, 0.16, 0.18, 0.9), 10, Color(0.3, 0.3, 0.32), 1))
 		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		if id == "call":
-			b.button_down.connect(_call_down)
-			b.button_up.connect(_call_up)
+		if id in HOLD_IDS:
+			b.button_down.connect(_hold_down.bind(id))
+			b.button_up.connect(_hold_up)
 		else:
 			b.pressed.connect(_act.bind(id))
 		var tl := _label(Vector2(12, 2), Vector2(214, 26), 17, Color.WHITE)
@@ -285,7 +287,7 @@ func _build_actions(ui: Control) -> void:
 		chip.add_child(kl)
 		b.add_child(chip)
 		ap.add_child(b)
-		action_buttons[id] = {"button": b, "sub": sl, "role": str(a[1]), "desc": str(a[4])}
+		action_buttons[id] = {"button": b, "sub": sl, "role": str(a[1]), "desc": str(a[4]), "phases": a[5]}
 
 
 func _build_result(ui: Control) -> void:
@@ -437,6 +439,8 @@ func _new_match() -> void:
 	table.seen_card = -1
 	table.seen_source = ""
 	table.hide_my_card = false
+	table.peek_opp = false
+	holding = ""
 	turn_notes.clear()
 	last_reveal = {}
 	last_round_end = {}
@@ -488,11 +492,11 @@ func _on_result_btn() -> void:
 		_drain()
 
 
-## 지금 보여 줄 테이블: 내가 고르는 중(내 왕 턴·내 노예 턴)이면 내 테이블, 그 밖은 상대 테이블
+## 지금 보여 줄 테이블: 내가 고르는 중(내 왕 턴·내 노예 턴)이면 내 테이블, 그 밖은 상대 테이블 · 왕은 [상대 보기]로 상대 테이블
 func _view() -> String:
 	var ph := int(game.phase)
 	if ph == GambleMatch.Phase.KING_TURN and int(game.king) == 0:
-		return "mine"
+		return "theirs" if table.peek_opp else "mine"
 	if (ph == GambleMatch.Phase.SLAVE_TURN or ph == GambleMatch.Phase.JUDGE) and int(game.slave) == 0:
 		return "mine"
 	return "theirs"
@@ -534,15 +538,15 @@ func _my_card_turn() -> bool:
 	return (ph == GambleMatch.Phase.KING_TURN or ph == GambleMatch.Phase.SLAVE_TURN) and game.actor() == 0 and int(game.committed[0]) == -1
 
 
-## 상대 테이블에서 지금 클릭하면 되는 대상 (물건 확인·몸 수색이 가능할 때만)
+## 상대 테이블에서 지금 클릭하면 되는 대상 (물건 확인·뒤돌아보기가 가능할 때만)
 func _pick_at(mp: Vector2) -> String:
 	if table.view != "theirs":
 		return ""
 	var tgt: String = table.pick_target(mp)
 	if tgt.begins_with("obj"):
 		return tgt if str(game.why_not(0, "inspect", tgt.substr(3))) == "" else ""
-	if tgt == "body" and not pick_mode:
-		return tgt if str(game.why_not(0, "search")) == "" else ""
+	if tgt == "turn" and not pick_mode:
+		return tgt if str(game.why_not(0, "turnaround")) == "" else ""
 	return ""
 
 
@@ -563,8 +567,8 @@ func _gui_input(event: InputEvent) -> void:
 		pick_mode = false
 		game.inspect(int(tgt.substr(3)))
 		_drain()
-	elif tgt == "body":
-		game.search()
+	elif tgt == "turn":
+		game.turnaround()
 		_drain()
 	elif pick_mode:
 		pick_mode = false
@@ -577,9 +581,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if k.keycode == KEY_2:
 		if k.pressed:
-			_call_down()
+			_hold_down("")
 		else:
-			_call_up()
+			_hold_up()
 		return
 	if not k.pressed:
 		return
@@ -605,6 +609,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			id = "lighter_plain"
 		KEY_F:
 			id = "attention"
+		KEY_V:
+			id = "view_opp"
 		KEY_C:
 			id = "cover"
 		KEY_R:
@@ -614,27 +620,49 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_Q:
 			id = "inspect"
 		KEY_W:
-			id = "search"
+			id = "turnaround"
 		_:
 			return
 	_act(id)
 
 
-## 협력자 부르기 — 누르는 동안 수상한 행동, 2.5초 채우면 연결 (먼저 떼면 실패)
-func _call_down() -> void:
-	if game == null or help_panel.visible:
+## 누르고 있기: 상대(왕)가 고르는 중 = 협력자 교섭 · 내가 고르는 중 = 협력자 보기 (키 2 는 단계에 맞는 쪽)
+func _hold_down(id: String) -> void:
+	if game == null or help_panel.visible or holding != "":
 		return
-	var r: Dictionary = game.start_call()
+	var which := id
+	if which == "":
+		which = "negotiate" if int(game.phase) == GambleMatch.Phase.KING_TURN else "acc_look"
+	var r: Dictionary = game.start_negotiate() if which == "negotiate" else game.start_acc_look()
 	if not bool(r.get("ok", false)):
-		_toast("지금은 못 해요 — " + _short_why("call", str(r.get("why", ""))), "info")
+		_toast("지금은 못 해요 — " + _short_why(which, str(r.get("why", ""))), "info")
+	else:
+		holding = which
 	_drain()
 
 
-func _call_up() -> void:
-	if game == null:
+func _hold_up() -> void:
+	if game == null or holding == "":
 		return
-	game.stop_call()
+	if holding == "negotiate":
+		game.stop_negotiate()
+	else:
+		game.stop_acc_look()
+	holding = ""
 	_drain()
+
+
+## 왕이 고르는 중: 내 카드 ↔ 상대 테이블 (상대를 지켜보는 동안엔 카드를 못 고름 — 다시 눌러 돌아옴)
+func _can_view_opp() -> bool:
+	return int(game.phase) == GambleMatch.Phase.KING_TURN and int(game.king) == 0 and int(game.committed[0]) == -1
+
+
+func _toggle_view_opp() -> Dictionary:
+	if not _can_view_opp():
+		return {"ok": false, "why": "choosing_only" if int(game.king) == 0 else "not_king"}
+	table.peek_opp = not table.peek_opp
+	print("[VIEW] [t=%.2f] event=peek_opp on=%s" % [float(game.t), table.peek_opp])
+	return {"ok": true}
 
 
 ## 버튼·단축키 공통 — 규칙은 core/match.gd
@@ -643,6 +671,8 @@ func _act(id: String) -> void:
 		return
 	var r := {}
 	match id:
+		"view_opp":
+			r = _toggle_view_opp()
 		"lighter":
 			r = game.place_object("lighter")
 		"lighter_plain":
@@ -665,8 +695,8 @@ func _act(id: String) -> void:
 				pick_mode = true
 				_toast("확인할 물건을 클릭하세요 (Esc 취소)", "info")
 				return
-		"search":
-			r = game.search()
+		"turnaround":
+			r = game.turnaround()
 		"judge_done":
 			r = game.judge_done()
 		_:
@@ -708,15 +738,27 @@ func _short_why(id: String, code: String) -> String:
 		"checked":
 			return "이미 확인한 물건"
 		"sealed":
-			return "봉인됨" if id != "search" else "이미 이어폰을 압수함"
-		"calling":
-			return "부르는 중"
-		"connected":
-			return "이미 연결됨 (이번 판)"
+			if id == "turnaround":
+				return "이미 협력자를 간파함"
+			return "협력자 간파됨 — 못 씀" if id == "negotiate" or id == "acc_look" else "봉인됨"
 		"not_judge":
 			return "판단 시간에만"
-		"not_calling":
-			return "부르는 중이 아님"
+		"choosing_only":
+			return "고르는 중에만"
+		"king_choosing_only", "slave_choosing_only":
+			return "상대가 고르는 중에만"
+		"my_choosing_only":
+			return "내가 고르는 중에만"
+		"no_deal":
+			return "교섭이 안 됨 — 상대가 고를 때 교섭"
+		"deal":
+			return "이미 교섭됨 (이번 판)"
+		"negotiating":
+			return "교섭 중"
+		"looking":
+			return "보는 중"
+		"not_negotiating":
+			return "교섭 중이 아님"
 	return code
 
 
@@ -784,7 +826,7 @@ func _drain() -> void:
 		_show_result("turn")
 
 
-## 이벤트마다 짧은 알림 — 상대가 숨긴 것(바꿔치기·얻은 정보·이어폰 연결)은 공개 전엔 안 보여 줌
+## 이벤트마다 짧은 알림 — 상대가 숨긴 것(바꿔치기·얻은 정보·협력자 교섭)은 공개 전엔 안 보여 줌
 func _render(ev: Dictionary) -> void:
 	var kind := str(ev["type"])
 	match kind:
@@ -800,9 +842,11 @@ func _render(ev: Dictionary) -> void:
 			table.seen_card = -1
 			table.seen_source = ""
 			table.hide_my_card = false
+			table.peek_opp = false
 			if bool(ev.get("replay", false)):
 				_toast("이번 턴 무효 — 둘 다 다시 고르세요", "warn")
 		"phase_start":
+			table.peek_opp = false
 			var lim := float(ev["limit"])
 			if bool(game.time_limit) and lim < CheatRules.TURN_SECONDS - 0.01:
 				var mine_turn: bool = int(ev["actor"]) == 0
@@ -815,20 +859,23 @@ func _render(ev: Dictionary) -> void:
 				_toast("%s%s 놓았다 — 상대가 봤다, 의심 ↑" % [n, _eul(n)], "warn")
 			else:
 				_toast("%s%s 놓았다 (%s)" % [n, _eul(n), "반사경" if CheatRules.is_mirror(str(ev["kind"])) else "빈 것"], "info")
-		"call_start":
+		"negotiate_start":
 			if int(ev["seat"]) == 0:
-				_toast("귀를 만지며 신호 중… (2.5초 누르고 있기)", "info")
-		"call_cancel":
+				_toast("협력자에게 몰래 신호 중… (2.5초 누르고 있기)", "info")
+		"negotiate_cancel":
+			if int(ev["seat"]) == 0 and str(ev["why"]) == "king_committed":
+				_toast("상대가 카드를 냈다 — 교섭이 끊김", "warn")
+			elif int(ev["seat"]) == 0 and str(ev["why"]) == "released":
+				_toast("손을 뗐다 — 교섭 실패 (횟수는 씀)", "warn")
+		"negotiation_seen":
 			if int(ev["seat"]) == 0:
-				_toast("신호를 멈췄다 — 연결 안 됨", "warn")
-		"call_seen":
-			if int(ev["seat"]) == 0:
-				_toast("상대가 수상한 손짓을 봤다 — 협력자 가능성 ↑", "bad")
+				_toast("상대가 봤다! 상대 쪽 '협력자 의심' 불이 켜짐", "bad")
 			else:
-				_toast("상대가 귀를 만지작거린다 — 협력자 가능성 ↑", "warn")
-		"acc_connected":
+				_toast("상대가 당신 뒤쪽에 손짓한다 — '협력자 의심' 불!", "warn")
+				turn_notes.append("상대가 협력자와 교섭하는 걸 봤다")
+		"acc_deal":
 			if int(ev["seat"]) == 0:
-				_toast("이어폰 연결! 이번 판 동안 내 차례마다 카드를 알려 줌", "good")
+				_toast("협력자와 교섭 성공! 이번 판 동안 내가 고를 때 '협력자 보기'", "good")
 		"attention":
 			if int(ev["seat"]) == 0:
 				_toast("시선 끌기 — 3초 동안 상대가 못 봄", "good")
@@ -842,9 +889,9 @@ func _render(ev: Dictionary) -> void:
 		"random":
 			if int(ev["seat"]) == 0:
 				table.hide_my_card = true
-				_toast("카드를 섞었다 — 나도 모름, 엿보기·이어폰 차단", "good")
+				_toast("무작위로 냈다 — 나도 모름, 엿보기·협력자 차단", "good")
 			else:
-				_toast("상대가 카드를 섞었다 — 엿볼 수 없음", "warn")
+				_toast("상대가 카드를 안 보고 냈다 — 엿볼 수 없음", "warn")
 		"fake":
 			if int(ev["seat"]) == 0:
 				_toast("바꿔치기 준비 — 엿보면 가짜가 보임", "good")
@@ -853,12 +900,12 @@ func _render(ev: Dictionary) -> void:
 				var c := str(RankCards.CARD_NAMES[int(ev["card"])])
 				table.seen_card = int(ev["card"])
 				table.seen_source = str(ev["source"])
-				var how := "반사경" if str(ev["source"]) == "peek" else "이어폰"
-				_toast("%s: 상대 카드 = %s" % [how, c], "good")
+				var how := "반사경" if str(ev["source"]) == "peek" else "협력자 신호"
+				_toast(("%s: 상대 카드 = %s" if str(ev["source"]) == "peek" else "%s: 상대 카드 = %s — 이제 손을 떼세요") % [how, c], "good")
 				turn_notes.append("%s로 본 카드: %s" % [how, c])
 		"info_blocked":
 			if int(ev["seat"]) == 0:
-				var msg := "칩에 가려 안 보인다" if str(ev["why"]) == "cover" else "상대가 섞어서 알 수 없다"
+				var msg := "칩에 가려 안 보인다" if str(ev["why"]) == "cover" else "상대가 무작위로 내서 알 수 없다"
 				_toast(msg, "warn")
 				turn_notes.append(msg)
 		"mark":
@@ -869,7 +916,7 @@ func _render(ev: Dictionary) -> void:
 		"judge_start":
 			if int(ev["king"]) == 0:
 				if bool(game.time_limit):
-					_toast("상대가 냈다 — %.0f초 안에 판단 (물건·상대 클릭)" % float(ev["limit"]), "info")
+					_toast("상대가 냈다 — %.0f초 안에 판단 (물건 클릭)" % float(ev["limit"]), "info")
 				else:
 					_toast("상대가 냈다 — 판단하고 '판단 끝'을 누르세요", "info")
 		"timeout":
@@ -892,22 +939,35 @@ func _render(ev: Dictionary) -> void:
 func _render_expose(ev: Dictionary) -> void:
 	var by := int(ev["by"])
 	var hit := bool(ev["hit"])
-	var search: bool = str(ev["kind"]) == "search"
-	var what := "몸 수색" if search else "물건 확인"
+	var cut := (" · %s 다음 차례 −%.0f초" % ["내" if by == 0 else "상대", CheatRules.EXPOSE_FAIL_CUT]) if bool(game.time_limit) else ""
 	var msg := ""
 	var tone := "info"
-	if by == 0 and hit:
-		msg = "%s 적중! %s — 상대 경고 %d/%d" % [what, "이어폰 발견" if search else "반사경 발견", int(ev["strikes"][1]), CheatRules.STRIKES_TO_LOSE]
-		tone = "good"
-	elif by == 0:
-		msg = "%s 헛짚음 — 내 다음 차례 −%.0f초" % [what, CheatRules.EXPOSE_FAIL_CUT]
-		tone = "bad"
-	elif hit:
-		msg = "들켰다! 상대가 %s — %s 압수 · 내 경고 %d/%d" % [what, "이어폰" if search else "반사경", int(ev["strikes"][0]), CheatRules.STRIKES_TO_LOSE]
-		tone = "bad"
+	if str(ev["kind"]) == "turnaround":
+		if by == 0 and hit:
+			msg = "뒤돌아보기 적중! 협력자가 신호하던 중 — 간파 · 상대 경고 %d/%d" % [int(ev["strikes"][1]), CheatRules.STRIKES_TO_LOSE]
+			tone = "good"
+		elif by == 0:
+			msg = "뒤돌아봤지만 아무 일 없음 — 헛짚음" + cut
+			tone = "bad"
+		elif hit:
+			msg = "들켰다! 상대가 뒤돌아봐 협력자를 간파 — 내 경고 %d/%d" % [int(ev["strikes"][0]), CheatRules.STRIKES_TO_LOSE]
+			tone = "bad"
+		else:
+			msg = "상대가 뒤돌아봤다 — 헛짚음" + cut
+			tone = "good"
 	else:
-		msg = "상대 %s 헛짚음 — 상대 다음 차례 −%.0f초" % [what, CheatRules.EXPOSE_FAIL_CUT]
-		tone = "good"
+		if by == 0 and hit:
+			msg = "물건 확인 적중! 반사경 발견 — 상대 경고 %d/%d" % [int(ev["strikes"][1]), CheatRules.STRIKES_TO_LOSE]
+			tone = "good"
+		elif by == 0:
+			msg = "물건 확인 헛짚음 — 빈 것" + cut
+			tone = "bad"
+		elif hit:
+			msg = "들켰다! 상대가 물건 확인 — 반사경 압수 · 내 경고 %d/%d" % [int(ev["strikes"][0]), CheatRules.STRIKES_TO_LOSE]
+			tone = "bad"
+		else:
+			msg = "상대 물건 확인 헛짚음" + cut
+			tone = "good"
 	_toast(msg, tone)
 	turn_notes.append(msg)
 
@@ -926,7 +986,7 @@ func _note_summary(ev: Dictionary) -> void:
 	elif n_marks > 0:
 		parts.append("'!' 는 미끼였다")
 	if str(ev["info"]) == "acc":
-		parts.append("상대는 이어폰으로 들었다")
+		parts.append("상대는 협력자 신호로 카드를 알았다")
 	if parts.is_empty():
 		parts.append("상대는 이번 턴 속임수를 안 썼다")
 	turn_notes.append(" · ".join(parts))
@@ -1005,7 +1065,7 @@ func _refresh_score(ph: int, me_king: bool) -> void:
 	if ph != GambleMatch.Phase.IDLE:
 		role = "[color=#8cc8ff][b]왕 (방어)[/b][/color]" if me_king else "[color=#ffb35a][b]노예 (공격)[/b][/color]"
 	var pend := ""
-	if float(game.pending_time[0]) < 0.0:
+	if bool(game.time_limit) and float(game.pending_time[0]) < 0.0:
 		pend = "   [color=#ff6b6b]다음 내 차례 %+.0f초[/color]" % float(game.pending_time[0])
 	var txt := "[color=#aaaaaa]%s · 상대: %s[/color]\n[font_size=26]나 [b]%d[/b] : [b]%d[/b] 상대[/font_size]\n당신: %s%s\n경고  나 %s   상대 %s" % [
 		_round_name(int(game.round_index)), OPP_NAMES[opponent_kind], int(game.scores[0]), int(game.scores[1]), role, pend,
@@ -1023,25 +1083,32 @@ func _refresh_banner(ph: int, me_king: bool) -> void:
 		GambleMatch.Phase.IDLE:
 			title = "책상 위 물건을 고르고 시작하세요"
 		GambleMatch.Phase.KING_TURN:
-			if me_king:
+			if me_king and table.peek_opp:
+				title = "상대를 지켜보는 중 — 수상한 손짓을 잡으세요"
+				sub = "0.5초 넘게 보면 '협력자 의심' 불 · 카드를 고르려면 '상대 보기'(V)를 다시"
+				my_move = true
+			elif me_king:
 				title = "내 차례 — 카드를 골라 엎으세요"
-				sub = "고르는 중엔 방어를 못 해요 · 위쪽을 보면 상대를 지켜봄"
+				sub = "'상대 보기'(V)로 상대를 지켜볼 수 있어요 · 고르는 중엔 '무작위로 내기'만"
 				my_move = true
 			else:
 				title = "상대(왕)가 고르는 중 — 상대 시선을 보세요"
-				sub = "상대가 안 볼 때 '협력자 부르기'를 2.5초 누르고 있기"
+				sub = "상대가 안 볼 때 '협력자 교섭'을 2.5초 누르고 있기 (키 2)"
 		GambleMatch.Phase.SLAVE_TURN:
 			if me_king:
-				title = "상대가 엿보는 중 — 불빛과 '!' 를 보세요"
-				sub = "물건 클릭 = 물건 확인 · 상대 클릭 = 몸 수색 · 가리기·섞기·바꿔치기"
+				title = "상대가 고르는 중 — 불빛과 '!' 를 보세요"
+				sub = "물건 클릭 = 물건 확인 · 상대 클릭 = 뒤돌아보기 · 가리기·바꿔치기는 매치 1번"
 			else:
 				title = "내 차례 — 엿보고 카드를 내세요"
-				sub = "반사경 물건 %.1f초 계속 보기 (상대에게 '!') · 이어폰이 있으면 %.0f초 뒤 알려 줌" % [CheatRules.PEEK_FIX, CheatRules.ACC_INFO_DELAY]
+				if bool(game.acc_deal[0]) and not bool(game.sealed[0]["acc"]):
+					sub = "반사경 %.1f초 보기 · '협력자 보기' %.1f초 누르기 (키 2)" % [CheatRules.PEEK_FIX, CheatRules.ACC_LOOK_SECONDS]
+				else:
+					sub = "반사경 물건 %.1f초 계속 보기 (상대에게 '!')" % CheatRules.PEEK_FIX
 				my_move = true
 		GambleMatch.Phase.JUDGE:
 			if me_king:
 				title = "판단하세요 — 상대가 속임수를 썼을까?"
-				sub = "'!' 물건을 클릭해 확인하거나 상대를 클릭해 몸 수색 · 아니면 '판단 끝'"
+				sub = "'!' 물건을 클릭해 확인 · 아니면 '판단 끝'"
 				my_move = true
 			else:
 				title = "상대가 판단 중…"
@@ -1081,47 +1148,61 @@ func _refresh_banner(ph: int, me_king: bool) -> void:
 		timer_bar.add_theme_stylebox_override("fill", timer_fill[fill])
 
 
-## 의심 표시 — 내가 왕: 상대의 '!' 수 · 협력자 가능성 / 내가 노예: 상대에게 보인 것 · 이어폰 상태
+## 의심 표시 — 내가 왕: 상대의 '!' 수 · '협력자 의심' 불 / 내가 노예: 상대에게 보인 것 · 협력자 상태
 func _refresh_suspect(ph: int, me_king: bool) -> void:
 	if ph == GambleMatch.Phase.IDLE:
 		sus_title.text = "의심 표시"
-		sus_bar_label.text = ""
-		sus_bar.value = 0.0
+		sus_lamp_label.text = ""
 		sus_lines.text = ""
+		_set_lamp(false)
 		call_bar.visible = false
 		return
 	var marks_n := 0
 	for m in game.marks:
 		if bool(m):
 			marks_n += 1
-	var slave_seat := int(game.slave)
-	var sus := float(game.acc_suspect[slave_seat]) * 100.0
-	sus_bar.value = sus
+	var lamp: bool = bool(game.acc_lamp[int(game.slave)])
+	_set_lamp(lamp)
 	if me_king:
 		sus_title.text = "상대 의심 표시"
 		sus_title.add_theme_color_override("font_color", C_KING)
-		sus_bar_label.text = "협력자 가능성 %.0f%%  (상대 부르는 걸 봤을 때 ↑)" % sus
-		var lines := "엿보기 '!' : 물건 %d개\n남은 횟수 — 물건 확인 %d · 몸 수색 %d" % [marks_n, int(game.inspect_left[0]), int(game.search_left[0])]
+		sus_lamp_label.text = "협력자 의심 — 켜짐!" if lamp else "협력자 의심 — 꺼짐"
+		var lines := "엿보기 '!' : 물건 %d개\n남은 횟수 — 물건 확인 %d · 뒤돌아보기 %d" % [marks_n, int(game.inspect_left[0]), int(game.turnaround_left[0])]
 		if bool(game.sealed[1]["peek"]):
 			lines += "\n반사경 압수함 (봉인)"
 		if bool(game.sealed[1]["acc"]):
-			lines += "\n이어폰 압수함 (봉인)"
+			lines += "\n협력자 간파함 (봉인)"
 		sus_lines.text = lines
 		call_bar.visible = false
 	else:
 		sus_title.text = "내 속임수 상태"
 		sus_title.add_theme_color_override("font_color", C_SLAVE)
-		sus_bar_label.text = "상대가 느낀 협력자 가능성 %.0f%%" % sus
-		var ear := "이어폰: 연결 안 됨 (부르기 %d번 남음)" % int(game.acc_calls_left[0])
+		sus_lamp_label.text = "상대가 교섭을 봤다 — 의심 불 켜짐" if lamp else "상대 의심 불 — 꺼짐 (안 들킴)"
+		var acc := "협력자: 교섭 안 됨 (교섭 %d번 남음)" % int(game.negotiate_left[0])
 		if bool(game.sealed[0]["acc"]):
-			ear = "이어폰: 압수됨"
-		elif bool(game.calling[0]):
-			ear = "이어폰: 부르는 중… 손 떼지 마세요"
-		elif bool(game.acc_connected[0]):
-			ear = "이어폰: 연결됨 (이번 판)"
-		sus_lines.text = "상대에게 보인 '!' : 물건 %d개\n%s" % [marks_n, ear]
-		call_bar.visible = bool(game.calling[0])
-		call_bar.value = clampf(float(game.call_progress[0]) / CheatRules.ACC_CALL_SECONDS, 0.0, 1.0) * 100.0
+			acc = "협력자: 간파됨 — 못 씀"
+		elif bool(game.negotiating[0]):
+			acc = "협력자: 교섭 중… 손 떼지 마세요"
+		elif bool(game.acc_looking[0]):
+			acc = "협력자: 신호 보는 중…"
+		elif bool(game.acc_deal[0]):
+			acc = "협력자: 교섭됨 (이번 판)"
+		sus_lines.text = "상대에게 보인 '!' : 물건 %d개\n%s" % [marks_n, acc]
+		var k: float = float(game.negotiate_progress[0]) / CheatRules.NEGOTIATE_SECONDS if bool(game.negotiating[0]) else float(game.acc_look_progress())
+		call_bar.visible = bool(game.negotiating[0]) or (bool(game.acc_looking[0]) and k >= 0.0)
+		call_bar.value = clampf(k, 0.0, 1.0) * 100.0
+
+
+## '협력자 의심' 불 켜기·끄기 (바뀔 때만 모양을 바꿈)
+func _set_lamp(on: bool) -> void:
+	var v := 1 if on else 0
+	if v == _lamp_cache:
+		return
+	_lamp_cache = v
+	if on:
+		sus_lamp.add_theme_stylebox_override("panel", _sb(Color(1.0, 0.23, 0.18), 13, Color(1.0, 0.7, 0.62), 2))
+	else:
+		sus_lamp.add_theme_stylebox_override("panel", _sb(Color(0.23, 0.17, 0.17), 13, Color(0.36, 0.28, 0.28), 2))
 
 
 ## 행동 버튼: 지금 역할 것만 · 못 쓰면 흐리게 + 까닭 · '!'·협력자 가능성이 있으면 밝혀내기 버튼이 깜빡
@@ -1138,15 +1219,20 @@ func _refresh_actions(ph: int, me_king: bool) -> void:
 		var id := str(a[0])
 		var e: Dictionary = action_buttons[id]
 		var b: Button = e["button"]
-		var visible_now: bool = str(e["role"]) == role and ph != GambleMatch.Phase.IDLE and ph != GambleMatch.Phase.MATCH_OVER
+		var phases: Array = e["phases"]
+		var visible_now: bool = str(e["role"]) == role and phases.has(ph)
 		b.visible = visible_now
 		if not visible_now:
 			continue
 		b.position = Vector2(8, y)
 		y += 54.0
 		var rule := _rule_of(id)
-		var why := str(game.why_not(0, str(rule[0]), str(rule[1])))
-		if id == "call" and bool(game.calling[0]):
+		var why := ""
+		if id == "view_opp":
+			why = "" if _can_view_opp() else "choosing_only"
+		else:
+			why = str(game.why_not(0, str(rule[0]), str(rule[1])))
+		if (id == "negotiate" and bool(game.negotiating[0])) or (id == "acc_look" and bool(game.acc_looking[0])):
 			why = ""   # 누르고 있는 중엔 켜 둠
 		b.disabled = why != ""
 		var sub := _sub_text(id, str(e["desc"])) if why == "" else _short_why(id, why)
@@ -1155,6 +1241,8 @@ func _refresh_actions(ph: int, me_king: bool) -> void:
 			sl.text = sub
 		if why != "":
 			b.modulate = Color(1, 1, 1, 0.5)
+		elif (id == "view_opp" and table.peek_opp) or holding == id:
+			b.modulate = Color(1.25, 1.2, 0.85, 1.0)   # 켜져 있음·누르고 있음
 		elif _recommended(id):
 			var k := 0.5 + 0.5 * sin(clock * 7.0)
 			b.modulate = Color(1.0 + 0.35 * k, 1.0 + 0.3 * k, 1.0, 1.0)
@@ -1164,12 +1252,20 @@ func _refresh_actions(ph: int, me_king: bool) -> void:
 
 func _sub_text(id: String, desc: String) -> String:
 	match id:
+		"view_opp":
+			return "지켜보는 중 — 다시 누르면 내 카드" if table.peek_opp else desc
 		"lighter", "lighter_plain":
 			return "%s · %d번 남음" % [desc, int(game.place_left[0])]
-		"call":
-			if bool(game.calling[0]):
-				return "신호 중 %.0f%% — 손 떼지 마세요" % (clampf(float(game.call_progress[0]) / CheatRules.ACC_CALL_SECONDS, 0.0, 1.0) * 100.0)
-			return "%s · %d번 남음" % [desc, int(game.acc_calls_left[0])]
+		"negotiate":
+			if bool(game.negotiating[0]):
+				return "교섭 중 %.0f%% — 손 떼지 마세요" % (clampf(float(game.negotiate_progress[0]) / CheatRules.NEGOTIATE_SECONDS, 0.0, 1.0) * 100.0)
+			return "%s · %d번 남음" % [desc, int(game.negotiate_left[0])]
+		"acc_look":
+			if bool(game.acc_looking[0]):
+				if bool(game.info_done):
+					return "카드를 알았다 — 손을 떼세요"
+				return "보는 중 %.0f%% — 손 떼지 마세요" % (maxf(float(game.acc_look_progress()), 0.0) * 100.0)
+			return desc
 		"attention":
 			return "%s · %d번" % [desc, int(game.attention_left[0])]
 		"cover":
@@ -1180,8 +1276,8 @@ func _sub_text(id: String, desc: String) -> String:
 			return "%s · %d번 남음" % [desc, int(game.fake_left[0])]
 		"inspect":
 			return "%s · %d번 남음" % [desc, int(game.inspect_left[0])]
-		"search":
-			return "%s · %d번 남음" % [desc, int(game.search_left[0])]
+		"turnaround":
+			return "%s · %d번 남음" % [desc, int(game.turnaround_left[0])]
 		"judge_done":
 			if not bool(game.time_limit):
 				return "%s · 누를 때까지 기다림" % desc
@@ -1195,8 +1291,9 @@ func _recommended(id: String) -> bool:
 			if bool(m):
 				return true
 		return false
-	if id == "search":
-		return float(game.acc_suspect[int(game.slave)]) >= 0.3
+	if id == "turnaround":
+		var s := int(game.slave)
+		return bool(game.acc_lamp[s]) and CheatRules.is_toward(str(game.gaze[s])) and bool(game.slave_visible())
 	return false
 
 

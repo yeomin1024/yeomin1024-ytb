@@ -1,11 +1,13 @@
-# VERSION: v0.8.1 — 2026-11-27 — 글 겹침 고침 (웹판에서 찍어 보고 찾음): 내 테이블 상대 시선 글을 오른쪽(860,225)으로 · '클릭: 몸 수색' 을 위 안내판 밖으로 · 공개·매치 끝엔 상대 시선 불빛 안 그림
+# VERSION: v0.9.0 — 2026-11-29 — 협력자 = 왕 뒤에 선 사람(노예 화면에만 그림 · 교섭·보기 게이지) · 노예가 협력자를 봐도 왕 화면엔 '당신 쪽을 보는 중'(같음) · 상대 클릭 = 뒤돌아보기 · 왕이 고르는 중엔 내 테이블에 상대 시선 안 그림([상대 보기]로만) · AI 노예 교섭 손짓 — 웹판 v0.9.0-web.1 과 같음
+# 이전 VERSION: v0.8.1 — 2026-11-27 — 글 겹침 고침 (웹판에서 찍어 보고 찾음): 내 테이블 상대 시선 글을 오른쪽(860,225)으로 · '클릭: 몸 수색' 을 위 안내판 밖으로 · 공개·매치 끝엔 상대 시선 불빛 안 그림
 # 이전 VERSION: v0.8.0 — 2026-11-26 — 두 화면: 내가 고를 땐 내 테이블만 / 상대가 고를 땐 상대 테이블만 · 상대 시선 = 불빛 · 물건에 머물면 게이지 → 다 차면 '!' · 협력자 = 귀 만지기(수상한 행동) · 클릭 대상(물건 확인·몸 수색) 표시
 # 이전 VERSION: v0.7.0 — 2026-11-26 — 직관 표시: 엿본 카드를 테이블에 그림 · 노예 턴 할 일 안내 · 보는 물건 노란 고리 · 상대 상태 글을 턱 아래로
 # 이전 VERSION: v0.5.0 — 2026-11-26 — 물건 3자리(라이터·담뱃갑·술잔·휴대폰) · 내 협력자(상대 뒤)·상대 협력자 그림자 · 시선 끌기 가림 · 덮개·무작위 표시
 #
 # 화면 1280×800 기준 좌표. 규칙은 없고 game(core/match.gd) 상태를 그리기만 함. 사람 = 자리 0, AI = 자리 1.
-# view = "mine"  : 내 테이블 (내 물건·내 패·내가 낸 카드, 위쪽 = 상대 쪽). 사람 시선: 위쪽 "face"(상대를 봄) · 내 물건 "objN" · 패 "own_card"
-# view = "theirs": 상대 테이블 (상대·상대 물건·상대 패). 사람 시선: 얼굴 "face" · 몸·손 "hands" · 상대 물건 "objN"
+# view = "mine"  : 내 테이블 (내 물건·내 패·내가 낸 카드, 위쪽 = 상대 쪽). 사람 시선: 위쪽 "face"(노예일 때만 — 왕을 봄) · 내 물건 "objN" · 패 "own_card"
+# view = "theirs": 상대 테이블 (상대·상대 물건·상대 패). 사람 시선: 얼굴 "face" · 몸·손 "hands" · 상대 물건 "objN" · 왕이 [상대 보기]면 늘 "face"
+# 협력자는 왕 뒤에 서 있음: 노예 화면에서만 보임 (상대 테이블 ACC_T · 내 테이블 위쪽 ACC_M)
 extends Control
 
 const RankCards = preload("res://core/rank_cards.gd")
@@ -35,6 +37,8 @@ const M_TOP_Y := 300.0
 const M_OBJ := [Vector2(430, 440), Vector2(640, 420), Vector2(850, 440)]
 const M_SLOT := Vector2(640, 595)
 const M_OPP_CARD := Vector2(640, 220)
+const ACC_T := Vector2(880, 250)   # 협력자 자리 — 상대 테이블 화면 (상대 = 왕 뒤)
+const ACC_M := Vector2(470, 200)   # 협력자 자리 — 내 테이블 화면 위쪽 (왕 뒤)
 
 const C_SKIN := Color(0.86, 0.72, 0.60)
 const C_HAIR := Color(0.16, 0.12, 0.10)
@@ -49,10 +53,11 @@ var game = null
 var view := "theirs"
 var hover_index := -1
 var my_gaze := "table"
-var hover_pick := ""          # 상대 테이블에서 클릭할 대상 ("obj0".. / "body") — main.gd 가 방어 때만 넣음
+var hover_pick := ""          # 상대 테이블에서 클릭할 대상 ("obj0".. / "turn") — main.gd 가 방어 때만 넣음
 var seen_card := -1           # 이번 턴 내가 엿본 카드
 var seen_source := ""         # "peek" / "acc"
-var hide_my_card := false     # 내가 섞기를 써서 내 카드도 모름
+var hide_my_card := false     # 내가 무작위로 내서 내 카드도 모름
+var peek_opp := false         # 왕이 고르는 중 [상대 보기] 켬 (main.gd 가 바꿈)
 var clock := 0.0
 var _light := Vector2(640, 420)
 
@@ -60,12 +65,14 @@ var _light := Vector2(640, 420)
 func gaze_target(p: Vector2) -> String:
 	if game == null:
 		return "table"
+	if view == "theirs" and int(game.phase) == GambleMatch.Phase.KING_TURN and int(game.king) == 0:
+		return "face"   # [상대 보기] = 상대를 지켜봄
 	if view == "mine":
 		for i in mini(game.objects[0].size(), 3):
 			if _in_obj(p, M_OBJ[i]):
 				return "obj%d" % i
 		if p.y < M_TOP_Y:
-			return "face"
+			return "face" if int(game.slave) == 0 else "table"   # 노예: 위쪽 = 왕을 봄 (미끼) · 왕은 [상대 보기]로
 		if p.y >= HAND_ZONE_Y:
 			return "own_card"
 		return "table"
@@ -79,7 +86,7 @@ func gaze_target(p: Vector2) -> String:
 	return "table"
 
 
-## 상대 테이블에서 클릭 대상: 물건 "objN" (물건 확인) / 상대 "body" (몸 수색)
+## 상대 테이블에서 클릭 대상: 물건 "objN" (물건 확인) / 상대 "turn" (뒤돌아보기)
 func pick_target(p: Vector2) -> String:
 	if game == null or view != "theirs":
 		return ""
@@ -87,7 +94,7 @@ func pick_target(p: Vector2) -> String:
 		if _in_obj(p, T_OBJ[i]):
 			return "obj%d" % i
 	if p.distance_to(HEAD) <= FACE_ZONE_R or BODY_ZONE.has_point(p):
-		return "body"
+		return "turn"
 	return ""
 
 
@@ -134,6 +141,11 @@ func _draw_theirs() -> void:
 	draw_circle(Vector2(640, 40), 300.0, Color(0.15, 0.11, 0.09, 0.55))
 	var ai_slave: bool = int(game.slave) == 1
 	var blind: bool = ai_slave and int(game.phase) == GambleMatch.Phase.SLAVE_TURN and not _slave_visible()
+	if int(game.slave) == 0:
+		var k := -1.0
+		if bool(game.negotiating[0]):
+			k = clampf(float(game.negotiate_progress[0]) / CheatRules.NEGOTIATE_SECONDS, 0.0, 1.0)
+		_draw_accomplice(ACC_T, 1.0, k)
 	_draw_opponent(blind)
 	draw_colored_polygon(PackedVector2Array([Vector2(190, 440), Vector2(1090, 440), Vector2(1280, 800), Vector2(0, 800)]), C_FELT)
 	draw_line(Vector2(190, 440), Vector2(1090, 440), C_WOOD, 10.0)
@@ -163,10 +175,10 @@ func _draw_theirs() -> void:
 	if not blind and int(game.phase) != GambleMatch.Phase.REVEALED and int(game.phase) != GambleMatch.Phase.MATCH_OVER:
 		_draw_light_theirs()
 	# 클릭 대상 표시
-	if hover_pick == "body":
+	if hover_pick == "turn":
 		draw_arc(HEAD, FACE_ZONE_R, 0.0, TAU, 48, Color(1, 0.5, 0.3, 0.8), 3.0)
 		draw_rect(BODY_ZONE, Color(1, 0.5, 0.3, 0.8), false, 3.0)
-		_text(Vector2(830, 215), "클릭: 몸 수색 (이어폰 찾기)", 18, Color(1, 0.7, 0.5))
+		_text(Vector2(830, 215), "클릭: 뒤돌아보기 (협력자 확인)", 18, Color(1, 0.7, 0.5))
 	elif hover_pick.begins_with("obj"):
 		var idx := int(hover_pick.substr(3))
 		if idx >= 0 and idx < 3:
@@ -193,14 +205,14 @@ func _draw_opponent(blind: bool) -> void:
 	if blind:
 		draw_rect(Rect2(h.x - 52, h.y - 26, 104, 30), C_HAIR)
 		_text(h + Vector2(0, 92), "술잔을 쏟았다 — 3초간 상대 눈이 안 보임", 16, Color(1, 0.7, 0.5))
-	elif bool(game.calling[1]):
-		# 수상한 행동: 귀를 만지작
-		var ear := h + Vector2(HEAD_R + 6.0, 0)
-		draw_line(Vector2(790, 330), ear + Vector2(10, 18), C_SUIT, 18.0)
-		draw_circle(ear + Vector2(6, 6), 16.0, C_SKIN.darkened(0.1))
+	elif bool(game.negotiating[1]):
+		# AI 노예가 왕(나) 뒤의 협력자에게 몰래 손짓 — [상대 보기]로 지켜볼 때만 보임
+		var hand := h + Vector2(-HEAD_R - 14.0, 22.0 + sin(clock * 10.0) * 6.0)
+		draw_line(Vector2(540, 330), hand + Vector2(4, 12), C_SUIT, 18.0)
+		draw_circle(hand, 16.0, C_SKIN.darkened(0.1))
 		var k := 0.5 + 0.5 * sin(clock * 9.0)
-		_text(ear + Vector2(40, -30), "?", 34, Color(1, 0.4 + 0.4 * k, 0.3))
-		_text(h + Vector2(0, 92), "귀를 만지작거린다…", 16, Color(1, 0.6, 0.4))
+		_text(hand + Vector2(-34, -34), "?", 34, Color(1, 0.4 + 0.4 * k, 0.3))
+		_text(h + Vector2(0, 92), "당신 뒤쪽에 손짓·눈짓을 한다…", 16, Color(1, 0.6, 0.4))
 
 
 func _draw_opponent_hands() -> void:
@@ -223,12 +235,13 @@ func _draw_light_theirs() -> void:
 		if idx >= 0 and idx < 3:
 			target = T_OBJ[idx]
 	_light = _light.lerp(target, 0.22)
-	if g == "face" or g == "hands":
+	if CheatRules.is_toward(g) or g == "hands":
+		# 노예가 왕을 보든 왕 뒤 협력자를 보든 왕 눈엔 똑같음
 		_glow(Vector2(640, 800), 260.0, Color(1.0, 0.45, 0.35, 0.5))
-		_text(Vector2(640, 645), "상대가 당신을 보는 중", 18, Color(1, 0.55, 0.45))
+		_text(Vector2(640, 645), "상대가 당신 쪽을 보는 중", 18, Color(1, 0.55, 0.45))
 		return
 	if g == "away":
-		_text(Vector2(1120, 300), "딴 곳을 봄", 15, Color(1, 1, 1, 0.5))
+		_text(Vector2(1120, 390), "딴 곳을 봄", 15, Color(1, 1, 1, 0.5))
 		return
 	_glow(_light, 95.0, Color(C_LIGHT.r, C_LIGHT.g, C_LIGHT.b, 0.55))
 
@@ -240,7 +253,12 @@ func _draw_mine() -> void:
 	draw_rect(Rect2(0, 120, 1280, M_TOP_Y - 120), Color(0.09, 0.07, 0.08))
 	draw_colored_polygon(PackedVector2Array([Vector2(520, 300), Vector2(760, 300), Vector2(720, 150), Vector2(560, 150)]), Color(0.11, 0.11, 0.15))
 	draw_circle(Vector2(640, 128), 46.0, Color(0.13, 0.12, 0.14))
-	_text(Vector2(640, 290), "▲ 위쪽 = 상대를 봄", 13, Color(1, 1, 1, 0.35))
+	if int(game.slave) == 0:
+		_draw_accomplice(ACC_M, 0.8, float(game.acc_look_progress()))
+	if bool(game.acc_looking[0]):
+		_text(Vector2(700, 290), "상대 눈엔 협력자를 봐도 자기를 보는 것과 같음", 13, Color(0.5, 0.95, 1.0, 0.8))
+	else:
+		_text(Vector2(640, 290), "▲ 위쪽 = 상대를 봄" if int(game.slave) == 0 else "▲ '상대 보기'(V)를 누르면 상대를 지켜봄", 13, Color(1, 1, 1, 0.35))
 	draw_rect(Rect2(0, M_TOP_Y, 1280, 800 - M_TOP_Y), C_FELT)
 	draw_line(Vector2(0, M_TOP_Y), Vector2(1280, M_TOP_Y), C_WOOD, 10.0)
 	if int(game.committed[1]) != -1:
@@ -252,7 +270,7 @@ func _draw_mine() -> void:
 		var sr := Rect2(M_OPP_CARD + Vector2(48, -40), Vector2(56, 80))
 		draw_rect(sr.grow(4.0), Color(0.3, 0.9, 1.0, 0.35))
 		_draw_card(sr, seen_card, true, false)
-		_text(Vector2(sr.get_center().x, sr.position.y - 8), "엿본 카드" if seen_source == "peek" else "이어폰", 14, Color(0.5, 0.95, 1.0))
+		_text(Vector2(sr.get_center().x, sr.position.y - 8), "엿본 카드" if seen_source == "peek" else "협력자 신호", 14, Color(0.5, 0.95, 1.0))
 	# 내 물건 (+ 내 게이지 · '!' = 상대가 봄)
 	var me_slave: bool = int(game.slave) == 0
 	var dwell_idx := _dwell_index(0) if me_slave else -1
@@ -275,6 +293,8 @@ func _draw_mine() -> void:
 
 ## 상대(지켜보는 쪽) 시선 — 내 테이블 위 불빛 / 나를 보면 위쪽이 붉게
 func _draw_light_mine() -> void:
+	if int(game.slave) != 0:
+		return   # 왕이 고르는 중엔 상대를 못 봄 — [상대 보기]로만
 	if int(game.slave) == 0 and int(game.phase) == GambleMatch.Phase.SLAVE_TURN and not _slave_visible():
 		_text(Vector2(860, 225), "시선 끌기 중 — 상대가 당신을 못 봄", 17, Color(0.5, 1.0, 0.6))
 		return
@@ -290,9 +310,35 @@ func _draw_light_mine() -> void:
 		_text(Vector2(860, 225), "상대: 자기 카드를 봄", 15, Color(1, 1, 1, 0.55))
 	else:
 		_text(Vector2(860, 225), "상대: 딴 곳을 봄", 15, Color(1, 1, 1, 0.55))
-	# 위쪽을 보고 있으면 상대의 수상한 행동이 보임
-	if my_gaze == "face" and bool(game.calling[1]):
-		_text(Vector2(860, 258), "상대가 귀를 만지작거린다!", 18, Color(1, 0.7, 0.3))
+	if bool(game.acc_looking[0]):
+		_text(Vector2(860, 258), "협력자를 보는 중", 16, Color(0.5, 0.95, 1.0))
+
+
+## 협력자 (왕 뒤에 선 사람) — k = 교섭·보기 게이지 0~1 (−1 = 없음)
+func _draw_accomplice(c: Vector2, sc: float, k: float) -> void:
+	var sealed_acc: bool = bool(game.sealed[0]["acc"])
+	var deal: bool = bool(game.acc_deal[0])
+	var a := 0.3 if sealed_acc else (1.0 if deal or k >= 0.0 else 0.65)
+	var pts := PackedVector2Array()
+	for p in [Vector2(-46, 38), Vector2(46, 38), Vector2(60, 150), Vector2(-60, 150)]:
+		pts.append(c + p * sc)
+	draw_colored_polygon(pts, Color(0.17, 0.16, 0.2, a))
+	draw_colored_polygon(PackedVector2Array([c + Vector2(-12, 38) * sc, c + Vector2(12, 38) * sc, c + Vector2(0, 70) * sc]), Color(0.47, 0.12, 0.14, a))
+	draw_circle(c, 30.0 * sc, Color(C_SKIN.r * 0.8, C_SKIN.g * 0.8, C_SKIN.b * 0.8, a))
+	draw_rect(Rect2(c + Vector2(-38, -30) * sc, Vector2(76, 10) * sc), Color(0.08, 0.07, 0.09, a))
+	draw_rect(Rect2(c + Vector2(-25, -60) * sc, Vector2(50, 32) * sc), Color(0.08, 0.07, 0.09, a))
+	if k >= 0.0 or deal:
+		draw_circle(c + Vector2(-10, 2) * sc, 3.5 * sc, Color(0.08, 0.06, 0.05, a))
+		draw_circle(c + Vector2(10, 2) * sc, 3.5 * sc, Color(0.08, 0.06, 0.05, a))
+	if k >= 0.0:
+		_gauge(c + Vector2(0, 4) * sc, k)
+	var label_at := c + Vector2(0, -62.0 * sc - 8.0)   # 모자 위 (아래는 상대 몸·테이블에 가림)
+	if sealed_acc:
+		_text(label_at, "협력자 — 간파됨", 14, Color(1.0, 0.45, 0.4))
+	elif deal:
+		_text(label_at, "협력자 — 교섭됨", 14, Color(0.5, 1.0, 0.6))
+	else:
+		_text(label_at, "협력자", 14, Color(1, 1, 1, 0.6))
 
 
 ## 내 노예 턴 할 일 안내 (물건 줄 아래)
@@ -309,7 +355,7 @@ func _draw_hints() -> void:
 		msg = "엿보기 봉인됨 — 반사경이 압수됨"
 		col = Color(1.0, 0.45, 0.4)
 	elif bool(game.randomized):
-		msg = "상대가 카드를 섞음 — 엿볼 수 없음"
+		msg = "상대가 무작위로 냄 — 엿보기·협력자 안 통함"
 		col = Color(1.0, 0.45, 0.4)
 	elif bool(game.covered):
 		msg = "상대가 칩으로 가림 — 반사경 안 통함"
@@ -319,6 +365,8 @@ func _draw_hints() -> void:
 	else:
 		msg = "반사경 물건이 없음 — 왼쪽 버튼으로 놓기"
 	_text(Vector2(640, 530), msg, 15, col)
+	if bool(game.acc_deal[0]) and not bool(game.sealed[0]["acc"]) and not bool(game.randomized) and not bool(game.info_done):
+		_text(Vector2(640, 554), "'협력자 보기'를 %.1f초 누르고 있으면 상대 카드 — 상대가 뒤돌아보면 간파" % CheatRules.ACC_LOOK_SECONDS, 15, Color(0.5, 0.95, 1.0))
 
 
 func _draw_hand() -> void:
@@ -366,7 +414,7 @@ func _draw_king_marks(r: Rect2) -> void:
 		draw_arc(c, 15.0, 0.0, TAU, 24, Color(1, 1, 1, 0.9), 3.0)
 		draw_circle(c, 9.0, Color(0.85, 0.15, 0.15))
 	if bool(game.randomized):
-		_text(Vector2(r.get_center().x, r.position.y - 8), "섞음", 13, Color(1, 0.9, 0.5))
+		_text(Vector2(r.get_center().x, r.position.y - 8), "무작위", 13, Color(1, 0.9, 0.5))
 
 
 ## 물건 — 반사경이 있든 없든 겉모양은 같음 (내 것엔 작은 표시)
@@ -435,8 +483,8 @@ func _card_color(card: int) -> Color:
 
 ## 상대 눈동자 — 보는 곳 쪽으로 (0.4초에 걸쳐)
 func _look_vec(target: String) -> Vector2:
-	if target == "face" or target == "hands" or target == "":
-		return Vector2(0, 1.5)
+	if target == "face" or target == "hands" or target == "accomplice" or target == "":
+		return Vector2(0, 1.5)   # 협력자를 봐도 왕 눈엔 같음
 	var to: Vector2 = T_LOOK.get(target, Vector2(640, 900))
 	if target.begins_with("obj"):
 		var idx := int(target.substr(3))

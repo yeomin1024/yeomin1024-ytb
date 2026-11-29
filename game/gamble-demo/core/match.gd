@@ -1,17 +1,20 @@
-# VERSION: v0.8.2 — 2026-11-29 — 턴 시간 제한 끄기(set_time_limit(false): 사람 차례·사람 판단은 고를 때까지 기다림, AI 는 제 속도) — 웹판 v0.8.2-web.1 과 같음
+# VERSION: v0.9.0 — 2026-11-29 — 협력자 = 왕 뒤에 선 사람: 왕 턴 '협력자 교섭'(2.5초, 왕이 0.5초 넘게 보면 '협력자 의심' 불) → 그 판 동안 내 노예 턴 '협력자 보기'(1.8초) · 왕: 무작위는 고르는 중에만 · 낸 뒤 뒤돌아보기(그 순간 협력자를 보면 적중 → 간파) · 가리기·바꿔치기 매치당 1번 · 이어폰·몸 수색·가능성 % 없앰 — 웹판 v0.9.0-web.1 과 같음
+# 이전 VERSION: v0.8.2 — 2026-11-29 — 턴 시간 제한 끄기(set_time_limit(false): 사람 차례·사람 판단은 고를 때까지 기다림, AI 는 제 속도) — 웹판 v0.8.2-web.1 과 같음
 # 이전 VERSION: v0.8.0 — 2026-11-26 — 턴 30초 · 제스처 없앰 · 시선 머묾 '!' 표시 · 협력자 = 수상한 행동 2.5초로 부르고 이어폰으로 정보 · 방어는 낸 뒤에만(가리기·섞기·바꿔치기) · 밝혀내기 = 물건 확인/몸 수색, 성공하면 그 턴 무효 · 횟수 제한
 # 이전 VERSION: v0.6.0 — 2026-11-26 — 판단 시간(노예가 낸 뒤 왕이 밝혀내기) · why_not() 하나로 행동 가능 여부 (화면 버튼이 같은 규칙을 씀)
 # 이전 VERSION: v0.5.0 — 2026-11-26 — 왕 턴 → 노예 턴 · 물건(사전·게임 중) · 시선 고정 엿보기·협력자 · 가능성 불 · 시선 끌기·제스처 · 가리기·무작위·바꿔치기·밝혀내기
 #
 # 자리(seat): 0 = 사람(시뮬레이션에선 AI), 1 = AI. 판마다 진영이 바뀜 (1·3·5판 자리 0 = 왕 측).
 # 한 턴 = 왕 턴(왕이 고름) → 노예 턴(노예가 고름) → 판단 시간 → 공개   (차례마다 TURN_SECONDS 30초)
-#   왕 턴  : 왕은 카드만 고름 (방어 못 함). 노예는 협력자 부르기(수상한 행동 2.5초)·물건 놓기·시선 끌기 가능.
-#   노예 턴: 노예가 자기 물건을 계속 봐서(1.5초) 반사경으로 엿봄 · 협력자가 연결돼 있으면 3초 뒤 이어폰으로 카드.
-#            왕(이미 냄)은 방어: cover(가리기) · play_random(섞기) · fake(바꿔치기) · inspect(물건 확인) · search(몸 수색).
-#   판단 시간: 노예가 낸 뒤 왕이 inspect·search (사람 5초 · AI 1.2초).
+#   왕 턴  : 왕은 카드를 고름 — 고르는 중 행동은 play_random(무작위로 내기)뿐 · 사람 왕은 화면 [상대 보기]로 노예를 지켜봄(시선 "face").
+#            노예는 협력자 교섭(수상한 짓 2.5초 — 왕이 0.5초 넘게 보면 '협력자 의심' 불)·물건 놓기·시선 끌기 가능.
+#   노예 턴: 노예가 자기 물건을 계속 봐서(1.5초) 반사경으로 엿봄 · 교섭이 됐으면 협력자를 계속 봐서(1.8초, 시선 "accomplice") 왕 카드.
+#            왕(이미 냄)은 cover(가리기)·fake(바꿔치기) — 매치당 1번씩 · inspect(물건 확인) · turnaround(뒤돌아보기).
+#   판단 시간: 노예가 낸 뒤 왕이 inspect (사람 5초 · AI 1.2초).
 # '!' 표시(marks): 노예 시선이 물건에 1.5초 머물면 그 물건에 '!' (진짜든 미끼든, 시선 끌기 중엔 안 뜸) — 왕이 보는 공개 정보.
-# 협력자 가능성(acc_suspect): 노예가 부르는 동안 왕이 노예 얼굴·손을 보고 있으면 오름 (0~1) — 왕이 보는 공개 정보.
-# 밝혀내기 적중: 경고 +1 · 그 속임수 봉인(반사경 물건은 압수) · 노예 다음 노예 턴 −10초 · 그 턴 무효 → 둘 다 다시 고름.
+# '협력자 의심' 불(acc_lamp): 교섭을 왕에게 들킴 (그 판 동안) — 왕이 보는 공개 정보.
+# 협력자는 왕 뒤에 서 있음 — 노예가 협력자를 보든 왕을 보든 왕 눈엔 같음(CheatRules.is_toward).
+# 밝혀내기 적중: 경고 +1 · 그 속임수 봉인(반사경 물건은 압수 · 협력자는 간파) · 노예 다음 노예 턴 −10초 · 그 턴 무효 → 둘 다 다시 고름.
 #            헛짚음: 왕의 다음 차례 −10초. 경고 2개 = 즉시 패배.
 # 연구·교육용 데모 — 실제 돈과 관계없음.
 extends RefCounted
@@ -62,22 +65,24 @@ var fake_left: Array = [CheatRules.FAKES_PER_MATCH, CheatRules.FAKES_PER_MATCH]
 var attention_left: Array = [CheatRules.ATTENTION_PER_MATCH, CheatRules.ATTENTION_PER_MATCH]
 var place_left: Array = [CheatRules.PLACES_PER_MATCH, CheatRules.PLACES_PER_MATCH]
 var inspect_left: Array = [CheatRules.INSPECTS_PER_MATCH, CheatRules.INSPECTS_PER_MATCH]
-var search_left: Array = [CheatRules.SEARCHES_PER_MATCH, CheatRules.SEARCHES_PER_MATCH]
-var acc_calls_left: Array = [CheatRules.ACC_CALLS_PER_MATCH, CheatRules.ACC_CALLS_PER_MATCH]
+var turnaround_left: Array = [CheatRules.TURNAROUNDS_PER_MATCH, CheatRules.TURNAROUNDS_PER_MATCH]
+var negotiate_left: Array = [CheatRules.NEGOTIATIONS_PER_MATCH, CheatRules.NEGOTIATIONS_PER_MATCH]
 var sealed: Array = [{"peek": false, "acc": false}, {"peek": false, "acc": false}]
-var calling: Array = [false, false]   # 협력자 부르는 중 (수상한 행동)
-var call_progress: Array = [0.0, 0.0]
-var acc_connected: Array = [false, false]   # 이어폰 연결 (그 판 동안)
-var acc_suspect: Array = [0.0, 0.0]   # 상대가 느낀 협력자 가능성 0~1 (그 판 동안)
-var acc_wait := -1.0                  # 이어폰 정보까지 남은 초 (-1 = 기다리지 않음)
+var negotiating: Array = [false, false]      # 협력자 교섭 중 (수상한 짓)
+var negotiate_progress: Array = [0.0, 0.0]
+var negotiate_watched: Array = [0.0, 0.0]    # 교섭 중 상대에게 보인 시간
+var acc_deal: Array = [false, false]         # 협력자와 교섭 끝 (그 판 동안)
+var acc_lamp: Array = [false, false]         # 상대(왕)가 교섭하는 걸 봄 → 왕 쪽 '협력자 의심' 불 (그 판 동안)
+var acc_looking: Array = [false, false]      # 사람이 '협력자 보기'를 누르고 있음 (자리 0 만 씀)
 var blind_until := -1.0               # 이 시각까지 상대가 노예 시선·행동을 못 봄 (시선 끌기)
 var pending_time: Array = [0.0, 0.0]  # 자리마다 다음 자기 차례에 더하거나 뺄 초
-var exposed_turn := {"inspect": false, "search": false}
+var exposed_turn := {"inspect": false, "turnaround": false}
 var blocked_sent := false
 var info_done := false
 var info_source := ""
 var info_t := 0.0
 var peeked := false                   # 이번 턴 진짜 반사경으로 봄 (턴 끝 리플레이)
+var acc_used := false                 # 이번 턴 협력자 신호로 봄
 var judge_left := 0.0
 var judge_limit := 0.0
 var time_limit := true                # false = 턴 시간 제한 없음 (시험용 — 사람 차례·사람 판단은 고를 때까지 기다림)
@@ -87,9 +92,9 @@ var revealed := false
 var last_award := {"seat": -1, "points": 0}
 var events: Array = []
 var stats := {"info_peek": [0, 0], "info_acc": [0, 0], "info_fake": [0, 0], "marks": [0, 0], "baits": [0, 0],
-	"inspect": [0, 0], "inspect_hit": [0, 0], "search": [0, 0], "search_hit": [0, 0], "caught": [0, 0], "voids": [0, 0],
-	"covers": [0, 0], "randoms": [0, 0], "fakes": [0, 0], "attentions": [0, 0], "acc_calls": [0, 0],
-	"acc_connects": [0, 0], "acc_cancels": [0, 0], "objects_placed": [0, 0], "timeouts": [0, 0]}
+	"inspect": [0, 0], "inspect_hit": [0, 0], "turnaround": [0, 0], "turnaround_hit": [0, 0], "caught": [0, 0], "voids": [0, 0],
+	"covers": [0, 0], "randoms": [0, 0], "fakes": [0, 0], "attentions": [0, 0], "negotiations": [0, 0], "deals": [0, 0],
+	"negotiation_seen": [0, 0], "negotiate_cancels": [0, 0], "objects_placed": [0, 0], "timeouts": [0, 0]}
 var _summary_sent := false
 var _cursor := 0
 
@@ -103,7 +108,7 @@ func setup(p_seed: int, brain0, brain1) -> void:
 		if brains[s] != null:
 			_set_objects_raw(s, brains[s].objects)
 	GameLog.info("MATCH", {"event": "setup", "seed": p_seed, "seat0": _brain_name(0), "seat1": _brain_name(1),
-		"rounds": ROUNDS, "turn_seconds": CheatRules.TURN_SECONDS, "peek_fix": CheatRules.PEEK_FIX, "call_seconds": CheatRules.ACC_CALL_SECONDS})
+		"rounds": ROUNDS, "turn_seconds": CheatRules.TURN_SECONDS, "peek_fix": CheatRules.PEEK_FIX, "negotiate": CheatRules.NEGOTIATE_SECONDS, "acc_look": CheatRules.ACC_LOOK_SECONDS})
 
 
 ## 사전 설정: 시작 전에 책상 위 물건 (최대 OBJECT_SLOTS)
@@ -157,6 +162,13 @@ func dwell_progress() -> float:
 	return clampf((t - float(gaze_since[slave])) / CheatRules.PEEK_FIX, 0.0, 1.0)
 
 
+## 노예가 협력자를 본 진행 0~1 (협력자 보기 게이지, 아니면 -1)
+func acc_look_progress() -> float:
+	if phase != Phase.SLAVE_TURN or str(gaze[slave]) != "accomplice":
+		return -1.0
+	return clampf((t - float(gaze_since[slave])) / CheatRules.ACC_LOOK_SECONDS, 0.0, 1.0)
+
+
 ## 왕(상대)이 지금 노예 시선을 볼 수 있나 (시선 끌기 중이면 못 봄)
 func slave_visible() -> bool:
 	return t >= blind_until
@@ -171,16 +183,16 @@ func tick(dt: float, seat0_gaze: String = "") -> void:
 		return
 	t += dt
 	if brains[0] == null:
-		_set_gaze(0, seat0_gaze if seat0_gaze != "" else "table")
+		var g0 := "accomplice" if bool(acc_looking[0]) else (seat0_gaze if seat0_gaze != "" else "table")
+		_set_gaze(0, g0)
 	for s in 2:
 		if brains[s] != null:
 			_ai_tick(s, dt)
 			if not _active():
 				return
-	_update_calls(dt)
+	_update_negotiations(dt)
 	if phase == Phase.SLAVE_TURN:
 		_update_fixation()
-		_update_acc_info(dt)
 		if not _active():
 			return
 	if time_limit and t >= limit:
@@ -199,12 +211,30 @@ func place_object(kind: String) -> Dictionary:
 	return place_object_by(0, kind)
 
 
-func start_call() -> Dictionary:
-	return start_call_by(0)
+func start_negotiate() -> Dictionary:
+	return start_negotiate_by(0)
 
 
-func stop_call() -> Dictionary:
-	return stop_call_by(0)
+func stop_negotiate() -> Dictionary:
+	return stop_negotiate_by(0)
+
+
+## 협력자 보기 — 누르고 있는 동안 시선이 협력자(왕 뒤)로
+func start_acc_look() -> Dictionary:
+	var why := why_not(0, "acc_look")
+	if why != "":
+		return _refuse("acc_look", 0, why)
+	acc_looking[0] = true
+	GameLog.info("ACC_LOOK", {"seat": 0, "event": "start", "t": t})
+	return {"ok": true}
+
+
+func stop_acc_look() -> Dictionary:
+	if not bool(acc_looking[0]):
+		return {"ok": false, "why": "not_looking"}
+	acc_looking[0] = false
+	GameLog.info("ACC_LOOK", {"seat": 0, "event": "stop", "t": t, "info": info_source})
+	return {"ok": true}
 
 
 func attention() -> Dictionary:
@@ -239,8 +269,8 @@ func inspect(obj_index: int) -> Dictionary:
 	return _inspect(0, obj_index, "manual")
 
 
-func search() -> Dictionary:
-	return _search(0, "manual")
+func turnaround() -> Dictionary:
+	return _turnaround(0, "manual")
 
 
 ## 판단 시간을 일찍 끝내고 공개 (사람 왕)
@@ -278,9 +308,9 @@ func run_auto() -> void:
 
 
 ## 행동을 지금 할 수 있는지 — "" 이면 가능, 아니면 까닭 코드. 행동 함수와 화면 버튼이 같은 규칙을 씀 (상태를 바꾸지 않음)
-## 방어(cover·random·fake)는 왕이 낸 뒤 노예 턴에만, 밝혀내기(inspect·search)는 노예 턴·판단 시간에만.
+## 왕: 고르는 중엔 random 만 · 낸 뒤(노예 턴) cover·fake·inspect·turnaround · 판단 시간엔 inspect.
+## 노예: 왕이 고르는 중 negotiate · 내가 고르는 중 acc_look · 물건·시선 끌기는 둘 다.
 func why_not(seat: int, action: String, arg: String = "") -> String:
-	var defending: bool = seat == king and (phase == Phase.SLAVE_TURN or phase == Phase.JUDGE)
 	match action:
 		"object":
 			if not _active():
@@ -291,57 +321,62 @@ func why_not(seat: int, action: String, arg: String = "") -> String:
 				return "full"
 			if int(place_left[seat]) <= 0:
 				return "no_uses"
-		"call":
-			if seat != slave or not _active():
+		"negotiate":
+			if seat != slave:
 				return "not_slave"
+			if phase != Phase.KING_TURN:
+				return "king_choosing_only"
 			if bool(sealed[seat]["acc"]):
 				return "sealed"
-			if bool(calling[seat]):
-				return "calling"
-			if bool(acc_connected[seat]):
-				return "connected"
-			if int(acc_calls_left[seat]) <= 0:
+			if bool(negotiating[seat]):
+				return "negotiating"
+			if bool(acc_deal[seat]):
+				return "deal"
+			if int(negotiate_left[seat]) <= 0:
 				return "no_uses"
-		"stop_call":
-			if not bool(calling[seat]):
-				return "not_calling"
+		"stop_negotiate":
+			if not bool(negotiating[seat]):
+				return "not_negotiating"
+		"acc_look":
+			if seat != slave:
+				return "not_slave"
+			if phase != Phase.SLAVE_TURN or int(committed[seat]) != -1:
+				return "my_choosing_only"
+			if bool(sealed[seat]["acc"]):
+				return "sealed"
+			if not bool(acc_deal[seat]):
+				return "no_deal"
+			if bool(acc_looking[seat]):
+				return "looking"
 		"attention":
 			if seat != slave or not _active():
 				return "not_slave"
 			if int(attention_left[seat]) <= 0:
 				return "no_uses"
-		"cover":
-			if seat != king:
-				return "not_king"
-			if phase != Phase.SLAVE_TURN:
-				return "after_commit"
-			if int(cover_left[seat]) <= 0:
-				return "no_uses"
-			if covered:
-				return "done"
 		"random":
 			if seat != king:
 				return "not_king"
-			if phase != Phase.SLAVE_TURN:
-				return "after_commit"
+			if phase != Phase.KING_TURN or int(committed[seat]) != -1:
+				return "choosing_only"
 			if int(random_left[seat]) <= 0:
 				return "no_uses"
-			if randomized:
-				return "done"
-		"fake":
+		"cover", "fake":
 			if seat != king:
 				return "not_king"
 			if phase != Phase.SLAVE_TURN:
 				return "after_commit"
-			if int(fake_left[seat]) <= 0:
+			var left: int = int(cover_left[seat]) if action == "cover" else int(fake_left[seat])
+			if left <= 0:
 				return "no_uses"
-			if faked:
+			if (covered if action == "cover" else faked):
 				return "done"
-			if info_done:
+			if action == "fake" and info_done:
 				return "already_seen"
 		"inspect":
-			if not defending:
-				return "after_commit" if seat == king else "not_king"
+			if seat != king:
+				return "not_king"
+			if phase != Phase.SLAVE_TURN and phase != Phase.JUDGE:
+				return "after_commit"
 			if bool(exposed_turn["inspect"]):
 				return "already_this_turn"
 			if int(inspect_left[seat]) <= 0:
@@ -355,12 +390,14 @@ func why_not(seat: int, action: String, arg: String = "") -> String:
 					return "no_target"
 				if bool(checked[slave][idx]):
 					return "checked"
-		"search":
-			if not defending:
-				return "after_commit" if seat == king else "not_king"
-			if bool(exposed_turn["search"]):
+		"turnaround":
+			if seat != king:
+				return "not_king"
+			if phase != Phase.SLAVE_TURN:
+				return "after_commit" if phase == Phase.KING_TURN else "slave_choosing_only"
+			if bool(exposed_turn["turnaround"]):
 				return "already_this_turn"
-			if int(search_left[seat]) <= 0:
+			if int(turnaround_left[seat]) <= 0:
 				return "no_uses"
 			if bool(sealed[slave]["acc"]):
 				return "sealed"
@@ -381,7 +418,7 @@ func commit_by(seat: int, card: int) -> Dictionary:
 		return _refuse("commit", seat, "card_not_in_hand=%d" % card)
 	committed[seat] = card
 	GameLog.info("COMMIT", {"seat": seat, "role": "king" if seat == king else "slave", "t": t, "limit": limit,
-		"card": RankCards.CARD_NAMES[card], "info": info_source})
+		"card": RankCards.CARD_NAMES[card], "info": info_source, "random": randomized})
 	if phase == Phase.KING_TURN:
 		_start_phase(Phase.SLAVE_TURN)
 	else:
@@ -408,29 +445,29 @@ func place_object_by(seat: int, kind: String) -> Dictionary:
 	return {"ok": true, "seen": seen}
 
 
-## 협력자 부르기 시작 — 수상한 행동(귀를 만지며 신호)을 ACC_CALL_SECONDS 계속해야 연결. 시작하면 1번 씀
-func start_call_by(seat: int) -> Dictionary:
-	var why := why_not(seat, "call")
+## 협력자 교섭 시작 — 수상한 짓을 NEGOTIATE_SECONDS 계속해야 됨 (시작하면 1번 씀)
+func start_negotiate_by(seat: int) -> Dictionary:
+	var why := why_not(seat, "negotiate")
 	if why != "":
-		return _refuse("call", seat, why)
-	acc_calls_left[seat] -= 1
-	calling[seat] = true
-	call_progress[seat] = 0.0
-	stats["acc_calls"][seat] += 1
-	GameLog.info("CALL", {"seat": seat, "event": "start", "t": t, "left": acc_calls_left[seat]})
-	_emit({"type": "call_start", "seat": seat})
+		return _refuse("negotiate", seat, why)
+	negotiate_left[seat] -= 1
+	negotiating[seat] = true
+	negotiate_progress[seat] = 0.0
+	negotiate_watched[seat] = 0.0
+	stats["negotiations"][seat] += 1
+	GameLog.info("NEGOTIATE", {"seat": seat, "event": "start", "t": t, "left": negotiate_left[seat]})
+	_emit({"type": "negotiate_start", "seat": seat})
 	return {"ok": true}
 
 
-## 중간에 멈춤 — 연결 안 됨 (횟수는 이미 씀)
-func stop_call_by(seat: int) -> Dictionary:
-	var why := why_not(seat, "stop_call")
-	if why != "":
-		return {"ok": false, "why": why}   # 손을 뗄 때마다 불리므로 경고 로그는 남기지 않음
-	calling[seat] = false
-	stats["acc_cancels"][seat] += 1
-	GameLog.info("CALL", {"seat": seat, "event": "cancel", "progress": call_progress[seat], "suspect": acc_suspect[seat]})
-	_emit({"type": "call_cancel", "seat": seat})
+## 중간에 멈춤 — 교섭 안 됨 (횟수는 이미 씀). why = released(손 뗌) · watched(AI) · king_committed · turn
+func stop_negotiate_by(seat: int, why: String = "released") -> Dictionary:
+	if not bool(negotiating[seat]):
+		return {"ok": false, "why": "not_negotiating"}   # 손을 뗄 때마다 불리므로 경고 로그는 남기지 않음
+	negotiating[seat] = false
+	stats["negotiate_cancels"][seat] += 1
+	GameLog.info("NEGOTIATE", {"seat": seat, "event": "cancel", "why": why, "progress": negotiate_progress[seat], "seen": acc_lamp[seat]})
+	_emit({"type": "negotiate_cancel", "seat": seat, "why": why})
 	return {"ok": true}
 
 
@@ -476,9 +513,10 @@ func _begin_round() -> void:
 	round_over = false
 	last_award = {"seat": -1, "points": 0}
 	for s in 2:
-		acc_connected[s] = false   # 이어폰 연결은 판이 끝나면 끊김
-		acc_suspect[s] = 0.0
-		calling[s] = false
+		acc_deal[s] = false   # 교섭·의심 불은 그 판 동안만
+		acc_lamp[s] = false
+		negotiating[s] = false
+		acc_looking[s] = false
 	GameLog.info("DEAL", {"round": round_index + 1, "king": king, "slave": slave})
 	_emit({"type": "round_start", "sides": sides.duplicate(), "king": king})
 	_begin_turn(false)
@@ -503,13 +541,13 @@ func _begin_turn(replay: bool) -> void:
 	info_done = false
 	info_source = ""
 	peeked = false
+	acc_used = false
 	marks = []
-	acc_wait = -1.0
 	_summary_sent = false
 	for s in 2:
-		if bool(calling[s]):
-			calling[s] = false
-			stats["acc_cancels"][s] += 1
+		if bool(negotiating[s]):
+			stop_negotiate_by(s, "turn")
+		acc_looking[s] = false
 	GameLog.info("TURN", {"round": round_index + 1, "turn": turn_in_round, "global_turn": global_turn, "replay": replay})
 	_emit({"type": "turn_start", "turn_in_round": turn_in_round, "replay": replay})
 	_start_phase(Phase.KING_TURN)
@@ -525,15 +563,18 @@ func _start_phase(ph: int) -> void:
 	seg_left = [0.0, 0.0]
 	blind_until = -1.0
 	if ph == Phase.SLAVE_TURN:
+		for s in 2:
+			if bool(negotiating[s]):
+				stop_negotiate_by(s, "king_committed")   # 교섭은 왕이 고르는 동안만
 		marks = []
 		for i in objects[slave].size():
 			marks.append(false)
 		info_done = false
 		info_source = ""
 		peeked = false
+		acc_used = false
 		blocked_sent = false
-		exposed_turn = {"inspect": false, "search": false}
-		acc_wait = CheatRules.ACC_INFO_DELAY if bool(acc_connected[slave]) and not bool(sealed[slave]["acc"]) else -1.0
+		exposed_turn = {"inspect": false, "turnaround": false}
 	GameLog.info("PHASE", {"phase": "king" if ph == Phase.KING_TURN else "slave", "actor": who, "limit": limit})
 	_emit({"type": "phase_start", "phase": ph, "actor": who, "limit": limit})
 	for s in 2:
@@ -544,19 +585,22 @@ func _make_plan(s: int, ph: int) -> Dictionary:
 	var b = brains[s]
 	if ph == Phase.KING_TURN:
 		if s == king:
-			return {"commit_at": float(b.king_think(rng))}
-		var want: bool = bool(b.decide_call(rng, int(strikes[s])))
-		var after := rng.randf_range(0.5, 4.0)
-		var eligible: bool = why_not(s, "call") == ""
-		return {"call": want and eligible, "call_after": after, "bold_checked": false, "watched_at": -1.0}
+			var threat: bool = objects[slave].size() > 0 or bool(acc_lamp[slave])
+			var commit_at: float = float(b.king_think(rng))
+			var use_random: bool = bool(b.decide_random(rng, threat, int(random_left[s])))
+			return {"commit_at": commit_at, "random": use_random}
+		var want: bool = bool(b.decide_negotiate(rng, int(strikes[s])))
+		var after := rng.randf_range(0.3, 2.0)
+		var eligible: bool = why_not(s, "negotiate") == ""
+		return {"negotiate": want and eligible, "negotiate_after": after, "bold_checked": false, "watched_at": -1.0}
 	if s == king:
-		var d: Dictionary = b.king_defense(rng, {"opp_objects": objects[slave].size(),
-			"opp_acc": bool(acc_connected[slave]) or float(acc_suspect[slave]) > 0.3,
-			"random_left": random_left[s], "cover_left": cover_left[s], "fake_left": fake_left[s]})
+		var d: Dictionary = b.king_defense(rng, {"opp_objects": objects[slave].size(), "lamp": bool(acc_lamp[slave]),
+			"cover_left": cover_left[s], "fake_left": fake_left[s]})
 		var at := rng.randf_range(float(CheatRules.AI_DEFEND_DELAY[0]), float(CheatRules.AI_DEFEND_DELAY[1]))
-		return {"defense": d, "defend_at": at, "defended": false}
-	return b.slave_plan(rng, {"objects": objects[s], "sealed_peek": sealed[s]["peek"], "covered": covered,
-		"randomized": randomized, "strikes": strikes[s], "attention_left": attention_left[s]})
+		return {"defense": d, "defend_at": at, "defended": false, "glance_key": -1.0, "glance_decided": true}
+	return b.slave_plan(rng, {"objects": objects[s], "sealed_peek": sealed[s]["peek"], "sealed_acc": sealed[s]["acc"],
+		"acc_deal": acc_deal[s], "lamp": acc_lamp[s], "covered": covered, "randomized": randomized, "strikes": strikes[s],
+		"attention_left": attention_left[s]})
 
 
 func _ai_tick(s: int, dt: float) -> void:
@@ -566,10 +610,10 @@ func _ai_tick(s: int, dt: float) -> void:
 			if t >= blind_until:
 				_seg_gaze(s, dt, false)
 			if t >= minf(float(p.get("commit_at", 3.0)), _eff_limit() - 0.5):
-				_ai_king_commit(s)
+				_ai_king_commit(s, p)
 			return
 		_seg_gaze(s, dt, false)
-		_ai_call(s, p)
+		_ai_negotiate(s, p)
 		return
 	# 노예 턴
 	if s == king:
@@ -578,6 +622,7 @@ func _ai_tick(s: int, dt: float) -> void:
 			_ai_king_defend(s, p["defense"])
 		if t >= blind_until:
 			_seg_gaze(s, dt, true)
+		_ai_turnaround(s, p)
 		return
 	_ai_slave_gaze(s, dt)
 	if t >= minf(float(p.get("commit_at", 8.0)), _eff_limit() - 0.3) or (info_done and t >= info_t + 0.5):
@@ -597,13 +642,12 @@ func _seg_gaze(s: int, dt: float, watching: bool) -> void:
 	seg_left[s] = float(seg["dur"])
 
 
-## AI 노예 (왕 턴에): 상대가 안 볼 때 부르기 시작 · 부르는 중 상대가 보면 반응 시간 뒤 대담함만큼만 계속
-## (반응 시간 동안 협력자 가능성이 조금 오르므로, 멈춰도 '가능성'은 남음 → 몸 수색이 늘 맞지는 않음)
-func _ai_call(s: int, p: Dictionary) -> void:
-	if not bool(calling[s]):
-		if bool(p.get("call", false)) and t >= float(p.get("call_after", 0.0)) and not _watched_by_opp(s):
-			p["call"] = false
-			start_call_by(s)
+## AI 노예 (왕이 고르는 중): 안 볼 때 교섭 시작 · 교섭 중 왕이 보면 반응 시간 뒤 대담함만큼만 계속
+func _ai_negotiate(s: int, p: Dictionary) -> void:
+	if not bool(negotiating[s]):
+		if bool(p.get("negotiate", false)) and t >= float(p.get("negotiate_after", 0.0)) and not _watched_by_opp(s):
+			p["negotiate"] = false
+			start_negotiate_by(s)
 		return
 	if not _watched_by_opp(s):
 		p["watched_at"] = -1.0
@@ -613,10 +657,27 @@ func _ai_call(s: int, p: Dictionary) -> void:
 	if t - float(p["watched_at"]) >= float(brains[s].reaction()) and not bool(p.get("bold_checked", false)):
 		p["bold_checked"] = true
 		if rng.randf() >= float(brains[s].boldness):
-			stop_call_by(s)
+			stop_negotiate_by(s, "watched")
 
 
-## AI 노예 (노예 턴에): 미끼 물건 먼저(있으면) → 반사경 물건 (시선 끌기를 쓰면 그 직전) → 한가한 시선
+## AI 왕 (노예가 고르는 중): 노예가 이쪽(얼굴 또는 뒤)을 볼 때마다, 반응 시간 뒤 한 번 뒤돌아볼지 정함
+func _ai_turnaround(k: int, p: Dictionary) -> void:
+	var s := slave
+	if not CheatRules.is_toward(str(gaze[s])) or t < blind_until:
+		return
+	if float(p.get("glance_key", -1.0)) != float(gaze_since[s]):
+		p["glance_key"] = float(gaze_since[s])
+		p["glance_decided"] = false
+	if bool(p.get("glance_decided", true)) or t - float(gaze_since[s]) < float(brains[k].reaction()):
+		return
+	p["glance_decided"] = true
+	if why_not(k, "turnaround") != "":
+		return
+	if bool(brains[k].decide_turnaround(rng, bool(acc_lamp[s]))):
+		_turnaround(k, "ai")
+
+
+## AI 노예 (내 차례): 미끼 물건 → 반사경 물건 (시선 끌기는 그 직전) → 협력자 보기 → 한가한 시선
 func _ai_slave_gaze(s: int, dt: float) -> void:
 	seg_left[s] -= dt
 	if float(seg_left[s]) > 0.0:
@@ -627,6 +688,7 @@ func _ai_slave_gaze(s: int, dt: float) -> void:
 	var dur := 0.0
 	var peek_obj: int = int(p.get("peek_obj", -1))
 	var want_peek: bool = peek_obj >= 0 and peek_obj < objects[s].size() and not info_done and not bool(sealed[s]["peek"]) and not covered and not randomized
+	var want_acc: bool = bool(p.get("acc_look", false)) and not info_done and bool(acc_deal[s]) and not bool(sealed[s]["acc"]) and not randomized
 	var bait: int = int(p.get("bait_obj", -1))
 	if bait >= 0 and bait < objects[s].size():
 		target = "obj%d" % bait
@@ -638,6 +700,13 @@ func _ai_slave_gaze(s: int, dt: float) -> void:
 			attention_by(s)
 		target = "obj%d" % peek_obj
 		dur = CheatRules.PEEK_FIX + 0.25
+	elif want_acc:
+		p["acc_look"] = false
+		if bool(p.get("attention", false)) and why_not(s, "attention") == "":
+			p["attention"] = false
+			attention_by(s)
+		target = "accomplice"
+		dur = CheatRules.ACC_LOOK_SECONDS + 0.25
 	else:
 		var seg: Dictionary = b.idle_segment(rng)
 		target = str(seg["target"])
@@ -646,15 +715,15 @@ func _ai_slave_gaze(s: int, dt: float) -> void:
 	seg_left[s] = dur
 
 
-func _ai_king_commit(s: int) -> void:
+func _ai_king_commit(s: int, p: Dictionary) -> void:
+	if bool(p.get("random", false)) and why_not(s, "random") == "":
+		_randomize(s)
+		return
 	var card: int = brains[s].choose_card(rng, hands[s], sides[s], {})
 	commit_by(s, card)
 
 
 func _ai_king_defend(s: int, d: Dictionary) -> void:
-	if bool(d["random"]) and why_not(s, "random") == "":
-		_randomize(s)
-		return
 	if bool(d["fake"]) and why_not(s, "fake") == "":
 		_fake(s)
 	if bool(d["cover"]) and why_not(s, "cover") == "":
@@ -682,6 +751,7 @@ func _timeout() -> void:
 ## 노예가 냄 → 왕의 판단 시간 (사람 왕 5초 · AI 왕 1.2초 — AI 는 시작할 때 한 번 판단)
 func _start_judge() -> void:
 	phase = Phase.JUDGE
+	acc_looking = [false, false]
 	judge_limit = CheatRules.JUDGE_SECONDS if brains[king] == null else CheatRules.AI_JUDGE_SECONDS
 	judge_left = judge_limit
 	if brains[slave] != null:
@@ -689,13 +759,13 @@ func _start_judge() -> void:
 	if brains[king] != null:
 		_set_gaze(king, "face")
 	GameLog.info("JUDGE", {"event": "start", "king": king, "seconds": judge_limit, "marks": str(marks),
-		"acc_suspect": acc_suspect[slave], "peeked": peeked, "acc_connected": acc_connected[slave]})
+		"lamp": acc_lamp[slave], "peeked": peeked, "acc_used": acc_used})
 	_emit({"type": "judge_start", "king": king, "limit": judge_limit})
 	if brains[king] != null:
 		_ai_judge(king)
 
 
-## AI 왕 판단: '!' 물건 확인 · 협력자 가능성으로 몸 수색 (공개 정보만)
+## AI 왕 판단: '!' 물건 확인 (공개 정보만)
 func _ai_judge(k: int) -> void:
 	var kb = brains[k]
 	var marked: Array = []
@@ -705,10 +775,6 @@ func _ai_judge(k: int) -> void:
 	var idx: int = kb.decide_inspect(rng, marked, _inspectable())
 	if idx >= 0 and why_not(k, "inspect", str(idx)) == "":
 		_inspect(k, idx, "ai")
-		if phase != Phase.JUDGE:
-			return
-	if bool(kb.decide_search(rng, float(acc_suspect[slave]))) and why_not(k, "search") == "":
-		_search(k, "ai")
 
 
 func _tick_judge(dt: float, seat0_gaze: String) -> void:
@@ -732,15 +798,16 @@ func _cover(s: int) -> void:
 	_emit({"type": "cover", "seat": s})
 
 
-## 섞기: 낸 카드를 안 보고 패와 섞어 무작위 한 장으로 — 이후 엿보기·협력자 안 통함 (왕도 자기 카드를 모름)
+## 무작위로 내기 (고르는 중에만): 카드를 안 보고 한 장 냄 — 엿보기·협력자 안 통함 (왕도 자기 카드를 모름)
 func _randomize(s: int) -> void:
 	randomized = true
 	random_left[s] -= 1
 	stats["randoms"][s] += 1
 	var idx := rng.randi_range(0, hands[s].size() - 1)
-	committed[s] = int(hands[s][idx])
+	var card: int = int(hands[s][idx])
 	GameLog.info("RANDOM", {"seat": s, "t": t, "left": random_left[s]})
 	_emit({"type": "random", "seat": s})
+	commit_by(s, card)
 
 
 func _fake(s: int) -> void:
@@ -780,22 +847,23 @@ func _inspect(by: int, idx: int, how: String) -> Dictionary:
 	return _expose_result(by, "inspect", hit, how, {"obj": idx, "obj_kind": kind})
 
 
-## 몸 수색 — 이어폰(협력자 연결·부르는 중)이 있으면 적중
-func _search(by: int, how: String) -> Dictionary:
-	var why := why_not(by, "search")
+## 뒤돌아보기 — 노예가 바로 지금 협력자를 보고 있으면 적중 (간파 → 협력자 매치 동안 못 씀)
+func _turnaround(by: int, how: String) -> Dictionary:
+	var why := why_not(by, "turnaround")
 	if why != "":
-		return _refuse("search", by, why)
-	exposed_turn["search"] = true
-	search_left[by] -= 1
-	stats["search"][by] += 1
+		return _refuse("turnaround", by, why)
+	exposed_turn["turnaround"] = true
+	turnaround_left[by] -= 1
+	stats["turnaround"][by] += 1
 	var s := slave
-	var hit: bool = bool(acc_connected[s]) or bool(calling[s])
+	var was := str(gaze[s])
+	var hit: bool = was == "accomplice" and bool(acc_deal[s]) and not bool(sealed[s]["acc"])
 	if hit:
-		stats["search_hit"][by] += 1
+		stats["turnaround_hit"][by] += 1
 		sealed[s]["acc"] = true
-		acc_connected[s] = false
-		calling[s] = false
-	return _expose_result(by, "search", hit, how, {"suspect": acc_suspect[s]})
+		acc_deal[s] = false
+		acc_looking[s] = false
+	return _expose_result(by, "turnaround", hit, how, {"slave_gaze": "toward" if CheatRules.is_toward(was) else "other"})
 
 
 func _expose_result(by: int, kind: String, hit: bool, how: String, extra: Dictionary) -> Dictionary:
@@ -852,11 +920,22 @@ func _watched_by_opp(seat: int) -> bool:
 	return CheatRules.is_watching(str(gaze[other])) and not _turning(other) and t >= blind_until
 
 
-## 노예 턴: 정보(반사경) · '!' 표시
+## 노예 턴: 협력자 보기(1.8초) · 반사경(1.5초) · '!' 표시
 func _update_fixation() -> void:
 	var s := slave
 	var k := king
-	var idx := _obj_index(s, str(gaze[s]))
+	var g := str(gaze[s])
+	if g == "accomplice":
+		if bool(acc_deal[s]) and not bool(sealed[s]["acc"]) and not info_done and t - float(gaze_since[s]) >= CheatRules.ACC_LOOK_SECONDS:
+			if randomized:
+				if not blocked_sent:
+					blocked_sent = true
+					_emit({"type": "info_blocked", "seat": s, "source": "acc", "why": "random"})
+			else:
+				_give_info("acc")
+				acc_used = true
+		return
+	var idx := _obj_index(s, g)
 	if idx < 0:
 		return
 	var dur: float = t - float(gaze_since[s])
@@ -882,22 +961,6 @@ func _update_fixation() -> void:
 			brains[k].on_seen("mark")
 
 
-## 이어폰 정보: 노예 턴에 연결돼 있으면 ACC_INFO_DELAY 뒤 (섞기면 막힘, 가리기는 못 막음)
-func _update_acc_info(dt: float) -> void:
-	if acc_wait < 0.0:
-		return
-	acc_wait -= dt
-	if acc_wait > 0.0:
-		return
-	acc_wait = -1.0
-	if not bool(acc_connected[slave]) or bool(sealed[slave]["acc"]) or info_done:
-		return
-	if randomized:
-		_emit({"type": "info_blocked", "seat": slave, "source": "acc", "why": "random"})
-		return
-	_give_info("acc")
-
-
 func _give_info(source: String) -> void:
 	info_done = true
 	info_source = source
@@ -910,29 +973,28 @@ func _give_info(source: String) -> void:
 	_emit({"type": "info", "seat": slave, "source": source, "card": shown_card})
 
 
-## 부르는 중: 진행 · 상대가 보고 있으면 협력자 가능성 ↑ · 다 되면 연결
-func _update_calls(dt: float) -> void:
+## 교섭 중: 진행 · 상대(왕)가 CATCH_SECONDS 넘게 보면 '협력자 의심' 불 · 다 되면 교섭 끝(그 판 동안)
+func _update_negotiations(dt: float) -> void:
 	for s in 2:
-		if not bool(calling[s]):
+		if not bool(negotiating[s]):
 			continue
-		call_progress[s] = float(call_progress[s]) + dt
+		negotiate_progress[s] = float(negotiate_progress[s]) + dt
 		var other := 1 - s
 		if _watched_by_opp(s):
-			var perc: float = float(brains[other].perception) if brains[other] != null else 1.0
-			var before := float(acc_suspect[s])
-			acc_suspect[s] = minf(before + CheatRules.ACC_SUSPECT_RATE * perc * dt, 1.0)
-			if before < 0.5 and float(acc_suspect[s]) >= 0.5:
+			negotiate_watched[s] = float(negotiate_watched[s]) + dt
+			if not bool(acc_lamp[s]) and float(negotiate_watched[s]) >= CheatRules.CATCH_SECONDS:
+				acc_lamp[s] = true
+				stats["negotiation_seen"][s] += 1
 				if brains[other] != null:
-					brains[other].on_seen("call_seen")
-				_emit({"type": "call_seen", "seat": s, "suspect": acc_suspect[s]})
-		if float(call_progress[s]) >= CheatRules.ACC_CALL_SECONDS:
-			calling[s] = false
-			acc_connected[s] = true
-			stats["acc_connects"][s] += 1
-			GameLog.info("CALL", {"seat": s, "event": "connected", "t": t, "suspect": acc_suspect[s]})
-			_emit({"type": "acc_connected", "seat": s})
-			if phase == Phase.SLAVE_TURN and s == slave and acc_wait < 0.0 and not info_done:
-				acc_wait = CheatRules.ACC_INFO_DELAY
+					brains[other].on_seen("negotiation_seen")
+				GameLog.info("NEGOTIATE", {"seat": s, "event": "seen", "t": t})
+				_emit({"type": "negotiation_seen", "seat": s})
+		if float(negotiate_progress[s]) >= CheatRules.NEGOTIATE_SECONDS:
+			negotiating[s] = false
+			acc_deal[s] = true
+			stats["deals"][s] += 1
+			GameLog.info("NEGOTIATE", {"seat": s, "event": "deal", "t": t, "seen": acc_lamp[s]})
+			_emit({"type": "acc_deal", "seat": s})
 
 
 func _set_gaze(seat: int, target: String) -> void:
@@ -961,6 +1023,7 @@ func _reveal() -> void:
 	var res := RankCards.resolve(c0, c1)
 	phase = Phase.REVEALED
 	revealed = true
+	acc_looking = [false, false]
 	_emit_turn_summary()
 	GameLog.info("REVEAL", {"round": round_index + 1, "turn": turn_in_round, "card0": RankCards.CARD_NAMES[c0],
 		"card1": RankCards.CARD_NAMES[c1], "result": res, "faked": faked, "info": info_source})
@@ -985,9 +1048,9 @@ func _emit_turn_summary() -> void:
 	if _summary_sent:
 		return
 	_summary_sent = true
-	_emit({"type": "turn_summary", "marks": marks.duplicate(), "peeked": peeked, "info": info_source, "faked": faked,
-		"covered": covered, "randomized": randomized, "slave": slave, "acc_connected": acc_connected[slave],
-		"acc_suspect": acc_suspect[slave], "objects": objects[slave].duplicate()})
+	_emit({"type": "turn_summary", "marks": marks.duplicate(), "peeked": peeked, "acc_used": acc_used, "info": info_source,
+		"faked": faked, "covered": covered, "randomized": randomized, "slave": slave, "acc_deal": acc_deal[slave],
+		"lamp": acc_lamp[slave], "objects": objects[slave].duplicate()})
 
 
 func _end_match(w: int, reason: String) -> void:

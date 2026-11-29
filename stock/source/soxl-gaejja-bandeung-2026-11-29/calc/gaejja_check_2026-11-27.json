@@ -1,6 +1,6 @@
 {
- "tool": "gaejja_check.py v1.5",
- "made": "2026-11-29T11:37:18",
+ "tool": "gaejja_check.py v1.6",
+ "made": "2026-11-29T11:53:23",
  "last_date": "2026-11-27",
  "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",
  "rules": {
@@ -1516,7 +1516,88 @@
    -1.7,
    -3.9,
    -8.3
-  ]
+  ],
+  "true_after20": [
+   {
+    "tag": "2020",
+    "confirm": "2020-03-24",
+    "tnx_pp": -0.2,
+    "dxy_pct": -0.6
+   },
+   {
+    "tag": "2022",
+    "confirm": "2022-10-25",
+    "tnx_pp": -0.35,
+    "dxy_pct": -3.3
+   },
+   {
+    "tag": "2025",
+    "confirm": "2025-04-09",
+    "tnx_pp": -0.03,
+    "dxy_pct": -0.5
+   }
+  ],
+  "true_after20_both_down": 3,
+  "fake_top_to_break_all": [
+   {
+    "top": "2022-02-09",
+    "broken": "2022-02-23",
+    "tnx_pp": 0.02,
+    "dxy_pct": 0.6
+   },
+   {
+    "top": "2022-03-29",
+    "broken": "2022-04-11",
+    "tnx_pp": 0.31,
+    "dxy_pct": 2.1
+   },
+   {
+    "top": "2022-06-02",
+    "broken": "2022-06-10",
+    "tnx_pp": 0.13,
+    "dxy_pct": 2.0
+   },
+   {
+    "top": "2022-08-04",
+    "broken": "2022-09-21",
+    "tnx_pp": 0.9,
+    "dxy_pct": 3.8
+   },
+   {
+    "top": "2024-08-21",
+    "broken": "2024-09-06",
+    "tnx_pp": -0.05,
+    "dxy_pct": -0.3
+   },
+   {
+    "top": "2024-10-14",
+    "broken": "2025-01-27",
+    "tnx_pp": 0.53,
+    "dxy_pct": 4.0
+   }
+  ],
+  "fake_both_up_all": 5,
+  "fake_n_all": 6,
+  "sensitivity": {
+   "0.3": {
+    "best_fake": 4,
+    "best_n": 5,
+    "all_fake": 6,
+    "all_n": 9
+   },
+   "0.4": {
+    "best_fake": 3,
+    "best_n": 4,
+    "all_fake": 5,
+    "all_n": 8
+   },
+   "0.5": {
+    "best_fake": 2,
+    "best_n": 3,
+    "all_fake": 4,
+    "all_n": 7
+   }
+  }
  },
  "compare": [
   {
@@ -1887,6 +1968,18 @@
     "now_half_pct": 5.8,
     "now_half_loss_pct": -5.0,
     "cap_loss_pct": -10.0
+   }
+  },
+  "plan_total": {
+   "budget_5": {
+    "cap_pct": 5,
+    "now_half_pct": 2.5,
+    "half_loss_at_worst_pct": -2.2
+   },
+   "budget_10": {
+    "cap_pct": 10,
+    "now_half_pct": 5.0,
+    "half_loss_at_worst_pct": -4.3
    }
   }
  },

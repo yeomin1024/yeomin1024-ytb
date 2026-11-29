@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.5 — 2026-11-29 — 반론 검토 1회차 '같은 신호가 가짜 앞에서도 나왔나': 2022 여름 가짜 반등 중 신호 날(07-27 파월 속도 조절 시사 · 08-10 7월 물가 예상보다 낮음)에 샀다면 그 뒤 가장 낮을 때 (failed_signals) ·
+# VERSION: v1.6 — 2026-11-29 — 반론 검토 3회차: 진짜 반등 확인 뒤 20거래일 10년 금리·달러 (rate_after) · 가짜 6번 꼭대기→깬 날 금리·달러 오른 수 (전부) · 큰 반등 문턱 40%·50% 로 바꿔도 (sensitivity) ·
+#          한도 = 잃어도 되는 돈 그대로 (다 잃는 경우 — plan_total) 와 그 절반이 과거 최악 86.4% 일 때.
+# 이전 v1.5 — 2026-11-29 — 반론 검토 1회차 '같은 신호가 가짜 앞에서도 나왔나': 2022 여름 가짜 반등 중 신호 날(07-27 파월 속도 조절 시사 · 08-10 7월 물가 예상보다 낮음)에 샀다면 그 뒤 가장 낮을 때 (failed_signals) ·
 #          원인이 풀린 날에 2022-12-14 (실제로 0.5%포인트로 덜 올림) 더함.
 # 이전 v1.4 — 2026-11-29 — 반론 검토 1회차: 비중 한도 하나로 (잃어도 되는 돈 ÷ 과거 가짜 반등 6번 최악 하락) · 지금 = 한도의 절반 · 신호 뒤 = 한도까지 (sizing.plan) ·
 #          원인이 풀린 날 → 새 1년 최고가까지 개월 수 (waits.months_to_new_high) · 공포 지수 진짜 최저와 가짜 최고 차이 (separate.vix_gap) · 가짜 6번 꼭대기 뒤 하락 전부 (separate.fake_drops_all).
@@ -16,6 +18,7 @@
 #   사용자 지시 2026-11-29 "현재 상황과 가장 비슷한 과거 사레에서 가짜 반등이 몇 번, 폭락 후 진짜 반등 어떤 상황 … 가짜 반등 사례에서 재폭락 전 어떤 상황
 #   … 비교해봤을 때 현재 상황은 어떤쪽에 더 가까운지 … 간단한 대응 방법(어느 시기에, 비중 얼마나?)".
 # CHANGELOG
+#   v1.6 2026-11-29  rate_after · fake_up_all · sensitivity · plan_total
 #   v1.5 2026-11-29  FAILED_SIGNALS · failed_signals · CAUSE_EVENTS 2022-12-14
 #   v1.4 2026-11-29  sizing.plan · waits.months_to_new_high · separate.vix_gap · separate.fake_drops_all
 #   v1.3 2026-11-29  drivers.tnx_peak/trough · rally tnx_top/tnx_before_break · sizing.event_dip_worst_pct · weight_after_event_*
@@ -36,7 +39,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.5"
+VERSION = "v1.6"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -360,6 +363,12 @@ def build() -> dict:
                                     "now_half_loss_pct": round(half * worst_after_fake / 100, 1), "cap_loss_pct": round(cap * worst_after_fake / 100, 1)}
         log("PLAN", budget=budget, cap=cap, now_half=half, half_loss=plan[f"budget_{budget}"]["now_half_loss_pct"], cap_loss=plan[f"budget_{budget}"]["cap_loss_pct"])
     sizing["plan"] = plan
+    pt = {}                                                     # v1.6 다 잃는 경우까지 — 한도 = 잃어도 되는 돈 그대로 · 지금 = 그 절반
+    for budget in (5, 10):
+        half = budget / 2
+        pt[f"budget_{budget}"] = {"cap_pct": budget, "now_half_pct": half, "half_loss_at_worst_pct": round(half * worst_after_fake / 100, 1)}
+    sizing["plan_total"] = pt
+    log("PLAN_TOTAL", **{k: f"cap {v['cap_pct']} half {v['now_half_pct']} worst {v['half_loss_at_worst_pct']}" for k, v in pt.items()})
     log("SIZING", worst_after_fake=worst_after_fake, worst_best=worst_after_fake_best, w3=sizing["weight_for_loss_3pct"],
         w5=sizing["weight_for_loss_5pct"], w10=sizing["weight_for_loss_10pct"],
         true_dips=" ".join(f"{t['tag']}:{t['min_pct']}" for t in sizing["true_after_confirm_min"]))
@@ -378,6 +387,25 @@ def build() -> dict:
            "fake_drops_all": [{"tag": e["tag"], "top": r["top_date"], "drop": r["top_to_later_low_pct"]} for e in eps if not e["ongoing"] for r in e["rallies"] if r["broken"]],
            "dxy_from_high_fake_all": [r["state_confirm"]["dxy_from_1y_high_pct"] for r in fakes_all],
            "dxy_from_high_true_all": [r["state_confirm"]["dxy_from_1y_high_pct"] for _, r in trues]}
+    # v1.6 진짜 반등 확인 뒤 20거래일 금리·달러 · 가짜 6번 꼭대기→깬 날 앞날 금리·달러
+    tn, dxs = S["^TNX"], S["DX-Y.NYB"]
+    def after20(day, n=M1 - 1):
+        i, j = tn.idx(day), dxs.idx(day)
+        return {"tnx_pp": round(tn.v[min(i + n, len(tn.v) - 1)] - tn.v[i], 2), "dxy_pct": round((dxs.v[min(j + n, len(dxs.v) - 1)] / dxs.v[j] - 1) * 100, 1)}
+    sep["true_after20"] = [{"tag": tg, "confirm": r["confirm_date"], **after20(r["confirm_date"])} for tg, r in trues]
+    sep["true_after20_both_down"] = sum(1 for x in sep["true_after20"] if x["tnx_pp"] < 0 and x["dxy_pct"] < 0)
+    sep["fake_top_to_break_all"] = [{"top": r["top_date"], "broken": r["broken"], "tnx_pp": r["tnx_top_to_break_pp"], "dxy_pct": r["dxy_top_to_break_pct"]} for r in fakes_all]
+    sep["fake_both_up_all"] = sum(1 for r in fakes_all if r["tnx_top_to_break_pp"] > 0 and r["dxy_top_to_break_pct"] > 0)
+    sep["fake_n_all"] = len(fakes_all)
+    log("RATES", true_after20=[(x["tag"], x["tnx_pp"], x["dxy_pct"]) for x in sep["true_after20"]], true_both_down=f"{sep['true_after20_both_down']}/{len(trues)}",
+        fake_both_up=f"{sep['fake_both_up_all']}/{len(fakes_all)}")
+    sens = {}
+    for up in (0.30, 0.40, 0.50):                              # v1.6 큰 반등 문턱을 바꿔도 2022 가짜·진짜 수
+        rr = rallies(D, C, D.index(bep["peak"]), D.index(bep["end"]), up)
+        allr = [x for e in eps if not e["ongoing"] for x in rallies(D, C, D.index(e["peak"]), D.index(e["end"]), up)]
+        sens[str(up)] = {"best_fake": sum(1 for x in rr if x["broken"]), "best_n": len(rr), "all_fake": sum(1 for x in allr if x["broken"]), "all_n": len(allr)}
+    sep["sensitivity"] = sens
+    log("SENSITIVITY", **{f"up{k}": f"2022 {v['best_fake']}/{v['best_n']} · all {v['all_fake']}/{v['all_n']}" for k, v in sens.items()})
     log("SEPARATE", vix_true=vt, vix_fake_max=max(vf), clean=sep["vix_split_clean"], fake_tnx_up=f"{sep['best_fake_tnx_up']}/{len(fk)}",
         fake_dxy_up=f"{sep['best_fake_dxy_up']}/{len(fk)}")
     nr = now_ep["rallies"][-1]

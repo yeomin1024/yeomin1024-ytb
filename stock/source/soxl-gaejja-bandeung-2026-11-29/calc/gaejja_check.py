@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.2 — 2026-11-29 — 비중 예시 (sizing.examples): 비중 5%·15% 일 때 최악 하락이면 전체 투자금이 몇 % 줄었나 — 대본 숫자를 계산 출력으로만.
+# VERSION: v1.5 — 2026-11-29 — 반론 검토 1회차 '같은 신호가 가짜 앞에서도 나왔나': 2022 여름 가짜 반등 중 신호 날(07-27 파월 속도 조절 시사 · 08-10 7월 물가 예상보다 낮음)에 샀다면 그 뒤 가장 낮을 때 (failed_signals) ·
+#          원인이 풀린 날에 2022-12-14 (실제로 0.5%포인트로 덜 올림) 더함.
+# 이전 v1.4 — 2026-11-29 — 반론 검토 1회차: 비중 한도 하나로 (잃어도 되는 돈 ÷ 과거 가짜 반등 6번 최악 하락) · 지금 = 한도의 절반 · 신호 뒤 = 한도까지 (sizing.plan) ·
+#          원인이 풀린 날 → 새 1년 최고가까지 개월 수 (waits.months_to_new_high) · 공포 지수 진짜 최저와 가짜 최고 차이 (separate.vix_gap) · 가짜 6번 꼭대기 뒤 하락 전부 (separate.fake_drops_all).
+# 이전 v1.3 — 2026-11-29 — 대본 이탈 검토 1회차 ('%포인트' 모름): drivers 에 10년 금리 고점·바닥 값 (tnx_peak·tnx_trough) · 가짜 반등 꼭대기·깬 날 앞날 금리 값 (tnx_top·tnx_before_break) · 원인이 풀린 날 뒤 가장 깊은 하락 (sizing.event_dip_worst_pct) 과 그 기준 비중.
+# 이전 v1.2 — 2026-11-29 — 비중 예시 (sizing.examples): 비중 5%·15% 일 때 최악 하락이면 전체 투자금이 몇 % 줄었나 — 대본 숫자를 계산 출력으로만.
 # 이전 v1.1 — 2026-11-29 — ① 비슷한 정도를 '폭락하는 동안(고점→바닥) 원인 지표가 움직인 방향'으로 (바닥 날 1년 변화만으로는 2022 도 2/4 — 원인을 못 봄) ·
 #          진짜·가짜 반등을 가른 것 요약 (공포 지수 시작일 값 · 가짜 반등 꼭대기→깬 날 금리·달러 방향) · 지금 반등 확인일 뒤 변화 · 진짜 반등 뒤 한때 하락 기준 비중.
 # 이전 v1.0 — 2026-11-29 — 최초. 대본 「SOXL 폭락 후 반등은 개미 꼬시기?」 숫자 (사용자 구성 2026-11-29):
@@ -11,6 +16,9 @@
 #   사용자 지시 2026-11-29 "현재 상황과 가장 비슷한 과거 사레에서 가짜 반등이 몇 번, 폭락 후 진짜 반등 어떤 상황 … 가짜 반등 사례에서 재폭락 전 어떤 상황
 #   … 비교해봤을 때 현재 상황은 어떤쪽에 더 가까운지 … 간단한 대응 방법(어느 시기에, 비중 얼마나?)".
 # CHANGELOG
+#   v1.5 2026-11-29  FAILED_SIGNALS · failed_signals · CAUSE_EVENTS 2022-12-14
+#   v1.4 2026-11-29  sizing.plan · waits.months_to_new_high · separate.vix_gap · separate.fake_drops_all
+#   v1.3 2026-11-29  drivers.tnx_peak/trough · rally tnx_top/tnx_before_break · sizing.event_dip_worst_pct · weight_after_event_*
 #   v1.2 2026-11-29  sizing.examples
 #   v1.1 2026-11-29  drivers()·sim_drivers · separators · now_since_confirm · sizing weight_after_true_*  (build)
 #   v1.0 2026-11-29  build · selftest. 하락 구간 = soxl_check.py v1.7 출력(episodes_soxl_check_v1.7_2026-11-27.json) · 큰 반등 판정 = market_check.py v1.3
@@ -28,7 +36,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.2"
+VERSION = "v1.5"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -38,9 +46,12 @@ NAMES = {"^TNX": "10년 국채 금리(%)", "BZ=F": "브렌트유(달러)", "DX-Y
 # 원인이 풀린 날 (research.md 2번 표 — 출처 확인한 날짜만 씀). SOXL 값 찾기에만 씀.
 CAUSE_EVENTS = {
     "2020": [("2020-03-23", "연준 무제한 자산 매입 발표")],
-    "2022": [("2022-11-02", "연준 '인상 속도 늦출 수 있다'"), ("2022-11-10", "10월 물가 예상보다 낮음")],
+    "2022": [("2022-11-02", "연준 '인상 속도 늦출 수 있다'"), ("2022-11-10", "10월 물가 예상보다 낮음"), ("2022-12-14", "실제로 0.5%포인트로 덜 올림")],
     "2025": [("2025-04-09", "관세 90일 유예")],
 }
+
+# v1.5 가짜 반등 안에서 나온 '좋은 신호' (research.md 2번 표) — 그날 샀다면 그 뒤 (그 폭락의 바닥까지) 가장 낮을 때
+FAILED_SIGNALS = [("2022", "2022-07-27", "파월 '언젠가 인상 속도를 늦출 수 있다' (검색 요약 여러 곳)"), ("2022", "2022-08-10", "7월 물가 8.5% — 예상 8.7%보다 낮음")]
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -201,7 +212,7 @@ def drivers(S: dict, peak: str, trough: str) -> dict:
     """v1.1 폭락하는 동안(고점 → 바닥) 원인 지표 변화 + 그 사이 브렌트유 1년 변화의 가장 큰 값 (유가 충격)."""
     tn, br, dx = S["^TNX"], S["BZ=F"], S["DX-Y.NYB"]
     i0, i1 = br.idx(peak), br.idx(trough)
-    return {"tnx_pp": round(tn.at(trough) - tn.at(peak), 2), "brent_pct": round((br.at(trough) / br.at(peak) - 1) * 100, 1),
+    return {"tnx_peak": tn.at(peak), "tnx_trough": tn.at(trough), "tnx_pp": round(tn.at(trough) - tn.at(peak), 2), "brent_pct": round((br.at(trough) / br.at(peak) - 1) * 100, 1),
             "dxy_pct": round((dx.at(trough) / dx.at(peak) - 1) * 100, 1),
             "brent_1y_max_pct": max(x for x in (br.chg(br.d[i], YEAR) for i in range(i0, i1 + 1)) if x is not None)}
 
@@ -240,6 +251,7 @@ def build() -> dict:
                 bi = D.index(r["broken"])
                 r["state_before_break"] = state(S, D[bi - 1])
                 r["tnx_top_to_break_pp"] = round(S["^TNX"].at(D[bi - 1]) - S["^TNX"].at(r["top_date"]), 2)
+                r["tnx_top"], r["tnx_before_break"] = S["^TNX"].at(r["top_date"]), S["^TNX"].at(D[bi - 1])     # v1.3
                 r["brent_top_to_break_pct"] = round((S["BZ=F"].at(D[bi - 1]) / S["BZ=F"].at(r["top_date"]) - 1) * 100, 1)
                 r["dxy_top_to_break_pct"] = round((S["DX-Y.NYB"].at(D[bi - 1]) / S["DX-Y.NYB"].at(r["top_date"]) - 1) * 100, 1)
                 r["vix_top_to_break"] = round(S["^VIX"].at(D[bi - 1]) - S["^VIX"].at(r["top_date"]), 2)
@@ -316,15 +328,38 @@ def build() -> dict:
             waits.append({"tag": e["tag"], "event_date": day, "event": what, "soxl_close": round(C[i], 2),
                           "from_trough_pct": round((C[i] / C[lo_i] - 1) * 100, 1),
                           "after_event_min_date": D[mi], "after_event_min_pct": round((C[mi] / C[i] - 1) * 100, 1),
-                          "event_to_new_high_pct": round((C[end_i] / C[i] - 1) * 100, 1), "new_high_date": e["end"]})
+                          "event_to_new_high_pct": round((C[end_i] / C[i] - 1) * 100, 1), "new_high_date": e["end"],
+                          "months_to_new_high": round((dt.date.fromisoformat(e["end"]) - dt.date.fromisoformat(day)).days / 30.44, 1)})
             log("WAIT", **{k: waits[-1][k] for k in ("tag", "event_date", "from_trough_pct", "after_event_min_pct", "event_to_new_high_pct")})
     sizing["waits"] = waits
+    fs = []
+    for tag, day, what in FAILED_SIGNALS:
+        e = next(x for x in eps if x["tag"] == tag)
+        i, tr = soxl.idx(day), D.index(e["trough"])
+        mi = min(range(i, tr + 1), key=lambda k: C[k])
+        fs.append({"date": day, "what": what, "soxl_close": round(C[i], 2), "later_min_date": D[mi], "later_min_pct": round((C[mi] / C[i] - 1) * 100, 1)})
+        log("FAILED_SIGNAL", **{k: fs[-1][k] for k in ("date", "soxl_close", "later_min_date", "later_min_pct")})
+    sizing["failed_signals"] = fs
+    sizing["event_dip_worst_pct"] = min(w["after_event_min_pct"] for w in waits)          # v1.3 원인이 풀린 날 뒤 (새 1년 최고가까지) 가장 깊은 하락
+    sizing["event_n"] = len(waits)
+    for cap in (3, 5, 10):
+        sizing[f"weight_after_event_for_loss_{cap}pct"] = round(cap / abs(sizing["event_dip_worst_pct"]) * 100, 1)
+    log("SIZING", event_dip_worst=sizing["event_dip_worst_pct"], events=len(waits), w5_after_event=sizing["weight_after_event_for_loss_5pct"])
     ex = []                                                    # v1.2 비중 w% 에 하락 d% → 전체 투자금 w×d/100 % 줄어듦
     for w, d, why in ((5, worst_after_fake, "지금 5% · 가짜 반등 꼭대기 뒤 가장 깊은 하락"), (15, true_dip_worst, "늘린 뒤 15% · 진짜 반등이었어도 한때 가장 깊은 하락"),
+                      (15, sizing["event_dip_worst_pct"], "늘린 뒤 15% · 원인이 풀린 날 뒤 가장 깊은 하락 (v1.3)"),
                       (15, worst_after_fake, "늘린 뒤 15% · 그것도 가짜였을 때"), (30, worst_after_fake, "30% · 가짜일 때")):
         ex.append({"weight_pct": w, "drop_pct": d, "total_loss_pct": round(w * d / 100, 1), "why": why})
         log("EXAMPLE", weight=w, drop=d, total_loss=ex[-1]["total_loss_pct"], why=why)
     sizing["examples"] = ex
+    plan = {}                                                   # v1.4 한도 하나 = 잃어도 되는 돈 ÷ 과거 가짜 반등 최악 하락 (6번 전부)
+    for budget in (5, 10):
+        cap = round(budget / abs(worst_after_fake) * 100, 1)
+        half = round(cap / 2, 1)
+        plan[f"budget_{budget}"] = {"cap_pct": cap, "now_half_pct": half,
+                                    "now_half_loss_pct": round(half * worst_after_fake / 100, 1), "cap_loss_pct": round(cap * worst_after_fake / 100, 1)}
+        log("PLAN", budget=budget, cap=cap, now_half=half, half_loss=plan[f"budget_{budget}"]["now_half_loss_pct"], cap_loss=plan[f"budget_{budget}"]["cap_loss_pct"])
+    sizing["plan"] = plan
     log("SIZING", worst_after_fake=worst_after_fake, worst_best=worst_after_fake_best, w3=sizing["weight_for_loss_3pct"],
         w5=sizing["weight_for_loss_5pct"], w10=sizing["weight_for_loss_10pct"],
         true_dips=" ".join(f"{t['tag']}:{t['min_pct']}" for t in sizing["true_after_confirm_min"]))
@@ -339,7 +374,10 @@ def build() -> dict:
            "best_fake_top_to_break": [{"top": r["top_date"], "broken": r["broken"], "tnx_pp": r["tnx_top_to_break_pp"], "dxy_pct": r["dxy_top_to_break_pct"],
                                        "brent_pct": r["brent_top_to_break_pct"], "vix": r["vix_top_to_break"]} for r in fk],
            "best_fake_tnx_up": sum(1 for r in fk if r["tnx_top_to_break_pp"] > 0), "best_fake_dxy_up": sum(1 for r in fk if r["dxy_top_to_break_pct"] > 0),
-           "best_fake_n": len(fk)}
+           "best_fake_n": len(fk), "vix_gap": round(min(vt) - max(vf), 2),
+           "fake_drops_all": [{"tag": e["tag"], "top": r["top_date"], "drop": r["top_to_later_low_pct"]} for e in eps if not e["ongoing"] for r in e["rallies"] if r["broken"]],
+           "dxy_from_high_fake_all": [r["state_confirm"]["dxy_from_1y_high_pct"] for r in fakes_all],
+           "dxy_from_high_true_all": [r["state_confirm"]["dxy_from_1y_high_pct"] for _, r in trues]}
     log("SEPARATE", vix_true=vt, vix_fake_max=max(vf), clean=sep["vix_split_clean"], fake_tnx_up=f"{sep['best_fake_tnx_up']}/{len(fk)}",
         fake_dxy_up=f"{sep['best_fake_dxy_up']}/{len(fk)}")
     nr = now_ep["rallies"][-1]

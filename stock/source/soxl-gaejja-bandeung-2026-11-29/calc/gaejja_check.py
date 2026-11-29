@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# VERSION: v1.2 — 2026-11-29 — 비중 예시 (sizing.examples): 비중 5%·15% 일 때 최악 하락이면 전체 투자금이 몇 % 줄었나 — 대본 숫자를 계산 출력으로만.
+# 이전 v1.1 — 2026-11-29 — ① 비슷한 정도를 '폭락하는 동안(고점→바닥) 원인 지표가 움직인 방향'으로 (바닥 날 1년 변화만으로는 2022 도 2/4 — 원인을 못 봄) ·
+#          진짜·가짜 반등을 가른 것 요약 (공포 지수 시작일 값 · 가짜 반등 꼭대기→깬 날 금리·달러 방향) · 지금 반등 확인일 뒤 변화 · 진짜 반등 뒤 한때 하락 기준 비중.
+# 이전 v1.0 — 2026-11-29 — 최초. 대본 「SOXL 폭락 후 반등은 개미 꼬시기?」 숫자 (사용자 구성 2026-11-29):
+#   ① 지금과 가장 비슷한 과거 폭락 — 폭락 바닥 때 '원인 지표'(10년 금리·브렌트유·달러 지수의 1년 변화 · 공포 지수 · S&P500 하락)를 같은 기준으로 견줌
+#   ② 그 사례의 큰 반등 전부 — 확인일(그날까지 자료만) · 꼭대기 · 저점 깬 날의 지표 → 진짜 반등과 가짜 반등 때 상황
+#   ③ 지금(마지막 거래일)의 같은 지표 → 진짜·가짜 어느 쪽 값에 가까운지 (지표마다)
+#   ④ 대응 — 실패 반등 꼭대기 뒤 가장 깊은 하락 · 진짜 반등이었어도 확인일 뒤 한때 빠진 폭 · 원인이 풀린 날까지 기다렸을 때 놓친 몫 → 비중 셈
+#   사용자 지시 2026-11-29 "현재 상황과 가장 비슷한 과거 사레에서 가짜 반등이 몇 번, 폭락 후 진짜 반등 어떤 상황 … 가짜 반등 사례에서 재폭락 전 어떤 상황
+#   … 비교해봤을 때 현재 상황은 어떤쪽에 더 가까운지 … 간단한 대응 방법(어느 시기에, 비중 얼마나?)".
+# CHANGELOG
+#   v1.2 2026-11-29  sizing.examples
+#   v1.1 2026-11-29  drivers()·sim_drivers · separators · now_since_confirm · sizing weight_after_true_*  (build)
+#   v1.0 2026-11-29  build · selftest. 하락 구간 = soxl_check.py v1.7 출력(episodes_soxl_check_v1.7_2026-11-27.json) · 큰 반등 판정 = market_check.py v1.3
+#                    rallies() 를 그대로 옮김 (30% 문턱 · 새 저점 뒤에만 다음 반등). 자료 = calc/data (soxl-bandeung-2026-11-28 에서 복사 — 다시 받지 않음).
+# ※ 연구·교육용 — 투자 권유가 아님. 앞날 자료 없음: '그날 지표'는 그날 종가까지의 값만 씀. 진짜/가짜(저점을 깼는지)와 '꼭대기 뒤 하락'은 그 뒤 결과로 따로 셈.
+"""python3 gaejja_check.py [--selftest] → gaejja_check_<마지막 거래일>.json"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import json
+import logging
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+VERSION = "v1.2"
+RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
+YEAR = 252                 # 1년 = 252 거래일
+M1 = 21                    # 1개월
+M3 = 63                    # 3개월
+SYMS = {"SOXL": "SOXL", "^SOX": "IDX_SOX", "^TNX": "IDX_TNX", "BZ=F": "BZ_F", "DX-Y.NYB": "DX-Y_NYB", "^VIX": "IDX_VIX", "^GSPC": "IDX_GSPC"}
+NAMES = {"^TNX": "10년 국채 금리(%)", "BZ=F": "브렌트유(달러)", "DX-Y.NYB": "달러 지수", "^VIX": "공포 지수", "^GSPC": "S&P500", "^SOX": "반도체 지수", "SOXL": "SOXL"}
+# 원인이 풀린 날 (research.md 2번 표 — 출처 확인한 날짜만 씀). SOXL 값 찾기에만 씀.
+CAUSE_EVENTS = {
+    "2020": [("2020-03-23", "연준 무제한 자산 매입 발표")],
+    "2022": [("2022-11-02", "연준 '인상 속도 늦출 수 있다'"), ("2022-11-10", "10월 물가 예상보다 낮음")],
+    "2025": [("2025-04-09", "관세 90일 유예")],
+}
+
+logging.basicConfig(level=logging.INFO, format="%(message)s")
+
+
+def log(stage, level=logging.INFO, **kv):
+    logging.log(level, f"[{stage}] [{dt.datetime.now().isoformat(timespec='seconds')}] " + " ".join(f"{k}={v}" for k, v in kv.items()))
+
+
+def load(sym: str) -> dict[str, float]:
+    p = HERE / "data" / f"{SYMS[sym]}.csv"
+    if not p.is_file():
+        raise SystemExit(f"[LOAD] {p} 없음 — soxl-bandeung-2026-11-28/calc/data 에서 복사할 것")
+    rows = [(r["date"], float(r["close"])) for r in csv.DictReader(p.open(encoding="utf-8")) if r.get("close")]
+    dates = [d for d, _ in rows]
+    if len(set(dates)) != len(dates):
+        log("CHECK", logging.WARNING, sym=sym, problem="같은 날짜 두 번", n=len(dates) - len(set(dates)))
+    bad = [d for d, c in rows if not (c > 0)]
+    if bad:
+        log("CHECK", logging.WARNING, sym=sym, problem="0 이하 값", first=bad[0], n=len(bad))
+    log("LOAD", sym=sym, rows=len(rows), first=rows[0][0], last=rows[-1][0], source=p.name)
+    return dict(rows)
+
+
+def rallies(dates, C, start, end, up=RALLY_UP):
+    """market_check.py v1.3 rallies() 그대로 (selftest 로 같은 결과 확인)."""
+    out, low_i, armed = [], start, True
+    for k in range(start, end + 1):
+        if C[k] < C[low_i]:
+            low_i, armed = k, True
+            if out and out[-1]["broken"] is None:
+                out[-1]["broken"] = dates[k]
+        elif armed and C[k] >= C[low_i] * (1 + up):
+            out.append({"low_date": dates[low_i], "low": round(C[low_i], 2), "confirm_date": dates[k],
+                        "confirm_gain_pct": round((C[k] / C[low_i] - 1) * 100, 1), "broken": None, "_low_i": low_i, "_k": k})
+            armed = False
+    for r in out:
+        stop = dates.index(r["broken"]) if r["broken"] else end
+        top_i = max(range(r["_k"], stop + 1), key=lambda k: C[k])
+        r["top_date"], r["top_gain_pct"] = dates[top_i], round((C[top_i] / C[r["_low_i"]] - 1) * 100, 1)
+        if r["broken"]:
+            b = dates.index(r["broken"])
+            r["days_to_break"] = b - r["_low_i"]
+            later = min(range(top_i, end + 1), key=lambda k: C[k])
+            r["later_low_date"], r["top_to_later_low_pct"] = dates[later], round((C[later] / C[top_i] - 1) * 100, 1)
+        r["confirm_to_top_pct"] = round((C[top_i] / C[r["_k"]] - 1) * 100, 1)
+        r["result"] = "가짜 (저점 깸)" if r["broken"] else "진짜 (끝까지 안 깸)"
+        del r["_low_i"], r["_k"]
+    return out
+
+
+class Series:
+    """한 지표의 날짜 → 값. at(day) = 그날까지 가장 가까운 지난 값 (앞날 값 안 씀)."""
+
+    def __init__(self, sym, data):
+        self.sym, self.d = sym, sorted(data)
+        self.v = [data[x] for x in self.d]
+
+    def idx(self, day):
+        lo, hi = 0, len(self.d) - 1
+        if day < self.d[0]:
+            return None
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if self.d[mid] <= day:
+                lo = mid
+            else:
+                hi = mid - 1
+        return lo
+
+    def at(self, day):
+        i = self.idx(day)
+        return None if i is None else self.v[i]
+
+    def chg(self, day, n, kind="pct"):
+        """그날 값과 n 거래일 앞 값의 변화 (pct = %, pp = 차이)."""
+        i = self.idx(day)
+        if i is None or i - n < 0:
+            return None
+        a, b = self.v[i - n], self.v[i]
+        return round((b / a - 1) * 100, 1) if kind == "pct" else round(b - a, 2)
+
+    def from_high(self, day, n=YEAR, kind="pct"):
+        """그날까지 n 거래일 최고값보다 (pct = %, pp = 차이)."""
+        i = self.idx(day)
+        if i is None:
+            return None
+        hi = max(self.v[max(0, i - n + 1): i + 1])
+        return round((self.v[i] / hi - 1) * 100, 1) if kind == "pct" else round(self.v[i] - hi, 2)
+
+    def from_max(self, day, n):
+        """그날까지 n 거래일 최고값 대비 % (공포 지수가 꼭대기에서 얼마나 내려왔나)."""
+        return self.from_high(day, n, "pct")
+
+    def vs_ma(self, day, n=200):
+        i = self.idx(day)
+        if i is None or i - n + 1 < 0:
+            return None
+        ma = sum(self.v[i - n + 1: i + 1]) / n
+        return round((self.v[i] / ma - 1) * 100, 1)
+
+
+def state(S: dict, day: str) -> dict:
+    """그날(종가까지)의 원인 지표 — 앞날 자료 없음."""
+    t, b, x, v, g, s = S["^TNX"], S["BZ=F"], S["DX-Y.NYB"], S["^VIX"], S["^GSPC"], S["^SOX"]
+    return {
+        "date": day,
+        "tnx": t.at(day), "tnx_1y_pp": t.chg(day, YEAR, "pp"), "tnx_1m_pp": t.chg(day, M1, "pp"), "tnx_from_1y_high_pp": t.from_high(day, YEAR, "pp"),
+        "brent": b.at(day), "brent_1y_pct": b.chg(day, YEAR), "brent_1m_pct": b.chg(day, M1), "brent_from_1y_high_pct": b.from_high(day),
+        "dxy_1y_pct": x.chg(day, YEAR), "dxy_1m_pct": x.chg(day, M1), "dxy_from_1y_high_pct": x.from_high(day),
+        "vix": v.at(day), "vix_from_3m_max_pct": v.from_max(day, M3),
+        "spx_from_1y_high_pct": g.from_high(day), "sox_from_1y_high_pct": s.from_high(day), "sox_vs_200d_pct": s.vs_ma(day, 200),
+    }
+
+
+# 비슷한 정도 — 폭락 '원인' 쪽 지표만 (값의 방향이 같은가). 기준 = 지금. 지표마다 같은 방향이면 1점.
+SIM_KEYS = [("tnx_1y_pp", "10년 금리 1년 변화", 0.25), ("brent_1y_pct", "브렌트유 1년 변화", 10.0),
+            ("dxy_1y_pct", "달러 지수 1년 변화", 2.0), ("tnx_1m_pp", "10년 금리 1개월 변화", 0.10)]
+
+
+def direction(x, band):
+    if x is None:
+        return None
+    return "오름" if x > band else ("내림" if x < -band else "거의 그대로")
+
+
+def similarity(now: dict, past: dict) -> dict:
+    rows, score = [], 0
+    for k, nm, band in SIM_KEYS:
+        a, b = direction(now.get(k), band), direction(past.get(k), band)
+        same = a is not None and a == b
+        score += same
+        rows.append({"key": k, "name": nm, "band": band, "now": now.get(k), "now_dir": a, "past": past.get(k), "past_dir": b, "same": same})
+    return {"score": score, "of": len(SIM_KEYS), "rows": rows}
+
+
+# 진짜 반등 vs 가짜 반등 견줌 지표 (확인일 그날까지) — 지금 값이 어느 쪽 범위에 드나
+CMP_KEYS = [("tnx_1m_pp", "10년 금리 1개월 변화(%p)"), ("tnx_from_1y_high_pp", "10년 금리 1년 최고보다(%p)"),
+            ("brent_1m_pct", "브렌트유 1개월 변화(%)"), ("dxy_1m_pct", "달러 지수 1개월 변화(%)"),
+            ("dxy_from_1y_high_pct", "달러 지수 1년 최고보다(%)"), ("vix", "공포 지수"), ("vix_from_3m_max_pct", "공포 지수 3개월 꼭대기보다(%)")]
+
+
+def closer(now_v, true_vals, fake_vals):
+    """지금 값이 진짜 반등 값들의 범위·가짜 반등 값들의 범위 중 어디에 드나 — 둘 다/둘 다 아님이면 가까운 쪽 평균과의 거리."""
+    if now_v is None or not true_vals or not fake_vals:
+        return None
+    tlo, thi, flo, fhi = min(true_vals), max(true_vals), min(fake_vals), max(fake_vals)
+    in_t, in_f = tlo <= now_v <= thi, flo <= now_v <= fhi
+    if in_t and not in_f:
+        return "진짜 쪽"
+    if in_f and not in_t:
+        return "가짜 쪽"
+    tm, fm = sum(true_vals) / len(true_vals), sum(fake_vals) / len(fake_vals)
+    side = "진짜 쪽" if abs(now_v - tm) < abs(now_v - fm) else "가짜 쪽"
+    return side + (" (두 범위에 다 듦)" if in_t and in_f else " (두 범위 밖 — 평균에 가까운 쪽)")
+
+
+def drivers(S: dict, peak: str, trough: str) -> dict:
+    """v1.1 폭락하는 동안(고점 → 바닥) 원인 지표 변화 + 그 사이 브렌트유 1년 변화의 가장 큰 값 (유가 충격)."""
+    tn, br, dx = S["^TNX"], S["BZ=F"], S["DX-Y.NYB"]
+    i0, i1 = br.idx(peak), br.idx(trough)
+    return {"tnx_pp": round(tn.at(trough) - tn.at(peak), 2), "brent_pct": round((br.at(trough) / br.at(peak) - 1) * 100, 1),
+            "dxy_pct": round((dx.at(trough) / dx.at(peak) - 1) * 100, 1),
+            "brent_1y_max_pct": max(x for x in (br.chg(br.d[i], YEAR) for i in range(i0, i1 + 1)) if x is not None)}
+
+
+DRV_KEYS = [("tnx_pp", "폭락하는 동안 10년 금리", 0.25), ("brent_pct", "폭락하는 동안 브렌트유", 10.0), ("dxy_pct", "폭락하는 동안 달러 지수", 2.0)]
+
+
+def sim_drivers(now: dict, past: dict) -> dict:
+    rows, score = [], 0
+    for k, nm, band in DRV_KEYS:
+        a, b = direction(now[k], band), direction(past[k], band)
+        score += a == b
+        rows.append({"key": k, "name": nm, "now": now[k], "now_dir": a, "past": past[k], "past_dir": b, "same": a == b})
+    shock_now, shock_past = now["brent_1y_max_pct"] >= 50, past["brent_1y_max_pct"] >= 50      # 유가 충격 = 1년 변화가 +50% 넘은 적
+    score += shock_now == shock_past
+    rows.append({"key": "brent_1y_max_pct", "name": "그 사이 유가 1년 변화 +50% 넘은 적", "now": now["brent_1y_max_pct"], "past": past["brent_1y_max_pct"],
+                 "same": shock_now == shock_past})
+    return {"score": score, "of": len(DRV_KEYS) + 1, "rows": rows}
+
+
+def build() -> dict:
+    S = {sym: Series(sym, load(sym)) for sym in SYMS}
+    soxl = S["SOXL"]
+    D, C = soxl.d, soxl.v
+    last = D[-1]
+    eps_in = json.loads((HERE / "episodes_soxl_check_v1.7_2026-11-27.json").read_text("utf-8"))["episodes"]
+    eps = []
+    for e in eps_in:
+        s, t = D.index(e["peak"]), D.index(e["trough"])
+        end = D.index(e["recovered"]) if e.get("recovered") else len(D) - 1
+        R = rallies(D, C, s, end)
+        for r in R:                                         # 반등마다 확인일·꼭대기·(깬 날 앞날) 지표
+            r["state_confirm"] = state(S, r["confirm_date"])
+            r["state_top"] = state(S, r["top_date"])
+            if r["broken"]:
+                bi = D.index(r["broken"])
+                r["state_before_break"] = state(S, D[bi - 1])
+                r["tnx_top_to_break_pp"] = round(S["^TNX"].at(D[bi - 1]) - S["^TNX"].at(r["top_date"]), 2)
+                r["brent_top_to_break_pct"] = round((S["BZ=F"].at(D[bi - 1]) / S["BZ=F"].at(r["top_date"]) - 1) * 100, 1)
+                r["dxy_top_to_break_pct"] = round((S["DX-Y.NYB"].at(D[bi - 1]) / S["DX-Y.NYB"].at(r["top_date"]) - 1) * 100, 1)
+                r["vix_top_to_break"] = round(S["^VIX"].at(D[bi - 1]) - S["^VIX"].at(r["top_date"]), 2)
+            else:                                           # 진짜 반등: 확인일 뒤 한때 가장 낮은 종가 (확인일 종가보다 몇 %) · 그 날
+                ci = D.index(r["confirm_date"])
+                stop = D.index(r["top_date"])
+                mi = min(range(ci, stop + 1), key=lambda k: C[k])
+                r["after_confirm_min_date"], r["after_confirm_min_pct"] = D[mi], round((C[mi] / C[ci] - 1) * 100, 1)
+        tag = e["peak"][:4] if e["peak"][:4] != "2021" else "2022"
+        tag = "2025" if e["peak"].startswith("2024") else tag
+        tag = "now" if e["ongoing"] else tag
+        eps.append({"tag": tag, "peak": e["peak"], "trough": e["trough"], "end": D[end], "ongoing": e["ongoing"], "dd_pct": e["dd"],
+                    "months_to_trough": round((dt.date.fromisoformat(e["trough"]) - dt.date.fromisoformat(e["peak"])).days / 30.44, 1),
+                    "sox_dd_pct": round((min(S["^SOX"].v[S["^SOX"].idx(e["peak"]): S["^SOX"].idx(e["trough"]) + 1]) / S["^SOX"].at(e["peak"]) - 1) * 100, 1),
+                    "state_trough": state(S, e["trough"]), "drivers": drivers(S, e["peak"], e["trough"]), "rallies": R,
+                    "n_rallies": len(R), "n_fake": sum(1 for r in R if r["broken"]), "n_true": sum(1 for r in R if not r["broken"])})
+        log("EPISODE", tag=tag, peak=e["peak"], trough=e["trough"], dd=e["dd"], months=eps[-1]["months_to_trough"], rallies=len(R),
+            fake=eps[-1]["n_fake"], sox_dd=eps[-1]["sox_dd_pct"])
+
+    now_ep = next(e for e in eps if e["ongoing"])
+    now_state = state(S, last)
+    trough_now = now_ep["state_trough"]
+    # ① 비슷한 정도: 지금 폭락 바닥(11-20) 지표 vs 과거 폭락 바닥 지표 — 같은 방향 지표 수
+    sim = {}
+    for e in eps:
+        if e["ongoing"]:
+            continue
+        sim[e["tag"]] = similarity(trough_now, e["state_trough"])
+        log("SIMILAR", past=e["tag"], score=f"{sim[e['tag']]['score']}/{sim[e['tag']]['of']}",
+            dirs=" ".join(f"{r['name']}:{r['past_dir']}" for r in sim[e["tag"]]["rows"]))
+    sim_d = {e["tag"]: sim_drivers(now_ep["drivers"], e["drivers"]) for e in eps if not e["ongoing"]}      # v1.1 원인 방향 (앞 셈)
+    for k, v in sim_d.items():
+        log("SIMILAR", basis="폭락하는 동안", past=k, score=f"{v['score']}/{v['of']}", dirs=" ".join(f"{r['name']}:{r.get('past_dir', r['past'])}" for r in v["rows"]))
+    log("SIMILAR", basis="폭락하는 동안", now=" ".join(f"{r['name']}:{r.get('now_dir', r['now'])}" for r in next(iter(sim_d.values()))["rows"]))
+    best = max(sim_d, key=lambda k: sim_d[k]["score"])
+    log("SIMILAR", now_dirs=" ".join(f"{r['name']}:{r['now_dir']}" for r in sim[best]["rows"]), best=best)
+
+    # ② 가장 비슷한 사례의 진짜·가짜 반등 확인일 지표 ↔ ③ 지금 반등 확인일(11-23)·마지막 거래일
+    bep = next(e for e in eps if e["tag"] == best)
+    T = [r["state_confirm"] for r in bep["rallies"] if not r["broken"]]
+    F = [r["state_confirm"] for r in bep["rallies"] if r["broken"]]
+    T_all = [r["state_confirm"] for e in eps if not e["ongoing"] for r in e["rallies"] if not r["broken"]]
+    F_all = [r["state_confirm"] for e in eps if not e["ongoing"] for r in e["rallies"] if r["broken"]]
+    now_rally = now_ep["rallies"][-1]
+    cmp_rows = []
+    for k, nm in CMP_KEYS:
+        nv_c, nv_l = now_rally["state_confirm"].get(k), now_state.get(k)
+        row = {"key": k, "name": nm,
+               "best_true": [x.get(k) for x in T], "best_fake": [x.get(k) for x in F],
+               "all_true": [x.get(k) for x in T_all], "all_fake": [x.get(k) for x in F_all],
+               "now_confirm": nv_c, "now_last": nv_l,
+               "side_best": closer(nv_l, [x.get(k) for x in T], [x.get(k) for x in F]),
+               "side_all": closer(nv_l, [x.get(k) for x in T_all], [x.get(k) for x in F_all])}
+        cmp_rows.append(row)
+        log("COMPARE", key=k, now=nv_l, best_true=row["best_true"], best_fake=row["best_fake"], side_best=row["side_best"], side_all=row["side_all"])
+
+    # ④ 대응 숫자
+    fakes_all = [r for e in eps if not e["ongoing"] for r in e["rallies"] if r["broken"]]
+    worst_after_fake = min(r["top_to_later_low_pct"] for r in fakes_all)
+    worst_after_fake_best = min(r["top_to_later_low_pct"] for r in bep["rallies"] if r["broken"])
+    trues = [(e["tag"], r) for e in eps if not e["ongoing"] for r in e["rallies"] if not r["broken"]]
+    true_dip_worst = min(r["after_confirm_min_pct"] for _, r in trues)
+    sizing = {"true_dip_worst_pct": true_dip_worst, "worst_after_fake_top_pct_all": worst_after_fake, "worst_after_fake_top_pct_best": worst_after_fake_best,
+              "true_after_confirm_min": [{"tag": tg, "confirm": r["confirm_date"], "min_date": r["after_confirm_min_date"], "min_pct": r["after_confirm_min_pct"]} for tg, r in trues]}
+    for cap in (3, 5, 10):                                   # 전체 투자금의 cap% 까지만 잃어도 될 때 SOXL 비중 (가장 깊은 하락 가정)
+        sizing[f"weight_for_loss_{cap}pct"] = round(cap / abs(worst_after_fake) * 100, 1)
+        sizing[f"weight_after_true_for_loss_{cap}pct"] = round(cap / abs(true_dip_worst) * 100, 1)     # v1.1 진짜 반등이었어도 한때 빠진 폭 기준
+    # 원인이 풀린 날까지 기다렸다면: 바닥 → 그날 종가 (놓친 몫) · 그날 → 그 뒤 가장 낮은 종가(새 1년 최고가 전까지) · 그날 → 구간 끝(새 1년 최고가)
+    waits = []
+    for e in eps:
+        for day, what in CAUSE_EVENTS.get(e["tag"], []):
+            i, lo_i, end_i = soxl.idx(day), D.index(e["trough"]), D.index(e["end"])
+            mi = min(range(i, end_i + 1), key=lambda k: C[k])
+            waits.append({"tag": e["tag"], "event_date": day, "event": what, "soxl_close": round(C[i], 2),
+                          "from_trough_pct": round((C[i] / C[lo_i] - 1) * 100, 1),
+                          "after_event_min_date": D[mi], "after_event_min_pct": round((C[mi] / C[i] - 1) * 100, 1),
+                          "event_to_new_high_pct": round((C[end_i] / C[i] - 1) * 100, 1), "new_high_date": e["end"]})
+            log("WAIT", **{k: waits[-1][k] for k in ("tag", "event_date", "from_trough_pct", "after_event_min_pct", "event_to_new_high_pct")})
+    sizing["waits"] = waits
+    ex = []                                                    # v1.2 비중 w% 에 하락 d% → 전체 투자금 w×d/100 % 줄어듦
+    for w, d, why in ((5, worst_after_fake, "지금 5% · 가짜 반등 꼭대기 뒤 가장 깊은 하락"), (15, true_dip_worst, "늘린 뒤 15% · 진짜 반등이었어도 한때 가장 깊은 하락"),
+                      (15, worst_after_fake, "늘린 뒤 15% · 그것도 가짜였을 때"), (30, worst_after_fake, "30% · 가짜일 때")):
+        ex.append({"weight_pct": w, "drop_pct": d, "total_loss_pct": round(w * d / 100, 1), "why": why})
+        log("EXAMPLE", weight=w, drop=d, total_loss=ex[-1]["total_loss_pct"], why=why)
+    sizing["examples"] = ex
+    log("SIZING", worst_after_fake=worst_after_fake, worst_best=worst_after_fake_best, w3=sizing["weight_for_loss_3pct"],
+        w5=sizing["weight_for_loss_5pct"], w10=sizing["weight_for_loss_10pct"],
+        true_dips=" ".join(f"{t['tag']}:{t['min_pct']}" for t in sizing["true_after_confirm_min"]))
+
+    # v1.1 진짜·가짜를 가른 것 (과거 셋 전부 · 확인일 그날 값)
+    vt = [r["state_confirm"]["vix"] for _, r in trues]
+    vf = [r["state_confirm"]["vix"] for r in fakes_all]
+    vf_now = [r["state_confirm"]["vix"] for r in now_ep["rallies"] if r["broken"]]
+    fk = [r for r in bep["rallies"] if r["broken"]]
+    sep = {"vix_confirm_true": vt, "vix_confirm_fake_past": vf, "vix_confirm_fake_now_episode": vf_now,
+           "vix_split_clean": min(vt) > max(vf), "vix_true_min": min(vt), "vix_fake_max": max(vf),
+           "best_fake_top_to_break": [{"top": r["top_date"], "broken": r["broken"], "tnx_pp": r["tnx_top_to_break_pp"], "dxy_pct": r["dxy_top_to_break_pct"],
+                                       "brent_pct": r["brent_top_to_break_pct"], "vix": r["vix_top_to_break"]} for r in fk],
+           "best_fake_tnx_up": sum(1 for r in fk if r["tnx_top_to_break_pp"] > 0), "best_fake_dxy_up": sum(1 for r in fk if r["dxy_top_to_break_pct"] > 0),
+           "best_fake_n": len(fk)}
+    log("SEPARATE", vix_true=vt, vix_fake_max=max(vf), clean=sep["vix_split_clean"], fake_tnx_up=f"{sep['best_fake_tnx_up']}/{len(fk)}",
+        fake_dxy_up=f"{sep['best_fake_dxy_up']}/{len(fk)}")
+    nr = now_ep["rallies"][-1]
+    since = {"from": nr["confirm_date"], "to": last,
+             "tnx_pp": round(S["^TNX"].at(last) - S["^TNX"].at(nr["confirm_date"]), 2),
+             "dxy_pct": round((S["DX-Y.NYB"].at(last) / S["DX-Y.NYB"].at(nr["confirm_date"]) - 1) * 100, 1),
+             "brent_pct": round((S["BZ=F"].at(last) / S["BZ=F"].at(nr["confirm_date"]) - 1) * 100, 1),
+             "vix": [S["^VIX"].at(nr["confirm_date"]), S["^VIX"].at(last)]}
+    log("SINCE", **{k: since[k] for k in ("from", "to", "tnx_pp", "dxy_pct", "brent_pct", "vix")})
+    now_info = {"last_date": last, "soxl_last": round(C[-1], 2), "rally_low": nr["low"], "rally_low_date": nr["low_date"],
+                "rally_confirm": nr["confirm_date"], "last_vs_low_pct": round((C[-1] / nr["low"] - 1) * 100, 1),
+                "last_vs_confirm_pct": round((C[-1] / soxl.at(nr["confirm_date"]) - 1) * 100, 1),
+                "soxl_from_1y_high_pct": soxl.from_high(last), "state_last": now_state, "since_confirm": since}
+    log("NOW", **{k: now_info[k] for k in ("last_date", "soxl_last", "last_vs_low_pct", "last_vs_confirm_pct", "soxl_from_1y_high_pct")})
+    return {"tool": f"gaejja_check.py {VERSION}", "made": dt.datetime.now().isoformat(timespec="seconds"), "last_date": last,
+            "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",
+            "rules": {"rally_up": RALLY_UP, "year_days": YEAR, "sim_keys": SIM_KEYS, "cmp_keys": CMP_KEYS,
+                      "note": "그날 지표 = 그날 종가까지 · 진짜 = 반등 시작 저점을 구간 끝(새 1년 최고가)까지 안 깸 · 가짜 = 깸 · 지금 반등의 '안 깸'은 아직 모름"},
+            "episodes": eps, "similar": {"best": best, "basis": "폭락하는 동안 원인 지표 방향 (v1.1)", "by_drivers": sim_d,
+                                         "by_trough_1y": sim, "now_trough_state": trough_now},
+            "separate": sep,
+            "compare": cmp_rows, "sizing": sizing, "now": now_info}
+
+
+def selftest() -> int:
+    ok = True
+
+    def check(name, cond):
+        nonlocal ok
+        ok &= bool(cond)
+        print(("PASS " if cond else "FAIL ") + name)
+    d = [f"d{i:02d}" for i in range(12)]
+    c = [100, 50, 66, 70, 45, 60, 40, 55, 62, 80, 90, 95]       # 50→66(+32%) 반등 → 45 깸 · 45→60(+33%) → 40 깸 · 40→55(+37.5%) 안 깸
+    R = rallies(d, c, 0, 11)
+    check("반등 셋 · 앞 둘 가짜 · 셋째 진짜", [r["result"][:2] for r in R] == ["가짜", "가짜", "진짜"])
+    check("30% 문턱 (50 → 64 는 아님)", [r["confirm_date"] for r in rallies(d[:3], [100, 50, 64], 0, 2)] == [])
+    s = Series("X", {"2020-01-01": 1.0, "2020-01-02": 2.0, "2020-01-03": 4.0})
+    check("앞날 값 안 씀 (그 전 가장 가까운 값)", s.at("2020-01-02") == 2.0 and s.at("2020-01-02T") == 2.0 and s.at("2019-12-31") is None)
+    check("방향 띠", direction(0.3, 0.25) == "오름" and direction(-0.1, 0.25) == "거의 그대로" and direction(-0.5, 0.25) == "내림")
+    check("범위 판정", closer(5, [4, 6], [10, 12]) == "진짜 쪽" and closer(11, [4, 6], [10, 12]) == "가짜 쪽")
+    print("selftest:", "OK" if ok else "FAIL")
+    return 0 if ok else 1
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="SOXL 가짜 반등 편 숫자")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
+    t0 = dt.datetime.now()
+    out = build()
+    p = HERE / f"gaejja_check_{out['last_date']}.json"
+    p.write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
+    log("WRITE", file=p.name, seconds=round((dt.datetime.now() - t0).total_seconds(), 2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

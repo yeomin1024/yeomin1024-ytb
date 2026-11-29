@@ -1,0 +1,1804 @@
+{
+ "tool": "gaejja_check.py v1.2",
+ "made": "2026-11-29T11:25:39",
+ "last_date": "2026-11-27",
+ "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",
+ "rules": {
+  "rally_up": 0.3,
+  "year_days": 252,
+  "sim_keys": [
+   [
+    "tnx_1y_pp",
+    "10년 금리 1년 변화",
+    0.25
+   ],
+   [
+    "brent_1y_pct",
+    "브렌트유 1년 변화",
+    10.0
+   ],
+   [
+    "dxy_1y_pct",
+    "달러 지수 1년 변화",
+    2.0
+   ],
+   [
+    "tnx_1m_pp",
+    "10년 금리 1개월 변화",
+    0.1
+   ]
+  ],
+  "cmp_keys": [
+   [
+    "tnx_1m_pp",
+    "10년 금리 1개월 변화(%p)"
+   ],
+   [
+    "tnx_from_1y_high_pp",
+    "10년 금리 1년 최고보다(%p)"
+   ],
+   [
+    "brent_1m_pct",
+    "브렌트유 1개월 변화(%)"
+   ],
+   [
+    "dxy_1m_pct",
+    "달러 지수 1개월 변화(%)"
+   ],
+   [
+    "dxy_from_1y_high_pct",
+    "달러 지수 1년 최고보다(%)"
+   ],
+   [
+    "vix",
+    "공포 지수"
+   ],
+   [
+    "vix_from_3m_max_pct",
+    "공포 지수 3개월 꼭대기보다(%)"
+   ]
+  ],
+  "note": "그날 지표 = 그날 종가까지 · 진짜 = 반등 시작 저점을 구간 끝(새 1년 최고가)까지 안 깸 · 가짜 = 깸 · 지금 반등의 '안 깸'은 아직 모름"
+ },
+ "episodes": [
+  {
+   "tag": "2020",
+   "peak": "2020-02-19",
+   "trough": "2020-03-20",
+   "end": "2020-11-05",
+   "ongoing": false,
+   "dd_pct": -80.4,
+   "months_to_trough": 1.0,
+   "sox_dd_pct": -35.0,
+   "state_trough": {
+    "date": "2020-03-20",
+    "tnx": 0.938,
+    "tnx_1y_pp": -1.6,
+    "tnx_1m_pp": -0.59,
+    "tnx_from_1y_high_pp": -1.65,
+    "brent": 26.98,
+    "brent_1y_pct": -60.2,
+    "brent_1m_pct": -54.5,
+    "brent_from_1y_high_pct": -63.8,
+    "dxy_1y_pct": 6.5,
+    "dxy_1m_pct": 3.0,
+    "dxy_from_1y_high_pct": 0.0,
+    "vix": 66.04,
+    "vix_from_3m_max_pct": -20.1,
+    "spx_from_1y_high_pct": -31.9,
+    "sox_from_1y_high_pct": -34.4,
+    "sox_vs_200d_pct": -20.8
+   },
+   "drivers": {
+    "tnx_pp": -0.63,
+    "brent_pct": -54.4,
+    "dxy_pct": 3.2,
+    "brent_1y_max_pct": -11.0
+   },
+   "rallies": [
+    {
+     "low_date": "2020-03-20",
+     "low": 4.26,
+     "confirm_date": "2020-03-24",
+     "confirm_gain_pct": 46.6,
+     "broken": null,
+     "top_date": "2020-11-05",
+     "top_gain_pct": 424.1,
+     "confirm_to_top_pct": 257.5,
+     "result": "진짜 (끝까지 안 깸)",
+     "state_confirm": {
+      "date": "2020-03-24",
+      "tnx": 0.816,
+      "tnx_1y_pp": -1.6,
+      "tnx_1m_pp": -0.56,
+      "tnx_from_1y_high_pp": -1.78,
+      "brent": 27.39,
+      "brent_1y_pct": -59.7,
+      "brent_1m_pct": -50.2,
+      "brent_from_1y_high_pct": -63.3,
+      "dxy_1y_pct": 4.5,
+      "dxy_1m_pct": 2.1,
+      "dxy_from_1y_high_pct": -1.7,
+      "vix": 61.67,
+      "vix_from_3m_max_pct": -25.4,
+      "spx_from_1y_high_pct": -27.7,
+      "sox_from_1y_high_pct": -24.6,
+      "sox_vs_200d_pct": -9.1
+     },
+     "state_top": {
+      "date": "2020-11-05",
+      "tnx": 0.776,
+      "tnx_1y_pp": -1.04,
+      "tnx_1m_pp": -0.01,
+      "tnx_from_1y_high_pp": -1.17,
+      "brent": 40.93,
+      "brent_1y_pct": -33.7,
+      "brent_1m_pct": -2.5,
+      "brent_from_1y_high_pct": -40.6,
+      "dxy_1y_pct": -5.5,
+      "dxy_1m_pct": -1.2,
+      "dxy_from_1y_high_pct": -10.0,
+      "vix": 27.58,
+      "vix_from_3m_max_pct": -31.5,
+      "spx_from_1y_high_pct": -2.0,
+      "sox_from_1y_high_pct": 0.0,
+      "sox_vs_200d_pct": 27.1
+     },
+     "after_confirm_min_date": "2020-04-01",
+     "after_confirm_min_pct": -15.3
+    }
+   ],
+   "n_rallies": 1,
+   "n_fake": 0,
+   "n_true": 1
+  },
+  {
+   "tag": "2022",
+   "peak": "2021-12-27",
+   "trough": "2022-10-14",
+   "end": "2023-06-12",
+   "ongoing": false,
+   "dd_pct": -90.5,
+   "months_to_trough": 9.6,
+   "sox_dd_pct": -46.5,
+   "state_trough": {
+    "date": "2022-10-14",
+    "tnx": 4.01,
+    "tnx_1y_pp": 2.49,
+    "tnx_1m_pp": 0.55,
+    "tnx_from_1y_high_pp": 0.0,
+    "brent": 91.63,
+    "brent_1y_pct": 9.1,
+    "brent_1m_pct": 0.9,
+    "brent_from_1y_high_pct": -28.4,
+    "dxy_1y_pct": 20.6,
+    "dxy_1m_pct": 3.3,
+    "dxy_from_1y_high_pct": -0.7,
+    "vix": 32.02,
+    "vix_from_3m_max_pct": -4.8,
+    "spx_from_1y_high_pct": -25.3,
+    "sox_from_1y_high_pct": -46.5,
+    "sox_vs_200d_pct": -28.5
+   },
+   "drivers": {
+    "tnx_pp": 2.53,
+    "brent_pct": 16.6,
+    "dxy_pct": 17.9,
+    "brent_1y_max_pct": 92.1
+   },
+   "rallies": [
+    {
+     "low_date": "2022-01-27",
+     "low": 36.36,
+     "confirm_date": "2022-02-02",
+     "confirm_gain_pct": 35.7,
+     "broken": "2022-02-23",
+     "top_date": "2022-02-09",
+     "top_gain_pct": 40.3,
+     "days_to_break": 18,
+     "later_low_date": "2022-10-14",
+     "top_to_later_low_pct": -86.4,
+     "confirm_to_top_pct": 3.4,
+     "result": "가짜 (저점 깸)",
+     "state_confirm": {
+      "date": "2022-02-02",
+      "tnx": 1.766,
+      "tnx_1y_pp": 0.64,
+      "tnx_1m_pp": 0.14,
+      "tnx_from_1y_high_pp": -0.1,
+      "brent": 89.47,
+      "brent_1y_pct": 53.0,
+      "brent_1m_pct": 13.3,
+      "brent_from_1y_high_pct": -1.9,
+      "dxy_1y_pct": 5.3,
+      "dxy_1m_pct": -0.3,
+      "dxy_from_1y_high_pct": -1.4,
+      "vix": 22.09,
+      "vix_from_3m_max_pct": -30.9,
+      "spx_from_1y_high_pct": -4.3,
+      "sox_from_1y_high_pct": -11.0,
+      "sox_vs_200d_pct": 4.9
+     },
+     "state_top": {
+      "date": "2022-02-09",
+      "tnx": 1.929,
+      "tnx_1y_pp": 0.8,
+      "tnx_1m_pp": 0.15,
+      "tnx_from_1y_high_pp": -0.02,
+      "brent": 91.55,
+      "brent_1y_pct": 48.9,
+      "brent_1m_pct": 13.2,
+      "brent_from_1y_high_pct": -1.8,
+      "dxy_1y_pct": 5.7,
+      "dxy_1m_pct": -0.5,
+      "dxy_from_1y_high_pct": -1.8,
+      "vix": 19.96,
+      "vix_from_3m_max_pct": -37.5,
+      "spx_from_1y_high_pct": -4.4,
+      "sox_from_1y_high_pct": -9.6,
+      "sox_vs_200d_pct": 6.3
+     },
+     "state_before_break": {
+      "date": "2022-02-22",
+      "tnx": 1.948,
+      "tnx_1y_pp": 0.59,
+      "tnx_1m_pp": 0.2,
+      "tnx_from_1y_high_pp": -0.1,
+      "brent": 96.84,
+      "brent_1y_pct": 48.1,
+      "brent_1m_pct": 10.2,
+      "brent_from_1y_high_pct": 0.0,
+      "dxy_1y_pct": 6.5,
+      "dxy_1m_pct": 0.4,
+      "dxy_from_1y_high_pct": -1.3,
+      "vix": 28.81,
+      "vix_from_3m_max_pct": -9.9,
+      "spx_from_1y_high_pct": -10.3,
+      "sox_from_1y_high_pct": -16.9,
+      "sox_vs_200d_pct": -2.7
+     },
+     "tnx_top_to_break_pp": 0.02,
+     "brent_top_to_break_pct": 5.8,
+     "dxy_top_to_break_pct": 0.6,
+     "vix_top_to_break": 8.85
+    },
+    {
+     "low_date": "2022-03-14",
+     "low": 27.91,
+     "confirm_date": "2022-03-16",
+     "confirm_gain_pct": 30.1,
+     "broken": "2022-04-11",
+     "top_date": "2022-03-29",
+     "top_gain_pct": 63.3,
+     "days_to_break": 20,
+     "later_low_date": "2022-10-14",
+     "top_to_later_low_pct": -84.8,
+     "confirm_to_top_pct": 25.6,
+     "result": "가짜 (저점 깸)",
+     "state_confirm": {
+      "date": "2022-03-16",
+      "tnx": 2.188,
+      "tnx_1y_pp": 0.55,
+      "tnx_1m_pp": 0.19,
+      "tnx_from_1y_high_pp": 0.0,
+      "brent": 106.64,
+      "brent_1y_pct": 68.5,
+      "brent_1m_pct": 14.3,
+      "brent_from_1y_high_pct": -16.7,
+      "dxy_1y_pct": 6.7,
+      "dxy_1m_pct": 2.1,
+      "dxy_from_1y_high_pct": -1.3,
+      "vix": 26.67,
+      "vix_from_3m_max_pct": -26.8,
+      "spx_from_1y_high_pct": -9.1,
+      "sox_from_1y_high_pct": -17.3,
+      "sox_vs_200d_pct": -3.7
+     },
+     "state_top": {
+      "date": "2022-03-29",
+      "tnx": 2.4,
+      "tnx_1y_pp": 0.67,
+      "tnx_1m_pp": 0.56,
+      "tnx_from_1y_high_pp": -0.09,
+      "brent": 113.45,
+      "brent_1y_pct": 78.5,
+      "brent_1m_pct": 8.1,
+      "brent_from_1y_high_pct": -11.4,
+      "dxy_1y_pct": 4.9,
+      "dxy_1m_pct": 0.4,
+      "dxy_from_1y_high_pct": -1.5,
+      "vix": 18.9,
+      "vix_from_3m_max_pct": -48.1,
+      "spx_from_1y_high_pct": -3.4,
+      "sox_from_1y_high_pct": -10.2,
+      "sox_vs_200d_pct": 4.2
+     },
+     "state_before_break": {
+      "date": "2022-04-08",
+      "tnx": 2.713,
+      "tnx_1y_pp": 1.04,
+      "tnx_1m_pp": 0.7,
+      "tnx_from_1y_high_pp": 0.0,
+      "brent": 102.78,
+      "brent_1y_pct": 62.4,
+      "brent_1m_pct": -6.0,
+      "brent_from_1y_high_pct": -19.7,
+      "dxy_1y_pct": 8.3,
+      "dxy_1m_pct": 1.3,
+      "dxy_from_1y_high_pct": 0.0,
+      "vix": 21.16,
+      "vix_from_3m_max_pct": -41.9,
+      "spx_from_1y_high_pct": -6.4,
+      "sox_from_1y_high_pct": -22.8,
+      "sox_vs_200d_pct": -10.5
+     },
+     "tnx_top_to_break_pp": 0.31,
+     "brent_top_to_break_pct": -9.4,
+     "dxy_top_to_break_pct": 2.1,
+     "vix_top_to_break": 2.26
+    },
+    {
+     "low_date": "2022-05-24",
+     "low": 19.1,
+     "confirm_date": "2022-05-27",
+     "confirm_gain_pct": 32.3,
+     "broken": "2022-06-10",
+     "top_date": "2022-06-02",
+     "top_gain_pct": 37.2,
+     "days_to_break": 12,
+     "later_low_date": "2022-10-14",
+     "top_to_later_low_pct": -73.5,
+     "confirm_to_top_pct": 3.7,
+     "result": "가짜 (저점 깸)",
+     "state_confirm": {
+      "date": "2022-05-27",
+      "tnx": 2.743,
+      "tnx_1y_pp": 1.16,
+      "tnx_1m_pp": -0.12,
+      "tnx_from_1y_high_pp": -0.38,
+      "brent": 119.43,
+      "brent_1y_pct": 71.5,
+      "brent_1m_pct": 11.0,
+      "brent_from_1y_high_pct": -6.7,
+      "dxy_1y_pct": 12.9,
+      "dxy_1m_pct": -1.9,
+      "dxy_from_1y_high_pct": -3.0,
+      "vix": 25.72,
+      "vix_from_3m_max_pct": -29.4,
+      "spx_from_1y_high_pct": -13.3,
+      "sox_from_1y_high_pct": -22.9,
+      "sox_vs_200d_pct": -9.2
+     },
+     "state_top": {
+      "date": "2022-06-02",
+      "tnx": 2.913,
+      "tnx_1y_pp": 1.29,
+      "tnx_1m_pp": -0.05,
+      "tnx_from_1y_high_pp": -0.21,
+      "brent": 119.72,
+      "brent_1y_pct": 66.5,
+      "brent_1m_pct": 8.7,
+      "brent_from_1y_high_pct": -6.5,
+      "dxy_1y_pct": 13.3,
+      "dxy_1m_pct": -0.4,
+      "dxy_from_1y_high_pct": -2.6,
+      "vix": 24.72,
+      "vix_from_3m_max_pct": -32.2,
+      "spx_from_1y_high_pct": -12.9,
+      "sox_from_1y_high_pct": -21.8,
+      "sox_vs_200d_pct": -7.9
+     },
+     "state_before_break": {
+      "date": "2022-06-09",
+      "tnx": 3.044,
+      "tnx_1y_pp": 1.58,
+      "tnx_1m_pp": 0.05,
+      "tnx_from_1y_high_pp": -0.08,
+      "brent": 122.01,
+      "brent_1y_pct": 67.8,
+      "brent_1m_pct": 13.5,
+      "brent_from_1y_high_pct": -4.7,
+      "dxy_1y_pct": 15.0,
+      "dxy_1m_pct": 0.3,
+      "dxy_from_1y_high_pct": -0.7,
+      "vix": 26.09,
+      "vix_from_3m_max_pct": -24.9,
+      "spx_from_1y_high_pct": -16.2,
+      "sox_from_1y_high_pct": -27.3,
+      "sox_vs_200d_pct": -14.1
+     },
+     "tnx_top_to_break_pp": 0.13,
+     "brent_top_to_break_pct": 1.9,
+     "dxy_top_to_break_pct": 2.0,
+     "vix_top_to_break": 1.37
+    },
+    {
+     "low_date": "2022-07-01",
+     "low": 11.6,
+     "confirm_date": "2022-07-15",
+     "confirm_gain_pct": 30.3,
+     "broken": "2022-09-21",
+     "top_date": "2022-08-04",
+     "top_gain_pct": 90.3,
+     "days_to_break": 56,
+     "later_low_date": "2022-10-14",
+     "top_to_later_low_pct": -68.6,
+     "confirm_to_top_pct": 46.1,
+     "result": "가짜 (저점 깸)",
+     "state_confirm": {
+      "date": "2022-07-15",
+      "tnx": 2.93,
+      "tnx_1y_pp": 1.63,
+      "tnx_1m_pp": -0.55,
+      "tnx_from_1y_high_pp": -0.55,
+      "brent": 101.16,
+      "brent_1y_pct": 37.7,
+      "brent_1m_pct": -16.5,
+      "brent_from_1y_high_pct": -21.0,
+      "dxy_1y_pct": 16.7,
+      "dxy_1m_pct": 2.4,
+      "dxy_from_1y_high_pct": -0.4,
+      "vix": 24.23,
+      "vix_from_3m_max_pct": -30.3,
+      "spx_from_1y_high_pct": -19.5,
+      "sox_from_1y_high_pct": -33.3,
+      "sox_vs_200d_pct": -19.0
+     },
+     "state_top": {
+      "date": "2022-08-04",
+      "tnx": 2.676,
+      "tnx_1y_pp": 1.49,
+      "tnx_1m_pp": -0.24,
+      "tnx_from_1y_high_pp": -0.81,
+      "brent": 94.92,
+      "brent_1y_pct": 33.1,
+      "brent_1m_pct": -9.3,
+      "brent_from_1y_high_pct": -25.8,
+      "dxy_1y_pct": 15.6,
+      "dxy_1m_pct": -0.5,
+      "dxy_from_1y_high_pct": -1.8,
+      "vix": 21.44,
+      "vix_from_3m_max_pct": -38.3,
+      "spx_from_1y_high_pct": -13.4,
+      "sox_from_1y_high_pct": -23.7,
+      "sox_vs_200d_pct": -6.7
+     },
+     "state_before_break": {
+      "date": "2022-09-20",
+      "tnx": 3.571,
+      "tnx_1y_pp": 2.26,
+      "tnx_1m_pp": 0.58,
+      "tnx_from_1y_high_pp": 0.0,
+      "brent": 89.83,
+      "brent_1y_pct": 20.8,
+      "brent_1m_pct": -6.9,
+      "brent_from_1y_high_pct": -29.8,
+      "dxy_1y_pct": 18.7,
+      "dxy_1m_pct": 1.5,
+      "dxy_from_1y_high_pct": 0.0,
+      "vix": 27.16,
+      "vix_from_3m_max_pct": -6.5,
+      "spx_from_1y_high_pct": -19.6,
+      "sox_from_1y_high_pct": -37.1,
+      "sox_vs_200d_pct": -19.7
+     },
+     "tnx_top_to_break_pp": 0.9,
+     "brent_top_to_break_pct": -5.4,
+     "dxy_top_to_break_pct": 3.8,
+     "vix_top_to_break": 5.72
+    },
+    {
+     "low_date": "2022-10-14",
+     "low": 6.93,
+     "confirm_date": "2022-10-25",
+     "confirm_gain_pct": 33.6,
+     "broken": null,
+     "top_date": "2023-06-12",
+     "top_gain_pct": 255.0,
+     "confirm_to_top_pct": 165.7,
+     "result": "진짜 (끝까지 안 깸)",
+     "state_confirm": {
+      "date": "2022-10-25",
+      "tnx": 4.108,
+      "tnx_1y_pp": 2.47,
+      "tnx_1m_pp": 0.23,
+      "tnx_from_1y_high_pp": -0.13,
+      "brent": 95.69,
+      "brent_1y_pct": 10.8,
+      "brent_1m_pct": 10.9,
+      "brent_from_1y_high_pct": -25.2,
+      "dxy_1y_pct": 16.8,
+      "dxy_1m_pct": -3.9,
+      "dxy_from_1y_high_pct": -3.9,
+      "vix": 28.46,
+      "vix_from_3m_max_pct": -15.4,
+      "spx_from_1y_high_pct": -19.5,
+      "sox_from_1y_high_pct": -40.5,
+      "sox_vs_200d_pct": -19.0
+     },
+     "state_top": {
+      "date": "2023-06-12",
+      "tnx": 3.765,
+      "tnx_1y_pp": 0.72,
+      "tnx_1m_pp": 0.37,
+      "tnx_from_1y_high_pp": -0.47,
+      "brent": 74.29,
+      "brent_1y_pct": -39.1,
+      "brent_1m_pct": 0.2,
+      "brent_from_1y_high_pct": -39.2,
+      "dxy_1y_pct": -0.8,
+      "dxy_1m_pct": 0.6,
+      "dxy_from_1y_high_pct": -9.4,
+      "vix": 15.01,
+      "vix_from_3m_max_pct": -42.6,
+      "spx_from_1y_high_pct": 0.0,
+      "sox_from_1y_high_pct": 0.0,
+      "sox_vs_200d_pct": 28.9
+     },
+     "after_confirm_min_date": "2022-11-03",
+     "after_confirm_min_pct": -14.8
+    }
+   ],
+   "n_rallies": 5,
+   "n_fake": 4,
+   "n_true": 1
+  },
+  {
+   "tag": "2025",
+   "peak": "2024-07-10",
+   "trough": "2025-04-08",
+   "end": "2025-10-06",
+   "ongoing": false,
+   "dd_pct": -88.0,
+   "months_to_trough": 8.9,
+   "sox_dd_pct": -39.7,
+   "state_trough": {
+    "date": "2025-04-08",
+    "tnx": 4.262,
+    "tnx_1y_pp": -0.12,
+    "tnx_1m_pp": 0.05,
+    "tnx_from_1y_high_pp": -0.54,
+    "brent": 65.48,
+    "brent_1y_pct": -26.8,
+    "brent_1m_pct": -5.9,
+    "brent_from_1y_high_pct": -27.6,
+    "dxy_1y_pct": -1.2,
+    "dxy_1m_pct": -0.5,
+    "dxy_from_1y_high_pct": -6.4,
+    "vix": 52.33,
+    "vix_from_3m_max_pct": 0.0,
+    "spx_from_1y_high_pct": -18.9,
+    "sox_from_1y_high_pct": -39.7,
+    "sox_vs_200d_pct": -29.0
+   },
+   "drivers": {
+    "tnx_pp": -0.02,
+    "brent_pct": -23.3,
+    "dxy_pct": -1.5,
+    "brent_1y_max_pct": 7.1
+   },
+   "rallies": [
+    {
+     "low_date": "2024-08-07",
+     "low": 26.22,
+     "confirm_date": "2024-08-13",
+     "confirm_gain_pct": 34.6,
+     "broken": "2024-09-06",
+     "top_date": "2024-08-21",
+     "top_gain_pct": 59.2,
+     "days_to_break": 21,
+     "later_low_date": "2025-04-08",
+     "top_to_later_low_pct": -80.2,
+     "confirm_to_top_pct": 18.3,
+     "result": "가짜 (저점 깸)",
+     "state_confirm": {
+      "date": "2024-08-13",
+      "tnx": 3.852,
+      "tnx_1y_pp": -0.32,
+      "tnx_1m_pp": -0.38,
+      "tnx_from_1y_high_pp": -1.14,
+      "brent": 79.76,
+      "brent_1y_pct": -6.0,
+      "brent_1m_pct": -4.7,
+      "brent_from_1y_high_pct": -17.4,
+      "dxy_1y_pct": -0.6,
+      "dxy_1m_pct": -1.6,
+      "dxy_from_1y_high_pct": -4.1,
+      "vix": 18.12,
+      "vix_from_3m_max_pct": -53.0,
+      "spx_from_1y_high_pct": -4.1,
+      "sox_from_1y_high_pct": -16.3,
+      "sox_vs_200d_pct": 7.1
+     },
+     "state_top": {
+      "date": "2024-08-21",
+      "tnx": 3.778,
+      "tnx_1y_pp": -0.56,
+      "tnx_1m_pp": -0.46,
+      "tnx_from_1y_high_pp": -1.21,
+      "brent": 77.22,
+      "brent_1y_pct": -7.2,
+      "brent_1m_pct": -5.5,
+      "brent_from_1y_high_pct": -20.0,
+      "dxy_1y_pct": -2.0,
+      "dxy_1m_pct": -2.8,
+      "dxy_from_1y_high_pct": -5.1,
+      "vix": 16.27,
+      "vix_from_3m_max_pct": -57.8,
+      "spx_from_1y_high_pct": -0.8,
+      "sox_from_1y_high_pct": -10.8,
+      "sox_vs_200d_pct": 12.8
+     },
+     "state_before_break": {
+      "date": "2024-09-05",
+      "tnx": 3.731,
+      "tnx_1y_pp": -0.54,
+      "tnx_1m_pp": -0.16,
+      "tnx_from_1y_high_pp": -1.26,
+      "brent": 71.06,
+      "brent_1y_pct": -21.0,
+      "brent_1m_pct": -9.3,
+      "brent_from_1y_high_pct": -26.4,
+      "dxy_1y_pct": -3.5,
+      "dxy_1m_pct": -2.0,
+      "dxy_from_1y_high_pct": -5.4,
+      "vix": 19.9,
+      "vix_from_3m_max_pct": -48.4,
+      "spx_from_1y_high_pct": -2.9,
+      "sox_from_1y_high_pct": -19.7,
+      "sox_vs_200d_pct": -0.0
+     },
+     "tnx_top_to_break_pp": -0.05,
+     "brent_top_to_break_pct": -8.0,
+     "dxy_top_to_break_pct": -0.3,
+     "vix_top_to_break": 3.63
+    },
+    {
+     "low_date": "2024-09-06",
+     "low": 25.96,
+     "confirm_date": "2024-09-19",
+     "confirm_gain_pct": 35.3,
+     "broken": "2025-01-27",
+     "top_date": "2024-10-14",
+     "top_gain_pct": 57.2,
+     "days_to_break": 96,
+     "later_low_date": "2025-04-08",
+     "top_to_later_low_pct": -79.8,
+     "confirm_to_top_pct": 16.2,
+     "result": "가짜 (저점 깸)",
+     "state_confirm": {
+      "date": "2024-09-19",
+      "tnx": 3.74,
+      "tnx_1y_pp": -0.62,
+      "tnx_1m_pp": -0.08,
+      "tnx_from_1y_high_pp": -1.25,
+      "brent": 74.49,
+      "brent_1y_pct": -20.2,
+      "brent_1m_pct": -2.1,
+      "brent_from_1y_high_pct": -22.8,
+      "dxy_1y_pct": -4.2,
+      "dxy_1m_pct": -0.3,
+      "dxy_from_1y_high_pct": -5.9,
+      "vix": 16.33,
+      "vix_from_3m_max_pct": -57.7,
+      "spx_from_1y_high_pct": 0.0,
+      "sox_from_1y_high_pct": -14.2,
+      "sox_vs_200d_pct": 5.6
+     },
+     "state_top": {
+      "date": "2024-10-14",
+      "tnx": 4.098,
+      "tnx_1y_pp": -0.61,
+      "tnx_1m_pp": 0.45,
+      "tnx_from_1y_high_pp": -0.89,
+      "brent": 74.25,
+      "brent_1y_pct": -17.2,
+      "brent_1m_pct": 2.1,
+      "brent_from_1y_high_pct": -19.6,
+      "dxy_1y_pct": -3.2,
+      "dxy_1m_pct": 2.5,
+      "dxy_from_1y_high_pct": -3.4,
+      "vix": 19.7,
+      "vix_from_3m_max_pct": -48.9,
+      "spx_from_1y_high_pct": 0.0,
+      "sox_from_1y_high_pct": -8.0,
+      "sox_vs_200d_pct": 10.8
+     },
+     "state_before_break": {
+      "date": "2025-01-24",
+      "tnx": 4.626,
+      "tnx_1y_pp": 0.48,
+      "tnx_1m_pp": 0.1,
+      "tnx_from_1y_high_pp": -0.18,
+      "brent": 78.5,
+      "brent_1y_pct": -1.9,
+      "brent_1m_pct": 8.1,
+      "brent_from_1y_high_pct": -13.9,
+      "dxy_1y_pct": 4.1,
+      "dxy_1m_pct": -0.6,
+      "dxy_from_1y_high_pct": -2.3,
+      "vix": 14.85,
+      "vix_from_3m_max_pct": -46.2,
+      "spx_from_1y_high_pct": -0.3,
+      "sox_from_1y_high_pct": -9.5,
+      "sox_vs_200d_pct": 4.9
+     },
+     "tnx_top_to_break_pp": 0.53,
+     "brent_top_to_break_pct": 5.7,
+     "dxy_top_to_break_pct": 4.0,
+     "vix_top_to_break": -4.85
+    },
+    {
+     "low_date": "2025-04-08",
+     "low": 8.25,
+     "confirm_date": "2025-04-09",
+     "confirm_gain_pct": 54.8,
+     "broken": null,
+     "top_date": "2025-10-06",
+     "top_gain_pct": 405.6,
+     "confirm_to_top_pct": 226.6,
+     "result": "진짜 (끝까지 안 깸)",
+     "state_confirm": {
+      "date": "2025-04-09",
+      "tnx": 4.4,
+      "tnx_1y_pp": -0.02,
+      "tnx_1m_pp": 0.11,
+      "tnx_from_1y_high_pp": -0.4,
+      "brent": 63.33,
+      "brent_1y_pct": -30.0,
+      "brent_1m_pct": -10.7,
+      "brent_from_1y_high_pct": -30.0,
+      "dxy_1y_pct": -4.2,
+      "dxy_1m_pct": -2.6,
+      "dxy_from_1y_high_pct": -8.3,
+      "vix": 33.62,
+      "vix_from_3m_max_pct": -35.8,
+      "spx_from_1y_high_pct": -11.2,
+      "sox_from_1y_high_pct": -28.4,
+      "sox_vs_200d_pct": -15.6
+     },
+     "state_top": {
+      "date": "2025-10-06",
+      "tnx": 4.162,
+      "tnx_1y_pp": 0.38,
+      "tnx_1m_pp": 0.08,
+      "tnx_from_1y_high_pp": -0.64,
+      "brent": 65.45,
+      "brent_1y_pct": -16.1,
+      "brent_1m_pct": -0.9,
+      "brent_from_1y_high_pct": -20.2,
+      "dxy_1y_pct": -3.9,
+      "dxy_1m_pct": 1.2,
+      "dxy_from_1y_high_pct": -10.3,
+      "vix": 16.37,
+      "vix_from_3m_max_pct": -19.7,
+      "spx_from_1y_high_pct": 0.0,
+      "sox_from_1y_high_pct": 0.0,
+      "sox_vs_200d_pct": 31.5
+     },
+     "after_confirm_min_date": "2025-04-21",
+     "after_confirm_min_pct": -31.8
+    }
+   ],
+   "n_rallies": 3,
+   "n_fake": 2,
+   "n_true": 1
+  },
+  {
+   "tag": "now",
+   "peak": "2026-06-22",
+   "trough": "2026-11-20",
+   "end": "2026-11-27",
+   "ongoing": true,
+   "dd_pct": -89.7,
+   "months_to_trough": 5.0,
+   "sox_dd_pct": -42.5,
+   "state_trough": {
+    "date": "2026-11-20",
+    "tnx": 4.912,
+    "tnx_1y_pp": 0.78,
+    "tnx_1m_pp": -0.04,
+    "tnx_from_1y_high_pp": -0.4,
+    "brent": 92.57,
+    "brent_1y_pct": 45.8,
+    "brent_1m_pct": -18.2,
+    "brent_from_1y_high_pct": -21.8,
+    "dxy_1y_pct": 3.6,
+    "dxy_1m_pct": 2.2,
+    "dxy_from_1y_high_pct": -0.1,
+    "vix": 35.89,
+    "vix_from_3m_max_pct": 0.0,
+    "spx_from_1y_high_pct": -11.6,
+    "sox_from_1y_high_pct": -42.5,
+    "sox_vs_200d_pct": -23.0
+   },
+   "drivers": {
+    "tnx_pp": 0.4,
+    "brent_pct": 20.1,
+    "dxy_pct": 2.4,
+    "brent_1y_max_pct": 86.5
+   },
+   "rallies": [
+    {
+     "low_date": "2026-07-29",
+     "low": 91.99,
+     "confirm_date": "2026-08-04",
+     "confirm_gain_pct": 52.1,
+     "broken": "2026-10-22",
+     "top_date": "2026-10-05",
+     "top_gain_pct": 78.6,
+     "days_to_break": 60,
+     "later_low_date": "2026-11-20",
+     "top_to_later_low_pct": -81.2,
+     "confirm_to_top_pct": 17.4,
+     "result": "가짜 (저점 깸)",
+     "state_confirm": {
+      "date": "2026-08-04",
+      "tnx": 4.627,
+      "tnx_1y_pp": 0.41,
+      "tnx_1m_pp": 0.15,
+      "tnx_from_1y_high_pp": -0.12,
+      "brent": 79.45,
+      "brent_1y_pct": 15.5,
+      "brent_1m_pct": 7.1,
+      "brent_from_1y_high_pct": -32.9,
+      "dxy_1y_pct": 0.9,
+      "dxy_1m_pct": -1.4,
+      "dxy_from_1y_high_pct": -1.9,
+      "vix": 16.5,
+      "vix_from_3m_max_pct": -25.7,
+      "spx_from_1y_high_pct": 0.0,
+      "sox_from_1y_high_pct": -16.8,
+      "sox_vs_200d_pct": 31.2
+     },
+     "state_top": {
+      "date": "2026-10-05",
+      "tnx": 5.311,
+      "tnx_1y_pp": 1.22,
+      "tnx_1m_pp": 0.55,
+      "tnx_from_1y_high_pp": 0.0,
+      "brent": 100.58,
+      "brent_1y_pct": 55.9,
+      "brent_1m_pct": 4.5,
+      "brent_from_1y_high_pct": -15.0,
+      "dxy_1y_pct": 4.2,
+      "dxy_1m_pct": 2.7,
+      "dxy_from_1y_high_pct": -0.3,
+      "vix": 15.52,
+      "vix_from_3m_max_pct": -24.9,
+      "spx_from_1y_high_pct": -0.3,
+      "sox_from_1y_high_pct": -10.0,
+      "sox_vs_200d_pct": 27.1
+     },
+     "state_before_break": {
+      "date": "2026-10-21",
+      "tnx": 5.146,
+      "tnx_1y_pp": 1.16,
+      "tnx_1m_pp": 0.18,
+      "tnx_from_1y_high_pp": -0.17,
+      "brent": 113.17,
+      "brent_1y_pct": 84.6,
+      "brent_1m_pct": 9.8,
+      "brent_from_1y_high_pct": -4.4,
+      "dxy_1y_pct": 2.7,
+      "dxy_1m_pct": 0.5,
+      "dxy_from_1y_high_pct": -0.9,
+      "vix": 16.68,
+      "vix_from_3m_max_pct": -19.3,
+      "spx_from_1y_high_pct": -0.8,
+      "sox_from_1y_high_pct": -21.4,
+      "sox_vs_200d_pct": 7.9
+     },
+     "tnx_top_to_break_pp": -0.17,
+     "brent_top_to_break_pct": 12.5,
+     "dxy_top_to_break_pct": -0.2,
+     "vix_top_to_break": 1.16
+    },
+    {
+     "low_date": "2026-10-22",
+     "low": 82.11,
+     "confirm_date": "2026-10-28",
+     "confirm_gain_pct": 30.7,
+     "broken": "2026-10-30",
+     "top_date": "2026-10-28",
+     "top_gain_pct": 30.7,
+     "days_to_break": 6,
+     "later_low_date": "2026-11-20",
+     "top_to_later_low_pct": -71.2,
+     "confirm_to_top_pct": 0.0,
+     "result": "가짜 (저점 깸)",
+     "state_confirm": {
+      "date": "2026-10-28",
+      "tnx": 5.045,
+      "tnx_1y_pp": 1.05,
+      "tnx_1m_pp": -0.21,
+      "tnx_from_1y_high_pp": -0.27,
+      "brent": 114.88,
+      "brent_1y_pct": 78.4,
+      "brent_1m_pct": 11.0,
+      "brent_from_1y_high_pct": -2.9,
+      "dxy_1y_pct": 3.4,
+      "dxy_1m_pct": 0.6,
+      "dxy_from_1y_high_pct": -0.5,
+      "vix": 16.91,
+      "vix_from_3m_max_pct": -15.4,
+      "spx_from_1y_high_pct": -1.0,
+      "sox_from_1y_high_pct": -20.2,
+      "sox_vs_200d_pct": 8.7
+     },
+     "state_top": {
+      "date": "2026-10-28",
+      "tnx": 5.045,
+      "tnx_1y_pp": 1.05,
+      "tnx_1m_pp": -0.21,
+      "tnx_from_1y_high_pp": -0.27,
+      "brent": 114.88,
+      "brent_1y_pct": 78.4,
+      "brent_1m_pct": 11.0,
+      "brent_from_1y_high_pct": -2.9,
+      "dxy_1y_pct": 3.4,
+      "dxy_1m_pct": 0.6,
+      "dxy_from_1y_high_pct": -0.5,
+      "vix": 16.91,
+      "vix_from_3m_max_pct": -15.4,
+      "spx_from_1y_high_pct": -1.0,
+      "sox_from_1y_high_pct": -20.2,
+      "sox_vs_200d_pct": 8.7
+     },
+     "state_before_break": {
+      "date": "2026-10-29",
+      "tnx": 4.989,
+      "tnx_1y_pp": 1.01,
+      "tnx_1m_pp": -0.3,
+      "tnx_from_1y_high_pp": -0.32,
+      "brent": 117.64,
+      "brent_1y_pct": 81.2,
+      "brent_1m_pct": 15.0,
+      "brent_from_1y_high_pct": -0.6,
+      "dxy_1y_pct": 2.7,
+      "dxy_1m_pct": -0.2,
+      "dxy_from_1y_high_pct": -0.7,
+      "vix": 17.2,
+      "vix_from_3m_max_pct": -14.0,
+      "spx_from_1y_high_pct": -1.3,
+      "sox_from_1y_high_pct": -21.3,
+      "sox_vs_200d_pct": 7.0
+     },
+     "tnx_top_to_break_pp": -0.06,
+     "brent_top_to_break_pct": 2.4,
+     "dxy_top_to_break_pct": -0.2,
+     "vix_top_to_break": 0.29
+    },
+    {
+     "low_date": "2026-11-05",
+     "low": 40.87,
+     "confirm_date": "2026-11-09",
+     "confirm_gain_pct": 37.5,
+     "broken": "2026-11-20",
+     "top_date": "2026-11-11",
+     "top_gain_pct": 61.6,
+     "days_to_break": 11,
+     "later_low_date": "2026-11-20",
+     "top_to_later_low_pct": -53.2,
+     "confirm_to_top_pct": 17.5,
+     "result": "가짜 (저점 깸)",
+     "state_confirm": {
+      "date": "2026-11-09",
+      "tnx": 4.864,
+      "tnx_1y_pp": 0.77,
+      "tnx_1m_pp": -0.38,
+      "tnx_from_1y_high_pp": -0.45,
+      "brent": 92.57,
+      "brent_1y_pct": 46.1,
+      "brent_1m_pct": -11.6,
+      "brent_from_1y_high_pct": -21.8,
+      "dxy_1y_pct": 1.9,
+      "dxy_1m_pct": -0.5,
+      "dxy_from_1y_high_pct": -0.9,
+      "vix": 19.92,
+      "vix_from_3m_max_pct": -29.3,
+      "spx_from_1y_high_pct": -3.4,
+      "sox_from_1y_high_pct": -31.4,
+      "sox_vs_200d_pct": -7.4
+     },
+     "state_top": {
+      "date": "2026-11-11",
+      "tnx": 4.998,
+      "tnx_1y_pp": 0.89,
+      "tnx_1m_pp": -0.22,
+      "tnx_from_1y_high_pp": -0.31,
+      "brent": 92.76,
+      "brent_1y_pct": 44.8,
+      "brent_1m_pct": -12.2,
+      "brent_from_1y_high_pct": -21.6,
+      "dxy_1y_pct": 3.3,
+      "dxy_1m_pct": 0.7,
+      "dxy_from_1y_high_pct": 0.0,
+      "vix": 17.49,
+      "vix_from_3m_max_pct": -37.9,
+      "spx_from_1y_high_pct": -2.6,
+      "sox_from_1y_high_pct": -27.8,
+      "sox_vs_200d_pct": -2.8
+     },
+     "state_before_break": {
+      "date": "2026-11-19",
+      "tnx": 5.052,
+      "tnx_1y_pp": 0.93,
+      "tnx_1m_pp": -0.09,
+      "tnx_from_1y_high_pp": -0.26,
+      "brent": 91.98,
+      "brent_1y_pct": 41.7,
+      "brent_1m_pct": -15.5,
+      "brent_from_1y_high_pct": -22.3,
+      "dxy_1y_pct": 4.4,
+      "dxy_1m_pct": 2.1,
+      "dxy_from_1y_high_pct": 0.0,
+      "vix": 28.44,
+      "vix_from_3m_max_pct": 0.0,
+      "spx_from_1y_high_pct": -8.2,
+      "sox_from_1y_high_pct": -35.6,
+      "sox_vs_200d_pct": -13.7
+     },
+     "tnx_top_to_break_pp": 0.05,
+     "brent_top_to_break_pct": -0.8,
+     "dxy_top_to_break_pct": 1.0,
+     "vix_top_to_break": 10.95
+    },
+    {
+     "low_date": "2026-11-20",
+     "low": 30.88,
+     "confirm_date": "2026-11-23",
+     "confirm_gain_pct": 39.9,
+     "broken": null,
+     "top_date": "2026-11-23",
+     "top_gain_pct": 39.9,
+     "confirm_to_top_pct": 0.0,
+     "result": "진짜 (끝까지 안 깸)",
+     "state_confirm": {
+      "date": "2026-11-23",
+      "tnx": 4.918,
+      "tnx_1y_pp": 0.81,
+      "tnx_1m_pp": -0.07,
+      "tnx_from_1y_high_pp": -0.39,
+      "brent": 89.37,
+      "brent_1y_pct": 41.0,
+      "brent_1m_pct": -23.4,
+      "brent_from_1y_high_pct": -24.5,
+      "dxy_1y_pct": 4.2,
+      "dxy_1m_pct": 2.5,
+      "dxy_from_1y_high_pct": 0.0,
+      "vix": 26.62,
+      "vix_from_3m_max_pct": -25.8,
+      "spx_from_1y_high_pct": -7.4,
+      "sox_from_1y_high_pct": -34.5,
+      "sox_vs_200d_pct": -12.3
+     },
+     "state_top": {
+      "date": "2026-11-23",
+      "tnx": 4.918,
+      "tnx_1y_pp": 0.81,
+      "tnx_1m_pp": -0.07,
+      "tnx_from_1y_high_pp": -0.39,
+      "brent": 89.37,
+      "brent_1y_pct": 41.0,
+      "brent_1m_pct": -23.4,
+      "brent_from_1y_high_pct": -24.5,
+      "dxy_1y_pct": 4.2,
+      "dxy_1m_pct": 2.5,
+      "dxy_from_1y_high_pct": 0.0,
+      "vix": 26.62,
+      "vix_from_3m_max_pct": -25.8,
+      "spx_from_1y_high_pct": -7.4,
+      "sox_from_1y_high_pct": -34.5,
+      "sox_vs_200d_pct": -12.3
+     },
+     "after_confirm_min_date": "2026-11-23",
+     "after_confirm_min_pct": 0.0
+    }
+   ],
+   "n_rallies": 4,
+   "n_fake": 3,
+   "n_true": 1
+  }
+ ],
+ "similar": {
+  "best": "2022",
+  "basis": "폭락하는 동안 원인 지표 방향 (v1.1)",
+  "by_drivers": {
+   "2020": {
+    "score": 1,
+    "of": 4,
+    "rows": [
+     {
+      "key": "tnx_pp",
+      "name": "폭락하는 동안 10년 금리",
+      "now": 0.4,
+      "now_dir": "오름",
+      "past": -0.63,
+      "past_dir": "내림",
+      "same": false
+     },
+     {
+      "key": "brent_pct",
+      "name": "폭락하는 동안 브렌트유",
+      "now": 20.1,
+      "now_dir": "오름",
+      "past": -54.4,
+      "past_dir": "내림",
+      "same": false
+     },
+     {
+      "key": "dxy_pct",
+      "name": "폭락하는 동안 달러 지수",
+      "now": 2.4,
+      "now_dir": "오름",
+      "past": 3.2,
+      "past_dir": "오름",
+      "same": true
+     },
+     {
+      "key": "brent_1y_max_pct",
+      "name": "그 사이 유가 1년 변화 +50% 넘은 적",
+      "now": 86.5,
+      "past": -11.0,
+      "same": false
+     }
+    ]
+   },
+   "2022": {
+    "score": 4,
+    "of": 4,
+    "rows": [
+     {
+      "key": "tnx_pp",
+      "name": "폭락하는 동안 10년 금리",
+      "now": 0.4,
+      "now_dir": "오름",
+      "past": 2.53,
+      "past_dir": "오름",
+      "same": true
+     },
+     {
+      "key": "brent_pct",
+      "name": "폭락하는 동안 브렌트유",
+      "now": 20.1,
+      "now_dir": "오름",
+      "past": 16.6,
+      "past_dir": "오름",
+      "same": true
+     },
+     {
+      "key": "dxy_pct",
+      "name": "폭락하는 동안 달러 지수",
+      "now": 2.4,
+      "now_dir": "오름",
+      "past": 17.9,
+      "past_dir": "오름",
+      "same": true
+     },
+     {
+      "key": "brent_1y_max_pct",
+      "name": "그 사이 유가 1년 변화 +50% 넘은 적",
+      "now": 86.5,
+      "past": 92.1,
+      "same": true
+     }
+    ]
+   },
+   "2025": {
+    "score": 0,
+    "of": 4,
+    "rows": [
+     {
+      "key": "tnx_pp",
+      "name": "폭락하는 동안 10년 금리",
+      "now": 0.4,
+      "now_dir": "오름",
+      "past": -0.02,
+      "past_dir": "거의 그대로",
+      "same": false
+     },
+     {
+      "key": "brent_pct",
+      "name": "폭락하는 동안 브렌트유",
+      "now": 20.1,
+      "now_dir": "오름",
+      "past": -23.3,
+      "past_dir": "내림",
+      "same": false
+     },
+     {
+      "key": "dxy_pct",
+      "name": "폭락하는 동안 달러 지수",
+      "now": 2.4,
+      "now_dir": "오름",
+      "past": -1.5,
+      "past_dir": "거의 그대로",
+      "same": false
+     },
+     {
+      "key": "brent_1y_max_pct",
+      "name": "그 사이 유가 1년 변화 +50% 넘은 적",
+      "now": 86.5,
+      "past": 7.1,
+      "same": false
+     }
+    ]
+   }
+  },
+  "by_trough_1y": {
+   "2020": {
+    "score": 1,
+    "of": 4,
+    "rows": [
+     {
+      "key": "tnx_1y_pp",
+      "name": "10년 금리 1년 변화",
+      "band": 0.25,
+      "now": 0.78,
+      "now_dir": "오름",
+      "past": -1.6,
+      "past_dir": "내림",
+      "same": false
+     },
+     {
+      "key": "brent_1y_pct",
+      "name": "브렌트유 1년 변화",
+      "band": 10.0,
+      "now": 45.8,
+      "now_dir": "오름",
+      "past": -60.2,
+      "past_dir": "내림",
+      "same": false
+     },
+     {
+      "key": "dxy_1y_pct",
+      "name": "달러 지수 1년 변화",
+      "band": 2.0,
+      "now": 3.6,
+      "now_dir": "오름",
+      "past": 6.5,
+      "past_dir": "오름",
+      "same": true
+     },
+     {
+      "key": "tnx_1m_pp",
+      "name": "10년 금리 1개월 변화",
+      "band": 0.1,
+      "now": -0.04,
+      "now_dir": "거의 그대로",
+      "past": -0.59,
+      "past_dir": "내림",
+      "same": false
+     }
+    ]
+   },
+   "2022": {
+    "score": 2,
+    "of": 4,
+    "rows": [
+     {
+      "key": "tnx_1y_pp",
+      "name": "10년 금리 1년 변화",
+      "band": 0.25,
+      "now": 0.78,
+      "now_dir": "오름",
+      "past": 2.49,
+      "past_dir": "오름",
+      "same": true
+     },
+     {
+      "key": "brent_1y_pct",
+      "name": "브렌트유 1년 변화",
+      "band": 10.0,
+      "now": 45.8,
+      "now_dir": "오름",
+      "past": 9.1,
+      "past_dir": "거의 그대로",
+      "same": false
+     },
+     {
+      "key": "dxy_1y_pct",
+      "name": "달러 지수 1년 변화",
+      "band": 2.0,
+      "now": 3.6,
+      "now_dir": "오름",
+      "past": 20.6,
+      "past_dir": "오름",
+      "same": true
+     },
+     {
+      "key": "tnx_1m_pp",
+      "name": "10년 금리 1개월 변화",
+      "band": 0.1,
+      "now": -0.04,
+      "now_dir": "거의 그대로",
+      "past": 0.55,
+      "past_dir": "오름",
+      "same": false
+     }
+    ]
+   },
+   "2025": {
+    "score": 1,
+    "of": 4,
+    "rows": [
+     {
+      "key": "tnx_1y_pp",
+      "name": "10년 금리 1년 변화",
+      "band": 0.25,
+      "now": 0.78,
+      "now_dir": "오름",
+      "past": -0.12,
+      "past_dir": "거의 그대로",
+      "same": false
+     },
+     {
+      "key": "brent_1y_pct",
+      "name": "브렌트유 1년 변화",
+      "band": 10.0,
+      "now": 45.8,
+      "now_dir": "오름",
+      "past": -26.8,
+      "past_dir": "내림",
+      "same": false
+     },
+     {
+      "key": "dxy_1y_pct",
+      "name": "달러 지수 1년 변화",
+      "band": 2.0,
+      "now": 3.6,
+      "now_dir": "오름",
+      "past": -1.2,
+      "past_dir": "거의 그대로",
+      "same": false
+     },
+     {
+      "key": "tnx_1m_pp",
+      "name": "10년 금리 1개월 변화",
+      "band": 0.1,
+      "now": -0.04,
+      "now_dir": "거의 그대로",
+      "past": 0.05,
+      "past_dir": "거의 그대로",
+      "same": true
+     }
+    ]
+   }
+  },
+  "now_trough_state": {
+   "date": "2026-11-20",
+   "tnx": 4.912,
+   "tnx_1y_pp": 0.78,
+   "tnx_1m_pp": -0.04,
+   "tnx_from_1y_high_pp": -0.4,
+   "brent": 92.57,
+   "brent_1y_pct": 45.8,
+   "brent_1m_pct": -18.2,
+   "brent_from_1y_high_pct": -21.8,
+   "dxy_1y_pct": 3.6,
+   "dxy_1m_pct": 2.2,
+   "dxy_from_1y_high_pct": -0.1,
+   "vix": 35.89,
+   "vix_from_3m_max_pct": 0.0,
+   "spx_from_1y_high_pct": -11.6,
+   "sox_from_1y_high_pct": -42.5,
+   "sox_vs_200d_pct": -23.0
+  }
+ },
+ "separate": {
+  "vix_confirm_true": [
+   61.67,
+   28.46,
+   33.62
+  ],
+  "vix_confirm_fake_past": [
+   22.09,
+   26.67,
+   25.72,
+   24.23,
+   18.12,
+   16.33
+  ],
+  "vix_confirm_fake_now_episode": [
+   16.5,
+   16.91,
+   19.92
+  ],
+  "vix_split_clean": true,
+  "vix_true_min": 28.46,
+  "vix_fake_max": 26.67,
+  "best_fake_top_to_break": [
+   {
+    "top": "2022-02-09",
+    "broken": "2022-02-23",
+    "tnx_pp": 0.02,
+    "dxy_pct": 0.6,
+    "brent_pct": 5.8,
+    "vix": 8.85
+   },
+   {
+    "top": "2022-03-29",
+    "broken": "2022-04-11",
+    "tnx_pp": 0.31,
+    "dxy_pct": 2.1,
+    "brent_pct": -9.4,
+    "vix": 2.26
+   },
+   {
+    "top": "2022-06-02",
+    "broken": "2022-06-10",
+    "tnx_pp": 0.13,
+    "dxy_pct": 2.0,
+    "brent_pct": 1.9,
+    "vix": 1.37
+   },
+   {
+    "top": "2022-08-04",
+    "broken": "2022-09-21",
+    "tnx_pp": 0.9,
+    "dxy_pct": 3.8,
+    "brent_pct": -5.4,
+    "vix": 5.72
+   }
+  ],
+  "best_fake_tnx_up": 4,
+  "best_fake_dxy_up": 4,
+  "best_fake_n": 4
+ },
+ "compare": [
+  {
+   "key": "tnx_1m_pp",
+   "name": "10년 금리 1개월 변화(%p)",
+   "best_true": [
+    0.23
+   ],
+   "best_fake": [
+    0.14,
+    0.19,
+    -0.12,
+    -0.55
+   ],
+   "all_true": [
+    -0.56,
+    0.23,
+    0.11
+   ],
+   "all_fake": [
+    0.14,
+    0.19,
+    -0.12,
+    -0.55,
+    -0.38,
+    -0.08
+   ],
+   "now_confirm": -0.07,
+   "now_last": -0.11,
+   "side_best": "가짜 쪽",
+   "side_all": "가짜 쪽 (두 범위에 다 듦)"
+  },
+  {
+   "key": "tnx_from_1y_high_pp",
+   "name": "10년 금리 1년 최고보다(%p)",
+   "best_true": [
+    -0.13
+   ],
+   "best_fake": [
+    -0.1,
+    0.0,
+    -0.38,
+    -0.55
+   ],
+   "all_true": [
+    -1.78,
+    -0.13,
+    -0.4
+   ],
+   "all_fake": [
+    -0.1,
+    0.0,
+    -0.38,
+    -0.55,
+    -1.14,
+    -1.25
+   ],
+   "now_confirm": -0.39,
+   "now_last": -0.38,
+   "side_best": "가짜 쪽",
+   "side_all": "가짜 쪽 (두 범위에 다 듦)"
+  },
+  {
+   "key": "brent_1m_pct",
+   "name": "브렌트유 1개월 변화(%)",
+   "best_true": [
+    10.9
+   ],
+   "best_fake": [
+    13.3,
+    14.3,
+    11.0,
+    -16.5
+   ],
+   "all_true": [
+    -50.2,
+    10.9,
+    -10.7
+   ],
+   "all_fake": [
+    13.3,
+    14.3,
+    11.0,
+    -16.5,
+    -4.7,
+    -2.1
+   ],
+   "now_confirm": -23.4,
+   "now_last": -17.2,
+   "side_best": "가짜 쪽 (두 범위 밖 — 평균에 가까운 쪽)",
+   "side_all": "진짜 쪽"
+  },
+  {
+   "key": "dxy_1m_pct",
+   "name": "달러 지수 1개월 변화(%)",
+   "best_true": [
+    -3.9
+   ],
+   "best_fake": [
+    -0.3,
+    2.1,
+    -1.9,
+    2.4
+   ],
+   "all_true": [
+    2.1,
+    -3.9,
+    -2.6
+   ],
+   "all_fake": [
+    -0.3,
+    2.1,
+    -1.9,
+    2.4,
+    -1.6,
+    -0.3
+   ],
+   "now_confirm": 2.5,
+   "now_last": 1.8,
+   "side_best": "가짜 쪽",
+   "side_all": "가짜 쪽 (두 범위에 다 듦)"
+  },
+  {
+   "key": "dxy_from_1y_high_pct",
+   "name": "달러 지수 1년 최고보다(%)",
+   "best_true": [
+    -3.9
+   ],
+   "best_fake": [
+    -1.4,
+    -1.3,
+    -3.0,
+    -0.4
+   ],
+   "all_true": [
+    -1.7,
+    -3.9,
+    -8.3
+   ],
+   "all_fake": [
+    -1.4,
+    -1.3,
+    -3.0,
+    -0.4,
+    -4.1,
+    -5.9
+   ],
+   "now_confirm": 0.0,
+   "now_last": -0.3,
+   "side_best": "가짜 쪽 (두 범위 밖 — 평균에 가까운 쪽)",
+   "side_all": "가짜 쪽 (두 범위 밖 — 평균에 가까운 쪽)"
+  },
+  {
+   "key": "vix",
+   "name": "공포 지수",
+   "best_true": [
+    28.46
+   ],
+   "best_fake": [
+    22.09,
+    26.67,
+    25.72,
+    24.23
+   ],
+   "all_true": [
+    61.67,
+    28.46,
+    33.62
+   ],
+   "all_fake": [
+    22.09,
+    26.67,
+    25.72,
+    24.23,
+    18.12,
+    16.33
+   ],
+   "now_confirm": 26.62,
+   "now_last": 23.81,
+   "side_best": "가짜 쪽",
+   "side_all": "가짜 쪽"
+  },
+  {
+   "key": "vix_from_3m_max_pct",
+   "name": "공포 지수 3개월 꼭대기보다(%)",
+   "best_true": [
+    -15.4
+   ],
+   "best_fake": [
+    -30.9,
+    -26.8,
+    -29.4,
+    -30.3
+   ],
+   "all_true": [
+    -25.4,
+    -15.4,
+    -35.8
+   ],
+   "all_fake": [
+    -30.9,
+    -26.8,
+    -29.4,
+    -30.3,
+    -53.0,
+    -57.7
+   ],
+   "now_confirm": -25.8,
+   "now_last": -33.7,
+   "side_best": "가짜 쪽 (두 범위 밖 — 평균에 가까운 쪽)",
+   "side_all": "가짜 쪽 (두 범위에 다 듦)"
+  }
+ ],
+ "sizing": {
+  "true_dip_worst_pct": -31.8,
+  "worst_after_fake_top_pct_all": -86.4,
+  "worst_after_fake_top_pct_best": -86.4,
+  "true_after_confirm_min": [
+   {
+    "tag": "2020",
+    "confirm": "2020-03-24",
+    "min_date": "2020-04-01",
+    "min_pct": -15.3
+   },
+   {
+    "tag": "2022",
+    "confirm": "2022-10-25",
+    "min_date": "2022-11-03",
+    "min_pct": -14.8
+   },
+   {
+    "tag": "2025",
+    "confirm": "2025-04-09",
+    "min_date": "2025-04-21",
+    "min_pct": -31.8
+   }
+  ],
+  "weight_for_loss_3pct": 3.5,
+  "weight_after_true_for_loss_3pct": 9.4,
+  "weight_for_loss_5pct": 5.8,
+  "weight_after_true_for_loss_5pct": 15.7,
+  "weight_for_loss_10pct": 11.6,
+  "weight_after_true_for_loss_10pct": 31.4,
+  "waits": [
+   {
+    "tag": "2020",
+    "event_date": "2020-03-23",
+    "event": "연준 무제한 자산 매입 발표",
+    "soxl_close": 4.66,
+    "from_trough_pct": 9.3,
+    "after_event_min_date": "2020-03-23",
+    "after_event_min_pct": 0.0,
+    "event_to_new_high_pct": 379.5,
+    "new_high_date": "2020-11-05"
+   },
+   {
+    "tag": "2022",
+    "event_date": "2022-11-02",
+    "event": "연준 '인상 속도 늦출 수 있다'",
+    "soxl_close": 8.24,
+    "from_trough_pct": 18.9,
+    "after_event_min_date": "2022-11-03",
+    "after_event_min_pct": -4.2,
+    "event_to_new_high_pct": 198.5,
+    "new_high_date": "2023-06-12"
+   },
+   {
+    "tag": "2022",
+    "event_date": "2022-11-10",
+    "event": "10월 물가 예상보다 낮음",
+    "soxl_close": 12.08,
+    "from_trough_pct": 74.3,
+    "after_event_min_date": "2022-12-28",
+    "after_event_min_pct": -26.7,
+    "event_to_new_high_pct": 103.6,
+    "new_high_date": "2023-06-12"
+   },
+   {
+    "tag": "2025",
+    "event_date": "2025-04-09",
+    "event": "관세 90일 유예",
+    "soxl_close": 12.77,
+    "from_trough_pct": 54.8,
+    "after_event_min_date": "2025-04-21",
+    "after_event_min_pct": -31.8,
+    "event_to_new_high_pct": 226.6,
+    "new_high_date": "2025-10-06"
+   }
+  ],
+  "examples": [
+   {
+    "weight_pct": 5,
+    "drop_pct": -86.4,
+    "total_loss_pct": -4.3,
+    "why": "지금 5% · 가짜 반등 꼭대기 뒤 가장 깊은 하락"
+   },
+   {
+    "weight_pct": 15,
+    "drop_pct": -31.8,
+    "total_loss_pct": -4.8,
+    "why": "늘린 뒤 15% · 진짜 반등이었어도 한때 가장 깊은 하락"
+   },
+   {
+    "weight_pct": 15,
+    "drop_pct": -86.4,
+    "total_loss_pct": -13.0,
+    "why": "늘린 뒤 15% · 그것도 가짜였을 때"
+   },
+   {
+    "weight_pct": 30,
+    "drop_pct": -86.4,
+    "total_loss_pct": -25.9,
+    "why": "30% · 가짜일 때"
+   }
+  ]
+ },
+ "now": {
+  "last_date": "2026-11-27",
+  "soxl_last": 36.57,
+  "rally_low": 30.88,
+  "rally_low_date": "2026-11-20",
+  "rally_confirm": "2026-11-23",
+  "last_vs_low_pct": 18.4,
+  "last_vs_confirm_pct": -15.4,
+  "soxl_from_1y_high_pct": -87.8,
+  "state_last": {
+   "date": "2026-11-27",
+   "tnx": 4.936,
+   "tnx_1y_pp": 0.93,
+   "tnx_1m_pp": -0.11,
+   "tnx_from_1y_high_pp": -0.38,
+   "brent": 95.44,
+   "brent_1y_pct": 52.8,
+   "brent_1m_pct": -17.2,
+   "brent_from_1y_high_pct": -19.4,
+   "dxy_1y_pct": 4.4,
+   "dxy_1m_pct": 1.8,
+   "dxy_from_1y_high_pct": -0.3,
+   "vix": 23.81,
+   "vix_from_3m_max_pct": -33.7,
+   "spx_from_1y_high_pct": -6.7,
+   "sox_from_1y_high_pct": -37.2,
+   "sox_vs_200d_pct": -16.0
+  },
+  "since_confirm": {
+   "from": "2026-11-23",
+   "to": "2026-11-27",
+   "tnx_pp": 0.02,
+   "dxy_pct": -0.3,
+   "brent_pct": 6.8,
+   "vix": [
+    26.62,
+    23.81
+   ]
+  }
+ }
+}

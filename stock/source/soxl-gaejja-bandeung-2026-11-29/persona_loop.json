@@ -1,0 +1,56 @@
+{
+ "tool": "persona_gate.py v1.2",
+ "about": "페르소나 반복 검증 기록 — guides/persona_loop.md",
+ "items": {
+  "soxl-gaejja-bandeung-2026-11-29": {
+   "title": {
+    "rounds": [],
+    "pending": {
+     "n": 1,
+     "sha": "fcef158fa742008b",
+     "reviewers": [
+      "T1-P1",
+      "T1-반론"
+     ],
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/title_1.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_title_1",
+     "ours_idx": 3,
+     "text": "제목: SOXL 5개월 -89.7% 폭락 후 반등은 개미 꼬시기? 가짜 4번\n썸네일 문구: 2022년엔 가짜 반등 4번 / 지금은 진짜일까?\n보조 문구: 하루 +39.9%",
+     "at": "2026-11-29T11:30:30Z"
+    }
+   },
+   "script_exit": {
+    "rounds": [],
+    "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
+    "pending": {
+     "n": 1,
+     "sha": "2d1182fb7597b8c1",
+     "reviewers": [
+      "E1-P1"
+     ],
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_1.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_1",
+     "ours_idx": null,
+     "text": null,
+     "at": "2026-11-29T11:30:30Z"
+    }
+   },
+   "script_rebuttal": {
+    "rounds": [],
+    "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
+    "pending": {
+     "n": 1,
+     "sha": "2d1182fb7597b8c1",
+     "reviewers": [
+      "K1-반론"
+     ],
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_1.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_1",
+     "ours_idx": null,
+     "text": null,
+     "at": "2026-11-29T11:30:30Z"
+    }
+   }
+  }
+ }
+}

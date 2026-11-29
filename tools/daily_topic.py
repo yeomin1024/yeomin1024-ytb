@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.2 — 2026-11-28 — recount (의도 낱말 규칙을 바꾼 뒤 저장한 실행을 다시 세어 전후 비교) · '지난 실행' 칸도 지금 규칙으로 다시 셈 — 사용자 지시 2026-11-28 "1~3번 진행해".
+# VERSION: v1.2.1 — 2026-11-29 — baseline_texts 가 같은 댓글을 두 번 세던 것 고침 (orr.read_comments_jsonl 로 읽음) — 사용자 지시 2026-11-29 "댓글 중복 고치고".
+#          (comments.jsonl 에 인기 댓글이 두 번 있었음 — orr v2.9 가 파일도 하나로 다시 씀.) 함수 baseline_texts.
+# (v1.2) — 2026-11-28 — recount (의도 낱말 규칙을 바꾼 뒤 저장한 실행을 다시 세어 전후 비교) · '지난 실행' 칸도 지금 규칙으로 다시 셈 — 사용자 지시 2026-11-28 "1~3번 진행해".
 # 이전 v1.1 — 2026-11-28 — 지난 실행 뒤 흐른 만큼만 갱신 (검색어마다 마지막 시각 · 시장은 지난 거래일 뒤 · 본 영상은 새 댓글만) — 사용자 지시
 #          2026-11-28 "일단 예약 작업은 하지말고 탐색 시 시간체크해서 지난 만큼 업데이트하도록 하고".
 # 이전 v1.0.1 — 2026-11-28 — 할당량이 댓글 도중에 끝나도 받은 댓글을 남김 (다른 세션).
@@ -57,7 +59,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import market_data as md          # noqa: E402
 import outlier_research as orr    # noqa: E402
 
-VERSION = "v1.2"
+VERSION = "v1.2.1"
 ROOT = Path(__file__).resolve().parent.parent
 KST = dt.timezone(dt.timedelta(hours=9))
 HANGUL = re.compile(r"[가-힣]")
@@ -337,11 +339,7 @@ def baseline_texts(folder: str) -> list[str]:
     """비교용 — 성공 사례 승인 자료의 댓글 전부 (답글·영상 주인 뺌)."""
     out = []
     for p in (ROOT / folder / "result/outliers").glob("W_*/comments.jsonl"):
-        for ln in p.open(encoding="utf-8"):
-            try:
-                c = json.loads(ln)
-            except json.JSONDecodeError:
-                continue
+        for c in orr.read_comments_jsonl(p):               # v1.2.1 같은 댓글(id) 하나로 — 줄 단위로 읽으면 인기 댓글을 두 번 셌음
             if not c.get("parent") and not c.get("creator"):
                 out.append(str(c.get("text", "")))
     return out

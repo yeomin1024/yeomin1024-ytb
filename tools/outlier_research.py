@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v2.8 — 2026-11-28 — 성공 판정 조회수 하한을 구독자 구간마다 (규칙 [success] VIEWS_TIERS — 없으면 MIN_VIEWS 그대로) — 사용자 지시 2026-11-28 "성공 사례를 구독자 수가 1000미만이면 조회수 1만 이상, 1000~10000미만이면 5만이상, 10000이상이면 10만으로 성공 사례를 잡고 조건 안되는거 제외해 그리고 외국 영상은 다 제외하고 외국 전용 단어 쓰지마".
+# VERSION: v2.9 — 2026-11-29 — comments.jsonl 을 받은 뒤 같은 댓글 하나로 다시 씀 (compact_comments_jsonl) — 사용자 지시 2026-11-29 "댓글 중복 고치고".
+#          까닭: 인기 댓글 쪽(relevance)을 먼저 덧붙인 뒤 시간순 쪽을 모두 덧붙이는 설계라 인기 댓글이 파일에 두 번 (주식 사례 871 중 862 파일 ·
+#          442,721줄 중 105,565줄). read_comments_jsonl·comments.csv 는 원래 하나로 합쳐 읽었지만 줄 단위로 읽는 도구(daily_topic baseline)가 두 번 셌음.
+#          이어 받기(comments_state.json 의 쪽 표시)는 파일 내용과 따로라 그대로 이어짐. 함수 compact_comments_jsonl · fetch_all_comments 끝.
+# (v2.8) — 2026-11-28 — 성공 판정 조회수 하한을 구독자 구간마다 (규칙 [success] VIEWS_TIERS — 없으면 MIN_VIEWS 그대로) — 사용자 지시 2026-11-28 "성공 사례를 구독자 수가 1000미만이면 조회수 1만 이상, 1000~10000미만이면 5만이상, 10000이상이면 10만으로 성공 사례를 잡고 조건 안되는거 제외해 그리고 외국 영상은 다 제외하고 외국 전용 단어 쓰지마".
 #          함수 min_views_for · success_core.
 # (v2.7) — 2026-10-28 — 사용자 지시 2026-10-28 "1은 그렇게하고 최근에 조회수가 높을수록 더 많이 반영되도록 해야해 3은 할당량 남으면
 #          진행하도록 해 나머지는 너가 추천하는 방향으로 하고" (target_check.py 확인 결과 ①~④에 대한 답):
@@ -202,7 +206,7 @@ except ModuleNotFoundError:             # Python 3.10 → tomli (분석기가 �
     import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "v2.8"
+VERSION = "v2.9"
 LOG = logging.getLogger("outlier")
 HANGUL = re.compile(r"[가-힣]")
 SEARCH_TTL_HOURS = 168
@@ -717,6 +721,24 @@ def read_comments_jsonl(path):
     return list(out.values())
 
 
+def compact_comments_jsonl(path):
+    """v2.9: comments.jsonl 을 같은 댓글(id) 하나로 다시 씀 (처음 나온 자리 · 마지막에 받은 값). → (전 줄 수, 뒤 줄 수). 없으면 (0, 0).
+    임시 파일에 쓴 뒤 바꿔 끼움 — 쓰다 멈춰도 원래 파일은 남음."""
+    if not path.is_file():
+        return 0, 0
+    with open(path, encoding="utf-8") as f:
+        before = sum(1 for ln in f if ln.strip())
+    recs = read_comments_jsonl(path)
+    if len(recs) == before:
+        return before, before
+    tmp = path.with_suffix(".jsonl.tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        for r in recs:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    os.replace(tmp, path)
+    return before, len(recs)
+
+
 def fetch_all_comments(api, d, vid, channel_id, cap, with_replies, refresh, full=True):
     """1단계(v1.5): 인기 댓글 100개(관련성 순 1쪽, 1단위) — full=False 면 여기까지.
     v2.2: full=True 면 시간순 첫 쪽을 먼저 — 그 한 쪽으로 다 받으면 인기 댓글 쪽(같은 댓글)은 건너뜀 (1단위 아낌, top_skipped).
@@ -826,6 +848,7 @@ def fetch_all_comments(api, d, vid, channel_id, cap, with_replies, refresh, full
     if st["complete"] and not st["finished"]:
         st["finished"] = _now()
     save()
+    compact_comments_jsonl(jl)              # v2.9: 인기 댓글 쪽과 시간순 쪽에 같은 댓글 — 파일에도 하나만
     return read_comments_jsonl(jl), st
 
 

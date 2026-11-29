@@ -89,7 +89,7 @@
 | 2026-08-29 | [의외로 단순하다는 주식 투자로 수익 보는 방법 #넷플릭스 #개미김원훈 #TVb…](https://www.youtube.com/shorts/TVxKNM3A_RM) | 시작컴퍼니 | 41,300 | 305,393 | ×7.39 | ×11.2 | 58초 |  | 돈 이야기 아님 — 연예·예능·드라… | 설명 | 90 | [`S_TVxKNM3A_RM`](S_TVxKNM3A_RM) |
 | 2026-08-27 | [미국 국채 '6% 금리' 찍히면 한국증시 초토화됩니다 [김대호 박사]](https://www.youtube.com/shorts/IoG0jPSKSNg) | 부읽남TV_내집마련부터건… | 1,860,000 | 1,612,664 | ×0.87 | – | 32초 |  |  | 설명 | 445 | [`S_IoG0jPSKSNg`](S_IoG0jPSKSNg) |
 | 2026-08-25 | [5 best InvITs in India for regular monthly …](https://www.youtube.com/shorts/s4DMOUhHCt0) | Money Orbits | 11,300 | 59,861 | ×5.3 | ×6.2 | 97초 |  | 외국 영상 | 설명 | 44 | [`S_s4DMOUhHCt0`](S_s4DMOUhHCt0) |
-| 2026-08-22 | [This Week’s Top 3 Highest Dividend-Paying S…](https://www.youtube.com/shorts/RD26hNLHFE4) | Trading with … | 14,100 | 50,957 | ×3.61 | ×2.0 | 35초 |  | 외국 영상 | 설명 | 7 | [`S_RD26hNLHFE4`](S_RD26hNLHFE4) |
+| 2026-08-22 | [This Week’s Top 3 Highest Dividend-Paying S…](https://www.youtube.com/shorts/RD26hNLHFE4) | Trading with … | 14,100 | 50,957 | ×3.61 | ×2.1 | 35초 |  | 외국 영상 | 설명 | 7 | [`S_RD26hNLHFE4`](S_RD26hNLHFE4) |
 | 2026-08-22 | [똑같이 1억 2천만 원 투자했는데 14억? QLD 거치식이 적립식을 압도한 이유](https://www.youtube.com/shorts/wcLcTUQo5b8) | 운동찬_경제근육 | 22,200 | 99,820 | ×4.5 | ×19.5 | 51초 |  |  | 설명 | 47 | [`S_wcLcTUQo5b8`](S_wcLcTUQo5b8) |
 | 2026-08-21 | [ETF 전법? 4·4·2만 기억하세요](https://www.youtube.com/shorts/gXYm-mpwsaQ) | 다산북스TV | 43,100 | 179,514 | ×4.17 | ×120.4 | 97초 |  |  | 설명 | 24 | [`S_gXYm-mpwsaQ`](S_gXYm-mpwsaQ) |
 | 2026-08-20 | [Monthly dividends from these stocks...!!!](https://www.youtube.com/shorts/Ycakk125w0M) | Finance by Va… | 23,300 | 104,469 | ×4.48 | ×13.6 | 43초 |  | 외국 영상 | 설명 | 820 | [`S_Ycakk125w0M`](S_Ycakk125w0M) |
@@ -111,7 +111,7 @@
 | 2026-07-30 | [주식투자를 한다면 꼭 읽어봐야 할 책은? #주식추천도서 #황현희 #주식관련책](https://www.youtube.com/shorts/QFP_JfEamds) | 이홍렬TV | 49,500 | 192,144 | ×3.88 | ×18.0 | 23초 |  |  | 설명 | 33 | [`S_QFP_JfEamds`](S_QFP_JfEamds) |
 | 2026-07-30 | [전 재산 담보 잡혀도 1.5조 대출 불가능? SK 주가 폭락이 불러온 경영권 …](https://www.youtube.com/shorts/GO6Ep40kSK4) | 서정욱TV | 757,000 | 1,565,452 | ×2.07 | – | 65초 |  |  | 설명 | 706 | [`S_GO6Ep40kSK4`](S_GO6Ep40kSK4) |
 | 2026-07-30 | [코스닥 600선 붕괴인데 📉 시장안정기금 왜 안 쓰나? 정부 대응 논란 30초…](https://www.youtube.com/shorts/LNNrRFyZd04) | 1분썰배달 | 25,200 | 170,407 | ×6.76 | ×4.7 | 28초 |  |  | 설명 | 146 | [`S_LNNrRFyZd04`](S_LNNrRFyZd04) |
-| 2026-07-29 | [국장 시즌 종료 닛케이의 데자뷰](https://www.youtube.com/shorts/DiriC1Zq32Y) | 달동이 | 19,500 | 963,584 | ×49.41 | ×16.2 | 125초 | 25 |  | 없음 | 556 | [`S_DiriC1Zq32Y`](S_DiriC1Zq32Y) |
+| 2026-07-29 | [국장 시즌 종료 닛케이의 데자뷰](https://www.youtube.com/shorts/DiriC1Zq32Y) | 달동이 | 19,500 | 963,584 | ×49.41 | ×14.5 | 125초 | 25 |  | 없음 | 556 | [`S_DiriC1Zq32Y`](S_DiriC1Zq32Y) |
 | 2026-07-29 | [증시 대폭락에도 정부 대책이 안 나오는 이유](https://www.youtube.com/shorts/N2sR0j1H5-E) | 지구뉴스(Jigu New… | 167,000 | 1,411,016 | ×8.45 | – | 38초 |  |  | 설명 | 1,764 | [`S_N2sR0j1H5-E`](S_N2sR0j1H5-E) |
 | 2026-07-29 | [완전히 사망해 버린 코스닥](https://www.youtube.com/shorts/ZY7dRj227f8) | 지구뉴스(Jigu New… | 167,000 | 1,796,563 | ×10.76 | – | 21초 |  |  | 설명 | 1,188 | [`S_ZY7dRj227f8`](S_ZY7dRj227f8) |
 | 2026-07-29 | [이런 주식 시장에서 진짜로 무서운 거](https://www.youtube.com/shorts/H2tSz7BNw24) | 짧주 | 38,900 | 750,013 | ×19.28 | ×3.4 | 21초 | 41 |  | 없음 | 200 | [`S_H2tSz7BNw24`](S_H2tSz7BNw24) |
@@ -120,7 +120,7 @@
 | 2026-07-29 | [주식에서 빠진 22조 충격적 이동, 50초 안에 설명하기](https://www.youtube.com/shorts/AeHjeoADYAg) | 꽉TV | 1,460,000 | 1,928,657 | ×1.32 | – | 57초 |  |  | 없음 | 1,036 | [`S_AeHjeoADYAg`](S_AeHjeoADYAg) |
 | 2026-07-29 | [계속되는 폭락장 현타 씨게 온 정프로](https://www.youtube.com/shorts/7N0IEPDJXBE) | 이슈바이럴 | 44,600 | 2,159,981 | ×48.43 | ×180.7 | 76초 | 26 |  | 없음 | 2,583 | [`S_7N0IEPDJXBE`](S_7N0IEPDJXBE) |
 | 2026-07-29 | [삼전·닉스 쏠림, 코스피의 구조적 함정](https://www.youtube.com/shorts/I9E5odAI-4s) | 시사탐정김민 | 26,300 | 583,138 | ×22.17 | ×44.9 | 51초 |  |  | 설명 | 152 | [`S_I9E5odAI-4s`](S_I9E5odAI-4s) |
-| 2026-07-28 | [삼성전자 20만 원 초반, 그리고 나스닥 붕괴의 진실 #shorts](https://www.youtube.com/shorts/FA_1Nj7bb8g) | 켄즈차트랩 | 8,240 | 133,807 | ×16.24 | ×12.0 | 57초 | 42 |  | 설명 | 83 | [`S_FA_1Nj7bb8g`](S_FA_1Nj7bb8g) |
+| 2026-07-28 | [삼성전자 20만 원 초반, 그리고 나스닥 붕괴의 진실 #shorts](https://www.youtube.com/shorts/FA_1Nj7bb8g) | 켄즈차트랩 | 8,240 | 133,807 | ×16.24 | ×11.9 | 57초 | 42 |  | 설명 | 83 | [`S_FA_1Nj7bb8g`](S_FA_1Nj7bb8g) |
 | 2026-07-27 | [주식 초보, 이렇게만 투자하세요🔥](https://www.youtube.com/shorts/Fx3vItigpoA) | 1분 자기계발 | 1,970 | 1,103,848 | ×560.33 | ×779.8 | 53초 | 3 |  | 설명 | 343 | [`S_Fx3vItigpoA`](S_Fx3vItigpoA) |
 | 2026-07-26 | [외국인 단타에 주가 밀리는 이유](https://www.youtube.com/shorts/4ZrvHs9ah5s) | 시사탐정김민 | 26,300 | 307,147 | ×11.68 | ×23.6 | 51초 |  |  | 설명 | 70 | [`S_4ZrvHs9ah5s`](S_4ZrvHs9ah5s) |
 | 2026-07-25 | [QLD는 일확천금 도박이 아닙니다. 수익률과 함께 조급함도 2배가 되는 위험성](https://www.youtube.com/shorts/cjbMvuEWl4A) | 운동찬_경제근육 | 22,200 | 94,750 | ×4.27 | ×18.5 | 53초 |  |  | 설명 | 32 | [`S_cjbMvuEWl4A`](S_cjbMvuEWl4A) |
@@ -134,7 +134,7 @@
 | 2026-07-20 | [밈이 돼버렸다는 주식시장의 이 말](https://www.youtube.com/shorts/5IX1wEo5RTc) | 짧주 | 38,900 | 1,482,380 | ×38.11 | ×6.7 | 42초 | 30 |  | 없음 | 900 | [`S_5IX1wEo5RTc`](S_5IX1wEo5RTc) |
 | 2026-07-20 | [떡볶이로 배우는, ETF](https://www.youtube.com/shorts/QfECjjLLgi0) | 김주혜 국어 | 528,000 | 2,956,008 | ×5.6 | – | 163초 |  |  | 설명 | 1,381 | [`S_QfECjjLLgi0`](S_QfECjjLLgi0) |
 | 2026-07-20 | [지금 시장 별거 아닙니다, 어차피 '이렇게' 되니까요 #코스피 #코스닥 #국내…](https://www.youtube.com/shorts/aRx368RDSFM) | 김선형의 헤세드경제 | 31,400 | 104,121 | ×3.32 | ×5.3 | 110초 |  |  | 설명 | 100 | [`S_aRx368RDSFM`](S_aRx368RDSFM) |
-| 2026-07-18 | [Top 5 Highest Dividend Paying Stocks in Ind…](https://www.youtube.com/shorts/VxfcXn3exP8) | Trading with … | 14,100 | 72,443 | ×5.14 | ×2.8 | 26초 |  | 외국 영상 | 설명 | 10 | [`S_VxfcXn3exP8`](S_VxfcXn3exP8) |
+| 2026-07-18 | [Top 5 Highest Dividend Paying Stocks in Ind…](https://www.youtube.com/shorts/VxfcXn3exP8) | Trading with … | 14,100 | 72,443 | ×5.14 | ×3.0 | 26초 |  | 외국 영상 | 설명 | 10 | [`S_VxfcXn3exP8`](S_VxfcXn3exP8) |
 | 2026-07-17 | [코스피 30% 폭락인데 전문가들 계좌 보니 충격적인 일 벌어졌음 📉](https://www.youtube.com/shorts/-bi7c6mn6lE) | 1분썰배달 | 25,200 | 393,430 | ×15.61 | ×10.9 | 43초 |  |  | 설명 | 92 | [`S_-bi7c6mn6lE`](S_-bi7c6mn6lE) |
 | 2026-07-16 | [Amit Shah stock market portfolio](https://www.youtube.com/shorts/dEg0C-PqhRg) | Abhishek Kar | 2,150,000 | 7,927,279 | ×3.69 | – | 55초 |  | 외국 영상 | 설명 | 3,013 | [`S_dEg0C-PqhRg`](S_dEg0C-PqhRg) |
 | 2026-07-15 | [3 Small Cap Stocks Where FII are Buying ∣ #…](https://www.youtube.com/shorts/OBhClbTmyPs) | Bullseye Trad… | 27,900 | 206,946 | ×7.42 | ×7.0 | 76초 |  | 외국 영상 | 설명 | 61 | [`S_OBhClbTmyPs`](S_OBhClbTmyPs) |
@@ -143,12 +143,12 @@
 | 2026-07-13 | [국내 주식시장은 외인들의 도박판?! 대기업본주 내리꽂고 인버스로 돈복사하는 큰…](https://www.youtube.com/shorts/gybC_vJLdgs) | 뇌즙 | 21,400 | 547,227 | ×25.57 | ×22.6 | 121초 |  | 돈 이야기 아님 — 운세·사주(돈복) | 설명 | 666 | [`S_gybC_vJLdgs`](S_gybC_vJLdgs) |
 | 2026-07-13 | [종목기도회 EP.02 현대차 #현대차 #국내주식 #장기투자](https://www.youtube.com/shorts/p060zw1uOMo) | 장투교 최병욱 전도사 | 17,800 | 61,766 | ×3.47 | ×6.4 | 134초 |  |  | 없음 | 200 | [`S_p060zw1uOMo`](S_p060zw1uOMo) |
 | 2026-07-13 | [레버리지 ETF 긴급 규제 나오나?#레버리지ETF #삼성전자 #SK하이닉스 #…](https://www.youtube.com/shorts/Jw_Sd-NEhwM) | 팩트빌더 | 24,300 | 398,975 | ×16.42 | ×23.7 | 38초 | 44 |  | 설명 | 1,522 | [`S_Jw_Sd-NEhwM`](S_Jw_Sd-NEhwM) |
-| 2026-07-13 | [코스피 결국 터졌다, 삼성전자 SK하이닉스 긴급점검](https://www.youtube.com/shorts/3djTpTACNR0) | 교보증권 머니텐 Mone… | 124,000 | 1,852,874 | ×14.94 | – | 152초 |  |  | 설명 | 384 | [`S_3djTpTACNR0`](S_3djTpTACNR0) |
+| 2026-07-13 | [코스피 결국 터졌다, 삼성전자 SK하이닉스 긴급점검](https://www.youtube.com/shorts/3djTpTACNR0) | 교보증권 머니텐 Mone… | 125,000 | 1,852,874 | ×14.82 | – | 152초 |  |  | 설명 | 384 | [`S_3djTpTACNR0`](S_3djTpTACNR0) |
 | 2026-07-13 | [사이드카 35번… 레버리지 ETF가 하락을 키우는 구조](https://www.youtube.com/shorts/NYdMLrLoO34) | 1분썰배달 | 25,200 | 273,716 | ×10.86 | ×7.6 | 45초 |  |  | 설명 | 478 | [`S_NYdMLrLoO34`](S_NYdMLrLoO34) |
 | 2026-07-13 | [나스닥 12.7% 대폭등터졌다! SK하이닉스 미국 상장 대박에도 국내 주가만 …](https://www.youtube.com/shorts/287FR-RhXl0) | 뇌즙 | 21,400 | 128,081 | ×5.99 | ×5.3 | 111초 |  |  | 설명 | 131 | [`S_287FR-RhXl0`](S_287FR-RhXl0) |
 | 2026-07-13 | [🚨 코스피 7% 폭락한 진짜 이유 ∣ 한국만 유독 빠진 비결 🇰🇷📉](https://www.youtube.com/shorts/_7Df6nP92SA) | 1분썰배달 | 25,200 | 267,025 | ×10.6 | ×7.4 | 49초 |  |  | 설명 | 378 | [`S__7Df6nP92SA`](S__7Df6nP92SA) |
 | 2026-07-12 | [롤러코스터 장세, 돈 벌려면 장투보다 단타가 나은가요? #삼성전자 #하이닉스 …](https://www.youtube.com/shorts/nbGuU6s-5Vc) | 정치톡tv | 7,660 | 172,252 | ×22.49 | ×4.9 | 64초 |  |  | 설명 | 19 | [`S_nbGuU6s-5Vc`](S_nbGuU6s-5Vc) |
-| 2026-07-12 | [Top 3 Highest Dividend Paying Stocks in Ind…](https://www.youtube.com/shorts/xQl2EjUGHyU) | Trading with … | 14,100 | 62,135 | ×4.41 | ×2.4 | 33초 |  | 외국 영상 | 설명 | 8 | [`S_xQl2EjUGHyU`](S_xQl2EjUGHyU) |
+| 2026-07-12 | [Top 3 Highest Dividend Paying Stocks in Ind…](https://www.youtube.com/shorts/xQl2EjUGHyU) | Trading with … | 14,100 | 62,135 | ×4.41 | ×2.6 | 33초 |  | 외국 영상 | 설명 | 8 | [`S_xQl2EjUGHyU`](S_xQl2EjUGHyU) |
 | 2026-07-11 | [국장만 와르르..! 국민투자자 울리는 레버리지ETF #삼성전자 #sk하이닉스 …](https://www.youtube.com/shorts/BnHG-ba0RQo) | 정치톡tv | 7,660 | 778,584 | ×101.64 | ×22.3 | 94초 | 19 |  | 설명 | 604 | [`S_BnHG-ba0RQo`](S_BnHG-ba0RQo) |
 | 2026-07-11 | [Stock market గురించి ఇవి మీకు తెలుసా? #shor…](https://www.youtube.com/shorts/Lj6b3RsoNrc) | iSmart Shiva | 4,070,000 | 1,946,599 | ×0.48 | – | 113초 |  | 외국 영상 | 설명 | 297 | [`S_Lj6b3RsoNrc`](S_Lj6b3RsoNrc) |
 | 2026-07-11 | [Best Alcohol Stocks in India #alcohol #stoc…](https://www.youtube.com/shorts/PYUftZ-Rnew) | the bald trad… | 210,000 | 3,759,544 | ×17.9 | – | 58초 |  | 외국 영상 | 설명 | 219 | [`S_PYUftZ-Rnew`](S_PYUftZ-Rnew) |
@@ -183,10 +183,10 @@
 | 2026-06-17 | [마지막 경고 떴다는 국장](https://www.youtube.com/shorts/1pgyvwWJeWY) | 리스크웨더 | 1,780 | 240,583 | ×135.16 | ×176.1 | 36초 | 17 |  | 설명 | 129 | [`S_1pgyvwWJeWY`](S_1pgyvwWJeWY) |
 | 2026-06-16 | [8 Best Dividend Paying Shares in India 🚀 ∣ …](https://www.youtube.com/shorts/lHrGXokLN84) | INVESTMENT FU… | 11,900 | 135,533 | ×11.39 | ×59.5 | 102초 |  | 외국 영상 | 설명 | 14 | [`S_lHrGXokLN84`](S_lHrGXokLN84) |
 | 2026-06-15 | [삼성전자 주가, 결국 이렇게 됩니다 하나증권 빈센트 위원 #삼성 #주식 #경제](https://www.youtube.com/shorts/w4EBk5_Nvb0) | The Rich Pers… | 9,450 | 598,665 | ×63.35 | ×555.9 | 8초 | 28 |  | 설명 | 53 | [`S_w4EBk5_Nvb0`](S_w4EBk5_Nvb0) |
-| 2026-06-14 | [Top 5 Highest Dividend Paying Stocks in Ind…](https://www.youtube.com/shorts/CibOYBn7UrE) | Trading with … | 14,100 | 81,751 | ×5.8 | ×3.2 | 29초 |  | 외국 영상 | 설명 | 5 | [`S_CibOYBn7UrE`](S_CibOYBn7UrE) |
+| 2026-06-14 | [Top 5 Highest Dividend Paying Stocks in Ind…](https://www.youtube.com/shorts/CibOYBn7UrE) | Trading with … | 14,100 | 81,751 | ×5.8 | ×3.4 | 29초 |  | 외국 영상 | 설명 | 5 | [`S_CibOYBn7UrE`](S_CibOYBn7UrE) |
 | 2026-06-14 | [Vedanta Demerger 2026🔥4 Shares FREE! Which …](https://www.youtube.com/shorts/GQA_2LJxaPQ) | Maharaj Trades | 12,400 | 54,788 | ×4.42 | ×17.7 | 171초 |  | 외국 영상 | 설명 | 24 | [`S_GQA_2LJxaPQ`](S_GQA_2LJxaPQ) |
 | 2026-06-13 | [주식 빨간불 떴을 때 당장 '이 행동' 멈추세요 #주식 #파이어족 #투자전략 …](https://www.youtube.com/shorts/nwXHbE7sXyE) | 와이스트릿 - 지식과 자… | 1,010,000 | 3,607,003 | ×3.57 | – | 31초 |  |  | 없음 | 991 | [`S_nwXHbE7sXyE`](S_nwXHbE7sXyE) |
-| 2026-06-13 | [📈 Top 3 Dividend Stocks of the Week 💰](https://www.youtube.com/shorts/M49hU_3hPbQ) | Trading with … | 14,100 | 60,918 | ×4.32 | ×2.3 | 31초 |  | 외국 영상 | 설명 | 5 | [`S_M49hU_3hPbQ`](S_M49hU_3hPbQ) |
+| 2026-06-13 | [📈 Top 3 Dividend Stocks of the Week 💰](https://www.youtube.com/shorts/M49hU_3hPbQ) | Trading with … | 14,100 | 60,918 | ×4.32 | ×2.5 | 31초 |  | 외국 영상 | 설명 | 5 | [`S_M49hU_3hPbQ`](S_M49hU_3hPbQ) |
 | 2026-06-13 | [📈 아무도 안 보는 주식 족보? 산업부 수출입동향으로 주가 힌트 찾는 법 #s…](https://www.youtube.com/shorts/NWmKaeQdG0w) | 1분썰배달 | 25,200 | 905,331 | ×35.93 | ×25.0 | 34초 |  |  | 설명 | 233 | [`S_NWmKaeQdG0w`](S_NWmKaeQdG0w) |
 | 2026-06-12 | [요즘 진짜 미쳐버린 주식시장 근황](https://www.youtube.com/shorts/cU8pS7o1bVc) | 군림보 | 1,520,000 | 1,757,634 | ×1.16 | – | 44초 |  |  | 설명 | 979 | [`S_cU8pS7o1bVc`](S_cU8pS7o1bVc) |
 | 2026-06-12 | [하루만에 4,000% 폭등한 미국주식 근황](https://www.youtube.com/shorts/a4U4ZzMsfWc) | 군림보 | 1,520,000 | 3,597,353 | ×2.37 | – | 45초 |  |  | 설명 | 1,090 | [`S_a4U4ZzMsfWc`](S_a4U4ZzMsfWc) |
@@ -200,7 +200,7 @@
 | 2026-06-08 | [Top 5 Monopoly Stocks in India Every Invest…](https://www.youtube.com/shorts/ITi-NhRy0T0) | the bald trad… | 210,000 | 1,620,551 | ×7.72 | – | 51초 |  | 외국 영상 | 설명 | 227 | [`S_ITi-NhRy0T0`](S_ITi-NhRy0T0) |
 | 2026-06-08 | [고위 공무원 연금. 재정경제부.기획제정부 국장 출신 #연금 #노후 #고무원연금](https://www.youtube.com/shorts/kuUSy3OeU6k) | 아니모 인생기록관 | 23,800 | 312,958 | ×13.15 | ×12.1 | 28초 |  |  | 설명 | 93 | [`S_kuUSy3OeU6k`](S_kuUSy3OeU6k) |
 | 2026-06-07 | [올라버린 주식, 지금이라도 다시 사야 할까? 존리의 명쾌한 결론](https://www.youtube.com/shorts/qeUHwZOtBpY) | 웬만해선 정수를 막을 수… | 45,900 | 354,622 | ×7.73 | ×1.1 | 60초 |  |  | 없음 | 124 | [`S_qeUHwZOtBpY`](S_qeUHwZOtBpY) |
-| 2026-06-07 | [🔥 This Week Highest Dividend Stocks ∣ Top 3…](https://www.youtube.com/shorts/0ZbCIltgI_s) | Trading with … | 14,100 | 54,255 | ×3.85 | ×2.1 | 31초 |  | 외국 영상 | 설명 | 2 | [`S_0ZbCIltgI_s`](S_0ZbCIltgI_s) |
+| 2026-06-07 | [🔥 This Week Highest Dividend Stocks ∣ Top 3…](https://www.youtube.com/shorts/0ZbCIltgI_s) | Trading with … | 14,100 | 54,255 | ×3.85 | ×2.3 | 31초 |  | 외국 영상 | 설명 | 2 | [`S_0ZbCIltgI_s`](S_0ZbCIltgI_s) |
 | 2026-06-07 | [주식 단타쳐서 절대 부자가 될 수 없는 이유](https://www.youtube.com/shorts/mGzZFVb4DU4) | 마르지 않는 투자 | 19,600 | 92,789 | ×4.73 | ×27.3 | 117초 |  |  | 설명 | 250 | [`S_mGzZFVb4DU4`](S_mGzZFVb4DU4) |
 | 2026-06-05 | [박정수가 주식 공부하기 싫다고 하자 존리가 꺼낸 이 투자법!!!! #박정수 #…](https://www.youtube.com/shorts/cFsgvXkU6Us) | 웬만해선 정수를 막을 수… | 45,900 | 275,695 | ×6.01 | ×0.8 | 55초 |  |  | 없음 | 24 | [`S_cFsgvXkU6Us`](S_cFsgvXkU6Us) |
 | 2026-06-05 | [반도체 학살, 나스닥 4% 폭락?](https://www.youtube.com/shorts/ElAi3BGCGyo) | 미국경제 한입컷(IT빅테… | 778 | 86,801 | ×111.57 | ×73.0 | 112초 | 20 |  | 설명 | 35 | [`S_ElAi3BGCGyo`](S_ElAi3BGCGyo) |
@@ -211,14 +211,14 @@
 | 2026-06-04 | [삼성전자 주가 어떻게 될까? 우선 7월 초까지 #잠정실적 #주가전망 #주식](https://www.youtube.com/shorts/U1gdpIIH86g) | 써니의 정치 다이어리 | 2,050 | 2,097,796 | ×1023.32 | ×173.8 | 11초 | 2 |  | 설명 | 261 | [`S_U1gdpIIH86g`](S_U1gdpIIH86g) |
 | 2026-06-03 | [주린이 통장 털리는 마의 30분! "9시 정각엔 사지 마세요"#12시에만나요 …](https://www.youtube.com/shorts/WzYYTTZm5Eo) | 뇌즙 | 21,400 | 141,506 | ×6.61 | ×5.9 | 120초 |  |  | 설명 | 20 | [`S_WzYYTTZm5Eo`](S_WzYYTTZm5Eo) |
 | 2026-06-03 | [삼성전자가 로봇 시장을 통째로 먹는 방법 #삼성전자 #로봇관련주 #피지컬AI …](https://www.youtube.com/shorts/-lkcdwcv7yM) | 뇌즙 | 21,400 | 3,094,613 | ×144.61 | ×128.0 | 77초 | 18 |  | 설명 | 440 | [`S_-lkcdwcv7yM`](S_-lkcdwcv7yM) |
-| 2026-06-01 | [삼성전자, 하이닉스 지금 사도 늦지 않았을까? 🤔 #염승환 #주식 #재테크](https://www.youtube.com/shorts/JCDePyn_0-s) | 돈에안기자(TV조선경제채… | 29,900 | 488,936 | ×16.35 | ×255.3 | 54초 | 46 |  | 설명 | 36 | [`S_JCDePyn_0-s`](S_JCDePyn_0-s) |
+| 2026-06-01 | [삼성전자, 하이닉스 지금 사도 늦지 않았을까? 🤔 #염승환 #주식 #재테크](https://www.youtube.com/shorts/JCDePyn_0-s) | 돈에안기자(TV조선경제채… | 29,900 | 488,936 | ×16.35 | ×255.3 | 54초 |  |  | 설명 | 36 | [`S_JCDePyn_0-s`](S_JCDePyn_0-s) |
 | 2026-05-31 | [일반 직장인들은 돈 생길 때마다 주식 사세요 #배당 #배당주 #배당투자 #투자…](https://www.youtube.com/shorts/qwcDb9LAtY4) | 와이스트릿 - 지식과 자… | 1,010,000 | 1,670,346 | ×1.65 | – | 15초 |  |  | 없음 | 368 | [`S_qwcDb9LAtY4`](S_qwcDb9LAtY4) |
 | 2026-05-30 | [주식 일타강사 존마쌤의 기술적 반등이란 !!!! 이 반등 진짜 상승일까????](https://www.youtube.com/shorts/IL-m6aKyA9s) | 차트의 진심 | 4,290 | 325,670 | ×75.91 | ×96.2 | 56초 |  |  | 설명 | 42 | [`S_IL-m6aKyA9s`](S_IL-m6aKyA9s) |
 | 2026-05-30 | [코스닥 마이 아프다..](https://www.youtube.com/shorts/hp2YzxEpkm0) | 이슈바이럴 | 44,600 | 381,425 | ×8.55 | ×31.9 | 59초 |  |  | 없음 | 104 | [`S_hp2YzxEpkm0`](S_hp2YzxEpkm0) |
 | 2026-05-29 | [주식시장이 폭등해도 서민이 돈을 못 버는 이유 #snl #snl코리아 #예능 …](https://www.youtube.com/shorts/M8cWBOkAQpE) | 쇼몬클립 | 40,500 | 3,467,924 | ×85.63 | ×189.4 | 51초 |  | 돈 이야기 아님 — 연예·예능·드라… | 설명 | 2,082 | [`S_M8cWBOkAQpE`](S_M8cWBOkAQpE) |
 | 2026-05-29 | [Candlestick Patterns Explained in 1 Minute …](https://www.youtube.com/shorts/zJJcBFp4ciM) | the bald trad… | 210,000 | 2,549,893 | ×12.14 | – | 93초 |  | 외국 영상 | 설명 | 329 | [`S_zJJcBFp4ciM`](S_zJJcBFp4ciM) |
 | 2026-05-28 | [It’s Impossible to Tax a Trillionaire 😳 #sh…](https://www.youtube.com/shorts/PejPFODqaVY) | BuckBanditP | 18,500 | 10,815,096 | ×584.6 | ×200279.6 | 91초 |  | 외국 영상 | 설명 | 18,339 | [`S_PejPFODqaVY`](S_PejPFODqaVY) |
-| 2026-05-28 | [Under ₹30 Best Penny Stocks With High Growt…](https://www.youtube.com/shorts/yoyahJyL8kY) | Trading with … | 14,100 | 266,778 | ×18.92 | ×10.0 | 34초 |  | 외국 영상 | 설명 | 24 | [`S_yoyahJyL8kY`](S_yoyahJyL8kY) |
+| 2026-05-28 | [Under ₹30 Best Penny Stocks With High Growt…](https://www.youtube.com/shorts/yoyahJyL8kY) | Trading with … | 14,100 | 266,778 | ×18.92 | ×10.3 | 34초 |  | 외국 영상 | 설명 | 24 | [`S_yoyahJyL8kY`](S_yoyahJyL8kY) |
 | 2026-05-28 | [How ₹6 Crore Could Potentially Grow to ₹40+…](https://www.youtube.com/shorts/A17W2yWnFsU) | Pushkar Raj T… | 15,500,000 | 1,572,505 | ×0.1 | – | 109초 |  | 외국 영상 | 설명 | 239 | [`S_A17W2yWnFsU`](S_A17W2yWnFsU) |
 | 2026-05-28 | [S&P500 vs 나스닥100](https://www.youtube.com/shorts/lg0r2ZOcyXU) | 디히치 | 25,100 | 1,310,734 | ×52.22 | ×260.5 | 26초 |  |  | 설명 | 456 | [`S_lg0r2ZOcyXU`](S_lg0r2ZOcyXU) |
 | 2026-05-27 | [Can You Understand Investing?](https://www.youtube.com/shorts/9jHBGbAD79A) | Mark Tilbury | 9,490,000 | 2,231,563 | ×0.24 | – | 35초 |  | 외국 영상 | 없음 | 2,515 | [`S_9jHBGbAD79A`](S_9jHBGbAD79A) |
@@ -231,13 +231,13 @@
 | 2026-05-22 | [연기금이 코스닥에 들어오면 벌어질 일 #박시동 #매불쇼 #코스닥 #코스피 #연…](https://www.youtube.com/shorts/_U7bSuscJ6k) | 케이닷 | 9,460 | 146,295 | ×15.46 | ×7.0 | 48초 |  |  | 없음 | 25 | [`S__U7bSuscJ6k`](S__U7bSuscJ6k) |
 | 2026-05-22 | [주식하면 직업이 매일 바뀌는 이유](https://www.youtube.com/shorts/ZGStpkmAUO4) | 군림보 | 1,520,000 | 3,015,101 | ×1.98 | – | 37초 |  |  | 설명 | 1,374 | [`S_ZGStpkmAUO4`](S_ZGStpkmAUO4) |
 | 2026-05-21 | [QQQ vs QLD vs TQQQ](https://www.youtube.com/shorts/xtqWFTUfaEE) | 디히치 | 25,100 | 213,357 | ×8.5 | ×42.4 | 21초 |  | 외국 영상 | 설명 | 203 | [`S_xtqWFTUfaEE`](S_xtqWFTUfaEE) |
-| 2026-05-21 | [Ep7: Trading with stranger #nifty #crudeoil…](https://www.youtube.com/shorts/YkakLSsVkLg) | The FinLabX | 8,570 | 1,326,829 | ×154.82 | ×37.3 | 36초 |  | 외국 영상 | 설명 | 487 | [`S_YkakLSsVkLg`](S_YkakLSsVkLg) |
+| 2026-05-21 | [Ep7: Trading with stranger #nifty #crudeoil…](https://www.youtube.com/shorts/YkakLSsVkLg) | The FinLabX | 8,570 | 1,326,829 | ×154.82 | ×37.7 | 36초 |  | 외국 영상 | 설명 | 487 | [`S_YkakLSsVkLg`](S_YkakLSsVkLg) |
 | 2026-05-20 | [유퀴즈 나온 한국인 최초 퀀트 우승자, 주식 할때 AI 사용법 (세계 퀀트 챔…](https://www.youtube.com/shorts/UsRP5zhYA8c) | 깨비증권 마블TV [KB… | 695,000 | 1,898,710 | ×2.73 | – | 55초 |  |  | 없음 | 345 | [`S_UsRP5zhYA8c`](S_UsRP5zhYA8c) |
 | 2026-05-17 | ["이게 왜 니돈이야?" 미국 주식 롤백 사건](https://www.youtube.com/shorts/3BaQ1ZIfaTg) | 군림보 | 1,520,000 | 1,772,040 | ×1.17 | – | 42초 |  |  | 설명 | 535 | [`S_3BaQ1ZIfaTg`](S_3BaQ1ZIfaTg) |
-| 2026-05-16 | [[무료강의] 5월 반도체 장세 예측 [훈훈한 주식강의]](https://www.youtube.com/shorts/h7AgcDapO8A) | 훈훈한 경제학교 | 6,490 | 815,968 | ×125.73 | ×189.6 | 45초 |  |  | 설명 | 20 | [`S_h7AgcDapO8A`](S_h7AgcDapO8A) |
-| 2026-05-15 | ["나스닥과 코스피가 폭락한 이유 지금 체크할 투자 포인트 정리" #주식 #투자…](https://www.youtube.com/shorts/C4HZt_dEJ6Y) | 1분 투자 지식 | 16,100 | 329,199 | ×20.45 | ×118.9 | 158초 |  |  | 설명 | 38 | [`S_C4HZt_dEJ6Y`](S_C4HZt_dEJ6Y) |
+| 2026-05-16 | [[무료강의] 5월 반도체 장세 예측 [훈훈한 주식강의]](https://www.youtube.com/shorts/h7AgcDapO8A) | 훈훈한 경제학교 | 6,490 | 815,968 | ×125.73 | ×198.9 | 45초 |  |  | 설명 | 20 | [`S_h7AgcDapO8A`](S_h7AgcDapO8A) |
+| 2026-05-15 | ["나스닥과 코스피가 폭락한 이유 지금 체크할 투자 포인트 정리" #주식 #투자…](https://www.youtube.com/shorts/C4HZt_dEJ6Y) | 1분 투자 지식 | 16,100 | 329,199 | ×20.45 | ×117.4 | 158초 |  |  | 설명 | 38 | [`S_C4HZt_dEJ6Y`](S_C4HZt_dEJ6Y) |
 | 2026-05-14 | ["많아서 좀 팔아야겠어" 국민연금 리밸런싱?](https://www.youtube.com/shorts/NWzotD91Xb0) | 일개주권자 | 41,100 | 640,382 | ×15.58 | ×55.1 | 25초 |  |  | 설명 | 195 | [`S_NWzotD91Xb0`](S_NWzotD91Xb0) |
-| 2026-05-13 | [[주식기초 제76강] 주식투자를 오래하기 위한 동기 마련 필요!! #주식아가방…](https://www.youtube.com/shorts/vGQB7Q1nhQ4) | 욱이형 정치폭격 | 31,500 | 112,993 | ×3.59 | ×6.0 | 30초 |  |  | 없음 | 12 | [`S_vGQB7Q1nhQ4`](S_vGQB7Q1nhQ4) |
+| 2026-05-13 | [[주식기초 제76강] 주식투자를 오래하기 위한 동기 마련 필요!! #주식아가방…](https://www.youtube.com/shorts/vGQB7Q1nhQ4) | 욱이형 정치폭격 | 31,500 | 112,993 | ×3.59 | ×6.1 | 30초 |  |  | 없음 | 12 | [`S_vGQB7Q1nhQ4`](S_vGQB7Q1nhQ4) |
 | 2026-05-13 | [현재 국장 상태 ㅋㅋㅋㅋ](https://www.youtube.com/shorts/C3O79-142oQ) | 바로가자 | 12,100 | 377,032 | ×31.16 | ×9.2 | 14초 |  |  | 없음 | 107 | [`S_C3O79-142oQ`](S_C3O79-142oQ) |
 | 2026-05-12 | [삼성전자·SK하이닉스 다음은 AI 메모리 시장 휩쓸 핵심 기업들#AI반도체 #…](https://www.youtube.com/shorts/k3JCLJPXHDQ) | 주식투자AtoZ | 9,930 | 133,113 | ×13.41 | – | 6초 |  | 조회수 부풀림 의심(좋아요·댓글 거… | 설명 | 1 | [`S_k3JCLJPXHDQ`](S_k3JCLJPXHDQ) |
 | 2026-05-11 | [요즘 국내주식 근황 ㅋㅋㅋㅋ](https://www.youtube.com/shorts/Etscmzndr2Y) | 바로가자 | 12,100 | 1,456,461 | ×120.37 | ×35.5 | 10초 |  |  | 없음 | 752 | [`S_Etscmzndr2Y`](S_Etscmzndr2Y) |
@@ -257,20 +257,20 @@
 | 2026-05-04 | [1억 있다면 이 시스템부터 복사하세요. QLD와 배당 ETF의 황금 비율](https://www.youtube.com/shorts/QtASlVQkp2Y) | 운동찬_경제근육 | 22,200 | 941,576 | ×42.41 | ×183.7 | 47초 |  |  | 설명 | 354 | [`S_QtASlVQkp2Y`](S_QtASlVQkp2Y) |
 | 2026-05-04 | [Top 5 Alcohol Stocks in India #stockmarket …](https://www.youtube.com/shorts/dIRUhXL5oys) | the bald trad… | 210,000 | 9,298,326 | ×44.28 | – | 51초 |  | 외국 영상 | 설명 | 600 | [`S_dIRUhXL5oys`](S_dIRUhXL5oys) |
 | 2026-05-04 | [주식 차트 보는 법, 딱 1분 만에 이해하기](https://www.youtube.com/shorts/Grr3MnHirc0) | 주식부엉 | 27,600 | 761,021 | ×27.57 | – | 79초 |  |  | 없음 | 65 | [`S_Grr3MnHirc0`](S_Grr3MnHirc0) |
-| 2026-05-04 | [5월에는 주식을 팔라고?!? Sell in May?!? #주식아가방 #12시에…](https://www.youtube.com/shorts/tfVQcwWMqrk) | 욱이형 정치폭격 | 31,500 | 283,498 | ×9.0 | ×15.0 | 37초 |  |  | 없음 | 20 | [`S_tfVQcwWMqrk`](S_tfVQcwWMqrk) |
+| 2026-05-04 | [5월에는 주식을 팔라고?!? Sell in May?!? #주식아가방 #12시에…](https://www.youtube.com/shorts/tfVQcwWMqrk) | 욱이형 정치폭격 | 31,500 | 283,498 | ×9.0 | ×15.4 | 37초 |  |  | 없음 | 20 | [`S_tfVQcwWMqrk`](S_tfVQcwWMqrk) |
 | 2026-05-02 | [미국 주식으로 순자산 34억을 만든 평범한 직장인 서학개미](https://www.youtube.com/shorts/gW83QNxHtmU) | 잼그대 | 4,540 | 296,706 | ×65.35 | – | 34초 |  |  | 설명 | 121 | [`S_gW83QNxHtmU`](S_gW83QNxHtmU) |
 | 2026-05-01 | [하락 끝에서 잡는 법📉➡️📈 매수 타이밍 4가지 신호#주식 #주식투자 #차트분…](https://www.youtube.com/shorts/9Cjy27uaGRE) | 머니레이다 AI ∣ Mo… | 33,200 | 267,193 | ×8.05 | ×248.7 | 51초 |  | 외국 영상 | 설명 | 11 | [`S_9Cjy27uaGRE`](S_9Cjy27uaGRE) |
 | 2026-04-30 | [차트가 보이기 시작하는 캔들 8조합｜매수·매도 신호 한 번에 정리 #캔들패턴 …](https://www.youtube.com/shorts/Q-ycTnppIOg) | 머니레이다 AI ∣ Mo… | 33,200 | 426,553 | ×12.85 | ×397.0 | 47초 |  | 외국 영상 | 설명 | 29 | [`S_Q-ycTnppIOg`](S_Q-ycTnppIOg) |
 | 2026-04-28 | [보유종목 -14%! 초보의 심리변화 #뉴스공장 #주식초보 #주식 #최서영 #김…](https://www.youtube.com/shorts/vK0-o3eWxBU) | 사이다 이슈-시사뉴스 | 110,000 | 2,172,321 | ×19.75 | – | 99초 |  |  | 없음 | 458 | [`S_vK0-o3eWxBU`](S_vK0-o3eWxBU) |
 | 2026-04-27 | [코스피 7,000 간다! 종가 맞추기 내기](https://www.youtube.com/shorts/t5SB14no7aQ) | News Issue - … | 38,300 | 369,310 | ×9.64 | ×31.4 | 93초 |  |  | 없음 | 61 | [`S_t5SB14no7aQ`](S_t5SB14no7aQ) |
 | 2026-04-27 | [Investing in Every Asset!](https://www.youtube.com/shorts/TAr6MwGIpJo) | Counting Uniq… | 4,710,000 | 3,922,028 | ×0.83 | – | 110초 |  | 외국 영상 | 없음 | 1,029 | [`S_TAr6MwGIpJo`](S_TAr6MwGIpJo) |
-| 2026-04-25 | [Under ₹10 Best Penny Stocks 2026 🚀 ∣ High G…](https://www.youtube.com/shorts/EWl7eY-7TUY) | Trading with … | 14,100 | 272,826 | ×19.35 | ×10.2 | 32초 |  | 외국 영상 | 설명 | 24 | [`S_EWl7eY-7TUY`](S_EWl7eY-7TUY) |
+| 2026-04-25 | [Under ₹10 Best Penny Stocks 2026 🚀 ∣ High G…](https://www.youtube.com/shorts/EWl7eY-7TUY) | Trading with … | 14,100 | 272,826 | ×19.35 | ×10.5 | 32초 |  | 외국 영상 | 설명 | 24 | [`S_EWl7eY-7TUY`](S_EWl7eY-7TUY) |
 | 2026-04-24 | [2031년까지 장기투자할 양자컴퓨터 관련주 TOP3](https://www.youtube.com/shorts/rcYtOj1O5VE) | 시드업 | 39,300 | 214,908 | ×5.47 | – | 24초 |  |  | 없음 | 17 | [`S_rcYtOj1O5VE`](S_rcYtOj1O5VE) |
 | 2026-04-24 | [내 주식 언제 팔까? 염승환이 짚은 ‘폭락 전 3번의 경고’ #염승환 #주식투…](https://www.youtube.com/shorts/g1EcOfJ3Khs) | 위키타카 | 76,300 | 1,763,300 | ×23.11 | – | 70초 |  |  | 설명 | 102 | [`S_g1EcOfJ3Khs`](S_g1EcOfJ3Khs) |
 | 2026-04-24 | [파란불은 냅두고 빨간불은 팔고](https://www.youtube.com/shorts/7hc98sR5_s8) | 머니코믹스 Money C… | 1,440,000 | 2,448,803 | ×1.7 | – | 52초 |  |  | 없음 | 673 | [`S_7hc98sR5_s8`](S_7hc98sR5_s8) |
-| 2026-04-23 | [[주식기초 제71강] 공매도란 무엇이고, 공매도를 이기는 법은 #주식아가방 #…](https://www.youtube.com/shorts/vY2sLS0akxk) | 욱이형 정치폭격 | 31,500 | 259,823 | ×8.25 | ×13.8 | 60초 |  |  | 없음 | 23 | [`S_vY2sLS0akxk`](S_vY2sLS0akxk) |
+| 2026-04-23 | [[주식기초 제71강] 공매도란 무엇이고, 공매도를 이기는 법은 #주식아가방 #…](https://www.youtube.com/shorts/vY2sLS0akxk) | 욱이형 정치폭격 | 31,500 | 259,823 | ×8.25 | ×14.1 | 60초 |  |  | 없음 | 23 | [`S_vY2sLS0akxk`](S_vY2sLS0akxk) |
 | 2026-04-23 | [[EVENT] 1Q 200액티브 2종 #하나자산운용 #1qetf #…](https://www.youtube.com/shorts/zlTXE0Z50JM) | 하나TV [하나자산운용] | 29,500 | 334,223 | ×11.33 | ×1.4 | 44초 |  | 조회수 부풀림 의심(좋아요·댓글 거… | 설명 | 0 | [`S_zlTXE0Z50JM`](S_zlTXE0Z50JM) |
-| 2026-04-22 | [[주식기초 제70강] 배당주를 선택하기 위해 이건 알아야지!! 시가배당률 #주…](https://www.youtube.com/shorts/v_uGtZMvGPs) | 욱이형 정치폭격 | 31,500 | 155,454 | ×4.94 | ×8.2 | 58초 |  |  | 없음 | 4 | [`S_v_uGtZMvGPs`](S_v_uGtZMvGPs) |
+| 2026-04-22 | [[주식기초 제70강] 배당주를 선택하기 위해 이건 알아야지!! 시가배당률 #주…](https://www.youtube.com/shorts/v_uGtZMvGPs) | 욱이형 정치폭격 | 31,500 | 155,454 | ×4.94 | ×8.4 | 58초 |  |  | 없음 | 4 | [`S_v_uGtZMvGPs`](S_v_uGtZMvGPs) |
 | 2026-04-21 | [삼성전자 2배 레버리지 ETF 상장! 이거 들어가도 될까? #박시동 #삼성전자…](https://www.youtube.com/shorts/hpIdr-3VDUY) | 위키타카 | 76,300 | 2,320,932 | ×30.42 | – | 79초 |  |  | 설명 | 440 | [`S_hpIdr-3VDUY`](S_hpIdr-3VDUY) |
 | 2026-04-21 | [반도체 레버리지 ETF 산다? 안 산다!?](https://www.youtube.com/shorts/AReJ1--JNfA) | News Issue - … | 38,300 | 871,876 | ×22.76 | ×74.1 | 95초 |  |  | 없음 | 145 | [`S_AReJ1--JNfA`](S_AReJ1--JNfA) |
 | 2026-04-21 | [40대라면 무조건 소장! 1분 만에 끝내는 핵심 ETF 15선 📈](https://www.youtube.com/shorts/Fa66HkWvFgA) | D P | 15,600 | 525,589 | ×33.69 | ×136.9 | 5초 |  |  | 설명 | 4 | [`S_Fa66HkWvFgA`](S_Fa66HkWvFgA) |

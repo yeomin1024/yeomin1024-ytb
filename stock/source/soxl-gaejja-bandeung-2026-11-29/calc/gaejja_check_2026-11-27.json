@@ -1,6 +1,6 @@
 {
- "tool": "gaejja_check.py v1.6",
- "made": "2026-11-29T11:53:23",
+ "tool": "gaejja_check.py v1.7",
+ "made": "2026-11-29T12:01:00",
  "last_date": "2026-11-27",
  "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",
  "rules": {
@@ -1578,6 +1578,48 @@
   ],
   "fake_both_up_all": 5,
   "fake_n_all": 6,
+  "fake_after20": [
+   {
+    "confirm": "2022-02-02",
+    "tnx_pp": 0.08,
+    "dxy_pct": 1.9
+   },
+   {
+    "confirm": "2022-03-16",
+    "tnx_pp": 0.5,
+    "dxy_pct": 2.4
+   },
+   {
+    "confirm": "2022-05-27",
+    "tnx_pp": 0.46,
+    "dxy_pct": 2.8
+   },
+   {
+    "confirm": "2022-07-15",
+    "tnx_pp": -0.08,
+    "dxy_pct": -2.2
+   },
+   {
+    "confirm": "2024-08-13",
+    "tnx_pp": -0.2,
+    "dxy_pct": -1.2
+   },
+   {
+    "confirm": "2024-09-19",
+    "tnx_pp": 0.36,
+    "dxy_pct": 2.8
+   }
+  ],
+  "fake_after20_both_down": 2,
+  "fake_after20_both_up": 4,
+  "fake_confirm_to_top": [
+   3.4,
+   25.6,
+   3.7,
+   46.1,
+   18.3,
+   16.2
+  ],
   "sensitivity": {
    "0.3": {
     "best_fake": 4,

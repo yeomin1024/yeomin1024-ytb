@@ -1,5 +1,6 @@
 # 성공 사례 분석 규칙 — 주식 (tools/success_analysis.py · tools/shorts_analysis.py 가 읽음)
-# VERSION: v1.11 — 2026-11-29 — [success] EARLY_CONFIRM = true (올린 지 7일 안 영상도 지금 조회수로 7일째 기준을 넘으면 성공 — outlier_research v2.10) — 사용자 지시 2026-11-29 "그냥 다 넣어야지 …" · 비교 집단(성공 비율 바탕)의 7일 규칙은 그대로.
+# VERSION: v1.12 — 2026-11-29 — [exclude] OFF_TOPIC_IDS += FUSgCl9DXj4 (경제통마늘 「[정년연장] 69년생부터 만65세 국민연금 수령…」 — 주식 아님, 7일 안 조기 확정으로 들어왔던 것) — 사용자 지시 2026-11-29 "국민연금 영상은 빼".
+# (v1.11) — 2026-11-29 — [success] EARLY_CONFIRM = true (올린 지 7일 안 영상도 지금 조회수로 7일째 기준을 넘으면 성공 — outlier_research v2.10) — 사용자 지시 2026-11-29 "그냥 다 넣어야지 …" · 비교 집단(성공 비율 바탕)의 7일 규칙은 그대로.
 # (v1.10) — 2026-11-29 — [fail]·[fail_words] 더함 (실패 사례 · 하지 말 것 — tools/fail_reasons.py v1.0) — 사용자 지시 2026-11-29 "실패 사례 목록도 정리해서 하지말아야 될 것도 분석해" ·
 #          같은 지시 "그것도 없애지 말고 그대로 둬" — 비교 집단 [compare] PER_CHANNEL 5 그대로 (사용자 결정).
 # (v1.9) — 2026-11-29 — 채널당 사례 한도 없앰: [success]·[vpd_top]·[views_top]·[shorts]·[shorts_vpd_top]·[shorts_views_top] CASES_PER_CHANNEL 2 → 0 (= 제한 없음 —
@@ -124,7 +125,7 @@ OFF_TOPIC = ["부동산", "아파트", "청약", "전세", "월세", "집값", "
 # 주제 묶음(tag_rules.toml TAG_THEMES)이 이것이면 뺌 — 제목엔 없고 태그로만 그 주제인 영상까지
 OFF_TOPIC_THEMES = ["12. 부동산", "13. 코인"]
 # v1.7 사용자가 뺀 영상 ID (제목 낱말로 빼면 주식 영상까지 걸려서 ID 로) — 2026-11-28 "시사 6개는 빼고"
-OFF_TOPIC_IDS = ["owPQYNjhCWk", "s1Qwz2hh-NI", "ANptqKicxbs", "098dfQK5QC8", "-WF8EHrmbEU"]   # v1.8 io4y7HxqkJs 뺌 (사용자 2026-11-29)
+OFF_TOPIC_IDS = ["owPQYNjhCWk", "s1Qwz2hh-NI", "ANptqKicxbs", "098dfQK5QC8", "-WF8EHrmbEU", "FUSgCl9DXj4"]   # v1.8 io4y7HxqkJs 뺌 (사용자 2026-11-29) · v1.12 FUSgCl9DXj4 더함 (국민연금 정년연장 — 사용자 2026-11-29 "국민연금 영상은 빼")
 # v1.8 사용자가 주식 관련이라고 정한 영상 ID — 제목·태그·설명에 관련어가 없어도 '주제 밖'으로 빼지 않음 (라이브·외국·광고 의심은 그대로) — 2026-11-29 "100만 가까운 두 편도 넣어 주식 관련된 이슈 잖아"
 ON_TOPIC_IDS = ["io4y7HxqkJs", "Lw-6fImQtMs"]
 # 광고 의심 = 조회수가 이만큼 넘는데 좋아요·댓글이 거의 없음 (분석기 AD_SUSPECT_* 와 같은 값 — 두 조건 모두)

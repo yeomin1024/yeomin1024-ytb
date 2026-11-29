@@ -2,7 +2,7 @@
  "tool": "weekly_analysis.py v1.5.2",
  "topic": "stock",
  "name": "주식",
- "generated": "2026-11-29T09:19:54+00:00",
+ "generated": "2026-11-29T09:48:46+00:00",
  "cases": 904,
  "dated": 904,
  "older_than_windows": 0,
@@ -214,11 +214,11 @@
      "count": 2
     },
     {
-     "word": "아니다",
+     "word": "바닥은",
      "count": 2
     },
     {
-     "word": "바닥은",
+     "word": "가짜",
      "count": 2
     }
    ],
@@ -247,7 +247,11 @@
      "count": 9
     },
     {
-     "word": "다시",
+     "word": "직접",
+     "count": 8
+    },
+    {
+     "word": "미국",
      "count": 8
     },
     {
@@ -255,11 +259,7 @@
      "count": 8
     },
     {
-     "word": "직접",
-     "count": 8
-    },
-    {
-     "word": "미국",
+     "word": "다시",
      "count": 8
     },
     {
@@ -721,11 +721,11 @@
      "count": 19
     },
     {
-     "word": "다시",
+     "word": "같은",
      "count": 19
     },
     {
-     "word": "같은",
+     "word": "다시",
      "count": 19
     },
     {
@@ -1213,19 +1213,19 @@
      "count": 20
     },
     {
-     "word": "그리고",
-     "count": 19
-    },
-    {
      "word": "주식",
      "count": 19
     },
     {
-     "word": "종가",
+     "word": "그리고",
      "count": 19
     },
     {
      "word": "직접",
+     "count": 19
+    },
+    {
+     "word": "종가",
      "count": 19
     },
     {
@@ -1991,11 +1991,11 @@
      "count": 36
     },
     {
-     "word": "그리고",
+     "word": "2026년",
      "count": 34
     },
     {
-     "word": "2026년",
+     "word": "그리고",
      "count": 34
     },
     {
@@ -2023,7 +2023,7 @@
      "count": 24
     },
     {
-     "word": "있습니다",
+     "word": "주식",
      "count": 24
     }
    ],
@@ -2148,8 +2148,8 @@
   {
    "weeks": 6,
    "label": "최근 6주",
-   "videos": 200,
-   "channels": 123,
+   "videos": 199,
+   "channels": 122,
    "new_this_week": [
     {
      "id": "-RE4CcDxPBg",
@@ -2290,11 +2290,6 @@
      "id": "LaBiYw1ZKF4",
      "title": "Stocks Have Done THIS After Every Midterm Election Since 1950",
      "published": "2026-10-19"
-    },
-    {
-     "id": "LnelboIVzoQ",
-     "title": "“바보 정책 때문에 증시 붕괴”…유승민, ‘李 정부’ 책임론 / 채널A / 뉴스TOP10",
-     "published": "2026-10-18"
     },
     {
      "id": "NmYhr8TGtFE",
@@ -2527,9 +2522,9 @@
      "published": "2026-10-18"
     }
    ],
-   "views_median": 118757.0,
-   "views_per_day_median": 22609.15,
-   "ratio_median": 7.32,
+   "views_median": 118138,
+   "views_per_day_median": 22258.4,
+   "ratio_median": 7.83,
    "success": 121,
    "minutes_median": 15.1,
    "title_len_avg": 50.2,
@@ -2537,32 +2532,32 @@
     {
      "name": "물음표 ?",
      "count": 57,
-     "share": 0.285
+     "share": 0.286
     },
     {
      "name": "코스피·폭락·급락·하락장",
      "count": 49,
-     "share": 0.245
+     "share": 0.246
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 25,
-     "share": 0.125
+     "share": 0.126
     },
     {
      "name": "금액(억·만원)",
      "count": 22,
-     "share": 0.11
+     "share": 0.111
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
      "count": 21,
-     "share": 0.105
+     "share": 0.106
     },
     {
      "name": "AI",
      "count": 20,
-     "share": 0.1
+     "share": 0.101
     },
     {
      "name": "이유",
@@ -2656,7 +2651,7 @@
    "text_sources": {
     "자막": 0,
     "음성인식": 3,
-    "설명": 187,
+    "설명": 186,
     "없음": 10
    },
    "content_words": [
@@ -2666,7 +2661,7 @@
     },
     {
      "word": "AI",
-     "count": 50
+     "count": 49
     },
     {
      "word": "미국",
@@ -2709,7 +2704,7 @@
      "count": 35
     }
    ],
-   "chapters_share": 0.525,
+   "chapters_share": 0.528,
    "syl_per_sec_median": null,
    "hooks": [
     {
@@ -2731,37 +2726,37 @@
      "hook": "많이 팔 생각 없습니다. 11월 30일까지만 예약 받습니다."
     }
    ],
-   "comments": 50369,
+   "comments": 49500,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 8125,
-     "share": 0.161
+     "count": 7944,
+     "share": 0.16
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 4268,
+     "count": 4183,
      "share": 0.085
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 3178,
-     "share": 0.063
+     "count": 3163,
+     "share": 0.064
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 3150,
-     "share": 0.063
+     "count": 3089,
+     "share": 0.062
     },
     {
      "name": "칭찬·감사",
-     "count": 2985,
-     "share": 0.059
+     "count": 2980,
+     "share": 0.06
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 2934,
-     "share": 0.058
+     "count": 2815,
+     "share": 0.057
     }
    ],
    "comment_uncategorized": 0.58,
@@ -3387,6 +3382,11 @@
      "id": "LjOC7j8-Na0",
      "title": "\"1억에서 10억 너무 쉽다\" 적금부터 싹 다 끊으세요. 가진 돈 전부 이 ETF로 사세요. 집 한 채만 믿다가 노후 폭망합니다 | 존리 대표 1부 #돈쭐남 #김경필",
      "published": "2026-10-16"
+    },
+    {
+     "id": "LnelboIVzoQ",
+     "title": "“바보 정책 때문에 증시 붕괴”…유승민, ‘李 정부’ 책임론 / 채널A / 뉴스TOP10",
+     "published": "2026-10-18"
     },
     {
      "id": "M-zx5TYFO5c",

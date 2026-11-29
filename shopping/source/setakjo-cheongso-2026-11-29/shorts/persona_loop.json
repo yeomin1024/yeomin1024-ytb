@@ -103,20 +103,44 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 4,
+      "at": "2026-11-29T10:19:28Z",
+      "sha": "da96071560fc1057",
+      "reviewers": [
+       {
+        "reviewer": "E4-P1",
+        "persona": "P1",
+        "exits": [],
+        "hard_words": [],
+        "keep_watching": true,
+        "best": "5번 — 나도 냄새 잡으려고 식초를 부어 왔는데 식초도 산성이라 피하라니 깜짝 놀라 끝까지 듣게 됨 (11번 '통세척 코스가 있는 모델'은 내 세탁기가 그런지 어디서 보는지 몰라 잠깐 갸웃했지만 끌 정도는 아님)",
+        "pass": true,
+        "why": []
+       }
+      ],
+      "pass": true,
+      "fixed_after": "(통과) 반론 4회차 고침에 따라 끝 두 줄 = 설명서에 세제 없는 코스가 있으면 그 코스 / 없으면 산소계로 — 어디서 확인하는지(설명서) 같이",
+      "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_exit_4.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "shopping/source/setakjo-cheongso-2026-11-29/shorts/setakjo-cheongso-2026-11-29-shorts.txt",
     "pending": {
-     "n": 4,
-     "sha": "da96071560fc1057",
+     "n": 5,
+     "sha": "cf25145e6de089fb",
      "reviewers": [
-      "E4-P1"
+      "E5-P1"
      ],
-     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_exit_4.md",
-     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_exit_4",
+     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_exit_5.md",
+     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_exit_5",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T10:16:43Z"
+     "at": "2026-11-29T10:19:48Z"
     }
    },
    "script_rebuttal": {
@@ -359,20 +383,96 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 4,
+      "at": "2026-11-29T10:19:29Z",
+      "sha": "da96071560fc1057",
+      "reviewers": [
+       {
+        "reviewer": "K4-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 14,
+          "text": "11번에선 통세척 코스 있으면 클리너 안 사도 된다더니, 마지막엔 다들 한 달에 한 번 산소계 클리너로 돌리라네요. 그래서 사라는 거예요, 말라는 거예요? 결국 클리너 팔려는 거 아닌가요?",
+          "fix": "14번을 조건으로 나누기 — '통세척 코스가 있으면 그 코스로, 없으면 산소계 클리너로 한 달에 한 번'. 11번 '안 사셔도 된다'도 누구 안내인지(제조사) 밝히기"
+         },
+         {
+          "level": "중",
+          "k": "K1",
+          "line": 9,
+          "text": "성분 기준은 전부 LG 안내인데 삼성은 횟수랑 말리기만 나오네요. 우리 집은 삼성인데 LG 기준대로 산소계만 보면 되는 건가요?",
+          "fix": "삼성 안내에도 성분 기준이 있으면 한 구절로 같이 말하고, 없으면 '내 세탁기 설명서에서 피하라는 성분부터 확인' 한 구절로 범위를 밝히기"
+         },
+         {
+          "level": "하",
+          "k": "K8",
+          "line": 3,
+          "text": "식초 얘기로 시작해서 LG가 식초를 콕 집어 말한 줄 알았는데, 5번 보니 '산성 피하라'를 영상이 식초로 넓힌 거네요.",
+          "fix": "3번부터 'LG전자는 세탁조 청소에 산성·염소계 클리너를 피하라고 합니다'처럼 안내 범위를 밝히고, 5번은 '식초도 산성이죠'로 짧게"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 14,
+          "text": "12번에서 '몇 번 돌려도 안 되면 서비스센터'라고 해 놓고 14번에서 '그 전에 돌려 보세요'라니, 이게 예방법인지 해결법인지 순서가 헷갈려요.",
+          "fix": "14번을 예방으로 분명히 — '분해 청소까지 안 가려면 평소 한 달에 한 번 …' 처럼"
+         },
+         {
+          "level": "하",
+          "k": "K1",
+          "line": 12,
+          "text": "오래 안 닦은 통은 처음 몇 번은 찌꺼기 나오는 게 보통인데, '몇 번'이 몇 번이에요? 바로 서비스센터 부르면 돈만 나가요.",
+          "fix": "근거가 있으면 횟수·기간(예 '한 달 간격으로 두세 번')을 숫자로, 없으면 '클리너로 여러 달 돌려도'처럼 기간으로"
+         },
+         {
+          "level": "하",
+          "k": "K4",
+          "line": 13,
+          "text": "통돌이'도' 15만 원이 넘으면 드럼은 얼마예요? 언제 기준 값이에요?",
+          "fix": "화면은 '통돌이 15만 원 넘게' 그대로, 설명란에 기준일·드럼 값·출처"
+         },
+         {
+          "level": "하",
+          "k": "K4",
+          "line": 10,
+          "text": "과탄산소다 한 통 사면 포장에 적힌 건 빨래 양인데 세탁조엔 얼마 넣어요? 찬물에선 잘 안 녹던데 물 온도는요?",
+          "fix": "세탁조 전용 클리너는 포장 양, 과탄산소다를 따로 쓸 때는 세탁조 청소 양·물 온도를 근거 있을 때 한 구절, 없으면 설명란에"
+         }
+        ],
+        "answer_clear": false,
+        "summary": "고를 성분(산소계 · 염소계·산성은 피함)은 분명하지만, 11번 '안 사도 된다'와 14번 '클리너로 돌려라'가 부딪혀 통세척 코스가 있는 집·삼성 집은 클리너를 사야 하는지 답이 갈리고 '결국 팔려는 것' 반박을 부를 수 있음 — 14번을 조건으로 나누고 성분 기준이 LG 안내라는 범위를 밝히면 됨.",
+        "pass": false,
+        "why": [
+         "중 2 > 1",
+         "옳은 선택이 분명하지 않음"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "끝 = 조건으로 나눔(세제 없는 코스 있으면 그 코스 · 없으면 한 달에 한 번 산소계) · 고르는 기준에 '다른 회사 세탁기는 설명서의 권장 세척제도' · 서비스센터 = 여러 달 돌려도",
+      "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_rebuttal_4.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "shopping/source/setakjo-cheongso-2026-11-29/shorts/setakjo-cheongso-2026-11-29-shorts.txt",
     "pending": {
-     "n": 4,
-     "sha": "da96071560fc1057",
+     "n": 5,
+     "sha": "cf25145e6de089fb",
      "reviewers": [
-      "K4-반론"
+      "K5-반론"
      ],
-     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_rebuttal_4.md",
-     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_rebuttal_4",
+     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_rebuttal_5.md",
+     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_rebuttal_5",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T10:16:43Z"
+     "at": "2026-11-29T10:19:48Z"
     }
    }
   }

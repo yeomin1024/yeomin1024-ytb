@@ -4,35 +4,153 @@
  "items": {
   "setakjo-cheongso-2026-11-29-shorts": {
    "script_exit": {
-    "rounds": [],
+    "rounds": [
+     {
+      "n": 1,
+      "at": "2026-11-29T10:10:06Z",
+      "sha": "c960df1f096f03ce",
+      "reviewers": [
+       {
+        "reviewer": "E1-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 9,
+          "why": "뻔함 — 8번에서 '무엇을 해야 할까요?' 하고 기대하게 해 놓고, 답이 다들 아는 '문 열어 말리기'라 싱거워서 넘기고 싶어짐"
+         }
+        ],
+        "hard_words": [
+         "염소계"
+        ],
+        "keep_watching": true,
+        "best": "6번 '식초도 산성입니다' — 나도 식초 부어 봤는데, 4~5번 회사 안내와 바로 이어져 '내가 잘못 했구나' 싶어 붙잡힘",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [9]",
+         "모르는 말 ['염소계']"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "9번 문 열어 말리기 문답 → 삼성 안내 줄로 합치고 문답은 '클리너 고르는 법'으로 · 염소계 앞에 '락스 같은'",
+      "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_exit_1.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
+     }
+    ],
     "path": "shopping/source/setakjo-cheongso-2026-11-29/shorts/setakjo-cheongso-2026-11-29-shorts.txt",
     "pending": {
-     "n": 1,
-     "sha": "c960df1f096f03ce",
+     "n": 2,
+     "sha": "2e4016843ff2d9c1",
      "reviewers": [
-      "E1-P1"
+      "E2-P1"
      ],
-     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_exit_1.md",
-     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_exit_1",
+     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_exit_2.md",
+     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_exit_2",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T10:07:50Z"
+     "at": "2026-11-29T10:10:37Z"
     }
    },
    "script_rebuttal": {
-    "rounds": [],
+    "rounds": [
+     {
+      "n": 1,
+      "at": "2026-11-29T10:10:06Z",
+      "sha": "c960df1f096f03ce",
+      "reviewers": [
+       {
+        "reviewer": "K1-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K5",
+          "line": 6,
+          "text": "LG 안내에 '식초'라고 써 있어요? '산성 클리너'랑 물에 탄 식초는 농도가 다른데, '식초도 산성'이라는 한 줄로 같은 걸로 묶은 건 대본이 이어 붙인 말 아닌가요?",
+          "fix": "회사 안내가 식초를 직접 꼽았으면 그 문구를 그대로, 아니면 '안내에 식초가 따로 적혀 있진 않지만 식초도 산성이라 같은 쪽에 듭니다'처럼 연결이 대본의 판단임을 밝히고, 그래서 식초 대신 무엇을 쓰라는지 한 문장으로 못 박기"
+         },
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 12,
+          "text": "7번 줄에선 삼성이 통세척 코스에 권장 세척제를 넣으라고 했다면서, 12번 줄에선 클리너 없이도 돌릴 수 있다니 넣으라는 거예요 말라는 거예요?",
+          "fix": "클리너 없이 돌리는 건 '평소 관리용', 냄새가 날 땐 권장 세척제를 넣는다처럼 두 경우를 나눠 말하거나, 12번 줄을 빼기"
+         },
+         {
+          "level": "중",
+          "k": "K1",
+          "line": 13,
+          "text": "분해 청소 값만 말하고 언제 분해 청소가 필요한지는 없네요. 몇 년 동안 한 번도 청소 안 한 집도 설명서만 보면 되는 건가요?",
+          "fix": "통세척을 해도 검은 찌꺼기·냄새가 계속 나면 분해 청소를 생각한다처럼 갈림 기준을 한 줄 넣기"
+         },
+         {
+          "level": "하",
+          "k": "K3",
+          "line": 13,
+          "text": "LG 공식 정상가만 있고 삼성이나 동네 업체 값은 없네요. '정상가'면 할인가도 있다는 건데 언제 기준이에요?",
+          "fix": "가격 기준일과 'LG 공식 서비스 기준, 다른 회사·업체는 다름'을 설명란에 적고, 화면엔 기준일만 짧게"
+         },
+         {
+          "level": "하",
+          "k": "K4",
+          "line": 4,
+          "text": "산소계가 뭔데요? 과탄산소다 써도 되는 거예요?",
+          "fix": "'산소계, 흔히 과탄산소다 계열'처럼 집에서 부르는 이름으로 한 번 풀기 (단 회사 권장 제품 확인은 그대로)"
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 5,
+          "text": "염소계가 락스 말하는 거죠? 락스로 세탁조 청소하는 집 많은데 그 말을 안 하니 바로 와닿지 않아요.",
+          "fix": "'염소계, 그러니까 락스 같은 것'처럼 익숙한 이름을 붙이기"
+         },
+         {
+          "level": "하",
+          "k": "K6",
+          "line": 9,
+          "text": "드럼 문 열어 두라는데 아이나 반려동물 있는 집은 들어갈까 봐 못 열어 둬요. 문만 열면 고무 패킹 물기는요?",
+          "fix": "'문과 세제함을 열어 두고, 고무 패킹 물기는 닦아 주세요' 정도로 구체화하고, 아이가 있으면 살짝만 열어 둔다 같은 현실 조건 한 마디"
+         },
+         {
+          "level": "하",
+          "k": "K2",
+          "line": 5,
+          "text": "식초로 10년 썼는데 멀쩡해요. '부식될 수 있다'는 회사가 책임 피하려고 하는 말 아닌가요?",
+          "fix": "회사 안내를 인용한 것임을 지금처럼 유지하되, 고무 패킹·금속 부품처럼 무엇이 상할 수 있는지 한 낱말을 더해 막연한 겁주기로 들리지 않게"
+         }
+        ],
+        "answer_clear": true,
+        "summary": "결론(우리 집 세탁기 회사가 권하는 성분·양으로, 끝나면 말리기, 업체 전에 설명서)은 분명하지만, '식초=산성 클리너' 연결이 대본의 추론으로만 남고, 7번(세척제 넣기)과 12번(클리너 없이) 줄이 부딪히며, 분해 청소가 언제 필요한지 없이 가격만 나와 믿음을 깎는다.",
+        "pass": false,
+        "why": [
+         "중 3 > 1"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "식초 = 안내에 적힌 것이 아님을 밝힘 · 무세제 통세척 코스는 '따로' 있는 모델로 · 마지막 줄 = 통세척 뒤에도 검은 찌꺼기·냄새면 서비스센터 · 락스 같은 염소계",
+      "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_rebuttal_1.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
+     }
+    ],
     "path": "shopping/source/setakjo-cheongso-2026-11-29/shorts/setakjo-cheongso-2026-11-29-shorts.txt",
     "pending": {
-     "n": 1,
-     "sha": "c960df1f096f03ce",
+     "n": 2,
+     "sha": "2e4016843ff2d9c1",
      "reviewers": [
-      "K1-반론"
+      "K2-반론"
      ],
-     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_rebuttal_1.md",
-     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_rebuttal_1",
+     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_rebuttal_2.md",
+     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_rebuttal_2",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T10:07:50Z"
+     "at": "2026-11-29T10:10:37Z"
     }
    }
   }

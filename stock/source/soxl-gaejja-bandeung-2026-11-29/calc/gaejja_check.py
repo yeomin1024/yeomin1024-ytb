@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.16 — 2026-11-29 — 반론 26회차 '확인하고 사면 늦는다': 2022 진짜 반등 확인일 → 12월 결정 날 → 8월 4일 가짜 꼭대기 값을 넘은 날 (separate.wait_2022) · 8월 4일 값을 되찾는 데 걸린 달.
+# VERSION: v1.17 — 2026-11-29 — 반론 27회차 '꼭대기 손실은 지금 사는 사람에겐 과장': 과거 가짜 반등 여섯 번에서 '저점보다 지금만큼(+18.4%) 오른 값'에 샀다면 그 폭락의 바닥까지 몇 % (separate.buy_now_like).
+# 이전 v1.16 — 2026-11-29 — 반론 26회차 '확인하고 사면 늦는다': 2022 진짜 반등 확인일 → 12월 결정 날 → 8월 4일 가짜 꼭대기 값을 넘은 날 (separate.wait_2022) · 8월 4일 값을 되찾는 데 걸린 달.
 # 이전 v1.15 — 2026-11-29 — 반론 25회차 '주요 악재를 결과 보고 바꿔 끼움': 주요 악재 = 그 반등 저점 바로 앞에서 시장을 끌어내린 악재 (그때 알 수 있는 기준) 로 이름표를 맞춤 · 지금 = AI 투자 의심 (11-20 반도체 지수 −10.7% · 바탕에 금리·유가) · 2022 진짜 = '보도 → 그다음 결정이 같음'으로 확인.
 # 이전 v1.14 — 2026-11-29 — 사용자 대본 흐름 "…2022년 ~월 ~한 후 다시 전고점을 넘어…": 진짜 반등이 '바로 앞 가짜 반등 꼭대기(없으면 폭락 전 최고가)'를 처음 넘은 날 (separate.true_pass) — 2022·2025 는 폭락 전 최고가를 못 되찾아 '전고점' 대신 이 값을 씀.
 # 이전 v1.13 — 2026-11-29 — 사용자 지시 "…진짜 반등을 위해 필요한 건 폭락을 이끈 주요 악재 해소 여부 이게 맞는지 확인하고…": 큰 반등마다 '그 폭락의 주요 악재가 풀렸나' (CAUSE_CHECK — research.md 2·2-1번 표 사건만 · 저점 ~ 확인일 뒤 5거래일) → 진짜·가짜별 셈 (separate.cause_check) · 지금 주요 악재 셋의 상태 (NOW_BAD).
@@ -54,7 +55,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.16"
+VERSION = "v1.17"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -569,9 +570,26 @@ def build() -> dict:
         sep["wait_2022"] = {"confirm": cdt, "decision": ddt, "pass": pdt,
                             "confirm_to_decision_pct": round((soxl.at(ddt) / soxl.at(cdt) - 1) * 100, 1),
                             "decision_to_pass_pct": round((soxl.at(pdt) / soxl.at(ddt) - 1) * 100, 1),
+                            "confirm_to_pass_pct": round((soxl.at(pdt) / soxl.at(cdt) - 1) * 100, 1),       # v1.17
                             "fake_top_to_pass_months": round((dt.date.fromisoformat(pdt) - dt.date.fromisoformat(t22["ref_date"])).days / 30.44, 1)}
         log("WAIT_2022", **sep["wait_2022"])
     log("TRUE_PASS", rows=" | ".join(f"{x['tag']}: {x['ref']} {x['ref_date']} {x['ref_close']} → {x['pass_date']} {x['pass_close']} (폭락 전 최고 {x['peak_close']})" for x in tp))
+    # v1.17 과거 가짜 반등에서 저점보다 '지금만큼' 오른 값에 샀다면 → 그 폭락의 바닥까지
+    up_now = (C[-1] / now_ep["rallies"][-1]["low"] - 1) if now_ep["rallies"] else None
+    bnl = []
+    if up_now is not None:
+        for e in eps:
+            if e["ongoing"]:
+                continue
+            tr_i = D.index(e["trough"])
+            for r in e["rallies"]:
+                if r["broken"]:
+                    buy = r["low"] * (1 + up_now)
+                    bnl.append({"tag": e["tag"], "low": r["low_date"], "buy": round(buy, 2), "trough": e["trough"], "to_trough_pct": round((C[tr_i] / buy - 1) * 100, 1)})
+    sep["buy_now_like"] = {"up_now_pct": round(up_now * 100, 1) if up_now is not None else None, "rows": bnl,
+                           "min": min(x["to_trough_pct"] for x in bnl) if bnl else None, "max": max(x["to_trough_pct"] for x in bnl) if bnl else None}
+    log("BUY_NOW_LIKE", up_now=sep["buy_now_like"]["up_now_pct"], rows=" ".join(f"{x['low']}:{x['to_trough_pct']}" for x in bnl),
+        range=f"{sep['buy_now_like']['min']}~{sep['buy_now_like']['max']}")
     ccs = sep["cause_check"]
     log("CAUSE", true=f"{ccs['true_main']}/{ccs['true_n']} 주요 악재 풀림", fake=f"main {ccs['fake_main']}/{ccs['fake_n']} · words {ccs['fake_words']} · side {ccs['fake_side']} · none {ccs['fake_none']}",
         now=" | ".join(f"{a}={b}" for a, b, _ in NOW_BAD))

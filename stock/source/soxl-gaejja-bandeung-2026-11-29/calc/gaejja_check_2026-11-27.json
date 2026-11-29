@@ -1,5 +1,5 @@
 {
- "tool": "gaejja_check.py v1.16",
+ "tool": "gaejja_check.py v1.17",
  "decay_example": {
   "index_down_pct": -10.0,
   "index_back_pct": 11.1,
@@ -7,7 +7,7 @@
   "lev_up_pct": 33.3,
   "lev_after_pct": -6.7
  },
- "made": "2026-11-29T15:44:09",
+ "made": "2026-11-29T15:50:46",
  "last_date": "2026-11-27",
  "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",
  "rules": {
@@ -2048,7 +2048,57 @@
    "pass": "2023-05-26",
    "confirm_to_decision_pct": 40.4,
    "decision_to_pass_pct": 76.0,
+   "confirm_to_pass_pct": 147.1,
    "fake_top_to_pass_months": 9.7
+  },
+  "buy_now_like": {
+   "up_now_pct": 18.4,
+   "rows": [
+    {
+     "tag": "2022",
+     "low": "2022-01-27",
+     "buy": 43.06,
+     "trough": "2022-10-14",
+     "to_trough_pct": -83.9
+    },
+    {
+     "tag": "2022",
+     "low": "2022-03-14",
+     "buy": 33.05,
+     "trough": "2022-10-14",
+     "to_trough_pct": -79.0
+    },
+    {
+     "tag": "2022",
+     "low": "2022-05-24",
+     "buy": 22.62,
+     "trough": "2022-10-14",
+     "to_trough_pct": -69.4
+    },
+    {
+     "tag": "2022",
+     "low": "2022-07-01",
+     "buy": 13.74,
+     "trough": "2022-10-14",
+     "to_trough_pct": -49.6
+    },
+    {
+     "tag": "2025",
+     "low": "2024-08-07",
+     "buy": 31.05,
+     "trough": "2025-04-08",
+     "to_trough_pct": -73.4
+    },
+    {
+     "tag": "2025",
+     "low": "2024-09-06",
+     "buy": 30.74,
+     "trough": "2025-04-08",
+     "to_trough_pct": -73.2
+    }
+   ],
+   "min": -83.9,
+   "max": -49.6
   }
  },
  "compare": [

@@ -1034,20 +1034,55 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 27,
+      "at": "2026-11-29T15:51:00Z",
+      "sha": "5aa7e8acf1647c5e",
+      "reviewers": [
+       {
+        "reviewer": "E27-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 32,
+          "why": "지루함 — 연도와 달만 줄줄이 나열돼 귀로 듣기엔 따라가기 어렵고 머리에 남지 않음"
+         },
+         {
+          "line": 66,
+          "why": "지루함 — 세 번째 장에서 과거 사례가 또 하나 붙어 '그래서 지금은?'이 계속 미뤄짐 (70번에서 이번 이야기로 돌아와 다시 붙잡힘)"
+         }
+        ],
+        "hard_words": [],
+        "keep_watching": true,
+        "best": "23~25 — 2022년 8월 4일에 나를 세워 '진짜로 보시겠습니까' 물은 뒤 68.6% 더 빠졌다고 답해 줘서, 지금 반등도 남 말 말고 내가 가려 볼 기준이 필요하다는 생각이 들었음",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [32, 66]"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "→ v28: 날짜 나열 → 횟수 · 2024-09 대목 줄임",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_27.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 27,
-     "sha": "5aa7e8acf1647c5e",
+     "n": 28,
+     "sha": "2cae12a77493dc6f",
      "reviewers": [
-      "E27-P1"
+      "E28-P1"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_27.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_27",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_28.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_28",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T15:45:19Z"
+     "at": "2026-11-29T15:51:00Z"
     }
    },
    "script_rebuttal": {
@@ -3135,20 +3170,95 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 27,
+      "at": "2026-11-29T15:51:00Z",
+      "sha": "5aa7e8acf1647c5e",
+      "reviewers": [
+       {
+        "reviewer": "K27-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 116,
+          "text": "2024년 9월엔 금리를 내려도 '곁가지라 소용없었다'(66~69줄)고, 이번 바닥 직전 악재는 AI 의심이라면서(80줄), 대응에선 '금리 멈춘다는 말 = 첫 신호'라고 하네요. 그럼 금리만 풀리고 AI 의심이 그대로면 진짜인가요, 가짜인가요?",
+          "fix": "무엇이 풀려야 진짜로 볼지 한 문장으로 못 박기 — 예: '이번엔 바닥 직전 악재가 AI 의심이라, 금리 신호 하나만으로는 2024년 9월처럼 부족할 수 있습니다. 금리와 함께 AI 의심이 풀리는지 같이 보셔야 합니다.' 아니면 이번 금리가 왜 2024년과 달리 곁가지가 아닌지(지금은 올리는 중인 악재) 한 마디."
+         },
+         {
+          "level": "중",
+          "k": "K5",
+          "line": 120,
+          "text": "지금 값은 저점보다 18.4% 위인데, 근거로 댄 68.6~86.4%는 가짜 반등 '꼭대기'에서 산 손실이라 지금 들어가는 사람에겐 과장입니다. 대본 숫자로만 따져도 2022년 8월 사례에서 저점보다 18.4% 위에서 샀다면 10월 바닥까지 약 50%(1.903×0.314÷1.184)였어요.",
+          "fix": "calc 로 '저점보다 약 18% 위에서 샀다면 가짜 반등 여섯 번에서 바닥까지 몇 %'를 내어 그 숫자를 쓰거나, '꼭대기에서 샀다면'을 문장에 분명히 하고 지금 값 기준 숫자를 나란히."
+         },
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 82,
+          "text": "'바닥인 11월 20일'(82줄), '11월 20일에 바닥이 왔으니'(95줄)라고 해 놓고 결론은 가짜 쪽이라니 — 바닥이면 그게 진짜 반등 아닌가요?",
+          "fix": "지금 일은 '지금까지 가장 낮았던 11월 20일'·'저점'으로 통일하고, '바닥'은 과거 확정된 때에만."
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 9,
+          "text": "1장에서 '가장 비슷한 건 2022년'이라고 못 박았는데, 진짜·가짜를 가른 기준(바닥 직전 악재)으로는 2024년이 더 비슷하다고 4장에서 말합니다. 어느 쪽이 비교 기준인가요?",
+          "fix": "1장 머리를 '배경(금리·유가)이 가장 비슷한 2022년'처럼 범위를 좁히거나, 84줄 정리를 1장 끝에 예고."
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 72,
+          "text": "10월 28일 동결 사례가 '말과 결정이 달랐다'는 예인지 '곁가지가 풀렸다'는 예인지 모호하고, 10월 22일 저점 직전에 무엇이 시장을 끌어내렸는지 빠져 있어요.",
+          "fix": "그 저점 직전 악재를 한 마디 넣고, 동결이 왜 그 악재를 풀지 못했는지(인상 쪽 반대 두 명) 이어서."
+         },
+         {
+          "level": "하",
+          "k": "K3",
+          "line": 109,
+          "text": "같은 끝 날짜(2023년 5월)로 보면 확인 날(10월 25일)에 산 사람은 약 147%(1.404×1.760), 결정 날에 산 사람은 76.0% — 기다린 값이 수익 절반쯤인데 '그래도'로 넘기고, 끝 날짜도 5월로 고른 까닭이 없어요.",
+          "fix": "확인 날 기준 숫자를 나란히 두고, 끝 날짜는 '8월 4일 꼭대기를 되찾은 때'라고 한 마디."
+         },
+         {
+          "level": "하",
+          "k": "K8",
+          "line": 5,
+          "text": "'개미를 꼬시는'은 누가 일부러 꾄다는 뜻인데, 대본의 가짜 반등은 '저점이 다시 깨짐'으로만 정의되고 꾀는 쪽 이야기는 없습니다.",
+          "fix": "'개미를 다시 물리게 하는 가짜 반등'처럼 결과로 말하기."
+         }
+        ],
+        "answer_clear": true,
+        "summary": "틀(바닥 직전 주요 악재가 풀렸나)·숫자 앞뒤는 대체로 맞고 표본 한계도 말하지만, 대응의 '금리 = 첫 신호'가 2024년 9월 '곁가지는 소용없었다'와 부딪히고, 지금 들어가는 사람에게 꼭대기 기준 손실을 대며, 11월 20일을 '바닥'이라 부르는 빈틈이 있음 — 상 0·중 3·하 4.",
+        "pass": false,
+        "why": [
+         "중 3 > 1"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "중 3 → v28: 금리 신호 하나로는 부족할 수 있음 · 지금 값 기준 49.6~83.9% · 11-20 '저점' (계산 v1.17)",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_27.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 27,
-     "sha": "5aa7e8acf1647c5e",
+     "n": 28,
+     "sha": "2cae12a77493dc6f",
      "reviewers": [
-      "K27-반론"
+      "K28-반론"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_27.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_27",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_28.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_28",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T15:45:19Z"
+     "at": "2026-11-29T15:51:00Z"
     }
    }
   }

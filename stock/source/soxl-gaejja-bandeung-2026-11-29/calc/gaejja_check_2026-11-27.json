@@ -1,5 +1,5 @@
 {
- "tool": "gaejja_check.py v1.13",
+ "tool": "gaejja_check.py v1.14",
  "decay_example": {
   "index_down_pct": -10.0,
   "index_back_pct": 11.1,
@@ -7,7 +7,7 @@
   "lev_up_pct": 33.3,
   "lev_after_pct": -6.7
  },
- "made": "2026-11-29T15:08:34",
+ "made": "2026-11-29T15:29:56",
  "last_date": "2026-11-27",
  "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",
  "rules": {
@@ -2006,7 +2006,42 @@
     }
    ],
    "note": "분류 = research.md 사건 표 · 결과를 본 뒤 정한 것 (표본 9번) — 검증된 신호 아님"
-  }
+  },
+  "true_pass": [
+   {
+    "tag": "2020",
+    "low": "2020-03-20",
+    "ref": "폭락 전 최고가",
+    "ref_date": "2020-02-19",
+    "ref_close": 21.73,
+    "pass_date": "2020-11-05",
+    "pass_close": 22.34,
+    "peak_close": 21.73,
+    "back_to_peak": true
+   },
+   {
+    "tag": "2022",
+    "low": "2022-10-14",
+    "ref": "바로 앞 가짜 반등 꼭대기",
+    "ref_date": "2022-08-04",
+    "ref_close": 22.07,
+    "pass_date": "2023-05-26",
+    "pass_close": 22.88,
+    "peak_close": 72.99,
+    "back_to_peak": false
+   },
+   {
+    "tag": "2025",
+    "low": "2025-04-08",
+    "ref": "바로 앞 가짜 반등 꼭대기",
+    "ref_date": "2024-10-14",
+    "ref_close": 40.82,
+    "pass_date": "2025-10-06",
+    "pass_close": 41.71,
+    "peak_close": 68.59,
+    "back_to_peak": false
+   }
+  ]
  },
  "compare": [
   {

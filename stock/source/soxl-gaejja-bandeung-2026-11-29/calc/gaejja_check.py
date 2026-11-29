@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.13 — 2026-11-29 — 사용자 지시 "…진짜 반등을 위해 필요한 건 폭락을 이끈 주요 악재 해소 여부 이게 맞는지 확인하고…": 큰 반등마다 '그 폭락의 주요 악재가 풀렸나' (CAUSE_CHECK — research.md 2·2-1번 표 사건만 · 저점 ~ 확인일 뒤 5거래일) → 진짜·가짜별 셈 (separate.cause_check) · 지금 주요 악재 셋의 상태 (NOW_BAD).
+# VERSION: v1.14 — 2026-11-29 — 사용자 대본 흐름 "…2022년 ~월 ~한 후 다시 전고점을 넘어…": 진짜 반등이 '바로 앞 가짜 반등 꼭대기(없으면 폭락 전 최고가)'를 처음 넘은 날 (separate.true_pass) — 2022·2025 는 폭락 전 최고가를 못 되찾아 '전고점' 대신 이 값을 씀.
+# 이전 v1.13 — 2026-11-29 — 사용자 지시 "…진짜 반등을 위해 필요한 건 폭락을 이끈 주요 악재 해소 여부 이게 맞는지 확인하고…": 큰 반등마다 '그 폭락의 주요 악재가 풀렸나' (CAUSE_CHECK — research.md 2·2-1번 표 사건만 · 저점 ~ 확인일 뒤 5거래일) → 진짜·가짜별 셈 (separate.cause_check) · 지금 주요 악재 셋의 상태 (NOW_BAD).
 # 이전 v1.12 — 2026-11-29 — 반론 검토 13회차 '저점 깨지면 다음 날 판다 — 이번 11월 20일 뒤엔 39.9% 올랐잖아': 저점 깬 날 다음 거래일 장 시작 값 (break_next_open — SOXL_ohlc.csv 시가) · 이번 폭락 가짜 반등 공포 지수 (vix_confirm_fake_now_episode 로그).
 # 이전 v1.11 — 2026-11-29 — 반론 검토 12회차 '지금 깊이는 2022 바닥과 같은데 가짜는 얕은 저점': 반등마다 시작 저점이 1년 최고 종가보다 몇 % 아래 (low_from_1y_high_pct) · 진짜·가짜·지금 깊이 (separate.depth).
 # 이전 v1.10 — 2026-11-29 — 반론 검토 8회차 '조금씩이 몇 %인지': sell_ladder (지금 값과 가짜 반등 최소 높이 값 사이를 셋으로 — 예시일 뿐, 예측 아님).
@@ -51,7 +52,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.13"
+VERSION = "v1.14"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -537,6 +538,28 @@ def build() -> dict:
                           "fake_words": cnt("가짜", "words"), "fake_side": cnt("가짜", "side"), "fake_none": cnt("가짜", "none"),
                           "now_bad": [{"bad": a, "state": b, "note": c} for a, b, c in NOW_BAD],
                           "note": "분류 = research.md 사건 표 · 결과를 본 뒤 정한 것 (표본 9번) — 검증된 신호 아님"}
+    # v1.14 진짜 반등이 앞선 가짜 반등 꼭대기(없으면 폭락 전 최고가)를 처음 넘은 날
+    tp = []
+    for e in eps:
+        if e["ongoing"]:
+            continue
+        fk_e = [r for r in e["rallies"] if r["broken"]]
+        tr_e = [r for r in e["rallies"] if not r["broken"]]
+        if not tr_e:
+            continue
+        r = tr_e[0]
+        if fk_e:
+            ref_d = [x for x in fk_e if x["low_date"] < r["low_date"]][-1]["top_date"]; what = "바로 앞 가짜 반등 꼭대기"   # 진짜 직전의 가짜 (2022 = 여름 08-04)
+        else:
+            ref_d = e["peak"]; what = "폭락 전 최고가"
+        lvl = soxl.at(ref_d)
+        li = D.index(r["low_date"])
+        hit = next((k for k in range(li, len(D)) if C[k] > lvl), None)
+        tp.append({"tag": e["tag"], "low": r["low_date"], "ref": what, "ref_date": ref_d, "ref_close": round(lvl, 2),
+                   "pass_date": D[hit] if hit is not None else None, "pass_close": round(C[hit], 2) if hit is not None else None,
+                   "peak_close": round(soxl.at(e["peak"]), 2), "back_to_peak": bool(hit is not None and C[hit] >= soxl.at(e["peak"]))})
+    sep["true_pass"] = tp
+    log("TRUE_PASS", rows=" | ".join(f"{x['tag']}: {x['ref']} {x['ref_date']} {x['ref_close']} → {x['pass_date']} {x['pass_close']} (폭락 전 최고 {x['peak_close']})" for x in tp))
     ccs = sep["cause_check"]
     log("CAUSE", true=f"{ccs['true_main']}/{ccs['true_n']} 주요 악재 풀림", fake=f"main {ccs['fake_main']}/{ccs['fake_n']} · words {ccs['fake_words']} · side {ccs['fake_side']} · none {ccs['fake_none']}",
         now=" | ".join(f"{a}={b}" for a, b, _ in NOW_BAD))

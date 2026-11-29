@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.7 — 2026-11-29 — 반론 검토 4회차 '같은 구간으로': 가짜 6번도 큰 반등 확인 뒤 20거래일 금리·달러 (fake_after20) · 큰 반등 확인 뒤 더 오른 꼭대기 (confirm_to_top — 가짜 6번 전부).
+# VERSION: v1.8 — 2026-11-29 — 사용자 지시 "네 가지 조사해서 고치고 검증 더 돌려": 11-23 그날 (엔비디아·나스닥·반도체 지수·SOXL 와 10년 금리·브렌트유·달러·공포 지수 — nov23) ·
+#          가짜 반등이 바닥보다 오른 폭 (fake_top_from_low · 이번 바닥 기준 값) · 저점 깬 날 종가 → 그 뒤 가장 낮을 때 (break_to_later_low) · 큰 반등 문턱 25%·35% 더함.
+# 이전 v1.7 — 2026-11-29 — 반론 검토 4회차 '같은 구간으로': 가짜 6번도 큰 반등 확인 뒤 20거래일 금리·달러 (fake_after20) · 큰 반등 확인 뒤 더 오른 꼭대기 (confirm_to_top — 가짜 6번 전부).
 # 이전 v1.6 — 2026-11-29 — 반론 검토 3회차: 진짜 반등 확인 뒤 20거래일 10년 금리·달러 (rate_after) · 가짜 6번 꼭대기→깬 날 금리·달러 오른 수 (전부) · 큰 반등 문턱 40%·50% 로 바꿔도 (sensitivity) ·
 #          한도 = 잃어도 되는 돈 그대로 (다 잃는 경우 — plan_total) 와 그 절반이 과거 최악 86.4% 일 때.
 # 이전 v1.5 — 2026-11-29 — 반론 검토 1회차 '같은 신호가 가짜 앞에서도 나왔나': 2022 여름 가짜 반등 중 신호 날(07-27 파월 속도 조절 시사 · 08-10 7월 물가 예상보다 낮음)에 샀다면 그 뒤 가장 낮을 때 (failed_signals) ·
@@ -19,6 +21,7 @@
 #   사용자 지시 2026-11-29 "현재 상황과 가장 비슷한 과거 사레에서 가짜 반등이 몇 번, 폭락 후 진짜 반등 어떤 상황 … 가짜 반등 사례에서 재폭락 전 어떤 상황
 #   … 비교해봤을 때 현재 상황은 어떤쪽에 더 가까운지 … 간단한 대응 방법(어느 시기에, 비중 얼마나?)".
 # CHANGELOG
+#   v1.8 2026-11-29  nov23 · fake_top_from_low · break_to_later_low · sensitivity 0.25·0.35 · SYMS NVDA·IXIC
 #   v1.7 2026-11-29  fake_after20 · fake_confirm_to_top
 #   v1.6 2026-11-29  rate_after · fake_up_all · sensitivity · plan_total
 #   v1.5 2026-11-29  FAILED_SIGNALS · failed_signals · CAUSE_EVENTS 2022-12-14
@@ -41,12 +44,12 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.7"
+VERSION = "v1.8"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
 M3 = 63                    # 3개월
-SYMS = {"SOXL": "SOXL", "^SOX": "IDX_SOX", "^TNX": "IDX_TNX", "BZ=F": "BZ_F", "DX-Y.NYB": "DX-Y_NYB", "^VIX": "IDX_VIX", "^GSPC": "IDX_GSPC"}
+SYMS = {"NVDA": "NVDA", "^IXIC": "IDX_IXIC", "SOXL": "SOXL", "^SOX": "IDX_SOX", "^TNX": "IDX_TNX", "BZ=F": "BZ_F", "DX-Y.NYB": "DX-Y_NYB", "^VIX": "IDX_VIX", "^GSPC": "IDX_GSPC"}
 NAMES = {"^TNX": "10년 국채 금리(%)", "BZ=F": "브렌트유(달러)", "DX-Y.NYB": "달러 지수", "^VIX": "공포 지수", "^GSPC": "S&P500", "^SOX": "반도체 지수", "SOXL": "SOXL"}
 # 원인이 풀린 날 (research.md 2번 표 — 출처 확인한 날짜만 씀). SOXL 값 찾기에만 씀.
 CAUSE_EVENTS = {
@@ -409,12 +412,28 @@ def build() -> dict:
     log("RATES", true_after20=[(x["tag"], x["tnx_pp"], x["dxy_pct"]) for x in sep["true_after20"]], true_both_down=f"{sep['true_after20_both_down']}/{len(trues)}",
         fake_both_up=f"{sep['fake_both_up_all']}/{len(fakes_all)}")
     sens = {}
-    for up in (0.30, 0.40, 0.50):                              # v1.6 큰 반등 문턱을 바꿔도 2022 가짜·진짜 수
+    for up in (0.25, 0.30, 0.35, 0.40, 0.50):                              # v1.6 큰 반등 문턱을 바꿔도 2022 가짜·진짜 수
         rr = rallies(D, C, D.index(bep["peak"]), D.index(bep["end"]), up)
         allr = [x for e in eps if not e["ongoing"] for x in rallies(D, C, D.index(e["peak"]), D.index(e["end"]), up)]
         sens[str(up)] = {"best_fake": sum(1 for x in rr if x["broken"]), "best_n": len(rr), "all_fake": sum(1 for x in allr if x["broken"]), "all_n": len(allr)}
     sep["sensitivity"] = sens
     log("SENSITIVITY", **{f"up{k}": f"2022 {v['best_fake']}/{v['best_n']} · all {v['all_fake']}/{v['all_n']}" for k, v in sens.items()})
+    # v1.8 가짜 반등 — 바닥보다 오른 폭 · 저점 깬 날 종가 → 그 뒤 가장 낮을 때
+    ftl = [r["top_gain_pct"] for r in fakes_all]
+    btl = []
+    for e in eps:
+        if e["ongoing"]:
+            continue
+        end_i = D.index(e["end"])
+        for r in e["rallies"]:
+            if r["broken"]:
+                bi = D.index(r["broken"])
+                li = min(range(bi, end_i + 1), key=lambda k: C[k])
+                btl.append({"broken": r["broken"], "later_low": D[li], "drop_pct": round((C[li] / C[bi] - 1) * 100, 1)})
+    sep["fake_top_from_low"] = ftl
+    sep["fake_top_from_low_min"] = min(ftl)
+    sep["break_to_later_low"] = btl
+    log("FAKE_TOP", from_low=ftl, min=min(ftl), break_to_later=[x["drop_pct"] for x in btl])
     log("SEPARATE", vix_true=vt, vix_fake_max=max(vf), clean=sep["vix_split_clean"], fake_tnx_up=f"{sep['best_fake_tnx_up']}/{len(fk)}",
         fake_dxy_up=f"{sep['best_fake_dxy_up']}/{len(fk)}")
     nr = now_ep["rallies"][-1]
@@ -424,10 +443,27 @@ def build() -> dict:
              "brent_pct": round((S["BZ=F"].at(last) / S["BZ=F"].at(nr["confirm_date"]) - 1) * 100, 1),
              "vix": [S["^VIX"].at(nr["confirm_date"]), S["^VIX"].at(last)]}
     log("SINCE", **{k: since[k] for k in ("from", "to", "tnx_pp", "dxy_pct", "brent_pct", "vix")})
+    nov = {}                                                      # v1.8 11-20 · 11-23 · 11-24 하루 변화
+    for sym in ("NVDA", "^IXIC", "^SOX", "SOXL", "^TNX", "BZ=F", "DX-Y.NYB", "^VIX"):
+        s = S[sym]
+        row = {}
+        for day in ("2026-11-20", "2026-11-23", "2026-11-24"):
+            i = s.idx(day)
+            if i is None or s.d[i] != day:
+                continue
+            a, b = s.v[i - 1], s.v[i]
+            row[day] = {"close": b, "chg": round(b - a, 3) if sym in ("^TNX", "^VIX") else round((b / a - 1) * 100, 1)}
+        nov[sym] = row
+    log("NOV23", **{k: " ".join(f"{d[5:]}:{v['chg']}" for d, v in r.items()) for k, r in nov.items()})
+    low_now = nr["low"]
+    level = round(low_now * (1 + min(ftl) / 100), 2)
+    log("LEVEL", now_low=low_now, fake_min_top_pct=min(ftl), price_level=level, confirm_close=round(soxl.at(nr["confirm_date"]), 2), last=round(C[-1], 2),
+        last_to_level_pct=round((level / C[-1] - 1) * 100, 1))
     now_info = {"last_date": last, "soxl_last": round(C[-1], 2), "rally_low": nr["low"], "rally_low_date": nr["low_date"],
                 "rally_confirm": nr["confirm_date"], "last_vs_low_pct": round((C[-1] / nr["low"] - 1) * 100, 1),
                 "last_vs_confirm_pct": round((C[-1] / soxl.at(nr["confirm_date"]) - 1) * 100, 1),
-                "soxl_from_1y_high_pct": soxl.from_high(last), "state_last": now_state, "since_confirm": since}
+                "soxl_from_1y_high_pct": soxl.from_high(last), "state_last": now_state, "since_confirm": since,
+                "nov23": nov, "fake_min_top_level": level, "last_to_level_pct": round((level / C[-1] - 1) * 100, 1)}
     log("NOW", **{k: now_info[k] for k in ("last_date", "soxl_last", "last_vs_low_pct", "last_vs_confirm_pct", "soxl_from_1y_high_pct")})
     return {"tool": f"gaejja_check.py {VERSION}", "made": dt.datetime.now().isoformat(timespec="seconds"), "last_date": last,
             "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",

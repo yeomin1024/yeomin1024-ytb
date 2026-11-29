@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T02:09:15+09:00",
+ "updated": "2026-11-29T22:59:50+09:00",
  "stages": [
   "topic",
   "script",
@@ -511,7 +511,107 @@
     "at": ""
    }
   },
+  "stock/soxl-gaejja-bandeung-2026-11-29": {
+   "topic": {
+    "pass": true,
+    "own": true,
+    "by": "repo",
+    "at": ""
+   },
+   "script": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "title": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "thumb": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "voice": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "codetest": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "video": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "upload": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   }
+  },
   "stock/soxl-bandeung-2026-11-28": {
+   "topic": {
+    "pass": true,
+    "own": true,
+    "by": "repo",
+    "at": ""
+   },
+   "script": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "title": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "thumb": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "voice": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "codetest": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "video": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "upload": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   }
+  },
+  "shopping/setakjo-cheongso-2026-11-29-shorts": {
    "topic": {
     "pass": true,
     "own": true,

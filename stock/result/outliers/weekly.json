@@ -2,15 +2,15 @@
  "tool": "weekly_analysis.py v1.5.2",
  "topic": "stock",
  "name": "주식",
- "generated": "2026-11-29T09:48:46+00:00",
- "cases": 904,
- "dated": 904,
+ "generated": "2026-11-29T14:06:42+00:00",
+ "cases": 909,
+ "dated": 909,
  "older_than_windows": 0,
  "max_weeks": 52,
  "text_sources": {
   "자막": 24,
   "음성인식": 46,
-  "설명": 796,
+  "설명": 801,
   "없음": 38
  },
  "criteria": "성공 사례 = 구독자 50,000 이하 · 조회수 10,000 이상 · 구독자당 하루 조회수 ≥ 0.1 (하루 조회수 ÷ 구독자)",
@@ -18,8 +18,8 @@
   {
    "weeks": 1,
    "label": "최근 1주",
-   "videos": 20,
-   "channels": 12,
+   "videos": 22,
+   "channels": 13,
    "new_this_week": [
     {
      "id": "2wQLUV69QwI",
@@ -35,11 +35,6 @@
      "id": "4NGzvbVutsc",
      "title": "SOXL −90%는 처음이 아니다: 2022년 바닥은 가짜 반등 7번 뒤에 왔다",
      "published": "2026-11-26"
-    },
-    {
-     "id": "4sdIXllo8JI",
-     "title": "하락장에서 다 팔면 생기는 일… 가장 많이 오른 날은 가장 무서울 때 왔다",
-     "published": "2026-11-22"
     },
     {
      "id": "D_pF4UAMlV0",
@@ -60,6 +55,16 @@
      "id": "GG3mICty9G0",
      "title": "\"1999년 거품과 닮았다\" | 피터 틸의 짜여진 각본인가 | '엔비디아 전량 매도' 뒤 반도체 1위로 돌아온 돈 | 거스너 \"2000년 아니다\" SOXL -90% 하이닉스는",
      "published": "2026-11-22"
+    },
+    {
+     "id": "IxWve5aj2yA",
+     "title": "미국 증시 바닥 논쟁, 채권시장이 보내는 신호 | 하이일드 스프레드",
+     "published": "2026-11-27"
+    },
+    {
+     "id": "L18d8PCbSNE",
+     "title": "'공포에 사라' 정말 벌었을까? 실제로 산 사람들의 성적표",
+     "published": "2026-11-23"
     },
     {
      "id": "MZbW0UMYscE",
@@ -107,6 +112,11 @@
      "published": "2026-11-25"
     },
     {
+     "id": "gKwou5Vjtr4",
+     "title": "메모리 정점론이 놓친 AI의 진짜 수요",
+     "published": "2026-11-26"
+    },
+    {
      "id": "lLZx1ngyYcw",
      "title": "삼성전자 4,601원 배당금 지급, 그런데... 뭔가 이상합니다?",
      "published": "2026-11-26"
@@ -122,62 +132,67 @@
      "published": "2026-11-26"
     }
    ],
-   "views_median": 88569.5,
-   "views_per_day_median": 19601.95,
+   "views_median": 85479.5,
+   "views_per_day_median": 17692.0,
    "ratio_median": 35.05,
-   "success": 20,
-   "minutes_median": 10.35,
-   "title_len_avg": 48.9,
+   "success": 22,
+   "minutes_median": 11.1,
+   "title_len_avg": 46.6,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 9,
-     "share": 0.45
+     "count": 10,
+     "share": 0.455
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 8,
-     "share": 0.4
+     "count": 7,
+     "share": 0.318
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 5,
-     "share": 0.25
+     "share": 0.227
     },
     {
      "name": "이유",
      "count": 3,
-     "share": 0.15
+     "share": 0.136
     },
     {
      "name": "N가지",
      "count": 2,
-     "share": 0.1
+     "share": 0.091
     },
     {
      "name": "금액(억·만원)",
      "count": 1,
-     "share": 0.05
+     "share": 0.045
     },
     {
      "name": "느낌표 !",
      "count": 1,
-     "share": 0.05
+     "share": 0.045
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
      "count": 1,
-     "share": 0.05
+     "share": 0.045
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
      "count": 1,
-     "share": 0.05
+     "share": 0.045
     },
     {
      "name": "빚투·신용·미수·레버리지·대출",
      "count": 1,
-     "share": 0.05
+     "share": 0.045
+    },
+    {
+     "name": "AI",
+     "count": 1,
+     "share": 0.045
     }
    ],
    "title_words": [
@@ -214,11 +229,11 @@
      "count": 2
     },
     {
-     "word": "바닥은",
+     "word": "가짜",
      "count": 2
     },
     {
-     "word": "가짜",
+     "word": "바닥은",
      "count": 2
     }
    ],
@@ -226,36 +241,28 @@
    "text_sources": {
     "자막": 0,
     "음성인식": 0,
-    "설명": 20,
+    "설명": 22,
     "없음": 0
    },
    "content_words": [
     {
      "word": "11월",
-     "count": 18
-    },
-    {
-     "word": "그대로",
-     "count": 11
+     "count": 17
     },
     {
      "word": "2026년",
      "count": 10
     },
     {
-     "word": "넘게",
-     "count": 9
-    },
-    {
-     "word": "직접",
-     "count": 8
+     "word": "그대로",
+     "count": 10
     },
     {
      "word": "미국",
-     "count": 8
+     "count": 9
     },
     {
-     "word": "같은",
+     "word": "기준",
      "count": 8
     },
     {
@@ -263,7 +270,19 @@
      "count": 8
     },
     {
-     "word": "기준",
+     "word": "같은",
+     "count": 8
+    },
+    {
+     "word": "엔비디아",
+     "count": 8
+    },
+    {
+     "word": "넘게",
+     "count": 8
+    },
+    {
+     "word": "방송",
      "count": 8
     },
     {
@@ -271,15 +290,11 @@
      "count": 7
     },
     {
-     "word": "엔비디아",
-     "count": 7
-    },
-    {
-     "word": "20일",
+     "word": "직접",
      "count": 7
     }
    ],
-   "chapters_share": 0.85,
+   "chapters_share": 0.727,
    "syl_per_sec_median": null,
    "hooks": [
     {
@@ -301,40 +316,40 @@
      "hook": "👇 삼성전자 손실 회복 투자 자료👇 ━━━━━━━━━━━━━━━━━━━━오늘(11월 27일) 삼성전자 3분기 배당 1주당 4,601원이 들어옵니다. 작년 같은 분기 361원, 직전 분기 374원과 견주면 12배가 넘는 돈입니다. 그런데 이 돈은 늘 받는 정규 분기배당에 이번 한 번 특별"
     }
    ],
-   "comments": 4219,
+   "comments": 4192,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 728,
-     "share": 0.173
+     "count": 723,
+     "share": 0.172
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 585,
-     "share": 0.139
+     "count": 566,
+     "share": 0.135
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 430,
-     "share": 0.102
+     "count": 420,
+     "share": 0.1
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 333,
-     "share": 0.079
-    },
-    {
-     "name": "빚·신용·미수",
-     "count": 168,
-     "share": 0.04
+     "count": 315,
+     "share": 0.075
     },
     {
      "name": "도덕적 비난(도박·본인 책임)",
-     "count": 168,
-     "share": 0.04
+     "count": 165,
+     "share": 0.039
+    },
+    {
+     "name": "빚·신용·미수",
+     "count": 160,
+     "share": 0.038
     }
    ],
-   "comment_uncategorized": 0.544,
+   "comment_uncategorized": 0.546,
    "top_comments": [
     {
      "text": "떨어진건 구라하락이냐?",
@@ -400,9 +415,14 @@
   {
    "weeks": 2,
    "label": "최근 2주",
-   "videos": 56,
+   "videos": 60,
    "channels": 37,
    "new_this_week": [
+    {
+     "id": "-AaMOHp_CN0",
+     "title": "폭락장에서 '찢길 듯한 반등'을 말한 월가 펀드매니저",
+     "published": "2026-11-22"
+    },
     {
      "id": "0xg1E-UaZhA",
      "title": "AI 안경 논란, 수혜주는?",
@@ -422,6 +442,16 @@
      "id": "3wbMHT_WF-0",
      "title": "반도체지수 하루 -10.73% 폭락, 월요일 코스피는? #엔비디아 #반도체 #코스피",
      "published": "2026-11-20"
+    },
+    {
+     "id": "4sdIXllo8JI",
+     "title": "하락장에서 다 팔면 생기는 일… 가장 많이 오른 날은 가장 무서울 때 왔다",
+     "published": "2026-11-22"
+    },
+    {
+     "id": "5QMY_8GdZHw",
+     "title": "월요일 장 열리기 전 꼭 보세요. 한국 장 닫혔는데 하이닉스 -9%? 나스닥 5% 폭락한 밤에 생긴 일",
+     "published": "2026-11-21"
     },
     {
      "id": "5tV7zEpTfCs",
@@ -534,11 +564,6 @@
      "published": "2026-11-21"
     },
     {
-     "id": "mgGzzZkOybI",
-     "title": "KODEX 200타겟위클리커버드콜 지금 사도 될까?｜1억 투자 백테스트·JEPQ·SCHD 세금 비교",
-     "published": "2026-11-15"
-    },
-    {
      "id": "oI4Er3-UwPQ",
      "title": "테슬라·스페이스X 4,600조 합병 협상…서학개미에게 벌어질 일",
      "published": "2026-11-17"
@@ -584,82 +609,82 @@
      "published": "2026-11-16"
     }
    ],
-   "views_median": 101601.0,
-   "views_per_day_median": 25130.45,
-   "ratio_median": 19.74,
-   "success": 43,
-   "minutes_median": 12.05,
-   "title_len_avg": 44.9,
+   "views_median": 91236.5,
+   "views_per_day_median": 22787.3,
+   "ratio_median": 19.43,
+   "success": 45,
+   "minutes_median": 13.15,
+   "title_len_avg": 43.9,
    "title_features": [
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 21,
-     "share": 0.375
+     "count": 23,
+     "share": 0.383
     },
     {
      "name": "물음표 ?",
-     "count": 18,
-     "share": 0.321
+     "count": 19,
+     "share": 0.317
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 9,
-     "share": 0.161
+     "share": 0.15
     },
     {
      "name": "이유",
      "count": 7,
-     "share": 0.125
-    },
-    {
-     "name": "금액(억·만원)",
-     "count": 6,
-     "share": 0.107
+     "share": 0.117
     },
     {
      "name": "AI",
+     "count": 6,
+     "share": 0.1
+    },
+    {
+     "name": "금액(억·만원)",
      "count": 5,
-     "share": 0.089
+     "share": 0.083
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 4,
-     "share": 0.071
+     "count": 5,
+     "share": 0.083
     },
     {
      "name": "두 금액(반전)",
      "count": 3,
-     "share": 0.054
+     "share": 0.05
     },
     {
      "name": "느낌표 !",
      "count": 3,
-     "share": 0.054
+     "share": 0.05
     },
     {
      "name": "N가지",
      "count": 2,
-     "share": 0.036
+     "share": 0.033
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
      "count": 2,
-     "share": 0.036
+     "share": 0.033
     },
     {
      "name": "과정·벌어진 일·결말·결국",
      "count": 1,
-     "share": 0.018
+     "share": 0.017
     },
     {
      "name": "vs 비교",
      "count": 1,
-     "share": 0.018
+     "share": 0.017
     },
     {
      "name": "빚투·신용·미수·레버리지·대출",
      "count": 1,
-     "share": 0.018
+     "share": 0.017
     }
    ],
    "title_words": [
@@ -680,11 +705,11 @@
      "count": 6
     },
     {
-     "word": "서학개미",
+     "word": "보니",
      "count": 6
     },
     {
-     "word": "보니",
+     "word": "서학개미",
      "count": 6
     },
     {
@@ -708,7 +733,7 @@
    "text_sources": {
     "자막": 0,
     "음성인식": 0,
-    "설명": 55,
+    "설명": 59,
     "없음": 1
    },
    "content_words": [
@@ -718,14 +743,14 @@
     },
     {
      "word": "미국",
+     "count": 21
+    },
+    {
+     "word": "다시",
      "count": 19
     },
     {
      "word": "같은",
-     "count": 19
-    },
-    {
-     "word": "다시",
      "count": 19
     },
     {
@@ -745,23 +770,23 @@
      "count": 15
     },
     {
-     "word": "가장",
-     "count": 14
-    },
-    {
      "word": "종가",
      "count": 14
     },
     {
-     "word": "주식",
+     "word": "가장",
      "count": 14
     },
     {
-     "word": "있습니다",
-     "count": 13
+     "word": "BY",
+     "count": 14
+    },
+    {
+     "word": "CC",
+     "count": 14
     }
    ],
-   "chapters_share": 0.643,
+   "chapters_share": 0.6,
    "syl_per_sec_median": null,
    "hooks": [
     {
@@ -783,40 +808,40 @@
      "hook": "◾️ 무료 특강 & PDF 받기"
     }
    ],
-   "comments": 13868,
+   "comments": 13950,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 2083,
+     "count": 2092,
      "share": 0.15
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 1427,
+     "count": 1440,
      "share": 0.103
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 1220,
-     "share": 0.088
+     "count": 1235,
+     "share": 0.089
     },
     {
      "name": "칭찬·감사",
-     "count": 1009,
+     "count": 1013,
      "share": 0.073
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 974,
-     "share": 0.07
+     "count": 987,
+     "share": 0.071
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 560,
-     "share": 0.04
+     "count": 569,
+     "share": 0.041
     }
    ],
-   "comment_uncategorized": 0.558,
+   "comment_uncategorized": 0.557,
    "top_comments": [
     {
      "text": "얘말고도 지들이 만들어 놓고 자꾸 그걸로 위험이 올거다고 협박 경고함.",
@@ -882,8 +907,8 @@
   {
    "weeks": 3,
    "label": "최근 3주",
-   "videos": 89,
-   "channels": 51,
+   "videos": 93,
+   "channels": 52,
    "new_this_week": [
     {
      "id": "056mnyfsMWI",
@@ -899,11 +924,6 @@
      "id": "60zQzH422bk",
      "title": "S&P500, 나스닥100 이렇게 샀다간 세금+건보료 폭탄 맞습니다 | 여운봉 교수 | 연금받는형",
      "published": "2026-11-10"
-    },
-    {
-     "id": "8-osZ5_d3Os",
-     "title": "“SOXL 곧 청산된다”…5.8조 원 넣은 서학개미, 원문 보니",
-     "published": "2026-11-08"
     },
     {
      "id": "CIAZqMLmb5Q",
@@ -1016,6 +1036,11 @@
      "published": "2026-11-13"
     },
     {
+     "id": "mgGzzZkOybI",
+     "title": "KODEX 200타겟위클리커버드콜 지금 사도 될까?｜1억 투자 백테스트·JEPQ·SCHD 세금 비교",
+     "published": "2026-11-15"
+    },
+    {
      "id": "p9xZNeibTtI",
      "title": "KODEX 200 위클리 타겟 커버드콜, 지금 사도 좋을까? 숫자로 돌려봤습니다",
      "published": "2026-11-13"
@@ -1051,67 +1076,67 @@
      "published": "2026-11-13"
     }
    ],
-   "views_median": 107667,
-   "views_per_day_median": 20602.2,
+   "views_median": 101317,
+   "views_per_day_median": 20302.1,
    "ratio_median": 15.35,
-   "success": 65,
-   "minutes_median": 12.3,
-   "title_len_avg": 46.8,
+   "success": 67,
+   "minutes_median": 13.0,
+   "title_len_avg": 46.3,
    "title_features": [
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 29,
-     "share": 0.326
+     "count": 31,
+     "share": 0.333
     },
     {
      "name": "물음표 ?",
-     "count": 23,
-     "share": 0.258
+     "count": 25,
+     "share": 0.269
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 13,
-     "share": 0.146
+     "share": 0.14
     },
     {
      "name": "이유",
      "count": 10,
-     "share": 0.112
+     "share": 0.108
     },
     {
      "name": "금액(억·만원)",
      "count": 9,
-     "share": 0.101
+     "share": 0.097
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 7,
-     "share": 0.079
+     "count": 8,
+     "share": 0.086
     },
     {
      "name": "AI",
-     "count": 7,
-     "share": 0.079
+     "count": 8,
+     "share": 0.086
     },
     {
      "name": "느낌표 !",
      "count": 5,
-     "share": 0.056
+     "share": 0.054
     },
     {
      "name": "vs 비교",
      "count": 5,
-     "share": 0.056
+     "share": 0.054
     },
     {
      "name": "두 금액(반전)",
      "count": 4,
-     "share": 0.045
+     "share": 0.043
     },
     {
      "name": "N가지",
      "count": 4,
-     "share": 0.045
+     "share": 0.043
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
@@ -1140,23 +1165,19 @@
      "count": 16
     },
     {
-     "word": "SOXL",
-     "count": 12
-    },
-    {
      "word": "반도체",
      "count": 11
     },
     {
-     "word": "보니",
-     "count": 10
+     "word": "SOXL",
+     "count": 11
     },
     {
      "word": "주식",
      "count": 9
     },
     {
-     "word": "서학개미",
+     "word": "보니",
      "count": 9
     },
     {
@@ -1165,6 +1186,10 @@
     },
     {
      "word": "이유",
+     "count": 8
+    },
+    {
+     "word": "서학개미",
      "count": 8
     },
     {
@@ -1180,20 +1205,20 @@
    "text_sources": {
     "자막": 0,
     "음성인식": 0,
-    "설명": 86,
+    "설명": 90,
     "없음": 3
    },
    "content_words": [
     {
      "word": "11월",
-     "count": 42
-    },
-    {
-     "word": "같은",
-     "count": 30
+     "count": 41
     },
     {
      "word": "미국",
+     "count": 31
+    },
+    {
+     "word": "같은",
      "count": 29
     },
     {
@@ -1202,18 +1227,18 @@
     },
     {
      "word": "기준",
-     "count": 22
+     "count": 21
     },
     {
      "word": "다시",
      "count": 21
     },
     {
-     "word": "AI",
-     "count": 20
+     "word": "주식",
+     "count": 19
     },
     {
-     "word": "주식",
+     "word": "있습니다",
      "count": 19
     },
     {
@@ -1225,7 +1250,7 @@
      "count": 19
     },
     {
-     "word": "종가",
+     "word": "BY",
      "count": 19
     },
     {
@@ -1233,7 +1258,7 @@
      "count": 19
     }
    ],
-   "chapters_share": 0.618,
+   "chapters_share": 0.581,
    "syl_per_sec_median": null,
    "hooks": [
     {
@@ -1255,40 +1280,40 @@
      "hook": "🚨[👇실전 경매 단타 절대 강자 '김선비'의 2026 소액 경매 단타 무료특강👇]🚨 🤔 \"내 돈 2,000만 원밖에 없는 초보도, 임장 갈 시간 없는 바쁜 직장인도 진짜 가능할까요?\" 실제 컨설팅 수강생분들의 단독 낙찰 후기가 증명합니다. 해외에 거주하며 비대면으로 처리한 50대 직장인"
     }
    ],
-   "comments": 24242,
+   "comments": 24033,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 4015,
+     "count": 3995,
      "share": 0.166
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 2438,
-     "share": 0.101
+     "count": 2404,
+     "share": 0.1
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 1908,
+     "count": 1898,
      "share": 0.079
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 1700,
-     "share": 0.07
+     "count": 1703,
+     "share": 0.071
     },
     {
      "name": "칭찬·감사",
-     "count": 1542,
+     "count": 1546,
      "share": 0.064
     },
     {
      "name": "빚·신용·미수",
-     "count": 1021,
-     "share": 0.042
+     "count": 996,
+     "share": 0.041
     }
    ],
-   "comment_uncategorized": 0.563,
+   "comment_uncategorized": 0.562,
    "top_comments": [
     {
      "text": "외인들 선물 당일로 매매햘때 증거금 필요 없는것도 폐지해라",
@@ -1354,8 +1379,8 @@
   {
    "weeks": 4,
    "label": "최근 4주",
-   "videos": 113,
-   "channels": 60,
+   "videos": 118,
+   "channels": 61,
    "new_this_week": [
     {
      "id": "0qwlXd_gnuQ",
@@ -1371,6 +1396,11 @@
      "id": "3k8pAgOmcF4",
      "title": "삼성전자 하이닉스 고점 대비 30~40% 빠졌다, 지금 팔아야 하나? 버핏의 한마디",
      "published": "2026-11-05"
+    },
+    {
+     "id": "8-osZ5_d3Os",
+     "title": "“SOXL 곧 청산된다”…5.8조 원 넣은 서학개미, 원문 보니",
+     "published": "2026-11-08"
     },
     {
      "id": "9mhbF8oM8Z8",
@@ -1478,87 +1508,87 @@
      "published": "2026-11-07"
     }
    ],
-   "views_median": 108963,
-   "views_per_day_median": 16186.6,
-   "ratio_median": 14.27,
-   "success": 89,
-   "minutes_median": 13.7,
-   "title_len_avg": 48.1,
+   "views_median": 103101.5,
+   "views_per_day_median": 14136.7,
+   "ratio_median": 14.43,
+   "success": 92,
+   "minutes_median": 13.8,
+   "title_len_avg": 47.5,
    "title_features": [
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 35,
-     "share": 0.31
+     "count": 37,
+     "share": 0.314
     },
     {
      "name": "물음표 ?",
-     "count": 30,
-     "share": 0.265
+     "count": 32,
+     "share": 0.271
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 17,
-     "share": 0.15
+     "share": 0.144
     },
     {
      "name": "금액(억·만원)",
      "count": 15,
-     "share": 0.133
+     "share": 0.127
     },
     {
      "name": "이유",
      "count": 13,
-     "share": 0.115
+     "share": 0.11
     },
     {
      "name": "AI",
-     "count": 10,
-     "share": 0.088
+     "count": 11,
+     "share": 0.093
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 9,
-     "share": 0.08
+     "count": 10,
+     "share": 0.085
     },
     {
      "name": "두 금액(반전)",
      "count": 6,
-     "share": 0.053
+     "share": 0.051
     },
     {
      "name": "느낌표 !",
      "count": 6,
-     "share": 0.053
+     "share": 0.051
     },
     {
      "name": "vs 비교",
      "count": 6,
-     "share": 0.053
+     "share": 0.051
     },
     {
      "name": "N가지",
      "count": 5,
-     "share": 0.044
+     "share": 0.042
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
      "count": 3,
-     "share": 0.027
+     "share": 0.025
     },
     {
      "name": "과정·벌어진 일·결말·결국",
      "count": 2,
-     "share": 0.018
+     "share": 0.017
     },
     {
      "name": "직접·해보니·N년 기록",
      "count": 2,
-     "share": 0.018
+     "share": 0.017
     },
     {
      "name": "빚투·신용·미수·레버리지·대출",
      "count": 2,
-     "share": 0.018
+     "share": 0.017
     }
    ],
    "title_words": [
@@ -1607,7 +1637,7 @@
    "text_sources": {
     "자막": 0,
     "음성인식": 0,
-    "설명": 108,
+    "설명": 113,
     "없음": 5
    },
    "content_words": [
@@ -1617,7 +1647,7 @@
     },
     {
      "word": "미국",
-     "count": 36
+     "count": 39
     },
     {
      "word": "같은",
@@ -1636,7 +1666,7 @@
      "count": 26
     },
     {
-     "word": "다시",
+     "word": "기준",
      "count": 23
     },
     {
@@ -1644,7 +1674,7 @@
      "count": 23
     },
     {
-     "word": "기준",
+     "word": "다시",
      "count": 23
     },
     {
@@ -1656,11 +1686,11 @@
      "count": 22
     },
     {
-     "word": "10월",
+     "word": "BY",
      "count": 22
     }
    ],
-   "chapters_share": 0.602,
+   "chapters_share": 0.576,
    "syl_per_sec_median": null,
    "hooks": [
     {
@@ -1682,36 +1712,36 @@
      "hook": "🚨[👇실전 경매 단타 절대 강자 '김선비'의 2026 소액 경매 단타 무료특강👇]🚨 🤔 \"내 돈 2,000만 원밖에 없는 초보도, 임장 갈 시간 없는 바쁜 직장인도 진짜 가능할까요?\" 실제 컨설팅 수강생분들의 단독 낙찰 후기가 증명합니다. 해외에 거주하며 비대면으로 처리한 50대 직장인"
     }
    ],
-   "comments": 28418,
+   "comments": 28527,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 4735,
+     "count": 4751,
      "share": 0.167
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 2897,
+     "count": 2914,
      "share": 0.102
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 2304,
+     "count": 2322,
      "share": 0.081
     },
     {
      "name": "칭찬·감사",
-     "count": 2099,
+     "count": 2109,
      "share": 0.074
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 2062,
+     "count": 2075,
      "share": 0.073
     },
     {
      "name": "빚·신용·미수",
-     "count": 1119,
+     "count": 1121,
      "share": 0.039
     }
    ],
@@ -1781,8 +1811,8 @@
   {
    "weeks": 5,
    "label": "최근 5주",
-   "videos": 125,
-   "channels": 64,
+   "videos": 130,
+   "channels": 65,
    "new_this_week": [
     {
      "id": "-ZozYKj6CxU",
@@ -1845,87 +1875,87 @@
      "published": "2026-11-01"
     }
    ],
-   "views_median": 111840,
-   "views_per_day_median": 11466.5,
-   "ratio_median": 14.6,
-   "success": 101,
+   "views_median": 108315.0,
+   "views_per_day_median": 11057.0,
+   "ratio_median": 14.71,
+   "success": 104,
    "minutes_median": 13.8,
-   "title_len_avg": 47.5,
+   "title_len_avg": 47.0,
    "title_features": [
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 36,
-     "share": 0.288
+     "count": 38,
+     "share": 0.292
     },
     {
      "name": "물음표 ?",
-     "count": 33,
-     "share": 0.264
+     "count": 35,
+     "share": 0.269
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 21,
-     "share": 0.168
+     "share": 0.162
     },
     {
      "name": "금액(억·만원)",
      "count": 18,
-     "share": 0.144
+     "share": 0.138
     },
     {
      "name": "이유",
      "count": 15,
-     "share": 0.12
+     "share": 0.115
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 10,
-     "share": 0.08
+     "count": 11,
+     "share": 0.085
     },
     {
      "name": "AI",
-     "count": 10,
-     "share": 0.08
+     "count": 11,
+     "share": 0.085
     },
     {
      "name": "vs 비교",
      "count": 8,
-     "share": 0.064
+     "share": 0.062
     },
     {
      "name": "느낌표 !",
      "count": 7,
-     "share": 0.056
+     "share": 0.054
     },
     {
      "name": "N가지",
      "count": 7,
-     "share": 0.056
+     "share": 0.054
     },
     {
      "name": "두 금액(반전)",
      "count": 6,
-     "share": 0.048
+     "share": 0.046
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
      "count": 4,
-     "share": 0.032
+     "share": 0.031
     },
     {
      "name": "과정·벌어진 일·결말·결국",
      "count": 2,
-     "share": 0.016
+     "share": 0.015
     },
     {
      "name": "직접·해보니·N년 기록",
      "count": 2,
-     "share": 0.016
+     "share": 0.015
     },
     {
      "name": "빚투·신용·미수·레버리지·대출",
      "count": 2,
-     "share": 0.016
+     "share": 0.015
     }
    ],
    "title_words": [
@@ -1974,7 +2004,7 @@
    "text_sources": {
     "자막": 0,
     "음성인식": 0,
-    "설명": 120,
+    "설명": 125,
     "없음": 5
    },
    "content_words": [
@@ -1984,7 +2014,7 @@
     },
     {
      "word": "미국",
-     "count": 38
+     "count": 41
     },
     {
      "word": "같은",
@@ -2011,7 +2041,7 @@
      "count": 26
     },
     {
-     "word": "다시",
+     "word": "있습니다",
      "count": 25
     },
     {
@@ -2019,15 +2049,15 @@
      "count": 25
     },
     {
-     "word": "기준",
-     "count": 24
+     "word": "다시",
+     "count": 25
     },
     {
-     "word": "주식",
+     "word": "기준",
      "count": 24
     }
    ],
-   "chapters_share": 0.608,
+   "chapters_share": 0.585,
    "syl_per_sec_median": null,
    "hooks": [
     {
@@ -2049,36 +2079,36 @@
      "hook": "🚨[👇실전 경매 단타 절대 강자 '김선비'의 2026 소액 경매 단타 무료특강👇]🚨 🤔 \"내 돈 2,000만 원밖에 없는 초보도, 임장 갈 시간 없는 바쁜 직장인도 진짜 가능할까요?\" 실제 컨설팅 수강생분들의 단독 낙찰 후기가 증명합니다. 해외에 거주하며 비대면으로 처리한 50대 직장인"
     }
    ],
-   "comments": 29596,
+   "comments": 29705,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 4970,
+     "count": 4986,
      "share": 0.168
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 3081,
+     "count": 3098,
      "share": 0.104
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 2467,
-     "share": 0.083
+     "count": 2485,
+     "share": 0.084
     },
     {
      "name": "칭찬·감사",
-     "count": 2358,
+     "count": 2368,
      "share": 0.08
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 2171,
-     "share": 0.073
+     "count": 2184,
+     "share": 0.074
     },
     {
      "name": "빚·신용·미수",
-     "count": 1179,
+     "count": 1181,
      "share": 0.04
     }
    ],
@@ -2148,8 +2178,8 @@
   {
    "weeks": 6,
    "label": "최근 6주",
-   "videos": 199,
-   "channels": 122,
+   "videos": 186,
+   "channels": 111,
    "new_this_week": [
     {
      "id": "-RE4CcDxPBg",
@@ -2157,19 +2187,9 @@
      "published": "2026-10-19"
     },
     {
-     "id": "-oBp3K7NvII",
-     "title": "내일부터 미국주식도 큰일났다네요",
-     "published": "2026-10-18"
-    },
-    {
      "id": "0NJATo0HFF4",
      "title": "सारे काम छोड़ो ये खबर देखो😱, Stock Market Timing Change,बाजार का वक़्त बदला🟥 Muhurat Trading Time Date",
      "published": "2026-10-19"
-    },
-    {
-     "id": "1L9sM63F6Ng",
-     "title": "S&P500, 나스닥100 수익률 차이는 갈 수록 더 벌어질겁니다  미국 장기투자 가이드",
-     "published": "2026-10-18"
     },
     {
      "id": "1b-TwEDV4iM",
@@ -2177,19 +2197,9 @@
      "published": "2026-10-21"
     },
     {
-     "id": "1tO7SXIBQzc",
-     "title": "Stock Market Can Rally as U.S. Removed Tariffs on India | Complete Details…",
-     "published": "2026-10-18"
-    },
-    {
      "id": "37BJl0y52xk",
      "title": "롤드컵 우승 상금 14억, T1의 진짜 수입원은? | 회계사가 뜯어본 롤 구단 재무제표",
      "published": "2026-10-21"
-    },
-    {
-     "id": "3eKMA0rNoGc",
-     "title": "Ex-Banker Explains: How to Invest for Beginners in 2027",
-     "published": "2026-10-18"
     },
     {
      "id": "4BooxjnAfPY",
@@ -2237,19 +2247,9 @@
      "published": "2026-10-19"
     },
     {
-     "id": "A5LZFk6AYf4",
-     "title": "[#찐시황]  “나스닥 급락, AI 부채 위험 재점화?” 다음 주 한국증시 어디로 갈까… 삼성전자·SK하이닉스 또 흔들리나? | 미래에셋자산운용 최창규 이사",
-     "published": "2026-10-18"
-    },
-    {
      "id": "ATiUPZ9wm30",
      "title": "Stock Market Crash का खतरा! शेयर बाजार में पैसा लगाने वालों के लिए खतरे की घंटी! आगे क्या होगा?",
      "published": "2026-10-19"
-    },
-    {
-     "id": "B_MKPoYJ47c",
-     "title": "폭락장에도 수익나는 종목을 찾는 구체적인 방법! (디앤서 이진호)",
-     "published": "2026-10-18"
     },
     {
      "id": "CZSZnrkMW84",
@@ -2317,21 +2317,6 @@
      "published": "2026-10-20"
     },
     {
-     "id": "SCNvuav41TA",
-     "title": "\"다음주 진짜 폭탄 터질 겁니다\" 삼전닉스 물린 개미들 잠 다잤다 (이승조 무극선생 / 풀버전)",
-     "published": "2026-10-18"
-    },
-    {
-     "id": "Sc1XIJGftj8",
-     "title": "60 Years of Data Say NOW Is the Time to Buy Stocks (3 Picks)",
-     "published": "2026-10-18"
-    },
-    {
-     "id": "SzdxupnhTfY",
-     "title": "The AI Sell Off is HERE   3 Stocks to BUY the DIP on",
-     "published": "2026-10-18"
-    },
-    {
      "id": "TRzVVgId6us",
      "title": "The Market Dip is a GIFT (6 Stocks to Buy Now)",
      "published": "2026-10-19"
@@ -2352,34 +2337,14 @@
      "published": "2026-10-18"
     },
     {
-     "id": "VfbHDWcmji8",
-     "title": "🆚 미국 ETF를 할까? 국내상장 ETF를 할까? | ETF비교",
-     "published": "2026-10-18"
-    },
-    {
-     "id": "Vq8vfS2Eb0c",
-     "title": "이번주에 또 떨어지거나 or 반등하면 어떻게 해야할까? | 체슬리 학습부장 임 감독 & 박세익 전무 [별주부전 / 26.10.17.토]",
-     "published": "2026-10-18"
-    },
-    {
      "id": "WZEQ4-KSYg4",
      "title": "50대 옥탑방 부부, 흔들리는 아내...",
      "published": "2026-10-20"
     },
     {
-     "id": "ZRcF6P2y9Bo",
-     "title": "검은월요일, 코스피는 얼마나 떨어질까?(ft.딥시크, 코어위브)",
-     "published": "2026-10-18"
-    },
-    {
      "id": "_-RPtfTtpL0",
      "title": "OCT Stocks Pumping NOW 🎉 Plus SPY Analysis",
      "published": "2026-10-19"
-    },
-    {
-     "id": "_FatIixwAx0",
-     "title": "\"월요일 폭락에 놀라지 마라\" 66조 빚더미가 만든 가짜 공포, 삼성전자•하이닉스 던지기 전 반드시 보세요",
-     "published": "2026-10-18"
     },
     {
      "id": "btSUFhvYPwk",
@@ -2422,16 +2387,6 @@
      "published": "2026-10-19"
     },
     {
-     "id": "h3ajVyC5vJc",
-     "title": "Breaking Down My Investment Portfolio",
-     "published": "2026-10-18"
-    },
-    {
-     "id": "hCspKmb9eE4",
-     "title": "30 Minutes Trading रोकदी😨🔴 Indonesia Stock Market -40% CRASH🔴 Fiis Exit🔴 MSCI Emerging Market status",
-     "published": "2026-10-18"
-    },
-    {
      "id": "igE-cvzsUJw",
      "title": "ELON’S STOCK GIVEAWAY: This kind of stuff ‘SAVES FREE MARKETS’",
      "published": "2026-10-19"
@@ -2447,19 +2402,9 @@
      "published": "2026-10-21"
     },
     {
-     "id": "k1xJbNAGmFg",
-     "title": "AI Stocks Are on Sale. It Won’t Last",
-     "published": "2026-10-18"
-    },
-    {
      "id": "kO2Rh9UjBQI",
      "title": "[이선엽X염승환] \"싸니까 사라? 지금 중요한 건 '물린 거' 어떻게 해..아닐까요?\" #염승환 #염블리 #이선엽 _261023",
      "published": "2026-10-23"
-    },
-    {
-     "id": "kQ0zhabhUzQ",
-     "title": "주식에 동원된 국민연금, 이러다 사달난다 [김진 앵커]",
-     "published": "2026-10-18"
     },
     {
      "id": "mC4ic5oiHRE",
@@ -2515,94 +2460,89 @@
      "id": "xQnqOmIf3_w",
      "title": "【撮って出し】高配当株の黄金時代が来たかもしれない",
      "published": "2026-10-19"
-    },
-    {
-     "id": "xrP2yo1GiHg",
-     "title": "テレビは報道しない...史上最大規模のIPOの裏側で何が起きているかを解説します【元ゴールドマンサックスが徹底解説】",
-     "published": "2026-10-18"
     }
    ],
-   "views_median": 118138,
-   "views_per_day_median": 22258.4,
-   "ratio_median": 7.83,
-   "success": 121,
-   "minutes_median": 15.1,
-   "title_len_avg": 50.2,
+   "views_median": 114876.5,
+   "views_per_day_median": 18173.85,
+   "ratio_median": 10.18,
+   "success": 122,
+   "minutes_median": 15.05,
+   "title_len_avg": 49.5,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 57,
-     "share": 0.286
+     "count": 55,
+     "share": 0.296
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 49,
-     "share": 0.246
+     "count": 47,
+     "share": 0.253
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 25,
-     "share": 0.126
+     "share": 0.134
     },
     {
      "name": "금액(억·만원)",
      "count": 22,
-     "share": 0.111
-    },
-    {
-     "name": "S&P500·ETF·지수·나스닥",
-     "count": 21,
-     "share": 0.106
-    },
-    {
-     "name": "AI",
-     "count": 20,
-     "share": 0.101
+     "share": 0.118
     },
     {
      "name": "이유",
      "count": 19,
-     "share": 0.095
+     "share": 0.102
+    },
+    {
+     "name": "S&P500·ETF·지수·나스닥",
+     "count": 19,
+     "share": 0.102
     },
     {
      "name": "느낌표 !",
-     "count": 17,
-     "share": 0.085
+     "count": 16,
+     "share": 0.086
+    },
+    {
+     "name": "AI",
+     "count": 16,
+     "share": 0.086
     },
     {
      "name": "vs 비교",
      "count": 10,
-     "share": 0.05
+     "share": 0.054
     },
     {
      "name": "N가지",
      "count": 7,
-     "share": 0.035
+     "share": 0.038
     },
     {
      "name": "두 금액(반전)",
      "count": 6,
-     "share": 0.03
+     "share": 0.032
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
      "count": 5,
-     "share": 0.025
-    },
-    {
-     "name": "빚투·신용·미수·레버리지·대출",
-     "count": 5,
-     "share": 0.025
+     "share": 0.027
     },
     {
      "name": "과정·벌어진 일·결말·결국",
      "count": 4,
-     "share": 0.02
+     "share": 0.022
+    },
+    {
+     "name": "빚투·신용·미수·레버리지·대출",
+     "count": 4,
+     "share": 0.022
     },
     {
      "name": "직접·해보니·N년 기록",
      "count": 2,
-     "share": 0.01
+     "share": 0.011
     }
    ],
    "title_words": [
@@ -2611,11 +2551,11 @@
      "count": 23
     },
     {
-     "word": "삼성전자",
-     "count": 19
+     "word": "이유",
+     "count": 17
     },
     {
-     "word": "이유",
+     "word": "삼성전자",
      "count": 17
     },
     {
@@ -2631,28 +2571,28 @@
      "count": 13
     },
     {
-     "word": "Market",
-     "count": 13
-    },
-    {
      "word": "폭락",
      "count": 13
     },
     {
-     "word": "Stocks",
-     "count": 12
+     "word": "Market",
+     "count": 11
     },
     {
-     "word": "Stock",
+     "word": "ETF",
      "count": 11
+    },
+    {
+     "word": "보니",
+     "count": 10
     }
    ],
-   "transcripts": 3,
+   "transcripts": 2,
    "text_sources": {
     "자막": 0,
-    "음성인식": 3,
-    "설명": 186,
-    "없음": 10
+    "음성인식": 2,
+    "설명": 175,
+    "없음": 9
    },
    "content_words": [
     {
@@ -2660,51 +2600,51 @@
      "count": 52
     },
     {
-     "word": "AI",
-     "count": 49
-    },
-    {
      "word": "미국",
      "count": 45
     },
     {
      "word": "같은",
-     "count": 44
+     "count": 43
     },
     {
      "word": "그리고",
-     "count": 44
-    },
-    {
-     "word": "of",
      "count": 42
     },
     {
-     "word": "있습니다",
-     "count": 39
+     "word": "AI",
+     "count": 41
     },
     {
-     "word": "to",
-     "count": 38
+     "word": "of",
+     "count": 37
     },
     {
      "word": "2026년",
-     "count": 37
-    },
-    {
-     "word": "in",
-     "count": 37
+     "count": 36
     },
     {
      "word": "10월",
-     "count": 37
+     "count": 35
     },
     {
-     "word": "is",
-     "count": 35
+     "word": "있습니다",
+     "count": 33
+    },
+    {
+     "word": "to",
+     "count": 33
+    },
+    {
+     "word": "in",
+     "count": 32
+    },
+    {
+     "word": "반도체",
+     "count": 32
     }
    ],
-   "chapters_share": 0.528,
+   "chapters_share": 0.538,
    "syl_per_sec_median": null,
    "hooks": [
     {
@@ -2726,40 +2666,40 @@
      "hook": "많이 팔 생각 없습니다. 11월 30일까지만 예약 받습니다."
     }
    ],
-   "comments": 49500,
+   "comments": 44622,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 7944,
-     "share": 0.16
+     "count": 7184,
+     "share": 0.161
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 4183,
-     "share": 0.085
-    },
-    {
-     "name": "비판(가짜·AI·뻔함)",
-     "count": 3163,
-     "share": 0.064
+     "count": 3895,
+     "share": 0.087
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 3089,
-     "share": 0.062
+     "count": 2951,
+     "share": 0.066
     },
     {
      "name": "칭찬·감사",
-     "count": 2980,
-     "share": 0.06
+     "count": 2760,
+     "share": 0.062
+    },
+    {
+     "name": "비판(가짜·AI·뻔함)",
+     "count": 2716,
+     "share": 0.061
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 2815,
-     "share": 0.057
+     "count": 2641,
+     "share": 0.059
     }
    ],
-   "comment_uncategorized": 0.58,
+   "comment_uncategorized": 0.575,
    "top_comments": [
     {
      "text": "외인들 선물 당일로 매매햘때 증거금 필요 없는것도 폐지해라",
@@ -2825,8 +2765,8 @@
   {
    "weeks": 7,
    "label": "최근 7주",
-   "videos": 528,
-   "channels": 290,
+   "videos": 531,
+   "channels": 291,
    "new_this_week": [
     {
      "id": "-2R5j7R_DLI",
@@ -2837,6 +2777,11 @@
      "id": "-Fl1y9riPs4",
      "title": "[어바웃 뉴욕] 내 QQQ 비용, 누가 받나…운영비의 40%가 나스닥 몫 | 이나연 특파원",
      "published": "2026-10-17"
+    },
+    {
+     "id": "-oBp3K7NvII",
+     "title": "내일부터 미국주식도 큰일났다네요",
+     "published": "2026-10-18"
     },
     {
      "id": "03LsfqTIOYY",
@@ -2859,6 +2804,11 @@
      "published": "2026-10-12"
     },
     {
+     "id": "1L9sM63F6Ng",
+     "title": "S&P500, 나스닥100 수익률 차이는 갈 수록 더 벌어질겁니다  미국 장기투자 가이드",
+     "published": "2026-10-18"
+    },
+    {
      "id": "1ab1O1erpEw",
      "title": "코스피 6000 붕괴, 사이드카가 두달만에 울린 이유",
      "published": "2026-10-13"
@@ -2872,6 +2822,11 @@
      "id": "1svXxD4rVqs",
      "title": "Market Crash आने वाला है? FIIs की बड़ी चाल!",
      "published": "2026-10-16"
+    },
+    {
+     "id": "1tO7SXIBQzc",
+     "title": "Stock Market Can Rally as U.S. Removed Tariffs on India | Complete Details…",
+     "published": "2026-10-18"
     },
     {
      "id": "277fUUiIUrI",
@@ -2907,6 +2862,11 @@
      "id": "3I4PkGerclk",
      "title": "#1851 Market News Analysis",
      "published": "2026-10-13"
+    },
+    {
+     "id": "3eKMA0rNoGc",
+     "title": "Ex-Banker Explains: How to Invest for Beginners in 2027",
+     "published": "2026-10-18"
     },
     {
      "id": "3pAgtfybuQY",
@@ -3119,6 +3079,11 @@
      "published": "2026-10-16"
     },
     {
+     "id": "A5LZFk6AYf4",
+     "title": "[#찐시황]  “나스닥 급락, AI 부채 위험 재점화?” 다음 주 한국증시 어디로 갈까… 삼성전자·SK하이닉스 또 흔들리나? | 미래에셋자산운용 최창규 이사",
+     "published": "2026-10-18"
+    },
+    {
      "id": "ACUA8H5DOuQ",
      "title": "왜 유독 국장만? 도대체 어떻게 대응해야 할까요? 외인의 심리에 답이 있다? 매크로 귀재 김효진 박사에게 방향성을 물었습니다. I 멤버십 방송 I 최경영TV",
      "published": "2026-10-18"
@@ -3152,6 +3117,11 @@
      "id": "BSB19F6yra4",
      "title": "Prepare for the Worst. And start saving cash now... (Here's why)",
      "published": "2026-10-14"
+    },
+    {
+     "id": "B_MKPoYJ47c",
+     "title": "폭락장에도 수익나는 종목을 찾는 구체적인 방법! (디앤서 이진호)",
+     "published": "2026-10-18"
     },
     {
      "id": "BpTF3PMvM8E",
@@ -3312,11 +3282,6 @@
      "id": "I3FRILfdE7o",
      "title": "Option Trading Full Course ऐसा किसी ने नहीं बताया होगा | SAGAR SINHA",
      "published": "2026-10-15"
-    },
-    {
-     "id": "I3tyDUSTRq4",
-     "title": "These 4 Stocks Pulled Back. The Spring Is Loaded",
-     "published": "2026-10-11"
     },
     {
      "id": "ICByZXkRrLg",
@@ -3594,6 +3559,11 @@
      "published": "2026-10-15"
     },
     {
+     "id": "SCNvuav41TA",
+     "title": "\"다음주 진짜 폭탄 터질 겁니다\" 삼전닉스 물린 개미들 잠 다잤다 (이승조 무극선생 / 풀버전)",
+     "published": "2026-10-18"
+    },
+    {
      "id": "SancGtAM9-k",
      "title": "\"코스피 반토막에 초토화\" 대공황 임박 신호 떴다? 폭락 오든말든 현금 싹 다 여기로 옮기세요 | 존리 대표 2부 #돈쭐남 #김경필",
      "published": "2026-10-17"
@@ -3604,6 +3574,11 @@
      "published": "2026-10-17"
     },
     {
+     "id": "Sc1XIJGftj8",
+     "title": "60 Years of Data Say NOW Is the Time to Buy Stocks (3 Picks)",
+     "published": "2026-10-18"
+    },
+    {
      "id": "SiE0NjI7Fu0",
      "title": "남들이 걱정하는 삶을 선택했습니다  #배당투자 #배당은퇴 #경제적자유 #파이어족 #월배당 #고배당주 #주식투자 #재테크#노후준비#배당금생활  #SCHD #JEPI #JEPQ",
      "published": "2026-10-14"
@@ -3612,6 +3587,11 @@
      "id": "SrAToCJlGt0",
      "title": "(#이벤트) AI 성장에 의심이 시작됐다, 이대로 터지는 걸까 | 금시공 장우진 대표이사 1부🎙️ 증시톡터뷰",
      "published": "2026-10-14"
+    },
+    {
+     "id": "SzdxupnhTfY",
+     "title": "The AI Sell Off is HERE   3 Stocks to BUY the DIP on",
+     "published": "2026-10-18"
     },
     {
      "id": "TERduRgYsGo",
@@ -3669,9 +3649,19 @@
      "published": "2026-10-12"
     },
     {
+     "id": "VfbHDWcmji8",
+     "title": "🆚 미국 ETF를 할까? 국내상장 ETF를 할까? | ETF비교",
+     "published": "2026-10-18"
+    },
+    {
      "id": "ViVdiknpn04",
      "title": "\"은퇴했다고 모아둔 돈만 까먹어야 하나?\"... 매달 부족한 생활비를 채우는 커버드콜 투자금의 결정적인 차이",
      "published": "2026-10-17"
+    },
+    {
+     "id": "Vq8vfS2Eb0c",
+     "title": "이번주에 또 떨어지거나 or 반등하면 어떻게 해야할까? | 체슬리 학습부장 임 감독 & 박세익 전무 [별주부전 / 26.10.17.토]",
+     "published": "2026-10-18"
     },
     {
      "id": "W3GNRynkE7w",
@@ -3719,6 +3709,11 @@
      "published": "2026-10-16"
     },
     {
+     "id": "ZRcF6P2y9Bo",
+     "title": "검은월요일, 코스피는 얼마나 떨어질까?(ft.딥시크, 코어위브)",
+     "published": "2026-10-18"
+    },
+    {
      "id": "ZYatUkqCZ8M",
      "title": "위기에 빠진 SCHD 계속 모아가도 될까?",
      "published": "2026-10-13"
@@ -3732,6 +3727,11 @@
      "id": "_4UqP5Io0YE",
      "title": "19 Year Old Lost ₹5 Lakh in Trading | Real Trader Loss Story",
      "published": "2026-10-13"
+    },
+    {
+     "id": "_FatIixwAx0",
+     "title": "\"월요일 폭락에 놀라지 마라\" 66조 빚더미가 만든 가짜 공포, 삼성전자•하이닉스 던지기 전 반드시 보세요",
+     "published": "2026-10-18"
     },
     {
      "id": "_LOD9GYd1Qk",
@@ -3924,8 +3924,18 @@
      "published": "2026-10-17"
     },
     {
+     "id": "h3ajVyC5vJc",
+     "title": "Breaking Down My Investment Portfolio",
+     "published": "2026-10-18"
+    },
+    {
      "id": "h3ris9G-ZGA",
      "title": "⚠️ 극단적인 공포구간 진입. 2018년 or 2022년 재림하나?",
+     "published": "2026-10-18"
+    },
+    {
+     "id": "hCspKmb9eE4",
+     "title": "30 Minutes Trading रोकदी😨🔴 Indonesia Stock Market -40% CRASH🔴 Fiis Exit🔴 MSCI Emerging Market status",
      "published": "2026-10-18"
     },
     {
@@ -4019,6 +4029,11 @@
      "published": "2026-10-18"
     },
     {
+     "id": "k1xJbNAGmFg",
+     "title": "AI Stocks Are on Sale. It Won’t Last",
+     "published": "2026-10-18"
+    },
+    {
      "id": "k8G_Z4Do2vg",
      "title": "$250,000 Invested Once: The Fastest Route to $4,000 a Month in Dividends",
      "published": "2026-10-16"
@@ -4031,6 +4046,11 @@
     {
      "id": "kOUjrmsK4us",
      "title": "코스피 원툴 정부에서 주식 폭락으로 국민연금 182조 손실. 우린 뭘 준비해야할까?",
+     "published": "2026-10-18"
+    },
+    {
+     "id": "kQ0zhabhUzQ",
+     "title": "주식에 동원된 국민연금, 이러다 사달난다 [김진 앵커]",
      "published": "2026-10-18"
     },
     {
@@ -4207,11 +4227,6 @@
      "id": "r4whFhA2IiY",
      "title": "【精華】主動式ETF經理人誰最強？健檢00418A 1招大啖代理式AI商機《鈔錢部署》盧燕俐 ft.沈萬鈞 20261014",
      "published": "2026-10-14"
-    },
-    {
-     "id": "rR8NdSlupEs",
-     "title": "【必見】50代60代はこの金額になれば積み立てをやめてOK",
-     "published": "2026-10-11"
     },
     {
      "id": "rwQYUZwBxeU",
@@ -4404,6 +4419,11 @@
      "published": "2026-10-16"
     },
     {
+     "id": "xrP2yo1GiHg",
+     "title": "テレビは報道しない...史上最大規模のIPOの裏側で何が起きているかを解説します【元ゴールドマンサックスが徹底解説】",
+     "published": "2026-10-18"
+    },
+    {
      "id": "yGX-86xCo-4",
      "title": "S&P500への投資はとにかく早く始めるべき？50歳と51歳で積立を開始した場合の資産額を比較して分かった意外な差を解説します！",
      "published": "2026-10-18"
@@ -4474,27 +4494,27 @@
      "published": "2026-10-12"
     }
    ],
-   "views_median": 157259.5,
-   "views_per_day_median": 28329.1,
+   "views_median": 155797,
+   "views_per_day_median": 28180.8,
    "ratio_median": 0.66,
-   "success": 185,
-   "minutes_median": 17.5,
-   "title_len_avg": 53.1,
+   "success": 188,
+   "minutes_median": 17.4,
+   "title_len_avg": 53.0,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 153,
-     "share": 0.29
+     "count": 155,
+     "share": 0.292
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 131,
-     "share": 0.248
+     "count": 133,
+     "share": 0.25
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 65,
-     "share": 0.123
+     "count": 66,
+     "share": 0.124
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
@@ -4513,8 +4533,8 @@
     },
     {
      "name": "AI",
-     "count": 48,
-     "share": 0.091
+     "count": 49,
+     "share": 0.092
     },
     {
      "name": "금액(억·만원)",
@@ -4534,7 +4554,7 @@
     {
      "name": "N가지",
      "count": 14,
-     "share": 0.027
+     "share": 0.026
     },
     {
      "name": "두 금액(반전)",
@@ -4585,7 +4605,7 @@
     },
     {
      "word": "Stocks",
-     "count": 33
+     "count": 32
     },
     {
      "word": "대표",
@@ -4608,7 +4628,7 @@
    "text_sources": {
     "자막": 0,
     "음성인식": 29,
-    "설명": 469,
+    "설명": 472,
     "없음": 30
    },
    "content_words": [
@@ -4618,19 +4638,19 @@
     },
     {
      "word": "of",
-     "count": 119
+     "count": 118
     },
     {
      "word": "is",
-     "count": 113
-    },
-    {
-     "word": "in",
      "count": 112
     },
     {
+     "word": "in",
+     "count": 111
+    },
+    {
      "word": "on",
-     "count": 103
+     "count": 102
     },
     {
      "word": "AI",
@@ -4638,30 +4658,30 @@
     },
     {
      "word": "있습니다",
-     "count": 95
+     "count": 96
     },
     {
      "word": "this",
-     "count": 92
+     "count": 91
     },
     {
      "word": "투자",
      "count": 89
     },
     {
-     "word": "or",
+     "word": "미국",
      "count": 87
     },
     {
-     "word": "are",
+     "word": "or",
      "count": 86
     },
     {
-     "word": "미국",
-     "count": 84
+     "word": "are",
+     "count": 85
     }
    ],
-   "chapters_share": 0.417,
+   "chapters_share": 0.412,
    "syl_per_sec_median": null,
    "hooks": [
     {
@@ -4683,40 +4703,40 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 142438,
+   "comments": 141747,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 22046,
+     "count": 21951,
      "share": 0.155
     },
     {
-     "name": "비판(가짜·AI·뻔함)",
-     "count": 10689,
+     "name": "원칙·정답(시청자가 스스로 씀)",
+     "count": 10640,
      "share": 0.075
     },
     {
-     "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 10630,
+     "name": "비판(가짜·AI·뻔함)",
+     "count": 10597,
      "share": 0.075
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 10072,
+     "count": 10085,
      "share": 0.071
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 7453,
-     "share": 0.052
+     "count": 7467,
+     "share": 0.053
     },
     {
      "name": "칭찬·감사",
-     "count": 7418,
+     "count": 7428,
      "share": 0.052
     }
    ],
-   "comment_uncategorized": 0.595,
+   "comment_uncategorized": 0.594,
    "top_comments": [
     {
      "text": "뭐야 인공지능이 아녔어?",
@@ -4782,7 +4802,7 @@
   {
    "weeks": 8,
    "label": "최근 8주",
-   "videos": 583,
+   "videos": 587,
    "channels": 307,
    "new_this_week": [
     {
@@ -4864,6 +4884,11 @@
      "id": "HguDflS-lkE",
      "title": "사상 최고 찍은 미국 증시, 한국은 왜 먼저 꺾였나? (박종훈의 지식한방)",
      "published": "2026-10-09"
+    },
+    {
+     "id": "I3tyDUSTRq4",
+     "title": "These 4 Stocks Pulled Back. The Spring Is Loaded",
+     "published": "2026-10-11"
     },
     {
      "id": "J1dI8O1aKcc",
@@ -5026,6 +5051,11 @@
      "published": "2026-10-11"
     },
     {
+     "id": "rR8NdSlupEs",
+     "title": "【必見】50代60代はこの金額になれば積み立てをやめてOK",
+     "published": "2026-10-11"
+    },
+    {
      "id": "roe3SgezmmU",
      "title": "The Stock Market Is Being Used as a Dumping Ground",
      "published": "2026-10-04"
@@ -5054,39 +5084,34 @@
      "id": "w_b8_rtiZKg",
      "title": "Mutual Funds Are Falling - DON'T Miss these 3 Points for SIPs & Lumpsum Investments | Rahul Jain",
      "published": "2026-10-07"
-    },
-    {
-     "id": "x3Be7YHi3Fs",
-     "title": "S&P500 ETF, 매달 이만큼만 사두세요 | 20억 모은 선배의 ETF 추천·적립식투자 방법 (ISA 계좌 개설·자동매수) | 청년정책 머니캘린더 EP.4",
-     "published": "2026-10-04"
     }
    ],
-   "views_median": 168904,
-   "views_per_day_median": 27600.3,
+   "views_median": 167522,
+   "views_per_day_median": 27579.7,
    "ratio_median": 0.67,
-   "success": 196,
-   "minutes_median": 17.7,
-   "title_len_avg": 53.3,
+   "success": 199,
+   "minutes_median": 17.6,
+   "title_len_avg": 53.1,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 170,
-     "share": 0.292
+     "count": 172,
+     "share": 0.293
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 133,
-     "share": 0.228
+     "count": 135,
+     "share": 0.23
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
      "count": 76,
-     "share": 0.13
+     "share": 0.129
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 70,
-     "share": 0.12
+     "share": 0.119
     },
     {
      "name": "이유",
@@ -5096,17 +5121,17 @@
     {
      "name": "느낌표 !",
      "count": 57,
-     "share": 0.098
+     "share": 0.097
     },
     {
      "name": "AI",
-     "count": 52,
-     "share": 0.089
+     "count": 53,
+     "share": 0.09
     },
     {
      "name": "금액(억·만원)",
-     "count": 43,
-     "share": 0.074
+     "count": 42,
+     "share": 0.072
     },
     {
      "name": "vs 비교",
@@ -5176,7 +5201,7 @@
     },
     {
      "word": "ETF",
-     "count": 31
+     "count": 30
     },
     {
      "word": "Stock",
@@ -5195,24 +5220,24 @@
    "text_sources": {
     "자막": 1,
     "음성인식": 30,
-    "설명": 519,
+    "설명": 523,
     "없음": 33
    },
    "content_words": [
     {
      "word": "to",
-     "count": 135
+     "count": 136
     },
     {
      "word": "of",
      "count": 130
     },
     {
-     "word": "in",
+     "word": "is",
      "count": 125
     },
     {
-     "word": "is",
+     "word": "in",
      "count": 125
     },
     {
@@ -5229,26 +5254,26 @@
     },
     {
      "word": "투자",
-     "count": 100
+     "count": 99
+    },
+    {
+     "word": "있습니다",
+     "count": 98
     },
     {
      "word": "are",
      "count": 98
     },
     {
-     "word": "있습니다",
-     "count": 97
-    },
-    {
      "word": "or",
      "count": 96
     },
     {
-     "word": "10월",
-     "count": 89
+     "word": "미국",
+     "count": 92
     }
    ],
-   "chapters_share": 0.413,
+   "chapters_share": 0.409,
    "syl_per_sec_median": 5.86,
    "hooks": [
     {
@@ -5270,36 +5295,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 167167,
+   "comments": 167170,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 25391,
+     "count": 25374,
      "share": 0.152
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 14948,
+     "count": 14957,
      "share": 0.089
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 12005,
+     "count": 11994,
      "share": 0.072
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 11341,
+     "count": 11352,
      "share": 0.068
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 8297,
+     "count": 8300,
      "share": 0.05
     },
     {
      "name": "칭찬·감사",
-     "count": 8018,
+     "count": 8002,
      "share": 0.048
     }
    ],
@@ -5369,8 +5394,8 @@
   {
    "weeks": 9,
    "label": "최근 9주",
-   "videos": 633,
-   "channels": 328,
+   "videos": 636,
+   "channels": 329,
    "new_this_week": [
     {
      "id": "-cA5INqj_vQ",
@@ -5446,11 +5471,6 @@
      "id": "CLXV7Cqu33I",
      "title": "NVIDIA Made Me Rich. I'm Buying This Stock Next.",
      "published": "2026-10-03"
-    },
-    {
-     "id": "E7pl0tqzIUQ",
-     "title": "The Truth About Leveraged ETFs",
-     "published": "2026-09-27"
     },
     {
      "id": "Ed3IMMhvyCE",
@@ -5583,11 +5603,6 @@
      "published": "2026-10-03"
     },
     {
-     "id": "kJuk2TsBfaI",
-     "title": "Where to Invest and where NOT TO? - Indian stocks vs US stocks vs Gold vs FDs  - Rahul Jain",
-     "published": "2026-09-27"
-    },
-    {
      "id": "nbrNAKeS0b4",
      "title": "\"현대차 이제는 선택해야 합니다\" 반토막 난 현대차, 물렸다면 지금부터 '이렇게' 하세요ㅣ위즈웨이브 이권희 대표ㅣ예민수의 경제TALK",
      "published": "2026-10-03"
@@ -5618,37 +5633,42 @@
      "published": "2026-09-29"
     },
     {
+     "id": "x3Be7YHi3Fs",
+     "title": "S&P500 ETF, 매달 이만큼만 사두세요 | 20억 모은 선배의 ETF 추천·적립식투자 방법 (ISA 계좌 개설·자동매수) | 청년정책 머니캘린더 EP.4",
+     "published": "2026-10-04"
+    },
+    {
      "id": "xEk2do30B1I",
      "title": "What happened to the Indian Stock Market?",
      "published": "2026-10-02"
     }
    ],
-   "views_median": 178091,
-   "views_per_day_median": 26906.9,
-   "ratio_median": 0.68,
-   "success": 205,
-   "minutes_median": 17.7,
-   "title_len_avg": 53.3,
+   "views_median": 175150.5,
+   "views_per_day_median": 26874.7,
+   "ratio_median": 0.69,
+   "success": 208,
+   "minutes_median": 17.65,
+   "title_len_avg": 53.1,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 186,
+     "count": 187,
      "share": 0.294
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 134,
-     "share": 0.212
+     "count": 136,
+     "share": 0.214
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
      "count": 82,
-     "share": 0.13
+     "share": 0.129
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 72,
-     "share": 0.114
+     "share": 0.113
     },
     {
      "name": "느낌표 !",
@@ -5668,12 +5688,12 @@
     {
      "name": "금액(억·만원)",
      "count": 46,
-     "share": 0.073
+     "share": 0.072
     },
     {
      "name": "vs 비교",
-     "count": 20,
-     "share": 0.032
+     "count": 19,
+     "share": 0.03
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
@@ -5745,11 +5765,11 @@
      "count": 33
     },
     {
-     "word": "to",
-     "count": 33
+     "word": "대표",
+     "count": 32
     },
     {
-     "word": "대표",
+     "word": "to",
      "count": 32
     }
    ],
@@ -5757,33 +5777,33 @@
    "text_sources": {
     "자막": 1,
     "음성인식": 33,
-    "설명": 565,
+    "설명": 568,
     "없음": 34
    },
    "content_words": [
     {
      "word": "to",
-     "count": 157
+     "count": 156
     },
     {
      "word": "of",
-     "count": 149
+     "count": 148
     },
     {
      "word": "in",
-     "count": 146
+     "count": 144
     },
     {
      "word": "is",
-     "count": 142
+     "count": 141
     },
     {
      "word": "on",
-     "count": 131
+     "count": 129
     },
     {
      "word": "this",
-     "count": 127
+     "count": 125
     },
     {
      "word": "AI",
@@ -5791,15 +5811,15 @@
     },
     {
      "word": "or",
-     "count": 113
+     "count": 111
     },
     {
      "word": "are",
-     "count": 112
+     "count": 110
     },
     {
      "word": "있습니다",
-     "count": 108
+     "count": 109
     },
     {
      "word": "투자",
@@ -5807,10 +5827,10 @@
     },
     {
      "word": "video",
-     "count": 101
+     "count": 99
     }
    ],
-   "chapters_share": 0.409,
+   "chapters_share": 0.407,
    "syl_per_sec_median": 5.86,
    "hooks": [
     {
@@ -5832,36 +5852,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 188738,
+   "comments": 187970,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 28522,
+     "count": 28397,
      "share": 0.151
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 18058,
-     "share": 0.096
+     "count": 17893,
+     "share": 0.095
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 13245,
+     "count": 13105,
      "share": 0.07
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 11852,
+     "count": 11864,
      "share": 0.063
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 9049,
+     "count": 9046,
      "share": 0.048
     },
     {
      "name": "칭찬·감사",
-     "count": 8679,
+     "count": 8689,
      "share": 0.046
     }
    ],
@@ -5931,8 +5951,8 @@
   {
    "weeks": 10,
    "label": "최근 10주",
-   "videos": 664,
-   "channels": 339,
+   "videos": 669,
+   "channels": 340,
    "new_this_week": [
     {
      "id": "1_8Z4disq9M",
@@ -5973,6 +5993,11 @@
      "id": "DRvywv-HRmM",
      "title": "역사상 최악의 날에만 주식을 산 사람, 41년 뒤 계좌는? (S&P 500 실제 데이터)",
      "published": "2026-09-26"
+    },
+    {
+     "id": "E7pl0tqzIUQ",
+     "title": "The Truth About Leveraged ETFs",
+     "published": "2026-09-27"
     },
     {
      "id": "GYk-s8Zj4Hs",
@@ -6050,6 +6075,11 @@
      "published": "2026-09-22"
     },
     {
+     "id": "kJuk2TsBfaI",
+     "title": "Where to Invest and where NOT TO? - Indian stocks vs US stocks vs Gold vs FDs  - Rahul Jain",
+     "published": "2026-09-27"
+    },
+    {
      "id": "kNA-XtYY2eI",
      "title": "【米国株】これから上昇相場に突入？／S&P500は最高値更新の連続で火遊び状態／今注目すべきは◯◯株【江崎孝彦の投資の秘訣 #54】",
      "published": "2026-09-21"
@@ -6090,26 +6120,26 @@
      "published": "2026-09-23"
     }
    ],
-   "views_median": 182297.5,
-   "views_per_day_median": 26328.95,
+   "views_median": 180083,
+   "views_per_day_median": 26150.4,
    "ratio_median": 0.7,
-   "success": 213,
+   "success": 216,
    "minutes_median": 17.7,
-   "title_len_avg": 53.2,
+   "title_len_avg": 53.0,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 193,
+     "count": 195,
      "share": 0.291
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 137,
-     "share": 0.206
+     "count": 139,
+     "share": 0.208
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 92,
+     "count": 93,
      "share": 0.139
     },
     {
@@ -6120,17 +6150,17 @@
     {
      "name": "느낌표 !",
      "count": 67,
-     "share": 0.101
+     "share": 0.1
     },
     {
      "name": "이유",
      "count": 63,
-     "share": 0.095
+     "share": 0.094
     },
     {
      "name": "AI",
-     "count": 56,
-     "share": 0.084
+     "count": 57,
+     "share": 0.085
     },
     {
      "name": "금액(억·만원)",
@@ -6160,12 +6190,12 @@
     {
      "name": "과정·벌어진 일·결말·결국",
      "count": 9,
-     "share": 0.014
+     "share": 0.013
     },
     {
      "name": "손실 낱말(망하·날린·잃은·반토막)",
      "count": 9,
-     "share": 0.014
+     "share": 0.013
     },
     {
      "name": "빚투·신용·미수·레버리지·대출",
@@ -6175,12 +6205,12 @@
     {
      "name": "직접·해보니·N년 기록",
      "count": 5,
-     "share": 0.008
+     "share": 0.007
     },
     {
      "name": "공통점",
      "count": 1,
-     "share": 0.002
+     "share": 0.001
     }
    ],
    "title_words": [
@@ -6229,13 +6259,13 @@
    "text_sources": {
     "자막": 2,
     "음성인식": 33,
-    "설명": 595,
+    "설명": 600,
     "없음": 34
    },
    "content_words": [
     {
      "word": "to",
-     "count": 163
+     "count": 164
     },
     {
      "word": "of",
@@ -6275,14 +6305,14 @@
     },
     {
      "word": "있습니다",
-     "count": 110
+     "count": 111
     },
     {
      "word": "video",
      "count": 106
     }
    ],
-   "chapters_share": 0.419,
+   "chapters_share": 0.416,
    "syl_per_sec_median": 2.93,
    "hooks": [
     {
@@ -6304,36 +6334,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 196719,
+   "comments": 196828,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 29521,
+     "count": 29537,
      "share": 0.15
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 18955,
+     "count": 18964,
      "share": 0.096
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 13793,
+     "count": 13810,
      "share": 0.07
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 12193,
+     "count": 12206,
      "share": 0.062
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 9377,
+     "count": 9395,
      "share": 0.048
     },
     {
      "name": "칭찬·감사",
-     "count": 9160,
+     "count": 9170,
      "share": 0.047
     }
    ],
@@ -6403,8 +6433,8 @@
   {
    "weeks": 11,
    "label": "최근 11주",
-   "videos": 685,
-   "channels": 344,
+   "videos": 690,
+   "channels": 345,
    "new_this_week": [
     {
      "id": "1qlywudP2oY",
@@ -6512,37 +6542,37 @@
      "published": "2026-09-16"
     }
    ],
-   "views_median": 189021,
-   "views_per_day_median": 25548.8,
+   "views_median": 188578.0,
+   "views_per_day_median": 25383.3,
    "ratio_median": 0.72,
-   "success": 222,
+   "success": 225,
    "minutes_median": 17.7,
-   "title_len_avg": 53.1,
+   "title_len_avg": 53.0,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 194,
-     "share": 0.283
+     "count": 196,
+     "share": 0.284
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 137,
-     "share": 0.2
+     "count": 139,
+     "share": 0.201
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 97,
+     "count": 98,
      "share": 0.142
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 83,
-     "share": 0.121
+     "share": 0.12
     },
     {
      "name": "느낌표 !",
      "count": 70,
-     "share": 0.102
+     "share": 0.101
     },
     {
      "name": "이유",
@@ -6551,7 +6581,7 @@
     },
     {
      "name": "AI",
-     "count": 60,
+     "count": 61,
      "share": 0.088
     },
     {
@@ -6562,7 +6592,7 @@
     {
      "name": "vs 비교",
      "count": 21,
-     "share": 0.031
+     "share": 0.03
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
@@ -6582,12 +6612,12 @@
     {
      "name": "과정·벌어진 일·결말·결국",
      "count": 10,
-     "share": 0.015
+     "share": 0.014
     },
     {
      "name": "손실 낱말(망하·날린·잃은·반토막)",
      "count": 10,
-     "share": 0.015
+     "share": 0.014
     },
     {
      "name": "빚투·신용·미수·레버리지·대출",
@@ -6651,13 +6681,13 @@
    "text_sources": {
     "자막": 2,
     "음성인식": 35,
-    "설명": 614,
+    "설명": 619,
     "없음": 34
    },
    "content_words": [
     {
      "word": "to",
-     "count": 166
+     "count": 167
     },
     {
      "word": "of",
@@ -6692,19 +6722,19 @@
      "count": 119
     },
     {
-     "word": "are",
+     "word": "있습니다",
      "count": 116
     },
     {
-     "word": "있습니다",
-     "count": 115
+     "word": "are",
+     "count": 116
     },
     {
      "word": "video",
      "count": 108
     }
    ],
-   "chapters_share": 0.419,
+   "chapters_share": 0.416,
    "syl_per_sec_median": 2.93,
    "hooks": [
     {
@@ -6726,36 +6756,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 208743,
+   "comments": 208852,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 31978,
+     "count": 31994,
      "share": 0.153
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 20638,
+     "count": 20647,
      "share": 0.099
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 14770,
+     "count": 14787,
      "share": 0.071
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 12523,
+     "count": 12536,
      "share": 0.06
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 9976,
+     "count": 9994,
      "share": 0.048
     },
     {
      "name": "칭찬·감사",
-     "count": 9597,
+     "count": 9607,
      "share": 0.046
     }
    ],
@@ -6825,8 +6855,8 @@
   {
    "weeks": 12,
    "label": "최근 12주",
-   "videos": 718,
-   "channels": 353,
+   "videos": 723,
+   "channels": 354,
    "new_this_week": [
     {
      "id": "-5NhPWk2zF0",
@@ -6994,62 +7024,62 @@
      "published": "2026-09-12"
     }
    ],
-   "views_median": 192658.5,
-   "views_per_day_median": 24876.1,
-   "ratio_median": 0.74,
-   "success": 232,
+   "views_median": 191567,
+   "views_per_day_median": 24761.2,
+   "ratio_median": 0.75,
+   "success": 235,
    "minutes_median": 17.7,
-   "title_len_avg": 53.2,
+   "title_len_avg": 53.0,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 201,
-     "share": 0.28
+     "count": 203,
+     "share": 0.281
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 138,
-     "share": 0.192
+     "count": 140,
+     "share": 0.194
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 108,
-     "share": 0.15
+     "count": 109,
+     "share": 0.151
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 87,
-     "share": 0.121
+     "share": 0.12
     },
     {
      "name": "느낌표 !",
      "count": 71,
-     "share": 0.099
+     "share": 0.098
     },
     {
      "name": "이유",
      "count": 69,
-     "share": 0.096
+     "share": 0.095
     },
     {
      "name": "AI",
-     "count": 62,
-     "share": 0.086
+     "count": 63,
+     "share": 0.087
     },
     {
      "name": "금액(억·만원)",
      "count": 55,
-     "share": 0.077
+     "share": 0.076
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
      "count": 22,
-     "share": 0.031
+     "share": 0.03
     },
     {
      "name": "vs 비교",
      "count": 22,
-     "share": 0.031
+     "share": 0.03
     },
     {
      "name": "N가지",
@@ -7133,13 +7163,13 @@
    "text_sources": {
     "자막": 2,
     "음성인식": 35,
-    "설명": 646,
+    "설명": 651,
     "없음": 35
    },
    "content_words": [
     {
      "word": "to",
-     "count": 176
+     "count": 177
     },
     {
      "word": "in",
@@ -7179,14 +7209,14 @@
     },
     {
      "word": "있습니다",
-     "count": 118
+     "count": 119
     },
     {
      "word": "video",
      "count": 115
     }
    ],
-   "chapters_share": 0.415,
+   "chapters_share": 0.412,
    "syl_per_sec_median": 2.93,
    "hooks": [
     {
@@ -7208,36 +7238,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 221182,
+   "comments": 221291,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 33672,
+     "count": 33688,
      "share": 0.152
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 22033,
+     "count": 22042,
      "share": 0.1
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 15540,
+     "count": 15557,
      "share": 0.07
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 12870,
+     "count": 12883,
      "share": 0.058
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 10477,
+     "count": 10495,
      "share": 0.047
     },
     {
      "name": "칭찬·감사",
-     "count": 10076,
+     "count": 10086,
      "share": 0.046
     }
    ],
@@ -7307,8 +7337,8 @@
   {
    "weeks": 13,
    "label": "최근 13주",
-   "videos": 742,
-   "channels": 361,
+   "videos": 747,
+   "channels": 362,
    "new_this_week": [
     {
      "id": "4bg3bjvjCjE",
@@ -7431,52 +7461,52 @@
      "published": "2026-08-31"
     }
    ],
-   "views_median": 198856.0,
-   "views_per_day_median": 24358.65,
+   "views_median": 196953,
+   "views_per_day_median": 24265.5,
    "ratio_median": 0.75,
-   "success": 239,
+   "success": 242,
    "minutes_median": 17.9,
-   "title_len_avg": 53.2,
+   "title_len_avg": 53.1,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 205,
-     "share": 0.276
+     "count": 207,
+     "share": 0.277
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 139,
-     "share": 0.187
+     "count": 141,
+     "share": 0.189
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 115,
+     "count": 116,
      "share": 0.155
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 92,
-     "share": 0.124
+     "share": 0.123
     },
     {
      "name": "느낌표 !",
      "count": 72,
-     "share": 0.097
+     "share": 0.096
     },
     {
      "name": "이유",
      "count": 72,
-     "share": 0.097
+     "share": 0.096
     },
     {
      "name": "AI",
-     "count": 65,
+     "count": 66,
      "share": 0.088
     },
     {
      "name": "금액(억·만원)",
      "count": 59,
-     "share": 0.08
+     "share": 0.079
     },
     {
      "name": "vs 비교",
@@ -7570,13 +7600,13 @@
    "text_sources": {
     "자막": 2,
     "음성인식": 36,
-    "설명": 668,
+    "설명": 673,
     "없음": 36
    },
    "content_words": [
     {
      "word": "to",
-     "count": 182
+     "count": 183
     },
     {
      "word": "of",
@@ -7616,14 +7646,14 @@
     },
     {
      "word": "있습니다",
-     "count": 121
+     "count": 122
     },
     {
      "word": "video",
      "count": 119
     }
    ],
-   "chapters_share": 0.422,
+   "chapters_share": 0.419,
    "syl_per_sec_median": 2.93,
    "hooks": [
     {
@@ -7645,36 +7675,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 230675,
+   "comments": 230784,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 34992,
+     "count": 35008,
      "share": 0.152
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 22892,
+     "count": 22901,
      "share": 0.099
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 16139,
+     "count": 16156,
      "share": 0.07
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 13262,
-     "share": 0.057
+     "count": 13275,
+     "share": 0.058
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 10938,
+     "count": 10956,
      "share": 0.047
     },
     {
      "name": "칭찬·감사",
-     "count": 10346,
+     "count": 10356,
      "share": 0.045
     }
    ],
@@ -7744,8 +7774,8 @@
   {
    "weeks": 14,
    "label": "최근 14주",
-   "videos": 760,
-   "channels": 367,
+   "videos": 765,
+   "channels": 368,
    "new_this_week": [
     {
      "id": "-MH0lc0LOvg",
@@ -7838,32 +7868,32 @@
      "published": "2026-08-28"
     }
    ],
-   "views_median": 196046.5,
-   "views_per_day_median": 24015.9,
+   "views_median": 193515,
+   "views_per_day_median": 23836.4,
    "ratio_median": 0.8,
-   "success": 249,
+   "success": 252,
    "minutes_median": 17.9,
-   "title_len_avg": 53.1,
+   "title_len_avg": 53.0,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 207,
-     "share": 0.272
+     "count": 209,
+     "share": 0.273
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 141,
-     "share": 0.186
+     "count": 143,
+     "share": 0.187
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 117,
+     "count": 118,
      "share": 0.154
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 99,
-     "share": 0.13
+     "share": 0.129
     },
     {
      "name": "이유",
@@ -7873,11 +7903,11 @@
     {
      "name": "느낌표 !",
      "count": 75,
-     "share": 0.099
+     "share": 0.098
     },
     {
      "name": "AI",
-     "count": 65,
+     "count": 66,
      "share": 0.086
     },
     {
@@ -7893,7 +7923,7 @@
     {
      "name": "노후·퇴직금·은퇴·50~70대",
      "count": 24,
-     "share": 0.032
+     "share": 0.031
     },
     {
      "name": "N가지",
@@ -7977,13 +8007,13 @@
    "text_sources": {
     "자막": 2,
     "음성인식": 37,
-    "설명": 684,
+    "설명": 689,
     "없음": 37
    },
    "content_words": [
     {
      "word": "to",
-     "count": 183
+     "count": 184
     },
     {
      "word": "of",
@@ -8023,14 +8053,14 @@
     },
     {
      "word": "있습니다",
-     "count": 121
+     "count": 122
     },
     {
      "word": "video",
      "count": 120
     }
    ],
-   "chapters_share": 0.424,
+   "chapters_share": 0.421,
    "syl_per_sec_median": 2.93,
    "hooks": [
     {
@@ -8052,36 +8082,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 235331,
+   "comments": 235440,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 35587,
+     "count": 35603,
      "share": 0.151
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 22998,
+     "count": 23007,
      "share": 0.098
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 16630,
+     "count": 16647,
      "share": 0.071
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 13448,
+     "count": 13461,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 11247,
+     "count": 11265,
      "share": 0.048
     },
     {
      "name": "칭찬·감사",
-     "count": 11202,
+     "count": 11212,
      "share": 0.048
     }
    ],
@@ -8151,8 +8181,8 @@
   {
    "weeks": 15,
    "label": "최근 15주",
-   "videos": 775,
-   "channels": 374,
+   "videos": 779,
+   "channels": 375,
    "new_this_week": [
     {
      "id": "5HkW_43tZPs",
@@ -8215,11 +8245,6 @@
      "published": "2026-08-22"
     },
     {
-     "id": "uI9c-HnwdQ8",
-     "title": "क्या Parag Parikh Flexi Cap Fund से बाहर निकलना ही बेहतर है?",
-     "published": "2026-08-16"
-    },
-    {
      "id": "v6rUCbULG2A",
      "title": "마이너스 주식 계좌 가장 쉽게 탈출하는 방법 물타기? 존버? 고민하지 않아도 되는 물린 종목 최대한 손실을 줄이며 정리하는 현명한 방법",
      "published": "2026-08-23"
@@ -8230,26 +8255,26 @@
      "published": "2026-08-20"
     }
    ],
-   "views_median": 193740,
-   "views_per_day_median": 23369.4,
-   "ratio_median": 0.81,
-   "success": 258,
-   "minutes_median": 17.9,
-   "title_len_avg": 53.1,
+   "views_median": 192545,
+   "views_per_day_median": 23316.2,
+   "ratio_median": 0.82,
+   "success": 261,
+   "minutes_median": 17.8,
+   "title_len_avg": 53.0,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 214,
+     "count": 215,
      "share": 0.276
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 141,
-     "share": 0.182
+     "count": 143,
+     "share": 0.184
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 119,
+     "count": 120,
      "share": 0.154
     },
     {
@@ -8260,7 +8285,7 @@
     {
      "name": "이유",
      "count": 79,
-     "share": 0.102
+     "share": 0.101
     },
     {
      "name": "느낌표 !",
@@ -8269,8 +8294,8 @@
     },
     {
      "name": "AI",
-     "count": 67,
-     "share": 0.086
+     "count": 68,
+     "share": 0.087
     },
     {
      "name": "금액(억·만원)",
@@ -8280,7 +8305,7 @@
     {
      "name": "vs 비교",
      "count": 26,
-     "share": 0.034
+     "share": 0.033
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
@@ -8369,7 +8394,7 @@
    "text_sources": {
     "자막": 4,
     "음성인식": 38,
-    "설명": 696,
+    "설명": 700,
     "없음": 37
    },
    "content_words": [
@@ -8379,23 +8404,23 @@
     },
     {
      "word": "of",
-     "count": 179
-    },
-    {
-     "word": "in",
      "count": 178
     },
     {
+     "word": "in",
+     "count": 177
+    },
+    {
      "word": "is",
-     "count": 171
+     "count": 170
     },
     {
      "word": "on",
-     "count": 156
+     "count": 155
     },
     {
      "word": "this",
-     "count": 152
+     "count": 151
     },
     {
      "word": "투자",
@@ -8403,7 +8428,7 @@
     },
     {
      "word": "or",
-     "count": 137
+     "count": 136
     },
     {
      "word": "AI",
@@ -8415,14 +8440,14 @@
     },
     {
      "word": "있습니다",
-     "count": 125
+     "count": 126
     },
     {
      "word": "video",
-     "count": 124
+     "count": 123
     }
    ],
-   "chapters_share": 0.428,
+   "chapters_share": 0.425,
    "syl_per_sec_median": 2.62,
    "hooks": [
     {
@@ -8444,37 +8469,37 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 241105,
+   "comments": 240483,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 36530,
+     "count": 36469,
      "share": 0.152
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 24019,
-     "share": 0.1
+     "count": 23845,
+     "share": 0.099
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 16954,
-     "share": 0.07
+     "count": 16969,
+     "share": 0.071
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 13517,
+     "count": 13530,
      "share": 0.056
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 11523,
+     "count": 11517,
      "share": 0.048
     },
     {
      "name": "칭찬·감사",
-     "count": 11417,
-     "share": 0.047
+     "count": 11427,
+     "share": 0.048
     }
    ],
    "comment_uncategorized": 0.6,
@@ -8543,7 +8568,7 @@
   {
    "weeks": 16,
    "label": "최근 16주",
-   "videos": 787,
+   "videos": 791,
    "channels": 379,
    "new_this_week": [
     {
@@ -8577,11 +8602,6 @@
      "published": "2026-08-11"
     },
     {
-     "id": "WnuVkKRjcuI",
-     "title": "단타 5년차가 알려준 ＂잃지 않는 법＂ 딱 3가지 ｜ 코스피 9000시대 생존법",
-     "published": "2026-08-09"
-    },
-    {
      "id": "kidc-Cza18s",
      "title": "배당으로 사는 은퇴자가 법인을 만든 이유 5가지",
      "published": "2026-08-10"
@@ -8602,37 +8622,42 @@
      "published": "2026-08-13"
     },
     {
+     "id": "uI9c-HnwdQ8",
+     "title": "क्या Parag Parikh Flexi Cap Fund से बाहर निकलना ही बेहतर है?",
+     "published": "2026-08-16"
+    },
+    {
      "id": "vJF30ea4r7Q",
      "title": "월배당금 70만원, 시골에서 사는 배당부부!",
      "published": "2026-08-11"
     }
    ],
-   "views_median": 192772,
-   "views_per_day_median": 23259.4,
+   "views_median": 192274,
+   "views_per_day_median": 23043.9,
    "ratio_median": 0.84,
-   "success": 265,
+   "success": 267,
    "minutes_median": 17.9,
-   "title_len_avg": 53.0,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 215,
-     "share": 0.273
+     "count": 217,
+     "share": 0.274
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 142,
-     "share": 0.18
+     "count": 143,
+     "share": 0.181
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 121,
+     "count": 122,
      "share": 0.154
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
-     "count": 106,
-     "share": 0.135
+     "count": 105,
+     "share": 0.133
     },
     {
      "name": "이유",
@@ -8646,33 +8671,33 @@
     },
     {
      "name": "AI",
-     "count": 68,
-     "share": 0.086
+     "count": 69,
+     "share": 0.087
     },
     {
      "name": "금액(억·만원)",
      "count": 66,
-     "share": 0.084
+     "share": 0.083
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
      "count": 28,
-     "share": 0.036
+     "share": 0.035
     },
     {
      "name": "vs 비교",
-     "count": 28,
-     "share": 0.036
+     "count": 27,
+     "share": 0.034
     },
     {
      "name": "N가지",
-     "count": 22,
-     "share": 0.028
+     "count": 21,
+     "share": 0.027
     },
     {
      "name": "과정·벌어진 일·결말·결국",
      "count": 13,
-     "share": 0.017
+     "share": 0.016
     },
     {
      "name": "두 금액(반전)",
@@ -8685,14 +8710,14 @@
      "share": 0.015
     },
     {
-     "name": "직접·해보니·N년 기록",
+     "name": "빚투·신용·미수·레버리지·대출",
      "count": 11,
      "share": 0.014
     },
     {
-     "name": "빚투·신용·미수·레버리지·대출",
-     "count": 11,
-     "share": 0.014
+     "name": "직접·해보니·N년 기록",
+     "count": 10,
+     "share": 0.013
     },
     {
      "name": "공통점",
@@ -8707,7 +8732,7 @@
     },
     {
      "word": "코스피",
-     "count": 70
+     "count": 69
     },
     {
      "word": "주식",
@@ -8742,17 +8767,17 @@
      "count": 38
     }
    ],
-   "transcripts": 45,
+   "transcripts": 44,
    "text_sources": {
     "자막": 6,
-    "음성인식": 39,
-    "설명": 705,
+    "음성인식": 38,
+    "설명": 710,
     "없음": 37
    },
    "content_words": [
     {
      "word": "to",
-     "count": 190
+     "count": 191
     },
     {
      "word": "of",
@@ -8799,7 +8824,7 @@
      "count": 126
     }
    ],
-   "chapters_share": 0.427,
+   "chapters_share": 0.425,
    "syl_per_sec_median": 2.62,
    "hooks": [
     {
@@ -8821,36 +8846,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 248119,
+   "comments": 248132,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 37238,
+     "count": 37246,
      "share": 0.15
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 24431,
+     "count": 24436,
      "share": 0.098
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 17778,
+     "count": 17765,
      "share": 0.072
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 13782,
+     "count": 13789,
      "share": 0.056
     },
     {
      "name": "칭찬·감사",
-     "count": 12475,
+     "count": 12465,
      "share": 0.05
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 12014,
+     "count": 12021,
      "share": 0.048
     }
    ],
@@ -8920,8 +8945,8 @@
   {
    "weeks": 17,
    "label": "최근 17주",
-   "videos": 791,
-   "channels": 383,
+   "videos": 796,
+   "channels": 384,
    "new_this_week": [
     {
      "id": "2BAwO2Ltyf0",
@@ -8939,52 +8964,57 @@
      "published": "2026-08-02"
     },
     {
+     "id": "WnuVkKRjcuI",
+     "title": "단타 5년차가 알려준 ＂잃지 않는 법＂ 딱 3가지 ｜ 코스피 9000시대 생존법",
+     "published": "2026-08-09"
+    },
+    {
      "id": "jHgLV38_rDc",
      "title": "This Stock Market Is Imploding",
      "published": "2026-08-04"
     }
    ],
-   "views_median": 193515,
-   "views_per_day_median": 23259.4,
+   "views_median": 192409.5,
+   "views_per_day_median": 23001.9,
    "ratio_median": 0.86,
-   "success": 266,
+   "success": 269,
    "minutes_median": 17.9,
-   "title_len_avg": 52.9,
+   "title_len_avg": 52.8,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 216,
-     "share": 0.273
+     "count": 218,
+     "share": 0.274
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 142,
-     "share": 0.18
+     "count": 144,
+     "share": 0.181
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 121,
+     "count": 122,
      "share": 0.153
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 106,
-     "share": 0.134
+     "share": 0.133
     },
     {
      "name": "이유",
      "count": 83,
-     "share": 0.105
+     "share": 0.104
     },
     {
      "name": "느낌표 !",
      "count": 79,
-     "share": 0.1
+     "share": 0.099
     },
     {
      "name": "AI",
-     "count": 68,
-     "share": 0.086
+     "count": 69,
+     "share": 0.087
     },
     {
      "name": "금액(억·만원)",
@@ -9083,13 +9113,13 @@
    "text_sources": {
     "자막": 7,
     "음성인식": 39,
-    "설명": 708,
+    "설명": 713,
     "없음": 37
    },
    "content_words": [
     {
      "word": "to",
-     "count": 192
+     "count": 193
     },
     {
      "word": "of",
@@ -9129,14 +9159,14 @@
     },
     {
      "word": "있습니다",
-     "count": 131
+     "count": 132
     },
     {
      "word": "video",
      "count": 127
     }
    ],
-   "chapters_share": 0.429,
+   "chapters_share": 0.426,
    "syl_per_sec_median": 0.0,
    "hooks": [
     {
@@ -9158,36 +9188,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 259433,
+   "comments": 259542,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 39612,
+     "count": 39628,
      "share": 0.153
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 24971,
+     "count": 24980,
      "share": 0.096
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 19294,
+     "count": 19311,
      "share": 0.074
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 14123,
+     "count": 14136,
      "share": 0.054
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 12838,
-     "share": 0.049
+     "count": 12856,
+     "share": 0.05
     },
     {
      "name": "칭찬·감사",
-     "count": 12592,
+     "count": 12602,
      "share": 0.049
     }
    ],
@@ -9257,8 +9287,8 @@
   {
    "weeks": 18,
    "label": "최근 18주",
-   "videos": 803,
-   "channels": 391,
+   "videos": 808,
+   "channels": 392,
    "new_this_week": [
     {
      "id": "AOs5sAd3hKM",
@@ -9321,52 +9351,52 @@
      "published": "2026-07-30"
     }
    ],
-   "views_median": 192772,
-   "views_per_day_median": 22759.1,
+   "views_median": 191920.5,
+   "views_per_day_median": 22544.8,
    "ratio_median": 0.92,
-   "success": 274,
-   "minutes_median": 18.0,
-   "title_len_avg": 53.0,
+   "success": 277,
+   "minutes_median": 17.9,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 218,
-     "share": 0.271
+     "count": 220,
+     "share": 0.272
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 145,
-     "share": 0.181
+     "count": 147,
+     "share": 0.182
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 123,
+     "count": 124,
      "share": 0.153
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 109,
-     "share": 0.136
+     "share": 0.135
     },
     {
      "name": "이유",
      "count": 85,
-     "share": 0.106
+     "share": 0.105
     },
     {
      "name": "느낌표 !",
      "count": 82,
-     "share": 0.102
+     "share": 0.101
+    },
+    {
+     "name": "AI",
+     "count": 69,
+     "share": 0.085
     },
     {
      "name": "금액(억·만원)",
      "count": 68,
-     "share": 0.085
-    },
-    {
-     "name": "AI",
-     "count": 68,
-     "share": 0.085
+     "share": 0.084
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
@@ -9381,7 +9411,7 @@
     {
      "name": "N가지",
      "count": 23,
-     "share": 0.029
+     "share": 0.028
     },
     {
      "name": "과정·벌어진 일·결말·결국",
@@ -9460,13 +9490,13 @@
    "text_sources": {
     "자막": 7,
     "음성인식": 41,
-    "설명": 718,
+    "설명": 723,
     "없음": 37
    },
    "content_words": [
     {
      "word": "to",
-     "count": 193
+     "count": 194
     },
     {
      "word": "of",
@@ -9506,14 +9536,14 @@
     },
     {
      "word": "있습니다",
-     "count": 132
+     "count": 133
     },
     {
      "word": "video",
      "count": 129
     }
    ],
-   "chapters_share": 0.426,
+   "chapters_share": 0.423,
    "syl_per_sec_median": 0.0,
    "hooks": [
     {
@@ -9535,36 +9565,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 266838,
+   "comments": 266947,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 40790,
+     "count": 40806,
      "share": 0.153
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 25137,
+     "count": 25146,
      "share": 0.094
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 20831,
+     "count": 20848,
      "share": 0.078
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 14681,
+     "count": 14694,
      "share": 0.055
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 13873,
+     "count": 13891,
      "share": 0.052
     },
     {
      "name": "칭찬·감사",
-     "count": 13749,
+     "count": 13759,
      "share": 0.052
     }
    ],
@@ -9634,7 +9664,7 @@
   {
    "weeks": 19,
    "label": "최근 19주",
-   "videos": 812,
+   "videos": 816,
    "channels": 396,
    "new_this_week": [
     {
@@ -9658,11 +9688,6 @@
      "published": "2026-07-21"
     },
     {
-     "id": "WGCZYnwacuo",
-     "title": "S&P500 하나로 채운 ISA 3년 투자 총정리 | 5년 연장 대신 지금 해지한 이유 | 직접 경험한 이전 절차 포함",
-     "published": "2026-07-19"
-    },
-    {
      "id": "h_sI7zIdZLI",
      "title": "수학 천재가 찾아냈다 절대 잃지 않는 투자법 | 북언더스탠딩 | 독하게 돈 공부 | 신영증권 박소연 이사",
      "published": "2026-07-21"
@@ -9683,37 +9708,37 @@
      "published": "2026-07-20"
     }
    ],
-   "views_median": 192658.5,
-   "views_per_day_median": 22405.0,
+   "views_median": 191920.5,
+   "views_per_day_median": 22278.1,
    "ratio_median": 0.94,
-   "success": 277,
-   "minutes_median": 18.1,
-   "title_len_avg": 53.0,
+   "success": 280,
+   "minutes_median": 18.0,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 221,
-     "share": 0.272
+     "count": 223,
+     "share": 0.273
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 145,
-     "share": 0.179
+     "count": 147,
+     "share": 0.18
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
      "count": 124,
-     "share": 0.153
+     "share": 0.152
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
-     "count": 110,
-     "share": 0.135
+     "count": 109,
+     "share": 0.134
     },
     {
      "name": "이유",
-     "count": 86,
-     "share": 0.106
+     "count": 85,
+     "share": 0.104
     },
     {
      "name": "느낌표 !",
@@ -9722,13 +9747,13 @@
     },
     {
      "name": "AI",
-     "count": 70,
-     "share": 0.086
+     "count": 71,
+     "share": 0.087
     },
     {
      "name": "금액(억·만원)",
      "count": 68,
-     "share": 0.084
+     "share": 0.083
     },
     {
      "name": "vs 비교",
@@ -9761,14 +9786,14 @@
      "share": 0.015
     },
     {
-     "name": "직접·해보니·N년 기록",
+     "name": "빚투·신용·미수·레버리지·대출",
      "count": 12,
      "share": 0.015
     },
     {
-     "name": "빚투·신용·미수·레버리지·대출",
-     "count": 12,
-     "share": 0.015
+     "name": "직접·해보니·N년 기록",
+     "count": 11,
+     "share": 0.013
     },
     {
      "name": "공통점",
@@ -9779,7 +9804,7 @@
    "title_words": [
     {
      "word": "이유",
-     "count": 81
+     "count": 80
     },
     {
      "word": "코스피",
@@ -9822,13 +9847,13 @@
    "text_sources": {
     "자막": 8,
     "음성인식": 41,
-    "설명": 726,
+    "설명": 730,
     "없음": 37
    },
    "content_words": [
     {
      "word": "to",
-     "count": 196
+     "count": 197
     },
     {
      "word": "of",
@@ -9852,7 +9877,7 @@
     },
     {
      "word": "투자",
-     "count": 148
+     "count": 147
     },
     {
      "word": "or",
@@ -9875,7 +9900,7 @@
      "count": 132
     }
    ],
-   "chapters_share": 0.424,
+   "chapters_share": 0.422,
    "syl_per_sec_median": 0.0,
    "hooks": [
     {
@@ -9897,40 +9922,40 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 276549,
+   "comments": 276114,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 42168,
+     "count": 41999,
      "share": 0.152
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 26206,
+     "count": 26204,
      "share": 0.095
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 21952,
+     "count": 21903,
      "share": 0.079
     },
     {
      "name": "칭찬·감사",
-     "count": 15345,
+     "count": 15201,
      "share": 0.055
     },
     {
-     "name": "경험(내 얘기·나도 잃음)",
-     "count": 14853,
+     "name": "2026 시장(폭락·불장·서킷)",
+     "count": 14848,
      "share": 0.054
     },
     {
-     "name": "2026 시장(폭락·불장·서킷)",
-     "count": 14845,
+     "name": "경험(내 얘기·나도 잃음)",
+     "count": 14778,
      "share": 0.054
     }
    ],
-   "comment_uncategorized": 0.585,
+   "comment_uncategorized": 0.586,
    "top_comments": [
     {
      "text": "The AI bubble just K-Popped.",
@@ -9996,8 +10021,8 @@
   {
    "weeks": 20,
    "label": "최근 20주",
-   "videos": 823,
-   "channels": 399,
+   "videos": 827,
+   "channels": 400,
    "new_this_week": [
     {
      "id": "6VAsPNYeTRQ",
@@ -10020,14 +10045,14 @@
      "published": "2026-07-17"
     },
     {
-     "id": "RvUVQcDVc1Q",
-     "title": "If I started investing in Oct 2026, this is what I'd buy",
-     "published": "2026-07-12"
-    },
-    {
      "id": "Va3NC6OxXUI",
      "title": "주식 고수들은 폭락장에 '이렇게' 행동합니다ㅣ지식인초대석 EP.151 (김효진 박사 1부)",
      "published": "2026-07-14"
+    },
+    {
+     "id": "WGCZYnwacuo",
+     "title": "S&P500 하나로 채운 ISA 3년 투자 총정리 | 5년 연장 대신 지금 해지한 이유 | 직접 경험한 이전 절차 포함",
+     "published": "2026-07-19"
     },
     {
      "id": "Wc52vsC6q4U",
@@ -10055,27 +10080,27 @@
      "published": "2026-07-14"
     }
    ],
-   "views_median": 192545,
-   "views_per_day_median": 21959.1,
+   "views_median": 191350,
+   "views_per_day_median": 21879.8,
    "ratio_median": 0.97,
-   "success": 284,
+   "success": 287,
    "minutes_median": 18.0,
-   "title_len_avg": 53.1,
+   "title_len_avg": 53.0,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 223,
-     "share": 0.271
+     "count": 225,
+     "share": 0.272
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 151,
-     "share": 0.183
+     "count": 153,
+     "share": 0.185
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 126,
-     "share": 0.153
+     "count": 127,
+     "share": 0.154
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
@@ -10085,7 +10110,7 @@
     {
      "name": "이유",
      "count": 88,
-     "share": 0.107
+     "share": 0.106
     },
     {
      "name": "느낌표 !",
@@ -10094,18 +10119,18 @@
     },
     {
      "name": "AI",
-     "count": 70,
-     "share": 0.085
+     "count": 71,
+     "share": 0.086
     },
     {
      "name": "금액(억·만원)",
      "count": 69,
-     "share": 0.084
+     "share": 0.083
     },
     {
      "name": "vs 비교",
      "count": 31,
-     "share": 0.038
+     "share": 0.037
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
@@ -10194,7 +10219,7 @@
    "text_sources": {
     "자막": 9,
     "음성인식": 42,
-    "설명": 735,
+    "설명": 739,
     "없음": 37
    },
    "content_words": [
@@ -10204,15 +10229,15 @@
     },
     {
      "word": "of",
-     "count": 189
+     "count": 188
     },
     {
      "word": "in",
-     "count": 189
+     "count": 188
     },
     {
      "word": "is",
-     "count": 181
+     "count": 180
     },
     {
      "word": "on",
@@ -10220,7 +10245,7 @@
     },
     {
      "word": "this",
-     "count": 161
+     "count": 160
     },
     {
      "word": "투자",
@@ -10228,7 +10253,7 @@
     },
     {
      "word": "or",
-     "count": 146
+     "count": 145
     },
     {
      "word": "AI",
@@ -10240,14 +10265,14 @@
     },
     {
      "word": "있습니다",
-     "count": 139
+     "count": 140
     },
     {
      "word": "video",
-     "count": 134
+     "count": 133
     }
    ],
-   "chapters_share": 0.428,
+   "chapters_share": 0.424,
    "syl_per_sec_median": 0.0,
    "hooks": [
     {
@@ -10269,36 +10294,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 285433,
+   "comments": 284507,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 43750,
+     "count": 43625,
      "share": 0.153
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 26661,
+     "count": 26563,
      "share": 0.093
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 22803,
+     "count": 22777,
      "share": 0.08
     },
     {
      "name": "칭찬·감사",
-     "count": 16038,
+     "count": 16048,
      "share": 0.056
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 15758,
+     "count": 15771,
      "share": 0.055
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 15463,
+     "count": 15465,
      "share": 0.054
     }
    ],
@@ -10368,8 +10393,8 @@
   {
    "weeks": 21,
    "label": "최근 21주",
-   "videos": 831,
-   "channels": 405,
+   "videos": 836,
+   "channels": 406,
    "new_this_week": [
     {
      "id": "0T0eTmqUDBo",
@@ -10392,6 +10417,11 @@
      "published": "2026-07-11"
     },
     {
+     "id": "RvUVQcDVc1Q",
+     "title": "If I started investing in Oct 2026, this is what I'd buy",
+     "published": "2026-07-12"
+    },
+    {
      "id": "WXgAtzIynMk",
      "title": "32살 부부 동반 퇴사 후, 배당투자로 세계여행 시작합니다",
      "published": "2026-07-10"
@@ -10412,37 +10442,37 @@
      "published": "2026-07-05"
     }
    ],
-   "views_median": 192545,
-   "views_per_day_median": 21720.4,
+   "views_median": 191458.5,
+   "views_per_day_median": 21544.55,
    "ratio_median": 0.98,
-   "success": 287,
-   "minutes_median": 18.1,
-   "title_len_avg": 53.1,
+   "success": 290,
+   "minutes_median": 18.0,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 226,
-     "share": 0.272
+     "count": 228,
+     "share": 0.273
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 151,
-     "share": 0.182
+     "count": 153,
+     "share": 0.183
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 127,
+     "count": 128,
      "share": 0.153
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 114,
-     "share": 0.137
+     "share": 0.136
     },
     {
      "name": "이유",
      "count": 89,
-     "share": 0.107
+     "share": 0.106
     },
     {
      "name": "느낌표 !",
@@ -10451,8 +10481,8 @@
     },
     {
      "name": "AI",
-     "count": 71,
-     "share": 0.085
+     "count": 72,
+     "share": 0.086
     },
     {
      "name": "금액(억·만원)",
@@ -10551,13 +10581,13 @@
    "text_sources": {
     "자막": 9,
     "음성인식": 43,
-    "설명": 742,
+    "설명": 747,
     "없음": 37
    },
    "content_words": [
     {
      "word": "to",
-     "count": 200
+     "count": 201
     },
     {
      "word": "of",
@@ -10588,12 +10618,12 @@
      "count": 147
     },
     {
-     "word": "AI",
+     "word": "있습니다",
      "count": 143
     },
     {
-     "word": "있습니다",
-     "count": 142
+     "word": "AI",
+     "count": 143
     },
     {
      "word": "are",
@@ -10604,7 +10634,7 @@
      "count": 136
     }
    ],
-   "chapters_share": 0.428,
+   "chapters_share": 0.426,
    "syl_per_sec_median": 0.0,
    "hooks": [
     {
@@ -10626,36 +10656,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 289067,
+   "comments": 289176,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 44532,
+     "count": 44548,
      "share": 0.154
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 26930,
+     "count": 26939,
      "share": 0.093
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 23075,
+     "count": 23092,
      "share": 0.08
     },
     {
      "name": "칭찬·감사",
-     "count": 16439,
+     "count": 16449,
      "share": 0.057
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 15807,
+     "count": 15820,
      "share": 0.055
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 15790,
+     "count": 15808,
      "share": 0.055
     }
    ],
@@ -10725,8 +10755,8 @@
   {
    "weeks": 22,
    "label": "최근 22주",
-   "videos": 834,
-   "channels": 405,
+   "videos": 839,
+   "channels": 406,
    "new_this_week": [
     {
      "id": "QTrCmMxmAdg",
@@ -10744,52 +10774,52 @@
      "published": "2026-07-02"
     }
    ],
-   "views_median": 192658.5,
-   "views_per_day_median": 21577.75,
+   "views_median": 191567,
+   "views_per_day_median": 21511.4,
    "ratio_median": 0.99,
-   "success": 288,
-   "minutes_median": 18.05,
-   "title_len_avg": 53.0,
+   "success": 291,
+   "minutes_median": 18.0,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 226,
-     "share": 0.271
+     "count": 228,
+     "share": 0.272
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 151,
-     "share": 0.181
+     "count": 153,
+     "share": 0.182
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 128,
-     "share": 0.153
+     "count": 129,
+     "share": 0.154
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 114,
-     "share": 0.137
+     "share": 0.136
     },
     {
      "name": "이유",
      "count": 89,
-     "share": 0.107
+     "share": 0.106
     },
     {
      "name": "느낌표 !",
      "count": 85,
-     "share": 0.102
+     "share": 0.101
     },
     {
      "name": "AI",
-     "count": 71,
-     "share": 0.085
+     "count": 72,
+     "share": 0.086
     },
     {
      "name": "금액(억·만원)",
      "count": 70,
-     "share": 0.084
+     "share": 0.083
     },
     {
      "name": "vs 비교",
@@ -10804,7 +10834,7 @@
     {
      "name": "N가지",
      "count": 23,
-     "share": 0.028
+     "share": 0.027
     },
     {
      "name": "과정·벌어진 일·결말·결국",
@@ -10824,7 +10854,7 @@
     {
      "name": "두 금액(반전)",
      "count": 13,
-     "share": 0.016
+     "share": 0.015
     },
     {
      "name": "직접·해보니·N년 기록",
@@ -10883,13 +10913,13 @@
    "text_sources": {
     "자막": 9,
     "음성인식": 44,
-    "설명": 744,
+    "설명": 749,
     "없음": 37
    },
    "content_words": [
     {
      "word": "to",
-     "count": 200
+     "count": 201
     },
     {
      "word": "of",
@@ -10921,7 +10951,7 @@
     },
     {
      "word": "있습니다",
-     "count": 145
+     "count": 146
     },
     {
      "word": "AI",
@@ -10936,7 +10966,7 @@
      "count": 136
     }
    ],
-   "chapters_share": 0.428,
+   "chapters_share": 0.426,
    "syl_per_sec_median": 0.0,
    "hooks": [
     {
@@ -10958,36 +10988,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 290920,
+   "comments": 291029,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 44975,
+     "count": 44991,
      "share": 0.155
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 26959,
+     "count": 26968,
      "share": 0.093
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 23325,
+     "count": 23342,
      "share": 0.08
     },
     {
      "name": "칭찬·감사",
-     "count": 16561,
+     "count": 16571,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 16015,
+     "count": 16033,
      "share": 0.055
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 15881,
+     "count": 15894,
      "share": 0.055
     }
    ],
@@ -11057,8 +11087,8 @@
   {
    "weeks": 23,
    "label": "최근 23주",
-   "videos": 840,
-   "channels": 409,
+   "videos": 845,
+   "channels": 410,
    "new_this_week": [
     {
      "id": "2G0epuL2UbI",
@@ -11091,32 +11121,32 @@
      "published": "2026-06-26"
     }
    ],
-   "views_median": 192409.5,
-   "views_per_day_median": 21509.4,
+   "views_median": 191350,
+   "views_per_day_median": 21467.4,
    "ratio_median": 0.99,
-   "success": 289,
-   "minutes_median": 18.1,
-   "title_len_avg": 53.0,
+   "success": 292,
+   "minutes_median": 18.0,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 228,
-     "share": 0.271
+     "count": 230,
+     "share": 0.272
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 152,
-     "share": 0.181
+     "count": 154,
+     "share": 0.182
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 129,
+     "count": 130,
      "share": 0.154
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 115,
-     "share": 0.137
+     "share": 0.136
     },
     {
      "name": "이유",
@@ -11129,14 +11159,14 @@
      "share": 0.101
     },
     {
-     "name": "금액(억·만원)",
-     "count": 71,
+     "name": "AI",
+     "count": 72,
      "share": 0.085
     },
     {
-     "name": "AI",
+     "name": "금액(억·만원)",
      "count": 71,
-     "share": 0.085
+     "share": 0.084
     },
     {
      "name": "vs 비교",
@@ -11230,13 +11260,13 @@
    "text_sources": {
     "자막": 10,
     "음성인식": 44,
-    "설명": 748,
+    "설명": 753,
     "없음": 38
    },
    "content_words": [
     {
      "word": "to",
-     "count": 200
+     "count": 201
     },
     {
      "word": "of",
@@ -11264,7 +11294,7 @@
     },
     {
      "word": "있습니다",
-     "count": 147
+     "count": 148
     },
     {
      "word": "or",
@@ -11283,7 +11313,7 @@
      "count": 136
     }
    ],
-   "chapters_share": 0.426,
+   "chapters_share": 0.424,
    "syl_per_sec_median": 2.62,
    "hooks": [
     {
@@ -11305,388 +11335,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 294799,
+   "comments": 294908,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 45607,
+     "count": 45623,
      "share": 0.155
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 27073,
+     "count": 27082,
      "share": 0.092
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 23606,
+     "count": 23623,
      "share": 0.08
     },
     {
      "name": "칭찬·감사",
-     "count": 16744,
+     "count": 16754,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 16149,
+     "count": 16167,
      "share": 0.055
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 15944,
-     "share": 0.054
-    }
-   ],
-   "comment_uncategorized": 0.584,
-   "top_comments": [
-    {
-     "text": "The AI bubble just K-Popped.",
-     "likes": 16810
-    },
-    {
-     "text": "Thank god I was starting to have my own thoughts and opinions",
-     "likes": 12048
-    },
-    {
-     "text": "엄청 사연있는것처럼 연출하지만 결국 빚내서한 도박",
-     "likes": 7419
-    }
-   ],
-   "top_videos": [
-    {
-     "id": "1NuMdHW8lio",
-     "title": "젠슨 황의 사임이 불러온, 반도체 주가 폭락",
-     "channel": "슈카월드",
-     "views": 805092,
-     "views_per_day": 805092.0,
-     "published": "2026-11-17",
-     "url": "https://www.youtube.com/watch?v=1NuMdHW8lio"
-    },
-    {
-     "id": "hTRG4ehA6NU",
-     "title": "한국 증시 또 급락, 언제 반등할까? (박종훈의 지식한방)",
-     "channel": "박종훈의 지식한방",
-     "views": 1500722,
-     "views_per_day": 442846.6,
-     "published": "2026-10-12",
-     "url": "https://www.youtube.com/watch?v=hTRG4ehA6NU"
-    },
-    {
-     "id": "jk61l5VCSGM",
-     "title": "개인 투자자도 투자하기 좋은 시대⁉️ AI를 활용한 초특급 투자 전략 공개✨ #유퀴즈",
-     "channel": "디글 클래식 :Diggle Classic",
-     "views": 2433812,
-     "views_per_day": 392473.4,
-     "published": "2026-10-15",
-     "url": "https://www.youtube.com/watch?v=jk61l5VCSGM"
-    },
-    {
-     "id": "056mnyfsMWI",
-     "title": "하루 최대 수익 600만 원. 3년간 주식 거래액만 100억 원인 주부｜아내가 도박처럼 단타 주식을 사고팔고 하더니｜존리도 인정한 보험 해약 후 주식투자｜백세부자｜#골라듄다큐",
-     "channel": "EBSDocumentary (EBS 다큐)",
-     "views": 2015308,
-     "views_per_day": 339035.0,
-     "published": "2026-11-12",
-     "url": "https://www.youtube.com/watch?v=056mnyfsMWI"
-    },
-    {
-     "id": "LaBiYw1ZKF4",
-     "title": "Stocks Have Done THIS After Every Midterm Election Since 1950",
-     "channel": "ClearValue Tax",
-     "views": 528835,
-     "views_per_day": 318065.2,
-     "published": "2026-10-19",
-     "url": "https://www.youtube.com/watch?v=LaBiYw1ZKF4"
-    }
-   ]
-  },
-  {
-   "weeks": 24,
-   "label": "최근 24주",
-   "videos": 847,
-   "channels": 412,
-   "new_this_week": [
-    {
-     "id": "0ftjA5wsqtQ",
-     "title": "삼성전자 투자자분들 주목하셔야합니다 실적은 사상 최대인데 주가는 왜 못 따라갈까? 목표가 48만원·150조 주주환원 총정리했습니다! #삼성전자 #삼성전자주가",
-     "published": "2026-06-21"
-    },
-    {
-     "id": "9E9OrcoMCjk",
-     "title": "AI로 주식 자동 매매하면 어떻게 될까?",
-     "published": "2026-06-20"
-    },
-    {
-     "id": "NPcgV0dq03Q",
-     "title": "How to Borrow Against Your Stock Portfolio: Buy, Borrow, Die",
-     "published": "2026-06-20"
-    },
-    {
-     "id": "RSB4Ei0UbHw",
-     "title": "Best CASH Parking ETF?! Mulvihill SPFD ETF: 10% Yield & Stable Stock Price | SPFD vs SPLT",
-     "published": "2026-06-17"
-    },
-    {
-     "id": "dQdACzI6nKE",
-     "title": "나스닥100 1배수, 2배수, 3배수 20년 어떤 성과 보여주나(거치식, 적립식, 리벨런싱) ㅣ QQQ, QLD, TQQQ,",
-     "published": "2026-06-20"
-    },
-    {
-     "id": "vU5AK1FfCqQ",
-     "title": "QLD 직투 vs ISA, 잘 못 선택하면 10년 뒤 수천만 원 손해 봅니다.",
-     "published": "2026-06-15"
-    },
-    {
-     "id": "yRwn1vxSNnQ",
-     "title": "주식 고수들이 돈 되는 기업을 알아보는 '2가지' 방법ㅣ지식인초대석 EP.146 (이선엽 대표 2부)",
-     "published": "2026-06-20"
-    }
-   ],
-   "views_median": 192545,
-   "views_per_day_median": 21463.3,
-   "ratio_median": 1.0,
-   "success": 291,
-   "minutes_median": 18.1,
-   "title_len_avg": 53.1,
-   "title_features": [
-    {
-     "name": "물음표 ?",
-     "count": 231,
-     "share": 0.273
-    },
-    {
-     "name": "코스피·폭락·급락·하락장",
-     "count": 152,
-     "share": 0.179
-    },
-    {
-     "name": "S&P500·ETF·지수·나스닥",
-     "count": 131,
-     "share": 0.155
-    },
-    {
-     "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
-     "count": 116,
-     "share": 0.137
-    },
-    {
-     "name": "이유",
-     "count": 90,
-     "share": 0.106
-    },
-    {
-     "name": "느낌표 !",
-     "count": 87,
-     "share": 0.103
-    },
-    {
-     "name": "AI",
-     "count": 73,
-     "share": 0.086
-    },
-    {
-     "name": "금액(억·만원)",
-     "count": 72,
-     "share": 0.085
-    },
-    {
-     "name": "vs 비교",
-     "count": 33,
-     "share": 0.039
-    },
-    {
-     "name": "노후·퇴직금·은퇴·50~70대",
-     "count": 30,
-     "share": 0.035
-    },
-    {
-     "name": "N가지",
-     "count": 24,
-     "share": 0.028
-    },
-    {
-     "name": "과정·벌어진 일·결말·결국",
-     "count": 14,
-     "share": 0.017
-    },
-    {
-     "name": "손실 낱말(망하·날린·잃은·반토막)",
-     "count": 14,
-     "share": 0.017
-    },
-    {
-     "name": "빚투·신용·미수·레버리지·대출",
-     "count": 14,
-     "share": 0.017
-    },
-    {
-     "name": "두 금액(반전)",
-     "count": 13,
-     "share": 0.015
-    },
-    {
-     "name": "직접·해보니·N년 기록",
-     "count": 13,
-     "share": 0.015
-    },
-    {
-     "name": "공통점",
-     "count": 2,
-     "share": 0.002
-    }
-   ],
-   "title_words": [
-    {
-     "word": "이유",
-     "count": 84
-    },
-    {
-     "word": "코스피",
-     "count": 78
-    },
-    {
-     "word": "주식",
-     "count": 65
-    },
-    {
-     "word": "ETF",
-     "count": 55
-    },
-    {
-     "word": "Market",
-     "count": 53
-    },
-    {
-     "word": "Stocks",
-     "count": 48
-    },
-    {
-     "word": "Stock",
-     "count": 45
-    },
-    {
-     "word": "삼성전자",
-     "count": 45
-    },
-    {
-     "word": "대표",
-     "count": 43
-    },
-    {
-     "word": "to",
-     "count": 39
-    }
-   ],
-   "transcripts": 57,
-   "text_sources": {
-    "자막": 12,
-    "음성인식": 45,
-    "설명": 752,
-    "없음": 38
-   },
-   "content_words": [
-    {
-     "word": "to",
-     "count": 202
-    },
-    {
-     "word": "of",
-     "count": 193
-    },
-    {
-     "word": "in",
-     "count": 191
-    },
-    {
-     "word": "is",
-     "count": 185
-    },
-    {
-     "word": "on",
-     "count": 165
-    },
-    {
-     "word": "this",
-     "count": 165
-    },
-    {
-     "word": "투자",
-     "count": 159
-    },
-    {
-     "word": "있습니다",
-     "count": 150
-    },
-    {
-     "word": "or",
-     "count": 149
-    },
-    {
-     "word": "AI",
-     "count": 146
-    },
-    {
-     "word": "are",
-     "count": 144
-    },
-    {
-     "word": "video",
-     "count": 137
-    }
-   ],
-   "chapters_share": 0.426,
-   "syl_per_sec_median": 2.62,
-   "hooks": [
-    {
-     "id": "jk61l5VCSGM",
-     "title": "개인 투자자도 투자하기 좋은 시대⁉️ AI를 활용한 초특급 투자 전략 공개✨ #유퀴즈",
-     "src": "설명",
-     "hook": "매주 수요일 저녁 8시 45분 tvN에서! we’re :DIGGLE family"
-    },
-    {
-     "id": "056mnyfsMWI",
-     "title": "하루 최대 수익 600만 원. 3년간 주식 거래액만 100억 원인 주부｜아내가 도박처럼 단타 주식을 사고팔고 하더니｜존리도 인정한 보험 해약 후 주식투자｜백세부자｜#골라듄다큐",
-     "src": "설명",
-     "hook": "🥟 골라듄몰 '보영만두 특가전' 🥟 EBS 공식 유튜브 스토어 골라듄몰에서 11월 한 달 동안 보영만두 전 상품 20% 단독 할인 쿠폰 이벤트를 진행합니다! 기간: 2026년 11월 1일(일) ~ 11월 30일(월) 대상: 보영만두 전 상품 8종 (고기군만두, 고기찐만두, 청양고추만두,"
-    },
-    {
-     "id": "LaBiYw1ZKF4",
-     "title": "Stocks Have Done THIS After Every Midterm Election Since 1950",
-     "src": "설명",
-     "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
-    }
-   ],
-   "comments": 297798,
-   "comment_needs": [
-    {
-     "name": "질문",
-     "count": 46261,
-     "share": 0.155
-    },
-    {
-     "name": "비판(가짜·AI·뻔함)",
-     "count": 27371,
-     "share": 0.092
-    },
-    {
-     "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 23919,
-     "share": 0.08
-    },
-    {
-     "name": "칭찬·감사",
-     "count": 17064,
-     "share": 0.057
-    },
-    {
-     "name": "경험(내 얘기·나도 잃음)",
-     "count": 16359,
-     "share": 0.055
-    },
-    {
-     "name": "2026 시장(폭락·불장·서킷)",
-     "count": 16094,
+     "count": 15957,
      "share": 0.054
     }
    ],
@@ -11754,10 +11432,362 @@
    ]
   },
   {
+   "weeks": 24,
+   "label": "최근 24주",
+   "videos": 852,
+   "channels": 413,
+   "new_this_week": [
+    {
+     "id": "0ftjA5wsqtQ",
+     "title": "삼성전자 투자자분들 주목하셔야합니다 실적은 사상 최대인데 주가는 왜 못 따라갈까? 목표가 48만원·150조 주주환원 총정리했습니다! #삼성전자 #삼성전자주가",
+     "published": "2026-06-21"
+    },
+    {
+     "id": "9E9OrcoMCjk",
+     "title": "AI로 주식 자동 매매하면 어떻게 될까?",
+     "published": "2026-06-20"
+    },
+    {
+     "id": "NPcgV0dq03Q",
+     "title": "How to Borrow Against Your Stock Portfolio: Buy, Borrow, Die",
+     "published": "2026-06-20"
+    },
+    {
+     "id": "RSB4Ei0UbHw",
+     "title": "Best CASH Parking ETF?! Mulvihill SPFD ETF: 10% Yield & Stable Stock Price | SPFD vs SPLT",
+     "published": "2026-06-17"
+    },
+    {
+     "id": "dQdACzI6nKE",
+     "title": "나스닥100 1배수, 2배수, 3배수 20년 어떤 성과 보여주나(거치식, 적립식, 리벨런싱) ㅣ QQQ, QLD, TQQQ,",
+     "published": "2026-06-20"
+    },
+    {
+     "id": "vU5AK1FfCqQ",
+     "title": "QLD 직투 vs ISA, 잘 못 선택하면 10년 뒤 수천만 원 손해 봅니다.",
+     "published": "2026-06-15"
+    },
+    {
+     "id": "yRwn1vxSNnQ",
+     "title": "주식 고수들이 돈 되는 기업을 알아보는 '2가지' 방법ㅣ지식인초대석 EP.146 (이선엽 대표 2부)",
+     "published": "2026-06-20"
+    }
+   ],
+   "views_median": 191458.5,
+   "views_per_day_median": 21375.95,
+   "ratio_median": 1.0,
+   "success": 294,
+   "minutes_median": 18.05,
+   "title_len_avg": 53.0,
+   "title_features": [
+    {
+     "name": "물음표 ?",
+     "count": 233,
+     "share": 0.273
+    },
+    {
+     "name": "코스피·폭락·급락·하락장",
+     "count": 154,
+     "share": 0.181
+    },
+    {
+     "name": "S&P500·ETF·지수·나스닥",
+     "count": 132,
+     "share": 0.155
+    },
+    {
+     "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
+     "count": 116,
+     "share": 0.136
+    },
+    {
+     "name": "이유",
+     "count": 90,
+     "share": 0.106
+    },
+    {
+     "name": "느낌표 !",
+     "count": 87,
+     "share": 0.102
+    },
+    {
+     "name": "AI",
+     "count": 74,
+     "share": 0.087
+    },
+    {
+     "name": "금액(억·만원)",
+     "count": 72,
+     "share": 0.085
+    },
+    {
+     "name": "vs 비교",
+     "count": 33,
+     "share": 0.039
+    },
+    {
+     "name": "노후·퇴직금·은퇴·50~70대",
+     "count": 30,
+     "share": 0.035
+    },
+    {
+     "name": "N가지",
+     "count": 24,
+     "share": 0.028
+    },
+    {
+     "name": "과정·벌어진 일·결말·결국",
+     "count": 14,
+     "share": 0.016
+    },
+    {
+     "name": "손실 낱말(망하·날린·잃은·반토막)",
+     "count": 14,
+     "share": 0.016
+    },
+    {
+     "name": "빚투·신용·미수·레버리지·대출",
+     "count": 14,
+     "share": 0.016
+    },
+    {
+     "name": "두 금액(반전)",
+     "count": 13,
+     "share": 0.015
+    },
+    {
+     "name": "직접·해보니·N년 기록",
+     "count": 13,
+     "share": 0.015
+    },
+    {
+     "name": "공통점",
+     "count": 2,
+     "share": 0.002
+    }
+   ],
+   "title_words": [
+    {
+     "word": "이유",
+     "count": 84
+    },
+    {
+     "word": "코스피",
+     "count": 78
+    },
+    {
+     "word": "주식",
+     "count": 65
+    },
+    {
+     "word": "ETF",
+     "count": 55
+    },
+    {
+     "word": "Market",
+     "count": 53
+    },
+    {
+     "word": "Stocks",
+     "count": 48
+    },
+    {
+     "word": "Stock",
+     "count": 45
+    },
+    {
+     "word": "삼성전자",
+     "count": 45
+    },
+    {
+     "word": "대표",
+     "count": 43
+    },
+    {
+     "word": "to",
+     "count": 39
+    }
+   ],
+   "transcripts": 57,
+   "text_sources": {
+    "자막": 12,
+    "음성인식": 45,
+    "설명": 757,
+    "없음": 38
+   },
+   "content_words": [
+    {
+     "word": "to",
+     "count": 203
+    },
+    {
+     "word": "of",
+     "count": 193
+    },
+    {
+     "word": "in",
+     "count": 191
+    },
+    {
+     "word": "is",
+     "count": 185
+    },
+    {
+     "word": "on",
+     "count": 165
+    },
+    {
+     "word": "this",
+     "count": 165
+    },
+    {
+     "word": "투자",
+     "count": 159
+    },
+    {
+     "word": "있습니다",
+     "count": 151
+    },
+    {
+     "word": "or",
+     "count": 149
+    },
+    {
+     "word": "AI",
+     "count": 146
+    },
+    {
+     "word": "are",
+     "count": 144
+    },
+    {
+     "word": "video",
+     "count": 137
+    }
+   ],
+   "chapters_share": 0.424,
+   "syl_per_sec_median": 2.62,
+   "hooks": [
+    {
+     "id": "jk61l5VCSGM",
+     "title": "개인 투자자도 투자하기 좋은 시대⁉️ AI를 활용한 초특급 투자 전략 공개✨ #유퀴즈",
+     "src": "설명",
+     "hook": "매주 수요일 저녁 8시 45분 tvN에서! we’re :DIGGLE family"
+    },
+    {
+     "id": "056mnyfsMWI",
+     "title": "하루 최대 수익 600만 원. 3년간 주식 거래액만 100억 원인 주부｜아내가 도박처럼 단타 주식을 사고팔고 하더니｜존리도 인정한 보험 해약 후 주식투자｜백세부자｜#골라듄다큐",
+     "src": "설명",
+     "hook": "🥟 골라듄몰 '보영만두 특가전' 🥟 EBS 공식 유튜브 스토어 골라듄몰에서 11월 한 달 동안 보영만두 전 상품 20% 단독 할인 쿠폰 이벤트를 진행합니다! 기간: 2026년 11월 1일(일) ~ 11월 30일(월) 대상: 보영만두 전 상품 8종 (고기군만두, 고기찐만두, 청양고추만두,"
+    },
+    {
+     "id": "LaBiYw1ZKF4",
+     "title": "Stocks Have Done THIS After Every Midterm Election Since 1950",
+     "src": "설명",
+     "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
+    }
+   ],
+   "comments": 297907,
+   "comment_needs": [
+    {
+     "name": "질문",
+     "count": 46277,
+     "share": 0.155
+    },
+    {
+     "name": "비판(가짜·AI·뻔함)",
+     "count": 27380,
+     "share": 0.092
+    },
+    {
+     "name": "원칙·정답(시청자가 스스로 씀)",
+     "count": 23936,
+     "share": 0.08
+    },
+    {
+     "name": "칭찬·감사",
+     "count": 17074,
+     "share": 0.057
+    },
+    {
+     "name": "경험(내 얘기·나도 잃음)",
+     "count": 16377,
+     "share": 0.055
+    },
+    {
+     "name": "2026 시장(폭락·불장·서킷)",
+     "count": 16107,
+     "share": 0.054
+    }
+   ],
+   "comment_uncategorized": 0.582,
+   "top_comments": [
+    {
+     "text": "The AI bubble just K-Popped.",
+     "likes": 16810
+    },
+    {
+     "text": "Thank god I was starting to have my own thoughts and opinions",
+     "likes": 12048
+    },
+    {
+     "text": "엄청 사연있는것처럼 연출하지만 결국 빚내서한 도박",
+     "likes": 7419
+    }
+   ],
+   "top_videos": [
+    {
+     "id": "1NuMdHW8lio",
+     "title": "젠슨 황의 사임이 불러온, 반도체 주가 폭락",
+     "channel": "슈카월드",
+     "views": 805092,
+     "views_per_day": 805092.0,
+     "published": "2026-11-17",
+     "url": "https://www.youtube.com/watch?v=1NuMdHW8lio"
+    },
+    {
+     "id": "hTRG4ehA6NU",
+     "title": "한국 증시 또 급락, 언제 반등할까? (박종훈의 지식한방)",
+     "channel": "박종훈의 지식한방",
+     "views": 1500722,
+     "views_per_day": 442846.6,
+     "published": "2026-10-12",
+     "url": "https://www.youtube.com/watch?v=hTRG4ehA6NU"
+    },
+    {
+     "id": "jk61l5VCSGM",
+     "title": "개인 투자자도 투자하기 좋은 시대⁉️ AI를 활용한 초특급 투자 전략 공개✨ #유퀴즈",
+     "channel": "디글 클래식 :Diggle Classic",
+     "views": 2433812,
+     "views_per_day": 392473.4,
+     "published": "2026-10-15",
+     "url": "https://www.youtube.com/watch?v=jk61l5VCSGM"
+    },
+    {
+     "id": "056mnyfsMWI",
+     "title": "하루 최대 수익 600만 원. 3년간 주식 거래액만 100억 원인 주부｜아내가 도박처럼 단타 주식을 사고팔고 하더니｜존리도 인정한 보험 해약 후 주식투자｜백세부자｜#골라듄다큐",
+     "channel": "EBSDocumentary (EBS 다큐)",
+     "views": 2015308,
+     "views_per_day": 339035.0,
+     "published": "2026-11-12",
+     "url": "https://www.youtube.com/watch?v=056mnyfsMWI"
+    },
+    {
+     "id": "LaBiYw1ZKF4",
+     "title": "Stocks Have Done THIS After Every Midterm Election Since 1950",
+     "channel": "ClearValue Tax",
+     "views": 528835,
+     "views_per_day": 318065.2,
+     "published": "2026-10-19",
+     "url": "https://www.youtube.com/watch?v=LaBiYw1ZKF4"
+    }
+   ]
+  },
+  {
    "weeks": 25,
    "label": "최근 25주",
-   "videos": 850,
-   "channels": 413,
+   "videos": 855,
+   "channels": 414,
    "new_this_week": [
     {
      "id": "2hoDeWXy9M8",
@@ -11775,37 +11805,37 @@
      "published": "2026-06-11"
     }
    ],
-   "views_median": 192409.5,
-   "views_per_day_median": 21412.15,
+   "views_median": 191350,
+   "views_per_day_median": 21328.8,
    "ratio_median": 1.02,
-   "success": 293,
+   "success": 296,
    "minutes_median": 18.1,
-   "title_len_avg": 53.0,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 231,
-     "share": 0.272
+     "count": 233,
+     "share": 0.273
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 152,
-     "share": 0.179
+     "count": 154,
+     "share": 0.18
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 131,
+     "count": 132,
      "share": 0.154
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 117,
-     "share": 0.138
+     "share": 0.137
     },
     {
      "name": "이유",
      "count": 90,
-     "share": 0.106
+     "share": 0.105
     },
     {
      "name": "느낌표 !",
@@ -11814,13 +11844,13 @@
     },
     {
      "name": "AI",
-     "count": 73,
-     "share": 0.086
+     "count": 74,
+     "share": 0.087
     },
     {
      "name": "금액(억·만원)",
      "count": 72,
-     "share": 0.085
+     "share": 0.084
     },
     {
      "name": "vs 비교",
@@ -11914,13 +11944,13 @@
    "text_sources": {
     "자막": 14,
     "음성인식": 45,
-    "설명": 753,
+    "설명": 758,
     "없음": 38
    },
    "content_words": [
     {
      "word": "to",
-     "count": 203
+     "count": 204
     },
     {
      "word": "of",
@@ -11948,7 +11978,7 @@
     },
     {
      "word": "있습니다",
-     "count": 151
+     "count": 152
     },
     {
      "word": "or",
@@ -11967,7 +11997,7 @@
      "count": 138
     }
    ],
-   "chapters_share": 0.427,
+   "chapters_share": 0.425,
    "syl_per_sec_median": 2.62,
    "hooks": [
     {
@@ -11989,36 +12019,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 298482,
+   "comments": 298591,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 46359,
+     "count": 46375,
      "share": 0.155
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 27439,
+     "count": 27448,
      "share": 0.092
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 23959,
+     "count": 23976,
      "share": 0.08
     },
     {
      "name": "칭찬·감사",
-     "count": 17105,
+     "count": 17115,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 16390,
+     "count": 16408,
      "share": 0.055
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 16119,
+     "count": 16132,
      "share": 0.054
     }
    ],
@@ -12088,8 +12118,8 @@
   {
    "weeks": 26,
    "label": "최근 26주",
-   "videos": 857,
-   "channels": 419,
+   "videos": 862,
+   "channels": 420,
    "new_this_week": [
     {
      "id": "3fmFpSlxHIc",
@@ -12127,32 +12157,32 @@
      "published": "2026-05-31"
     }
    ],
-   "views_median": 192274,
-   "views_per_day_median": 21307.9,
-   "ratio_median": 1.03,
-   "success": 296,
-   "minutes_median": 18.1,
-   "title_len_avg": 53.0,
+   "views_median": 191208.5,
+   "views_per_day_median": 21169.4,
+   "ratio_median": 1.04,
+   "success": 299,
+   "minutes_median": 18.05,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 232,
+     "count": 234,
      "share": 0.271
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 152,
-     "share": 0.177
+     "count": 154,
+     "share": 0.179
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 133,
+     "count": 134,
      "share": 0.155
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 119,
-     "share": 0.139
+     "share": 0.138
     },
     {
      "name": "이유",
@@ -12162,7 +12192,12 @@
     {
      "name": "느낌표 !",
      "count": 87,
-     "share": 0.102
+     "share": 0.101
+    },
+    {
+     "name": "AI",
+     "count": 74,
+     "share": 0.086
     },
     {
      "name": "금액(억·만원)",
@@ -12170,14 +12205,9 @@
      "share": 0.085
     },
     {
-     "name": "AI",
-     "count": 73,
-     "share": 0.085
-    },
-    {
      "name": "vs 비교",
      "count": 34,
-     "share": 0.04
+     "share": 0.039
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
@@ -12217,7 +12247,7 @@
     {
      "name": "공통점",
      "count": 3,
-     "share": 0.004
+     "share": 0.003
     }
    ],
    "title_words": [
@@ -12266,13 +12296,13 @@
    "text_sources": {
     "자막": 14,
     "음성인식": 46,
-    "설명": 759,
+    "설명": 764,
     "없음": 38
    },
    "content_words": [
     {
      "word": "to",
-     "count": 205
+     "count": 206
     },
     {
      "word": "of",
@@ -12300,7 +12330,7 @@
     },
     {
      "word": "있습니다",
-     "count": 154
+     "count": 155
     },
     {
      "word": "or",
@@ -12319,7 +12349,7 @@
      "count": 139
     }
    ],
-   "chapters_share": 0.429,
+   "chapters_share": 0.427,
    "syl_per_sec_median": 2.62,
    "hooks": [
     {
@@ -12341,36 +12371,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 310126,
+   "comments": 310235,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 47322,
+     "count": 47338,
      "share": 0.153
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 31296,
+     "count": 31305,
      "share": 0.101
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 24224,
+     "count": 24241,
      "share": 0.078
     },
     {
      "name": "칭찬·감사",
-     "count": 17834,
+     "count": 17844,
      "share": 0.058
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 16597,
+     "count": 16615,
      "share": 0.054
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 16185,
+     "count": 16198,
      "share": 0.052
     }
    ],
@@ -12440,14 +12470,9 @@
   {
    "weeks": 27,
    "label": "최근 27주",
-   "videos": 865,
+   "videos": 868,
    "channels": 423,
    "new_this_week": [
-    {
-     "id": "3mIsnHTgylg",
-     "title": "ISA 계좌, S&P500 하나로 3년 굴리면 얼마 벌까? (ft. 향후 계획 포함)",
-     "published": "2026-05-24"
-    },
     {
      "id": "5vLF2oLQZ_c",
      "title": "QLD로 10억 만들고 싶다면, 적어도 이 영상 정도는 보세요.",
@@ -12477,29 +12502,24 @@
      "id": "w8yTmTdF1Kw",
      "title": "Every Bond Market In The World Is Breaking",
      "published": "2026-05-26"
-    },
-    {
-     "id": "zspMXJVbfAY",
-     "title": "How Trading Like an Idiot Makes Me $10,000/Month (15 Minutes a Day)",
-     "published": "2026-05-24"
     }
    ],
-   "views_median": 192545,
-   "views_per_day_median": 21151.3,
+   "views_median": 191208.5,
+   "views_per_day_median": 21120.0,
    "ratio_median": 1.05,
-   "success": 298,
+   "success": 301,
    "minutes_median": 18.1,
-   "title_len_avg": 53.0,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 234,
+     "count": 235,
      "share": 0.271
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 152,
-     "share": 0.176
+     "count": 154,
+     "share": 0.177
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
@@ -12509,7 +12529,7 @@
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 119,
-     "share": 0.138
+     "share": 0.137
     },
     {
      "name": "이유",
@@ -12522,14 +12542,14 @@
      "share": 0.104
     },
     {
-     "name": "금액(억·만원)",
-     "count": 74,
+     "name": "AI",
+     "count": 75,
      "share": 0.086
     },
     {
-     "name": "AI",
+     "name": "금액(억·만원)",
      "count": 74,
-     "share": 0.086
+     "share": 0.085
     },
     {
      "name": "vs 비교",
@@ -12547,17 +12567,17 @@
      "share": 0.03
     },
     {
-     "name": "직접·해보니·N년 기록",
-     "count": 15,
-     "share": 0.017
-    },
-    {
      "name": "과정·벌어진 일·결말·결국",
      "count": 14,
      "share": 0.016
     },
     {
      "name": "손실 낱말(망하·날린·잃은·반토막)",
+     "count": 14,
+     "share": 0.016
+    },
+    {
+     "name": "직접·해보니·N년 기록",
      "count": 14,
      "share": 0.016
     },
@@ -12623,13 +12643,13 @@
    "text_sources": {
     "자막": 15,
     "음성인식": 46,
-    "설명": 766,
+    "설명": 769,
     "없음": 38
    },
    "content_words": [
     {
      "word": "to",
-     "count": 208
+     "count": 209
     },
     {
      "word": "of",
@@ -12641,7 +12661,7 @@
     },
     {
      "word": "is",
-     "count": 191
+     "count": 190
     },
     {
      "word": "this",
@@ -12653,7 +12673,7 @@
     },
     {
      "word": "투자",
-     "count": 165
+     "count": 164
     },
     {
      "word": "있습니다",
@@ -12669,14 +12689,14 @@
     },
     {
      "word": "are",
-     "count": 148
+     "count": 147
     },
     {
      "word": "video",
-     "count": 143
+     "count": 142
     }
    ],
-   "chapters_share": 0.428,
+   "chapters_share": 0.426,
    "syl_per_sec_median": 5.24,
    "hooks": [
     {
@@ -12698,40 +12718,40 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 319573,
+   "comments": 316021,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 49080,
-     "share": 0.154
+     "count": 48320,
+     "share": 0.153
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 32611,
+     "count": 32237,
      "share": 0.102
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 24522,
+     "count": 24392,
      "share": 0.077
     },
     {
      "name": "칭찬·감사",
-     "count": 18161,
+     "count": 18014,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 16865,
+     "count": 16733,
      "share": 0.053
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 16232,
+     "count": 16211,
      "share": 0.051
     }
    ],
-   "comment_uncategorized": 0.582,
+   "comment_uncategorized": 0.581,
    "top_comments": [
     {
      "text": "The AI bubble just K-Popped.",
@@ -12797,9 +12817,14 @@
   {
    "weeks": 28,
    "label": "최근 28주",
-   "videos": 872,
-   "channels": 428,
+   "videos": 877,
+   "channels": 429,
    "new_this_week": [
+    {
+     "id": "3mIsnHTgylg",
+     "title": "ISA 계좌, S&P500 하나로 3년 굴리면 얼마 벌까? (ft. 향후 계획 포함)",
+     "published": "2026-05-24"
+    },
     {
      "id": "61yzienNygE",
      "title": "【オルカンvsS&P500】2026年どっちが正解？｜乗り換えた人、50年ぶりの罠にハマってます",
@@ -12834,28 +12859,33 @@
      "id": "jC4eTjpod6E",
      "title": "Best Evergreen SIP Mutual Funds 2026  | Multi Asset vs Aggressive Hybrid Fund  | Gajendra Kothari 🔥",
      "published": "2026-05-19"
+    },
+    {
+     "id": "zspMXJVbfAY",
+     "title": "How Trading Like an Idiot Makes Me $10,000/Month (15 Minutes a Day)",
+     "published": "2026-05-24"
     }
    ],
-   "views_median": 191920.5,
-   "views_per_day_median": 21069.25,
-   "ratio_median": 1.08,
-   "success": 298,
+   "views_median": 191067,
+   "views_per_day_median": 21027.6,
+   "ratio_median": 1.09,
+   "success": 301,
    "minutes_median": 18.1,
-   "title_len_avg": 53.0,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 235,
-     "share": 0.269
+     "count": 237,
+     "share": 0.27
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 152,
-     "share": 0.174
+     "count": 154,
+     "share": 0.176
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 138,
+     "count": 139,
      "share": 0.158
     },
     {
@@ -12880,8 +12910,8 @@
     },
     {
      "name": "AI",
-     "count": 74,
-     "share": 0.085
+     "count": 75,
+     "share": 0.086
     },
     {
      "name": "vs 비교",
@@ -12975,13 +13005,13 @@
    "text_sources": {
     "자막": 16,
     "음성인식": 46,
-    "설명": 772,
+    "설명": 777,
     "없음": 38
    },
    "content_words": [
     {
      "word": "to",
-     "count": 210
+     "count": 211
     },
     {
      "word": "of",
@@ -13009,7 +13039,7 @@
     },
     {
      "word": "있습니다",
-     "count": 159
+     "count": 160
     },
     {
      "word": "or",
@@ -13028,7 +13058,7 @@
      "count": 145
     }
    ],
-   "chapters_share": 0.427,
+   "chapters_share": 0.424,
    "syl_per_sec_median": 5.27,
    "hooks": [
     {
@@ -13050,40 +13080,40 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 321943,
+   "comments": 322052,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 49638,
+     "count": 49654,
      "share": 0.154
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 32709,
+     "count": 32718,
      "share": 0.102
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 24898,
+     "count": 24915,
      "share": 0.077
     },
     {
      "name": "칭찬·감사",
-     "count": 18376,
+     "count": 18386,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 17079,
+     "count": 17097,
      "share": 0.053
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 16276,
+     "count": 16289,
      "share": 0.051
     }
    ],
-   "comment_uncategorized": 0.582,
+   "comment_uncategorized": 0.581,
    "top_comments": [
     {
      "text": "The AI bubble just K-Popped.",
@@ -13149,8 +13179,8 @@
   {
    "weeks": 29,
    "label": "최근 29주",
-   "videos": 880,
-   "channels": 433,
+   "videos": 885,
+   "channels": 434,
    "new_this_week": [
     {
      "id": "02hqxRMURPs",
@@ -13193,42 +13223,42 @@
      "published": "2026-05-12"
     }
    ],
-   "views_median": 191920.5,
-   "views_per_day_median": 21008.3,
-   "ratio_median": 1.12,
-   "success": 300,
+   "views_median": 191067,
+   "views_per_day_median": 20989.2,
+   "ratio_median": 1.13,
+   "success": 303,
    "minutes_median": 18.1,
-   "title_len_avg": 53.0,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 235,
-     "share": 0.267
+     "count": 237,
+     "share": 0.268
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 152,
-     "share": 0.173
+     "count": 154,
+     "share": 0.174
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 140,
+     "count": 141,
      "share": 0.159
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 121,
-     "share": 0.138
+     "share": 0.137
     },
     {
      "name": "느낌표 !",
      "count": 93,
-     "share": 0.106
+     "share": 0.105
     },
     {
      "name": "이유",
      "count": 92,
-     "share": 0.105
+     "share": 0.104
     },
     {
      "name": "금액(억·만원)",
@@ -13237,8 +13267,8 @@
     },
     {
      "name": "AI",
-     "count": 75,
-     "share": 0.085
+     "count": 76,
+     "share": 0.086
     },
     {
      "name": "vs 비교",
@@ -13248,7 +13278,7 @@
     {
      "name": "노후·퇴직금·은퇴·50~70대",
      "count": 34,
-     "share": 0.039
+     "share": 0.038
     },
     {
      "name": "N가지",
@@ -13337,13 +13367,13 @@
    "text_sources": {
     "자막": 18,
     "음성인식": 46,
-    "설명": 778,
+    "설명": 783,
     "없음": 38
    },
    "content_words": [
     {
      "word": "to",
-     "count": 211
+     "count": 212
     },
     {
      "word": "of",
@@ -13371,7 +13401,7 @@
     },
     {
      "word": "있습니다",
-     "count": 161
+     "count": 162
     },
     {
      "word": "or",
@@ -13390,7 +13420,7 @@
      "count": 146
     }
    ],
-   "chapters_share": 0.425,
+   "chapters_share": 0.423,
    "syl_per_sec_median": 5.27,
    "hooks": [
     {
@@ -13412,36 +13442,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 335254,
+   "comments": 335363,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 50444,
+     "count": 50460,
      "share": 0.15
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 36779,
+     "count": 36788,
      "share": 0.11
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 25284,
+     "count": 25301,
      "share": 0.075
     },
     {
      "name": "칭찬·감사",
-     "count": 19011,
+     "count": 19021,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 18212,
+     "count": 18230,
      "share": 0.054
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 16385,
+     "count": 16398,
      "share": 0.049
     }
    ],
@@ -13511,8 +13541,8 @@
   {
    "weeks": 30,
    "label": "최근 30주",
-   "videos": 887,
-   "channels": 438,
+   "videos": 892,
+   "channels": 439,
    "new_this_week": [
     {
      "id": "2T_niqja8Vc",
@@ -13550,27 +13580,27 @@
      "published": "2026-05-08"
     }
    ],
-   "views_median": 191350,
-   "views_per_day_median": 20874.1,
+   "views_median": 190306.0,
+   "views_per_day_median": 20799.35,
    "ratio_median": 1.15,
-   "success": 301,
+   "success": 304,
    "minutes_median": 18.1,
-   "title_len_avg": 53.0,
+   "title_len_avg": 52.9,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 237,
-     "share": 0.267
+     "count": 239,
+     "share": 0.268
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 152,
-     "share": 0.171
+     "count": 154,
+     "share": 0.173
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 144,
-     "share": 0.162
+     "count": 145,
+     "share": 0.163
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
@@ -13580,27 +13610,27 @@
     {
      "name": "느낌표 !",
      "count": 94,
-     "share": 0.106
+     "share": 0.105
     },
     {
      "name": "이유",
      "count": 92,
-     "share": 0.104
+     "share": 0.103
     },
     {
      "name": "금액(억·만원)",
      "count": 78,
-     "share": 0.088
+     "share": 0.087
     },
     {
      "name": "AI",
-     "count": 75,
+     "count": 76,
      "share": 0.085
     },
     {
      "name": "vs 비교",
      "count": 37,
-     "share": 0.042
+     "share": 0.041
     },
     {
      "name": "노후·퇴직금·은퇴·50~70대",
@@ -13694,13 +13724,13 @@
    "text_sources": {
     "자막": 19,
     "음성인식": 46,
-    "설명": 784,
+    "설명": 789,
     "없음": 38
    },
    "content_words": [
     {
      "word": "to",
-     "count": 212
+     "count": 213
     },
     {
      "word": "of",
@@ -13728,7 +13758,7 @@
     },
     {
      "word": "있습니다",
-     "count": 164
+     "count": 165
     },
     {
      "word": "or",
@@ -13747,7 +13777,7 @@
      "count": 146
     }
    ],
-   "chapters_share": 0.426,
+   "chapters_share": 0.424,
    "syl_per_sec_median": 5.3,
    "hooks": [
     {
@@ -13769,36 +13799,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 337691,
+   "comments": 337800,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 50730,
+     "count": 50746,
      "share": 0.15
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 36893,
+     "count": 36902,
      "share": 0.109
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 25492,
-     "share": 0.075
+     "count": 25509,
+     "share": 0.076
     },
     {
      "name": "칭찬·감사",
-     "count": 19232,
+     "count": 19242,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 18297,
+     "count": 18315,
      "share": 0.054
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 16471,
+     "count": 16484,
      "share": 0.049
     }
    ],
@@ -13868,8 +13898,8 @@
   {
    "weeks": 31,
    "label": "최근 31주",
-   "videos": 897,
-   "channels": 441,
+   "videos": 902,
+   "channels": 442,
    "new_this_week": [
     {
      "id": "-K8-ccMcIBE",
@@ -13922,42 +13952,42 @@
      "published": "2026-05-03"
     }
    ],
-   "views_median": 191350,
-   "views_per_day_median": 20602.2,
-   "ratio_median": 1.2,
-   "success": 304,
+   "views_median": 190306.0,
+   "views_per_day_median": 20375.25,
+   "ratio_median": 1.21,
+   "success": 307,
    "minutes_median": 18.1,
-   "title_len_avg": 52.9,
+   "title_len_avg": 52.8,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 240,
+     "count": 242,
      "share": 0.268
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 153,
-     "share": 0.171
+     "count": 155,
+     "share": 0.172
     },
     {
      "name": "S&P500·ETF·지수·나스닥",
-     "count": 150,
+     "count": 151,
      "share": 0.167
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 123,
-     "share": 0.137
+     "share": 0.136
     },
     {
      "name": "느낌표 !",
      "count": 95,
-     "share": 0.106
+     "share": 0.105
     },
     {
      "name": "이유",
      "count": 93,
-     "share": 0.104
+     "share": 0.103
     },
     {
      "name": "금액(억·만원)",
@@ -13966,7 +13996,7 @@
     },
     {
      "name": "AI",
-     "count": 76,
+     "count": 77,
      "share": 0.085
     },
     {
@@ -14066,13 +14096,13 @@
    "text_sources": {
     "자막": 21,
     "음성인식": 46,
-    "설명": 792,
+    "설명": 797,
     "없음": 38
    },
    "content_words": [
     {
      "word": "to",
-     "count": 216
+     "count": 217
     },
     {
      "word": "of",
@@ -14100,7 +14130,7 @@
     },
     {
      "word": "있습니다",
-     "count": 166
+     "count": 167
     },
     {
      "word": "or",
@@ -14119,7 +14149,7 @@
      "count": 151
     }
    ],
-   "chapters_share": 0.427,
+   "chapters_share": 0.425,
    "syl_per_sec_median": 5.24,
    "hooks": [
     {
@@ -14141,36 +14171,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 341394,
+   "comments": 341503,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 51419,
+     "count": 51435,
      "share": 0.151
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 37370,
+     "count": 37379,
      "share": 0.109
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 25858,
+     "count": 25875,
      "share": 0.076
     },
     {
      "name": "칭찬·감사",
-     "count": 19448,
+     "count": 19458,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 18395,
+     "count": 18413,
      "share": 0.054
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 16491,
+     "count": 16504,
      "share": 0.048
     }
    ],
@@ -14240,8 +14270,8 @@
   {
    "weeks": 32,
    "label": "최근 32주",
-   "videos": 902,
-   "channels": 446,
+   "videos": 907,
+   "channels": 447,
    "new_this_week": [
     {
      "id": "0mTAjI7LL4Y",
@@ -14269,32 +14299,32 @@
      "published": "2026-04-25"
     }
    ],
-   "views_median": 191208.5,
-   "views_per_day_median": 20375.25,
+   "views_median": 190166,
+   "views_per_day_median": 20302.1,
    "ratio_median": 1.25,
-   "success": 304,
+   "success": 307,
    "minutes_median": 18.1,
-   "title_len_avg": 52.9,
+   "title_len_avg": 52.8,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 241,
-     "share": 0.267
-    },
-    {
-     "name": "S&P500·ETF·지수·나스닥",
-     "count": 153,
-     "share": 0.17
+     "count": 243,
+     "share": 0.268
     },
     {
      "name": "코스피·폭락·급락·하락장",
-     "count": 153,
+     "count": 155,
+     "share": 0.171
+    },
+    {
+     "name": "S&P500·ETF·지수·나스닥",
+     "count": 154,
      "share": 0.17
     },
     {
      "name": "패턴형(공통점·특징·이유·N가지·착각·과정)",
      "count": 125,
-     "share": 0.139
+     "share": 0.138
     },
     {
      "name": "느낌표 !",
@@ -14309,12 +14339,12 @@
     {
      "name": "금액(억·만원)",
      "count": 81,
-     "share": 0.09
+     "share": 0.089
     },
     {
      "name": "AI",
-     "count": 76,
-     "share": 0.084
+     "count": 77,
+     "share": 0.085
     },
     {
      "name": "vs 비교",
@@ -14354,7 +14384,7 @@
     {
      "name": "과정·벌어진 일·결말·결국",
      "count": 14,
-     "share": 0.016
+     "share": 0.015
     },
     {
      "name": "공통점",
@@ -14413,13 +14443,13 @@
    "text_sources": {
     "자막": 24,
     "음성인식": 46,
-    "설명": 794,
+    "설명": 799,
     "없음": 38
    },
    "content_words": [
     {
      "word": "to",
-     "count": 217
+     "count": 218
     },
     {
      "word": "of",
@@ -14447,7 +14477,7 @@
     },
     {
      "word": "있습니다",
-     "count": 169
+     "count": 170
     },
     {
      "word": "or",
@@ -14466,7 +14496,7 @@
      "count": 152
     }
    ],
-   "chapters_share": 0.427,
+   "chapters_share": 0.424,
    "syl_per_sec_median": 5.08,
    "hooks": [
     {
@@ -14488,36 +14518,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 341874,
+   "comments": 341983,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 51506,
+     "count": 51522,
      "share": 0.151
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 37408,
+     "count": 37417,
      "share": 0.109
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 25919,
+     "count": 25936,
      "share": 0.076
     },
     {
      "name": "칭찬·감사",
-     "count": 19524,
+     "count": 19534,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 18426,
+     "count": 18444,
      "share": 0.054
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 16508,
+     "count": 16521,
      "share": 0.048
     }
    ],
@@ -14587,8 +14617,8 @@
   {
    "weeks": 33,
    "label": "최근 33주",
-   "videos": 904,
-   "channels": 447,
+   "videos": 909,
+   "channels": 448,
    "new_this_week": [
     {
      "id": "CfG6P6nuf60",
@@ -14601,26 +14631,26 @@
      "published": "2026-04-18"
     }
    ],
-   "views_median": 191208.5,
-   "views_per_day_median": 20340.4,
+   "views_median": 190166,
+   "views_per_day_median": 20293.9,
    "ratio_median": 1.25,
-   "success": 304,
+   "success": 307,
    "minutes_median": 18.1,
-   "title_len_avg": 52.9,
+   "title_len_avg": 52.8,
    "title_features": [
     {
      "name": "물음표 ?",
-     "count": 241,
+     "count": 243,
      "share": 0.267
     },
     {
-     "name": "S&P500·ETF·지수·나스닥",
-     "count": 153,
-     "share": 0.169
+     "name": "코스피·폭락·급락·하락장",
+     "count": 155,
+     "share": 0.171
     },
     {
-     "name": "코스피·폭락·급락·하락장",
-     "count": 153,
+     "name": "S&P500·ETF·지수·나스닥",
+     "count": 154,
      "share": 0.169
     },
     {
@@ -14636,17 +14666,17 @@
     {
      "name": "이유",
      "count": 94,
-     "share": 0.104
+     "share": 0.103
     },
     {
      "name": "금액(억·만원)",
      "count": 81,
-     "share": 0.09
+     "share": 0.089
     },
     {
      "name": "AI",
-     "count": 76,
-     "share": 0.084
+     "count": 77,
+     "share": 0.085
     },
     {
      "name": "vs 비교",
@@ -14745,13 +14775,13 @@
    "text_sources": {
     "자막": 24,
     "음성인식": 46,
-    "설명": 796,
+    "설명": 801,
     "없음": 38
    },
    "content_words": [
     {
      "word": "to",
-     "count": 217
+     "count": 218
     },
     {
      "word": "of",
@@ -14779,7 +14809,7 @@
     },
     {
      "word": "있습니다",
-     "count": 169
+     "count": 170
     },
     {
      "word": "or",
@@ -14798,7 +14828,7 @@
      "count": 152
     }
    ],
-   "chapters_share": 0.428,
+   "chapters_share": 0.426,
    "syl_per_sec_median": 5.08,
    "hooks": [
     {
@@ -14820,36 +14850,36 @@
      "hook": "⭐ See What I'm Investing In ⭐ Trade Alerts ⭐ Get Your Questions Answered ⭐ Join Our Private Chatroom ⭐ Exclusive Content About Markets 📘 My Book on Wealth-Build"
     }
    ],
-   "comments": 343537,
+   "comments": 343646,
    "comment_needs": [
     {
      "name": "질문",
-     "count": 51751,
+     "count": 51767,
      "share": 0.151
     },
     {
      "name": "비판(가짜·AI·뻔함)",
-     "count": 37442,
+     "count": 37451,
      "share": 0.109
     },
     {
      "name": "원칙·정답(시청자가 스스로 씀)",
-     "count": 26002,
+     "count": 26019,
      "share": 0.076
     },
     {
      "name": "칭찬·감사",
-     "count": 19699,
+     "count": 19709,
      "share": 0.057
     },
     {
      "name": "경험(내 얘기·나도 잃음)",
-     "count": 18544,
+     "count": 18562,
      "share": 0.054
     },
     {
      "name": "2026 시장(폭락·불장·서킷)",
-     "count": 16611,
+     "count": 16624,
      "share": 0.048
     }
    ],

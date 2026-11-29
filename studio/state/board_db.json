@@ -1,8 +1,18 @@
 {
- "synced_at": "2026-11-29T02:09:15+09:00",
- "tool": "studio_board.py v1.13.0",
+ "synced_at": "2026-11-29T22:59:50+09:00",
+ "tool": "studio_board.py v1.13.4",
  "collections": {
   "channels": [
+   {
+    "at": "2026-11-29T02:50:13.071Z",
+    "createdAt": "2026-11-29T02:50:13.071Z",
+    "input": "https://www.youtube.com/@infomoat/videos",
+    "memo": "",
+    "reply": "",
+    "status": "new",
+    "topic": "economic",
+    "id": "4i01hoq6b40d3oh05fom"
+   },
    {
     "at": "2026-11-28T13:08:40.000Z",
     "createdAt": "2026-11-28T10:13:43.698Z",
@@ -12,6 +22,16 @@
     "status": "done",
     "topic": "economic",
     "id": "ug6ni5ryhpg8k2q3zsm4"
+   },
+   {
+    "at": "2026-11-29T03:00:00.000Z",
+    "createdAt": "2026-11-29T02:46:25.244Z",
+    "input": "https://www.youtube.com/@inside_wallst",
+    "memo": "",
+    "reply": "2026-11-29 12:00 Claude — 주식 고정 채널로 더함 (stock/targets.json · 월가인사이드 · 구독자 1.73만 · 영상 39편, 모두 11-11 뒤). 탐색 → 7편 승인(댓글 받음) → 성공 사례 2편 들어감: 「금요일 급락 뒤 월가 10명이 본 '진짜 바닥'」 77.7만 · 「드러켄밀러가 보고 있는 AI 투자처」 32.9만. 「폭락장, 살까 버틸까… 거장 6명의 대답은 하나였다」 56.2만 · 「하락장에서 다 팔면 생기는 일」 16.5만은 올린 지 7일이 안 돼 12-01 쯤 들어감. 판단은 next_topic.md A-E.",
+    "status": "done",
+    "topic": "economic",
+    "id": "wsu0m3ub9f3dapi0or0q"
    }
   ],
   "episodes": [

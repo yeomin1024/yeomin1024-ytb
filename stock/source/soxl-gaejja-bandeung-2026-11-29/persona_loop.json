@@ -760,20 +760,58 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 19,
+      "at": "2026-11-29T14:12:26Z",
+      "sha": "180b576b0a61bbc3",
+      "reviewers": [
+       {
+        "reviewer": "E19-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 52,
+          "why": "28이니 27이니 공포 지수 숫자를 한참 늘어놓더니 우연일 수도 있다고 하니 김이 빠짐 — 숫자가 많아서 귀로 따라가기 벅참"
+         },
+         {
+          "line": 88,
+          "why": "'같은 폭으로 올리며 늦출 수 있다고 했죠'가 무엇과 같은 폭인지 귀로 듣고는 헷갈리고, 87~90줄이 3장 여름 반등 얘기를 되풀이해 지루함"
+         }
+        ],
+        "hard_words": [
+         "마이크론"
+        ],
+        "keep_watching": true,
+        "best": "27 — 가짜 반등 꼭대기에서 샀다면 적게는 68.6%, 많게는 86.4% 잃었다는 숫자가 지금 물려 있는 내 처지 같아 정신이 번쩍 들고, 그다음 '언제 얼마나 사나'(100~105줄 한도·절반 예시)를 끝까지 듣게 만듦",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [52, 88]",
+         "모르는 말 ['마이크론']"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "19회차(52 공포 지수 숫자 몰림 뒤 김빠짐 · 88 '같은 폭' 무엇과 · 모르는 말 '마이크론') → v20: 19.92 줄 뺌 · '우연일 수도 있지만 참고는 됨' · '똑같이 크게' · 'AI용 메모리를 만드는 미국 회사 마이크론'",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_19.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 19,
-     "sha": "180b576b0a61bbc3",
+     "n": 20,
+     "sha": "761808bf80d8bea6",
      "reviewers": [
-      "E19-P1"
+      "E20-P1"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_19.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_19",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_20.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_20",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T14:04:42Z"
+     "at": "2026-11-29T14:12:26Z"
     }
    },
    "script_rebuttal": {
@@ -2283,20 +2321,88 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 19,
+      "at": "2026-11-29T14:12:26Z",
+      "sha": "180b576b0a61bbc3",
+      "reviewers": [
+       {
+        "reviewer": "K19-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K1",
+          "line": 135,
+          "text": "물린 사람한테 제일 중요한 게 빠졌네요. 12월에 올릴 확률이 95%라면서(76줄) 남긴 몫은 '12월 결정 뒤에 계속 들지 다시 정한다'가 끝입니다. 올리면 파는 건지 더 두는 건지 기준이 없고, 127줄 '남은 그 몫도 정리'도 한도 절반을 넘는 몫만인지 전부인지 귀로 들으면 헷갈립니다. 129줄에서 저점이 깨지면 39~81% 더 빠졌다고 해 놓고 절반 몫은 그대로 두라는 건지도 말이 없고요.",
+          "fix": "127줄을 '한도 절반을 넘는 몫만 정리하고, 절반 안 몫은 다 잃어도 되는 돈이라 둡니다'처럼 분명히 쓰고, 135줄에 12월 결과별로 할 일을 한 문장씩 넣기(예: 더 안 올린다는 말과 함께 동결하면 둔다 / 또 올리면 남긴 몫도 정리하거나 그다음 결정까지 기간을 못 박는다). 새로 한도 절반을 산 사람도 같은 규칙이라고 한 줄."
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 116,
+          "text": "12월 인상 확률이 95%이고 진짜 위험은 그다음 결정이라고 해 놓고(87줄), 첫 확인을 12월 9일이라고 하면 12월에 채울 수 있을 것처럼 들립니다.",
+          "fix": "'12월엔 올릴 가능성이 커서, 실제 확인은 그다음 결정까지 갈 가능성이 큽니다' 한 문장을 더하기."
+         },
+         {
+          "level": "하",
+          "k": "K1",
+          "line": 118,
+          "text": "20줄에서 AI에 돈을 너무 많이 쏟는다는 걱정도 원인이라고 했는데, '원인이 풀렸다'는 확인은 연준 동결만 보고 AI 쪽은 참고로만 보나요? 연준이 멈춰도 AI 걱정이 그대로면 또 가짜일 수 있잖아요.",
+          "fix": "119줄 까닭 뒤에 '그래서 연준이 멈춰도 AI 쪽 걱정이 남으면 가짜일 수 있다'는 한계를 한 줄로 밝히기."
+         },
+         {
+          "level": "하",
+          "k": "K3",
+          "line": 73,
+          "text": "SOXL이 85% 넘게 빠졌을 때도 S&P500 공포 지수가 19.92였다면(51줄), 이번은 시장 전체가 아니라 반도체만 빠진 폭락입니다. 시장 전체 폭락 때 잰 27·28 선을 그대로 대는 게 맞나요?",
+          "fix": "86줄 '약한 근거' 옆에 '이번엔 반도체만 크게 빠져 공포 지수가 덜 오를 수 있다'는 까닭을 짧게 더하기."
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 83,
+          "text": "57줄에선 가짜 반등 때 금리와 달러가 다시 올랐다더니, 83줄에선 가짜 중에도 두 번은 함께 내렸다고 해서 앞뒤가 다르게 들립니다.",
+          "fix": "보는 기간이 다르다는 걸 귀에 들리게: '꼭대기부터 저점이 깨질 때까지는 올랐지만, 확인된 날부터 한 달 동안은 두 번이 내렸습니다'."
+         },
+         {
+          "level": "하",
+          "k": "K3",
+          "line": 24,
+          "text": "큰 반등 30%는 이번 39.9%를 넣으려고 정한 선이라는데, 20%나 50%로 잡으면 '다섯 번 중 네 번'·'아홉 번 중 여섯 번'이 그대로인가요?",
+          "fix": "다른 선(예: 20%·50%)으로 세도 진짜·가짜 비율이 비슷한지 calc 로 확인해 한 문장, 다르면 그 사실을 말하기."
+         }
+        ],
+        "answer_clear": false,
+        "summary": "숫자는 앞뒤가 맞고 한계·절충도 솔직하게 밝혀 큰 반박거리는 없지만, '지금 살지·얼마나·언제 더'와 달리 이미 가진 사람의 남긴 몫을 저점이 깨질 때와 12월에 또 올릴 때(가장 그럴듯한 경우) 어떻게 할지가 정해지지 않아 정답이 분명하지 않음.",
+        "pass": false,
+        "why": [
+         "옳은 선택이 분명하지 않음"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "중 1 · 정답 불명확(이미 가진 분의 남긴 몫 — 저점 깰 때·12월 인상 때) → v20: '아직 못 판 그 몫(절반 넘는 몫)만 정리 · 절반 안 몫은 다 잃어도 되는 돈이라 그대로' · '기다리는 동안 한도의 절반을 넘기지 않음 · 12월 뒤에도 새로 사는 분과 같은 규칙으로 채울지 기다릴지'",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_19.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 19,
-     "sha": "180b576b0a61bbc3",
+     "n": 20,
+     "sha": "761808bf80d8bea6",
      "reviewers": [
-      "K19-반론"
+      "K20-반론"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_19.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_19",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_20.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_20",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T14:04:42Z"
+     "at": "2026-11-29T14:12:26Z"
     }
    }
   }

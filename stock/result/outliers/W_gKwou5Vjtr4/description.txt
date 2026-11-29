@@ -1,0 +1,30 @@
+#미국증시 #국내증시 #반도체 
+메모리 사이클이 정말 정점론인 것인지,
+우리가 놓친 것은 없는지 영상을 통해 확인해보겠습니다.
+
+*본 영상은 정보 제공용이며 특정 종목의 매수·매도를 권유하지 않습니다.
+투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다.
+
+인터뷰·발표(짧은 인용)
+윌리엄 드 게일 — CNBC, 2026-05-25
+제이슨 수 — CNBC, 2026-10-26
+롤프 벌크 — CNBC, 2026-07-29
+산제이 메로트라 — CNBC Mad Money, 2026-03
+젠슨 황 — 엔비디아 CES 2026 기조연설, 2026-01-05 / GTC 2026 기조연설, 2026-03-16
+순다르 피차이 — 구글 I/O 2026 기조연설, 2026-05 / 알파벳 실적 발표, 2026-10-28
+스콧 디보어 — Yahoo Finance, 2026-11-19
+최태원 — CNBC, 2026-08
+딜런 파텔 — Dwarkesh Podcast, 2026-03-13
+리사 수 — iConnections TomorrowX, 2026-11
+
+문서
+마이크론 · 엔비디아 · 알파벳 · 마이크로소프트 · SK하이닉스 · Kuaishou(Kling) 실적 발표와 공식 자료
+OpenAI · Anthropic · Google · AMD 공식 블로그와 문서
+Synthesia 고객 사례 · 알리바바 Wan · 텐센트 Hunyuan 공개 사양
+
+연구·자료
+TrendForce · OpenRouter · SIA · Omdia · IAB · GitHub Octoverse 2026
+arXiv 논문 4편 · Meta Llama 공개 모델 사양
+
+보도
+CNBC · 로이터 · Tom's Hardware · 이코노미스트 · 스포츠경향 · TechCrunch · TheWrap · Engadget · TechNode · 9to5Google · 24/7 Wall St.

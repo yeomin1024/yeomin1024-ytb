@@ -69,20 +69,51 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 3,
+      "at": "2026-11-29T16:11:16Z",
+      "sha": "474f0a199ea30647",
+      "reviewers": [
+       {
+        "reviewer": "E3-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 10,
+          "why": "뻔함 — '20분 동안 무엇부터?' 하고 기대했는데 9줄에 이어 또 식탁·조리대 얘기, 설거지·닦기·바닥 쓸기는 수십 년 매일 해 온 일이라 새 꿀팁이 없어 손가락이 넘기기로 감"
+         }
+        ],
+        "hard_words": [],
+        "keep_watching": true,
+        "best": "7 — '다 못 했어도 울리면 거기서 멈추면 된다'는 말에 매일 밤 끝까지 치워야 한다는 부담이 덜어져 마음이 놓임",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [10]"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "순서를 '아침에 먼저 보이는 곳부터 — 싱크대 설거지 → 식탁 → 바닥은 남으면' 기준 하나로",
+      "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_3.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
     "pending": {
-     "n": 3,
-     "sha": "474f0a199ea30647",
+     "n": 4,
+     "sha": "4cc783f827802ac1",
      "reviewers": [
-      "E3-P1"
+      "E4-P1"
      ],
-     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_3.md",
-     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_exit_3",
+     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_4.md",
+     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_exit_4",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T16:09:08Z"
+     "at": "2026-11-29T16:11:29Z"
     }
    },
    "script_rebuttal": {
@@ -195,20 +226,88 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 3,
+      "at": "2026-11-29T16:11:16Z",
+      "sha": "474f0a199ea30647",
+      "reviewers": [
+       {
+        "reviewer": "K3-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 10,
+          "text": "타이머 울리면 다 못 했어도 멈추라더니(7줄), 설거지 끝내고 닦고 바닥까지 쓸어야 '주방은 끝'이래요. 중간에 울리면 뭘 빼라는 거예요?",
+          "fix": "9~10줄을 순서로 말하기 — '설거지 → 닦기 → 바닥 순서로, 울리면 거기까지'처럼 멈출 곳을 정해 주고, '주방은 끝이죠' 대신 '여기까지 하면 충분하죠' 같은 말로 7줄과 맞춤"
+         },
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 13,
+          "text": "시작은 아침 싱크대 그릇 얘기였는데 마지막엔 식탁만 비우래요. 그럼 아침에 싱크대 그릇은 그대로잖아요.",
+          "fix": "마지막 권유를 도입(2줄) 문제와 잇기 — '오늘 밤엔 설거지 하나만 끝내 보세요'로 바꾸거나, 식탁 하나부터인 까닭을 한마디 붙임"
+         },
+         {
+          "level": "중",
+          "k": "K6",
+          "line": 9,
+          "text": "퇴근하고 저녁 차리고 치운 뒤에 또 20분 마감 근무요? 결국 하는 사람 일만 하나 더 늘었네요. 식구들은요?",
+          "fix": "한 문장으로 나누는 길을 넣기 — 예 '식구마다 하나씩 맡기면 더 짧아지죠' — 혼자 다 하라는 말로 들리지 않게"
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 8,
+          "text": "20분에서 30분이고 집마다 다르다더니(5줄) 바로 '20분 동안'으로 못 박네요.",
+          "fix": "'그럼 이 시간 동안 무엇부터 할까요?'처럼 5줄과 숫자를 맞춤"
+         },
+         {
+          "level": "하",
+          "k": "K8",
+          "line": 6,
+          "text": "청소를 더 하는 게 아니라면서, 매일 밤 청소 시간이 하나 더 생긴 거잖아요.",
+          "fix": "'청소를 더 오래 하는 게 아니라, 끝나는 시간을 정하는 겁니다'로 다듬어 '시간 상한'이 핵심임을 분명히"
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 12,
+          "text": "'꺼내 두는 사람도 많습니다' — 많다는 건 어디서 나온 말이에요?",
+          "fix": "근거 없는 수량 표현을 빼고 '꺼내 두면 아침이 한결 가볍죠'처럼 이득으로 말함"
+         }
+        ],
+        "answer_clear": true,
+        "summary": "숫자·사실이 틀린 곳은 없고 '끝나는 시간을 정한다'는 결론도 분명하지만, '울리면 멈춰라'(7줄)와 '설거지 끝·바닥까지 쓸면 주방 끝'(9~10줄)이 부딪히고, 도입(싱크대 그릇)과 마지막 권유(식탁 하나)가 어긋나며, 누가 하는지(혼자 몫) 빈틈이 있음 — 상 0·중 3·하 3.",
+        "pass": false,
+        "why": [
+         "중 3 > 1"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "타이머와 순서 맞춤(울리면 거기까지) · 끝 권유 = 싱크대 설거지 하나 (도입과 이음) · 식구마다 하나씩 · '이 시간 동안' · '더 오래 하는 게 아니라' · 다음 날 준비 = 한 정리 전문가",
+      "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_3.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
     "pending": {
-     "n": 3,
-     "sha": "474f0a199ea30647",
+     "n": 4,
+     "sha": "4cc783f827802ac1",
      "reviewers": [
-      "K3-반론"
+      "K4-반론"
      ],
-     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_3.md",
-     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_rebuttal_3",
+     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_4.md",
+     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_rebuttal_4",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T16:09:08Z"
+     "at": "2026-11-29T16:11:29Z"
     }
    }
   }

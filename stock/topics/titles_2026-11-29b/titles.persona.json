@@ -1,0 +1,60 @@
+{
+ "tool": "persona_gate.py v1.2",
+ "about": "페르소나 반복 검증 기록 — guides/persona_loop.md",
+ "items": {
+  "X01": {
+   "title": {
+    "rounds": [],
+    "pending": {
+     "n": 1,
+     "sha": "591f4d8380df7e4f",
+     "reviewers": [
+      "T1-P1",
+      "T1-반론"
+     ],
+     "prompt": "stock/topics/titles_2026-11-29b/persona/X01_title_1.md",
+     "answers": "stock/topics/titles_2026-11-29b/persona/answers_X01_title_1",
+     "ours_idx": 9,
+     "text": "제목: 골드만 '삼전·하닉 이익 70% 줄어도 이미 주가에 반영'\n썸네일 문구: \n보조 문구: ",
+     "at": "2026-11-29T07:36:41Z"
+    }
+   }
+  },
+  "X02": {
+   "title": {
+    "rounds": [],
+    "pending": {
+     "n": 1,
+     "sha": "9f0fc3b2ebd5a3de",
+     "reviewers": [
+      "T1-P1",
+      "T1-반론"
+     ],
+     "prompt": "stock/topics/titles_2026-11-29b/persona/X02_title_1.md",
+     "answers": "stock/topics/titles_2026-11-29b/persona/answers_X02_title_1",
+     "ours_idx": 4,
+     "text": "제목: 목표가 깎고도 29만원, 삼성전자는 지금 17.9만원\n썸네일 문구: \n보조 문구: ",
+     "at": "2026-11-29T07:36:41Z"
+    }
+   }
+  },
+  "X03": {
+   "title": {
+    "rounds": [],
+    "pending": {
+     "n": 1,
+     "sha": "dd1eeaca48e52380",
+     "reviewers": [
+      "T1-P1",
+      "T1-반론"
+     ],
+     "prompt": "stock/topics/titles_2026-11-29b/persona/X03_title_1.md",
+     "answers": "stock/topics/titles_2026-11-29b/persona/answers_X03_title_1",
+     "ours_idx": 4,
+     "text": "제목: 연준 올린 2018년 12월 −9.2%, 이번 12월 인상 99%\n썸네일 문구: \n보조 문구: ",
+     "at": "2026-11-29T07:36:41Z"
+    }
+   }
+  }
+ }
+}

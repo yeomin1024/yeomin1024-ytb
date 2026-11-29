@@ -1,5 +1,5 @@
 {
- "tool": "gaejja_check.py v1.11",
+ "tool": "gaejja_check.py v1.12",
  "decay_example": {
   "index_down_pct": -10.0,
   "index_back_pct": 11.1,
@@ -7,7 +7,7 @@
   "lev_up_pct": 33.3,
   "lev_after_pct": -6.7
  },
- "made": "2026-11-29T12:58:06",
+ "made": "2026-11-29T13:08:43",
  "last_date": "2026-11-27",
  "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",
  "rules": {
@@ -1784,6 +1784,98 @@
     "broken": "2025-01-27",
     "later_low": "2025-04-08",
     "drop_pct": -67.1
+   }
+  ],
+  "break_next_open": [
+   {
+    "tag": "2022",
+    "broken": "2022-02-23",
+    "break_close": 35.91,
+    "next": "2022-02-24",
+    "next_open": 31.81,
+    "next_open_vs_break_close_pct": -11.4,
+    "last_vs_next_open_pct": 15.0,
+    "min_close_after_vs_next_open_pct": -78.2
+   },
+   {
+    "tag": "2022",
+    "broken": "2022-04-11",
+    "break_close": 26.49,
+    "next": "2022-04-12",
+    "next_open": 28.04,
+    "next_open_vs_break_close_pct": 5.9,
+    "last_vs_next_open_pct": 30.4,
+    "min_close_after_vs_next_open_pct": -75.3
+   },
+   {
+    "tag": "2022",
+    "broken": "2022-06-10",
+    "break_close": 18.81,
+    "next": "2022-06-13",
+    "next_open": 16.93,
+    "next_open_vs_break_close_pct": -10.0,
+    "last_vs_next_open_pct": 116.0,
+    "min_close_after_vs_next_open_pct": -59.1
+   },
+   {
+    "tag": "2022",
+    "broken": "2022-09-21",
+    "break_close": 11.4,
+    "next": "2022-09-22",
+    "next_open": 11.17,
+    "next_open_vs_break_close_pct": -2.0,
+    "last_vs_next_open_pct": 227.4,
+    "min_close_after_vs_next_open_pct": -38.0
+   },
+   {
+    "tag": "2025",
+    "broken": "2024-09-06",
+    "break_close": 25.96,
+    "next": "2024-09-09",
+    "next_open": 27.18,
+    "next_open_vs_break_close_pct": 4.7,
+    "last_vs_next_open_pct": 34.5,
+    "min_close_after_vs_next_open_pct": -69.6
+   },
+   {
+    "tag": "2025",
+    "broken": "2025-01-27",
+    "break_close": 25.06,
+    "next": "2025-01-28",
+    "next_open": 25.44,
+    "next_open_vs_break_close_pct": 1.5,
+    "last_vs_next_open_pct": 43.8,
+    "min_close_after_vs_next_open_pct": -67.6
+   },
+   {
+    "tag": "now",
+    "broken": "2026-10-22",
+    "break_close": 82.11,
+    "next": "2026-10-23",
+    "next_open": 81.64,
+    "next_open_vs_break_close_pct": -0.6,
+    "last_vs_next_open_pct": -55.2,
+    "min_close_after_vs_next_open_pct": -62.2
+   },
+   {
+    "tag": "now",
+    "broken": "2026-10-30",
+    "break_close": 77.05,
+    "next": "2026-11-02",
+    "next_open": 79.45,
+    "next_open_vs_break_close_pct": 3.1,
+    "last_vs_next_open_pct": -54.0,
+    "min_close_after_vs_next_open_pct": -61.1
+   },
+   {
+    "tag": "now",
+    "broken": "2026-11-20",
+    "break_close": 30.88,
+    "next": "2026-11-23",
+    "next_open": 44.82,
+    "next_open_vs_break_close_pct": 45.1,
+    "last_vs_next_open_pct": -18.4,
+    "min_close_after_vs_next_open_pct": -28.6
    }
   ]
  },

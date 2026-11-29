@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.11 — 2026-11-29 — 반론 검토 12회차 '지금 깊이는 2022 바닥과 같은데 가짜는 얕은 저점': 반등마다 시작 저점이 1년 최고 종가보다 몇 % 아래 (low_from_1y_high_pct) · 진짜·가짜·지금 깊이 (separate.depth).
+# VERSION: v1.12 — 2026-11-29 — 반론 검토 13회차 '저점 깨지면 다음 날 판다 — 이번 11월 20일 뒤엔 39.9% 올랐잖아': 저점 깬 날 다음 거래일 장 시작 값 (break_next_open — SOXL_ohlc.csv 시가) · 이번 폭락 가짜 반등 공포 지수 (vix_confirm_fake_now_episode 로그).
+# 이전 v1.11 — 2026-11-29 — 반론 검토 12회차 '지금 깊이는 2022 바닥과 같은데 가짜는 얕은 저점': 반등마다 시작 저점이 1년 최고 종가보다 몇 % 아래 (low_from_1y_high_pct) · 진짜·가짜·지금 깊이 (separate.depth).
 # 이전 v1.10 — 2026-11-29 — 반론 검토 8회차 '조금씩이 몇 %인지': sell_ladder (지금 값과 가짜 반등 최소 높이 값 사이를 셋으로 — 예시일 뿐, 예측 아님).
 # 이전 v1.9 — 2026-11-29 — 이탈 검토 6회차 '값이 깎이는 숫자 예': decay_example (지수 −10% 뒤 다음 날 제자리 → 세 배 상품은 어디에).
 # 이전 v1.8 — 2026-11-29 — 사용자 지시 "네 가지 조사해서 고치고 검증 더 돌려": 11-23 그날 (엔비디아·나스닥·반도체 지수·SOXL 와 10년 금리·브렌트유·달러·공포 지수 — nov23) ·
@@ -49,7 +50,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.11"
+VERSION = "v1.12"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -446,6 +447,29 @@ def build() -> dict:
     sep["fake_top_from_low"] = ftl
     sep["fake_top_from_low_min"] = min(ftl)
     sep["break_to_later_low"] = btl
+    # v1.12 저점 깬 날 → 다음 거래일 장 시작 값 (규칙 '다음 날 장 시작에 판다'의 값) — 과거 가짜 6번 + 이번 폭락 가짜 전부
+    op = {}
+    pth = HERE / "data" / "SOXL_ohlc.csv"
+    for row in csv.DictReader(pth.open(encoding="utf-8")):
+        op[row["date"]] = float(row["open"])
+    bno = []
+    for e in eps:
+        for r in e["rallies"]:
+            if r["broken"]:
+                bi = D.index(r["broken"])
+                if bi + 1 >= len(D) or D[bi + 1] not in op:
+                    log("CHECK", logging.WARNING, problem="다음 날 시가 없음", broken=r["broken"])
+                    continue
+                nxt = D[bi + 1]
+                after = C[bi + 1:]                                   # 판 날(다음 날) 뒤 가장 낮은 종가 — 지금까지
+                bno.append({"tag": e["tag"], "broken": r["broken"], "break_close": round(C[bi], 2), "next": nxt, "next_open": op[nxt],
+                            "next_open_vs_break_close_pct": round((op[nxt] / C[bi] - 1) * 100, 1),
+                            "last_vs_next_open_pct": round((C[-1] / op[nxt] - 1) * 100, 1),
+                            "min_close_after_vs_next_open_pct": round((min(after) / op[nxt] - 1) * 100, 1)})
+    sep["break_next_open"] = bno
+    log("BREAK_OPEN", rows=" ".join(f"{x['tag']}:{x['broken']}:{x['break_close']}->{x['next_open']}({x['next_open_vs_break_close_pct']}%)" for x in bno),
+        src=pth.name)
+    log("VIX_NOW_FAKES", vix=vf_now)
     log("FAKE_TOP", from_low=ftl, min=min(ftl), break_to_later=[x["drop_pct"] for x in btl])
     log("SEPARATE", vix_true=vt, vix_fake_max=max(vf), clean=sep["vix_split_clean"], fake_tnx_up=f"{sep['best_fake_tnx_up']}/{len(fk)}",
         fake_dxy_up=f"{sep['best_fake_dxy_up']}/{len(fk)}")

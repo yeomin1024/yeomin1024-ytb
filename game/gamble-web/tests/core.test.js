@@ -1,4 +1,5 @@
-// VERSION: v0.12.0-web.1 — 2026-11-29 — 교섭은 매치 동안 이어짐 · 교섭 횟수 제한 없음 · 시선 끌기가 뒤를 보던 왕을 앞으로 · 점수(왕 1·노예 2) · 먼저 5점(두 판마다 판정) 시험
+// VERSION: v0.12.1-web.1 — 2026-11-29 — 시험 더함: 시선 끌기 동안 왕 뒤돌아보기 안 됨 (사람·AI)
+// 이전 VERSION: v0.12.0-web.1 — 2026-11-29 — 교섭은 매치 동안 이어짐 · 교섭 횟수 제한 없음 · 시선 끌기가 뒤를 보던 왕을 앞으로 · 점수(왕 1·노예 2) · 먼저 5점(두 판마다 판정) 시험
 // 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자(경고·교섭 멈춤) · 간파 = 협력자 보기 중 손짓 → 협력자 떠남 · 시선 끌기 중 왕이 내도 붙잡음 · 노예 턴 시선 끌기 중 교섭 · 경고 2개 패배·봉인 없앰 시험
 // 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — 방어(가리기·바꿔치기·무작위) = 고르는 중 + 속임수 경고 뒤 · 뒤돌아보기 = 켜고 끄는 상태(횟수 제한 없음 · 뒤를 보는 동안 테이블 안 보임 · 그동안 교섭·협력자 보기 = 간파) · 경고 · AI 행동 켜기·끄기 시험
 // 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 협력자 교섭·의심 불·협력자 보기·뒤돌아보기 시험 (부르기·몸 수색 시험은 지움) · 무작위는 고르는 중에만 · 가리기·바꿔치기 매치당 1번
@@ -371,6 +372,16 @@ const tests = {
     m.plan[m.king].commit_at = 0.2; runUntil(m, () => m.phase === Phase.SLAVE_TURN, "table");
     check(m.start_acc_look().ok, "다시 교섭 없이 협력자 보기");
     run(m, 1.9, "table"); check((first(m, "info") || {}).source === "acc", "→ 왕 카드");
+  },
+  attention_blocks_king_views() {
+    const m = hm(37, brain("inert"), []); m.start();
+    check(m.why_not(0, "turnaround") === "", "평소엔 뒤돌아보기 됨");
+    m.attention_by(1);
+    check(m.why_not(0, "turnaround") === "distracted" && !m.turnaround().ok, "상대가 시선을 끄는 동안 뒤돌아보기 안 됨");
+    run(m, 3.1, "table"); check(m.why_not(0, "turnaround") === "", "시선 끌기가 끝나면 다시 됨");
+    const m2 = hm(38, brain("inert", { expose_rate: 10.0, perception: 1.0 }), []); startSlave(m2); m2.acc_deal[0] = true; m2.acc_lamp[0] = true;
+    m2.attention(); m2.start_acc_look(); run(m2, 2.0, "table");
+    check(!first(m2, "turn_back") && (first(m2, "info") || {}).source === "acc", "AI 왕도 시선 끌기 동안엔 못 돌아봄 → 협력자 보기 성공");
   },
   attention_turns_king_front() {
     const m = hm(36, brain("inert", { force_watch: "face" }), []); startKingChoosing(m);

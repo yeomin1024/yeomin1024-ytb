@@ -1,4 +1,5 @@
-// VERSION: v0.12.0-web.1 — 2026-11-29 — 점수판 '먼저 5점' · 판 이름 'n판' · 교섭은 매치 동안(알림·상태 글) · 교섭 횟수 표시 없앰 · 매치 결과에 마지막 판 카드
+// VERSION: v0.12.1-web.1 — 2026-11-29 — 시선 끌기 동안 왕의 [상대 보기]·[뒤돌아보기] 못 씀 (켜져 있던 상대 보기는 꺼짐 · 알림·안내)
+// 이전 VERSION: v0.12.0-web.1 — 2026-11-29 — 점수판 '먼저 5점' · 판 이름 'n판' · 교섭은 매치 동안(알림·상태 글) · 교섭 횟수 표시 없앰 · 매치 결과에 마지막 판 카드
 // 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤 화면: 교섭했으면 협력자, 아니면 아무도 없음 · 시선 끌기 중 붙잡음 안내 · 왕이 고르는 중 내 물건 숨김(카드만) · 노예 턴 교섭 버튼(시선 끌기 중) · 경고 ●○·봉인 표시 없앰
 // 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — (상대 보기·뒤돌아보기 중엔 마우스가 버튼 위여도 시선 고정 — 브라우저 시험에서 찾음) 왕: 고르는 중 버튼 = 상대 보기·뒤돌아보기·무작위·가리기·바꿔치기(경고 뒤 열림) · 뒤돌아보기 = 켜고 끄기(W, 고르는 중·낸 뒤·판단 때) — 뒤 화면(뒤에 선 사람)·테이블 안 보임 · 상대 왕이 뒤를 보면 뒤통수·안내 · 설정 '상대 행동 (O)' 창: AI 행동 11가지 켜기·끄기
 // 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 협력자 = 왕 뒤에 선 사람(그림) · 왕: [상대 보기](V) 켜고 끄기 · 무작위는 고르는 중 · 상대 클릭 = 뒤돌아보기 · 노예: [협력자 교섭]·[협력자 보기] 누르고 있기(키 2) · 단계마다 그 단계 버튼만 · 의심 칸 = '협력자 의심' 불
@@ -59,7 +60,7 @@
     '<b>협력자</b>는 노예가 교섭해야 왕 뒤에 서요. 노예가 협력자를 봐도 왕 눈엔 <b>자기를 보는 것과 똑같아</b> 보여요.<br><br>' +
     '<span class="s">노예 (공격)</span> 반사경 물건을 <b>1.5초</b> 계속 보면 상대 카드 — 게이지가 차면 상대에게 <span class="lamp">\'!\'</span><br>' +
     '&nbsp;&nbsp;\'협력자 교섭\' <b>2.5초</b> 누르고 있기 — <b>왕이 고르는 동안</b>, 또는 <b>내 차례엔 시선 끌기 중에</b>. 왕이 0.5초 넘게 보면 <span class="red">\'협력자 의심\' 불</span><br>' +
-    '&nbsp;&nbsp;교섭이 한 번 되면 <b>매치 동안</b>(간파될 때까지) 내가 고를 때 \'협력자 보기\' <b>1.8초</b> → 왕 카드 · 교섭은 횟수 제한 없음 · <b>시선 끌기</b> 중엔 왕이 내도 끝날 때까지 내가 계속 행동<br>' +
+    '&nbsp;&nbsp;교섭이 한 번 되면 <b>매치 동안</b>(간파될 때까지) 내가 고를 때 \'협력자 보기\' <b>1.8초</b> → 왕 카드 · 교섭은 횟수 제한 없음 · <b>시선 끌기</b>(3초) 중엔 왕이 내도 끝날 때까지 내가 계속 행동 · 그동안 왕은 상대 보기·뒤돌아보기 못 함<br>' +
     '<span class="k">왕 (방어)</span> <b>고르는 중</b>: 상대 보기 · 뒤돌아보기 · <b>속임수 경고(\'!\'·의심 불·뒤의 협력자)가 한 번이라도 뜨면</b> 무작위로 내기 · 가리기 · 바꿔치기(가리기·바꿔치기는 매치당 1번)<br>' +
     '&nbsp;&nbsp;<b>뒤돌아보기</b>(W, 켜고 끄기, 언제나) — 뒤를 보는 동안 테이블이 안 보이고 상대도 그걸 봐요. 교섭한 노예면 협력자가 서 있고, 그때 협력자가 <b>카드를 알려 주는 손짓</b>을 하면 <span class="red">간파</span><br>' +
     '밝혀내기 성공(물건 확인 · 간파): <b>그 턴 무효 → 다시 고름</b> · 들킨 반사경 물건은 압수 · 간파된 협력자는 떠남(다시 교섭 가능) / 물건 확인 헛짚음: 내 다음 차례 −10초<br><br>' +
@@ -601,9 +602,10 @@
     drain();
   }
   // 왕이 고르는 중: 내 카드 ↔ 상대 테이블 (상대를 지켜보는 동안엔 카드를 못 고름 — 다시 눌러 돌아옴)
-  const canViewOpp = () => game.phase === Phase.KING_TURN && game.king === 0 && game.committed[0] === -1;
+  const distracted = () => game.t < game.blind_until; // 상대(노예)가 시선을 끄는 중 — 상대 보기·뒤돌아보기 안 됨
+  const canViewOpp = () => game.phase === Phase.KING_TURN && game.king === 0 && game.committed[0] === -1 && !distracted();
   function toggleViewOpp() {
-    if (!canViewOpp()) return { ok: false, why: game.king === 0 ? "choosing_only" : "not_king" };
+    if (!canViewOpp()) return { ok: false, why: game.king !== 0 ? "not_king" : distracted() ? "distracted" : "choosing_only" };
     view.peek_opp = !view.peek_opp;
     GameLog.info("VIEW", { event: "peek_opp", on: view.peek_opp, t: game.t });
     return { ok: true };
@@ -643,6 +645,7 @@
       no_deal: "교섭이 안 됨 — 상대가 고를 때 교섭", deal: "이미 교섭됨 (매치 동안)", negotiating: "교섭 중", looking: "보는 중",
       not_negotiating: "교섭 중이 아님", no_alert: "속임수 경고('!'·의심 불) 뒤에", looking_back: "뒤를 보는 중엔 못 함",
       not_now: "지금은 못 함", not_back: "뒤를 보고 있지 않음", attention_only: "내 차례엔 시선 끌기 중에만",
+      distracted: "상대가 시선을 끄는 중엔 못 함",
     };
     if (code === "choosing_only" && (id === "cover" || id === "fake" || id === "random")) return "카드를 고르는 중에만";
     return m[code] || code;
@@ -722,7 +725,10 @@
       case "hold":
         toast(game.slave === 0 ? "왕이 냈지만 시선 끌기 중 — 끝날 때까지 계속 행동할 수 있어요" : "상대가 시선을 끌었다 — 끝날 때까지 넘어가지 않음", game.slave === 0 ? "good" : "warn");
         break;
-      case "attention": toast(me ? "시선 끌기 — 3초 동안 상대가 못 봄" : "상대가 술잔을 쏟았다 — 3초간 상대 시선이 안 보임", me ? "good" : "warn"); break;
+      case "attention":
+        if (!me && view.peek_opp) { view.peek_opp = false; GameLog.info("VIEW", { event: "peek_opp", on: false, why: "attention", t: game.t }); }
+        toast(me ? "시선 끌기 — 3초 동안 상대가 못 봄 (상대 보기·뒤돌아보기도 못 함)" : "상대가 술잔을 쏟았다 — 3초간 상대 시선이 안 보이고 상대 보기·뒤돌아보기도 안 됨", me ? "good" : "warn");
+        break;
       case "cover": toast(me ? "가리기 준비 — 낼 카드에 칩 (반사경 차단)" : "상대가 칩을 올려 둠 — 반사경 안 통함", me ? "good" : "warn"); break;
       case "random":
         if (me) { view.hide_my_card = true; toast("무작위로 냈다 — 나도 모름, 엿보기·협력자 차단", "good"); }
@@ -832,7 +838,7 @@
     let title = "", sub = "", myMove = false;
     if (ph === Phase.IDLE) title = "책상 위 물건을 고르고 시작하세요";
     else if (game._holding() && game.slave === 0) { title = "왕이 냈다 — 시선 끌기가 끝날 때까지 내가 행동"; sub = `${Math.max(0, game.hold_until - game.t).toFixed(1)}초 남음 · 협력자 교섭(키 2)·라이터 놓기`; myMove = true; }
-    else if (game._holding() && !game.looking_back[0]) { title = "상대가 시선을 끌었다 — 끝날 때까지 기다림"; sub = `${Math.max(0, game.hold_until - game.t).toFixed(1)}초 남음 · 뒤돌아보기(W)는 됨`; }
+    else if (game._holding() && !game.looking_back[0]) { title = "상대가 시선을 끌었다 — 끝날 때까지 기다림"; sub = `${Math.max(0, game.hold_until - game.t).toFixed(1)}초 남음 · 그동안 상대 보기·뒤돌아보기 안 됨`; }
     else if (meKing && game.looking_back[0]) { title = "뒤를 보는 중 — 뒤에 선 사람을 확인하세요"; sub = "테이블이 안 보여요 · W(또는 화면 클릭)로 앞 보기"; myMove = true; }
     else if (ph === Phase.KING_TURN && meKing && view.peek_opp) { title = "상대를 지켜보는 중 — 수상한 손짓을 잡으세요"; sub = "0.5초 넘게 보면 '협력자 의심' 불 · 카드를 고르려면 '상대 보기'(V)를 다시"; myMove = true; }
     else if (ph === Phase.KING_TURN && meKing) { title = "내 차례 — 카드를 골라 엎으세요"; sub = game.alerted[0] ? "고르는 중: 가리기·바꿔치기·무작위 · 상대 보기(V) · 뒤돌아보기(W)" : "상대 보기(V)·뒤돌아보기(W) · 속임수 경고가 뜨면 가리기·바꿔치기·무작위"; myMove = true; }
@@ -845,6 +851,8 @@
     else if (ph === Phase.JUDGE) title = "상대가 판단 중…";
     else if (ph === Phase.REVEALED) title = "공개!";
     else if (ph === Phase.MATCH_OVER) title = "매치 끝";
+    if (meKing && distracted() && !game._holding() && (ph === Phase.KING_TURN || ph === Phase.SLAVE_TURN))
+      sub = `상대가 술잔을 쏟았다 — ${Math.max(0, game.blind_until - game.t).toFixed(1)}초간 상대 보기·뒤돌아보기 안 됨`;
     if (pickMode) { title = "확인할 물건을 클릭하세요"; sub = "Esc 취소"; }
     setText("title", title); setText("sub", sub);
     $("title").classList.toggle("mine", myMove);
@@ -932,6 +940,7 @@
       if ((id === "negotiate" && game.negotiating[0]) || (id === "acc_look" && game.acc_looking[0])) why = ""; // 누르고 있는 중
       if (id === "turnaround" && game.looking_back[0]) why = ""; // 뒤를 보는 중 = 앞 보기 버튼
       if (id === "view_opp" && game.looking_back[0]) why = "looking_back";
+      if (id === "view_opp" && why === "choosing_only" && game.king === 0 && distracted() && game.phase === Phase.KING_TURN && game.committed[0] === -1) why = "distracted";
       e.btn.classList.toggle("on", (id === "view_opp" && view.peek_opp) || (id === "turnaround" && game.looking_back[0]) || holding === id);
       e.btn.disabled = why !== "";
       const sub = why === "" ? subText(id, desc) : shortWhy(id, why);

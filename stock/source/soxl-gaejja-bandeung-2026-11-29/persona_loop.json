@@ -798,20 +798,54 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 20,
+      "at": "2026-11-29T14:16:47Z",
+      "sha": "761808bf80d8bea6",
+      "reviewers": [
+       {
+        "reviewer": "E20-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 24,
+          "why": "21~23줄에 퍼센트 숫자가 줄줄이 나온 뒤 '같은 잣대로 재려고 정한 기준'이라는 기준 설명이 한 번 더 붙어 머리가 복잡하고 잠깐 지루함 — 끌 만큼은 아니고 25~27줄 손실 숫자에서 다시 붙잡힘"
+         }
+        ],
+        "hard_words": [
+         "실적"
+        ],
+        "keep_watching": true,
+        "best": "49~50줄 — 진짜 반등 세 번은 모두 공포 지수 28을 넘었고 가짜 여섯 번은 모두 27 아래였다는 말이, 누구 말을 믿을지 몰라도 내가 직접 확인해 볼 수 있는 잣대라 가장 붙잡힘",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [24]",
+         "모르는 말 ['실적']"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "20회차(24 큰 반등 기준 설명 덧붙임 · 모르는 말 '실적') → v21: 24줄 뺌 · '매출과 이익'",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_20.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 20,
-     "sha": "761808bf80d8bea6",
+     "n": 21,
+     "sha": "209c4876dd94b306",
      "reviewers": [
-      "E20-P1"
+      "E21-P1"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_20.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_20",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_21.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_21",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T14:12:26Z"
+     "at": "2026-11-29T14:16:47Z"
     }
    },
    "script_rebuttal": {
@@ -2389,20 +2423,79 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 20,
+      "at": "2026-11-29T14:16:47Z",
+      "sha": "761808bf80d8bea6",
+      "reviewers": [
+       {
+        "reviewer": "K20-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 127,
+          "text": "'이번 11월 20일처럼 깨진 날이 바로 바닥일 수도'라니, 11월 20일이 바닥이라는 건가요? 90줄에선 가짜 쪽에 더 가깝다(=저점을 또 깰 수 있다)고 했고, 30줄에선 바닥은 지나야 안다면서 같은 영상에서 말이 엇갈립니다.",
+          "fix": "'바닥'이라는 말을 빼고 '이번 11월 20일처럼, 저점이 깨진 바로 다음 날 크게 반등할 수도 있습니다'로 바꿔, 11월 20일이 바닥이라고 정하지 않기"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 116,
+          "text": "109줄에서 '채우는 때는 하나'라고 해 놓고 116줄에서 물가·금리·달러 조건을 더 붙이네요. 12월에 연준이 동결하고 더 안 올린다고 했는데 그 전에 물가가 높게 나왔다면, 채우나요, 기다리나요?",
+          "fix": "116줄을 따로 붙는 조건이 아니라 '이런 소식이 나오면 동결이 그만큼 늦어질 수 있다'는 설명으로 바꾸거나, 109줄을 '채우는 잣대는 금리 결정 하나'로 고쳐 116줄은 미리 볼 신호로 두기"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 129,
+          "text": "98~99줄에서 한도 전체를 '다 잃어도 버틸 돈'으로 정했는데, 129줄은 '절반 안의 몫이 다 잃어도 되는 돈이라' 둔다고 하네요. 그러면 절반에서 한도까지의 몫도 다 잃어도 되는 돈인데 왜 그것만 파나요?",
+          "fix": "129줄의 까닭을 '절반 안의 몫은 지금 기준 안이라 그대로 둡니다'처럼, 지금은 절반까지만 둔다는 135줄 기준과 같은 말로 바꾸기"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 82,
+          "text": "56줄에선 가짜 반등 여섯 번 중 다섯 번이 금리·달러가 올랐다더니, 82줄에선 가짜 중 두 번은 금리·달러가 함께 내렸다고요? 다섯에 둘을 더하면 일곱이라, 귀로만 들으면 앞뒤가 다르게 들립니다.",
+          "fix": "82줄에 '반등 뒤 첫 한 달만 보면'처럼 기간을 붙여, 56줄의 '꼭대기부터 저점이 깨질 때까지'와 보는 기간이 다르다는 걸 한 번 더 짚기"
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 46,
+          "text": "2020년엔 코로나가 풀린 게 아니라 연준이 돈을 풀었고, 2025년엔 관세가 사라진 게 아니라 90일 미뤘을 뿐인데 '원인이 풀렸다'고 하면 과장 아닌가요?",
+          "fix": "46·52·84·142줄을 118줄의 '정책 소식'과 맞춰 '원인에 맞서는 정책 소식이 나온 무렵'처럼 말을 통일하기"
+         }
+        ],
+        "answer_clear": true,
+        "summary": "숫자는 대본 안에서 앞뒤가 맞고, 과거 자료의 한계(9번 표본·공포 지수·절반 절충)도 스스로 밝혀 큰 반박거리는 없습니다. 다만 127줄은 11월 20일을 '바닥'이라고 불러 '가짜 쪽에 더 가깝다'는 결론과 부딪히고, 채우는 조건과 남겨 둘 몫을 설명하는 말 몇 곳이 조금씩 엇갈립니다.",
+        "pass": true,
+        "why": []
+       }
+      ],
+      "pass": true,
+      "fixed_after": "✅ 상 0·중 1(11월 20일을 '바닥') → v21: '저점이 깨진 다음 날 크게 반등할 수도'",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_20.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 20,
-     "sha": "761808bf80d8bea6",
+     "n": 21,
+     "sha": "209c4876dd94b306",
      "reviewers": [
-      "K20-반론"
+      "K21-반론"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_20.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_20",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_21.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_21",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T14:12:26Z"
+     "at": "2026-11-29T14:16:47Z"
     }
    }
   }

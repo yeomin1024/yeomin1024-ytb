@@ -4,55 +4,197 @@
  "items": {
   "X01": {
    "title": {
-    "rounds": [],
+    "rounds": [
+     {
+      "n": 1,
+      "at": "2026-11-29T07:37:51Z",
+      "sha": "591f4d8380df7e4f",
+      "reviewers": [
+       {
+        "reviewer": "T1-P1",
+        "persona": "P1",
+        "feed_picks": [
+         9,
+         10
+        ],
+        "feed_why": "삼전·하닉에 돈이 묶여 있어서 둘 다 내 종목 얘기다. 9는 골드만이라는 믿을 만한 이름이 '이미 반영'이라니 더 안 떨어질지 확인하고 싶어 먼저 누르고, 10은 107조 벌고도 왜 빠졌는지 궁금해서 누른다. 8은 '무조건 이렇게 하세요'가 장사꾼 말 같아 넘긴다.",
+        "candidate_click": true,
+        "trust": "믿음",
+        "stop": "골드만 · 삼전·하닉 · 이미 주가에 반영",
+        "fix": "썸네일 문구가 비어 있어 제목만으로 고르게 된다 — '이익 70%'가 정말 줄어든다는 전망인지 '줄어도'라는 가정인지 헷갈리니, 썸네일에 '그럼 내 삼전은 더 빠지나?'처럼 내 질문을 쓰면 확실히 누른다.",
+        "pass": true,
+        "why": []
+       },
+       {
+        "reviewer": "T1-반론",
+        "persona": "반론",
+        "feed_picks": [
+         9,
+         5
+        ],
+        "feed_why": "9는 '70% 줄어도 이미 반영'이라는 센 주장이라 골드만이 진짜 그렇게 말했는지, 무슨 가정인지 따져 보려고 누른다. 5는 7,500과 4,800 두 쪽을 같이 놓아 한쪽 권유로 안 보여서 누른다. 7·8은 '이 기업'·'무조건 이렇게'가 낚시라 넘긴다.",
+        "candidate_click": true,
+        "trust": "의심",
+        "stop": "이익 70% 줄어도 (전망인지 가정인지, 어느 해 이익 기준인지 없음) · 이미 주가에 반영 (그러니 지금 사라는 말로 들림 — 언제 보고서인지도 없음)",
+        "fix": "따옴표 안이 보고서 원문 그대로인지 밝히고 '가정'임을 드러내기 — 예: 골드만 '이익 70% 줄어도 반영'… 그 가정 따져 보니 / 썸네일엔 보고서 날짜·조건을 짧게 넣어 사라는 말로 안 읽히게.",
+        "pass": true,
+        "why": []
+       }
+      ],
+      "pass": true,
+      "fixed_after": "2회차 전: 기준(누구·언제·무엇)·가정임을 밝힘",
+      "prompt": "stock/topics/titles_2026-11-29b/persona/X01_title_1.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      },
+      "text": "제목: 골드만 '삼전·하닉 이익 70% 줄어도 이미 주가에 반영'\n썸네일 문구: \n보조 문구: "
+     }
+    ],
     "pending": {
-     "n": 1,
+     "n": 2,
      "sha": "591f4d8380df7e4f",
      "reviewers": [
-      "T1-P1",
-      "T1-반론"
+      "T2-P1",
+      "T2-반론"
      ],
-     "prompt": "stock/topics/titles_2026-11-29b/persona/X01_title_1.md",
-     "answers": "stock/topics/titles_2026-11-29b/persona/answers_X01_title_1",
-     "ours_idx": 9,
+     "prompt": "stock/topics/titles_2026-11-29b/persona/X01_title_2.md",
+     "answers": "stock/topics/titles_2026-11-29b/persona/answers_X01_title_2",
+     "ours_idx": 4,
      "text": "제목: 골드만 '삼전·하닉 이익 70% 줄어도 이미 주가에 반영'\n썸네일 문구: \n보조 문구: ",
-     "at": "2026-11-29T07:36:41Z"
+     "at": "2026-11-29T07:38:46Z"
     }
    }
   },
   "X02": {
    "title": {
-    "rounds": [],
+    "rounds": [
+     {
+      "n": 1,
+      "at": "2026-11-29T07:37:51Z",
+      "sha": "9f0fc3b2ebd5a3de",
+      "reviewers": [
+       {
+        "reviewer": "T1-P1",
+        "persona": "P1",
+        "feed_picks": [
+         4,
+         8
+        ],
+        "feed_why": "삼성전자를 들고 있는데 4번은 내 종목 이름과 지금 값·목표가 숫자가 바로 보여 앞날을 가늠할 수 있을 것 같고, 8번은 '내 반도체 계좌'가 딱 내 얘기라서. 3·7·9번은 급등주 장사 같아 안 누름",
+        "candidate_click": true,
+        "trust": "믿음",
+        "stop": "삼성전자는 지금 17.9만원 / 목표가 깎고도 29만원",
+        "fix": "누가(증권사 몇 곳) 깎았는지와 '이 목표가 믿어도 되나?' 같은 물음을 보이게 — 썸네일 문구가 비어 있어 그 칸에 채우면 더 누름",
+        "pass": true,
+        "why": []
+       },
+       {
+        "reviewer": "T1-반론",
+        "persona": "반론",
+        "feed_picks": [
+         4,
+         8
+        ],
+        "feed_why": "피드에서 숫자가 구체적이고 과장 표시('폭등'·'딱 3종목'·'이것')가 없는 게 4번, 실적과 주가가 어긋난 까닭을 따지는 게 8번이라 그나마 내용이 있어 보임 — 나머지는 낚시",
+        "candidate_click": true,
+        "trust": "의심",
+        "stop": "목표가 깎고도 29만원 — 17.9만원과 나란히 두니 '62% 더 오른다, 지금 사라'로 읽힘",
+        "fix": "목표가가 누구의 몇 곳 평균이고 언제 기준인지, 예전 목표가가 맞았는지 따지는 물음으로 바꿔 권유처럼 안 들리게 (썸네일 문구도 비어 있음)",
+        "pass": true,
+        "why": []
+       }
+      ],
+      "pass": true,
+      "fixed_after": "2회차 전: 기준(누구·언제·무엇)·가정임을 밝힘",
+      "prompt": "stock/topics/titles_2026-11-29b/persona/X02_title_1.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      },
+      "text": "제목: 목표가 깎고도 29만원, 삼성전자는 지금 17.9만원\n썸네일 문구: \n보조 문구: "
+     }
+    ],
     "pending": {
-     "n": 1,
+     "n": 2,
      "sha": "9f0fc3b2ebd5a3de",
      "reviewers": [
-      "T1-P1",
-      "T1-반론"
+      "T2-P1",
+      "T2-반론"
      ],
-     "prompt": "stock/topics/titles_2026-11-29b/persona/X02_title_1.md",
-     "answers": "stock/topics/titles_2026-11-29b/persona/answers_X02_title_1",
-     "ours_idx": 4,
+     "prompt": "stock/topics/titles_2026-11-29b/persona/X02_title_2.md",
+     "answers": "stock/topics/titles_2026-11-29b/persona/answers_X02_title_2",
+     "ours_idx": 2,
      "text": "제목: 목표가 깎고도 29만원, 삼성전자는 지금 17.9만원\n썸네일 문구: \n보조 문구: ",
-     "at": "2026-11-29T07:36:41Z"
+     "at": "2026-11-29T07:38:46Z"
     }
    }
   },
   "X03": {
    "title": {
-    "rounds": [],
+    "rounds": [
+     {
+      "n": 1,
+      "at": "2026-11-29T07:37:51Z",
+      "sha": "dd1eeaca48e52380",
+      "reviewers": [
+       {
+        "reviewer": "T1-P1",
+        "persona": "P1",
+        "feed_picks": [
+         2,
+         10
+        ],
+        "feed_why": "2번은 코스피 붕괴·외국인 공매도에 이름 있는 소장이 앞날을 말해 줘서, 10번은 폭락이 국민연금·정부 탓이었는지 따지는 말이라 눌렀다 — 4번은 숫자만 있고 무엇이 −9.2%인지, 내 삼성전자·하이닉스와 무슨 상관인지 안 보여 넘겼다",
+        "candidate_click": false,
+        "trust": "의심",
+        "stop": "'인상 99%' — 금리를 99% 올린다는 건지 올릴 확률이 99%라는 건지 헷갈림 · '−9.2%'는 무엇이 빠졌는지(미국 지수? 코스피?) 주어가 없음",
+        "fix": "'금리 인상 확률 99%'처럼 99%의 뜻을 밝히고, 2018년에 무엇이 −9.2% 빠졌는지와 코스피·반도체에 어떤 일이 생길지 한 낱말이라도 넣으면 누를 것 같다",
+        "pass": false,
+        "why": [
+         "홈 화면에서 안 누름 (고른 것 [2, 10])",
+         "제목+썸네일을 보고도 안 누름",
+         "멈춘 말: '인상 99%' — 금리를 99% 올린다는 건지 올릴 확률이 99%라는 건지 헷갈림 · '−9.2%'는 무엇이 빠졌는지(미국 지수? 코스피?) 주어가 없음"
+        ]
+       },
+       {
+        "reviewer": "T1-반론",
+        "persona": "반론",
+        "feed_picks": [
+         4,
+         1
+        ],
+        "feed_why": "4번은 2018년 한 번만 골라 '이번에도 빠진다'고 겁주는 것 같아 정말 그런지 확인하려고, 1번은 '데이터로 답합니다'라니 기간을 고른 건 아닌지 보려고 눌렀다 — 믿어서라기보다 빈틈을 찾으려고 누름",
+        "candidate_click": true,
+        "trust": "의심",
+        "stop": "'2018년 12월' 한 번 — 2015·2016·2017년 인상 때나 2022~2023년 연속 인상 때는 어땠나 (고른 기간 K3 · 결과론 K2) · '−9.2%'는 어느 지수인지 없음 (K5) · '인상 99%'는 누가 낸 확률인지 없음 · 둘을 나란히 놓아 '이번에도 폭락'처럼 읽힘 (K8)",
+        "fix": "2018년 하나가 아니라 인상한 달 전부의 결과(오른 때·빠진 때 몇 번)를 보여 준다는 쪽으로 — 지수 이름(S&P 500)과 99%가 금리 선물 기준 확률임을 밝히고, 폭락을 예고하는 꼴은 빼면 믿고 누르겠다",
+        "pass": true,
+        "why": []
+       }
+      ],
+      "pass": false,
+      "fixed_after": "2회차 전: 기준(누구·언제·무엇)·가정임을 밝힘",
+      "prompt": "stock/topics/titles_2026-11-29b/persona/X03_title_1.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      },
+      "text": "제목: 연준 올린 2018년 12월 −9.2%, 이번 12월 인상 99%\n썸네일 문구: \n보조 문구: "
+     }
+    ],
     "pending": {
-     "n": 1,
-     "sha": "dd1eeaca48e52380",
+     "n": 2,
+     "sha": "79db532ec2f3cc2d",
      "reviewers": [
-      "T1-P1",
-      "T1-반론"
+      "T2-P1",
+      "T2-반론"
      ],
-     "prompt": "stock/topics/titles_2026-11-29b/persona/X03_title_1.md",
-     "answers": "stock/topics/titles_2026-11-29b/persona/answers_X03_title_1",
-     "ours_idx": 4,
-     "text": "제목: 연준 올린 2018년 12월 −9.2%, 이번 12월 인상 99%\n썸네일 문구: \n보조 문구: ",
-     "at": "2026-11-29T07:36:41Z"
+     "prompt": "stock/topics/titles_2026-11-29b/persona/X03_title_2.md",
+     "answers": "stock/topics/titles_2026-11-29b/persona/answers_X03_title_2",
+     "ours_idx": 2,
+     "text": "제목: 10년간 연준 12월 인상 4번, 2번은 미국 증시 6% 넘게 하락\n썸네일 문구: \n보조 문구: ",
+     "at": "2026-11-29T07:38:47Z"
     }
    }
   }

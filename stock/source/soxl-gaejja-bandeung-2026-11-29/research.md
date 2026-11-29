@@ -1,6 +1,7 @@
 # SOXL 폭락 후 반등은 개미 꼬시기? — 자료 조사 (대본 근거)
 
-VERSION: v1.6 — 2026-11-29 — 반론 13회차: 저점 깬 다음 거래일 시가 (계산 v1.12 separate.break_next_open).
+VERSION: v1.7 — 2026-11-29 — 반론 16회차: 2022-11-02 도 같은 폭(0.75%포인트) 인상 — 대본 v17 '진짜 반등 뒤엔 11월에도 같은 폭으로 올렸지만, 12월엔 폭을 줄였다'.
+이전 v1.6 — 2026-11-29 — 반론 13회차: 저점 깬 다음 거래일 시가 (계산 v1.12 separate.break_next_open).
 이전 v1.5 — 2026-11-29 — 반론 12회차: 큰 반등 시작 저점 깊이 (계산 v1.11 separate.depth).
 이전 v1.4 — 2026-11-29 — 사용자 지시 "네 가지 조사해서 고치고 검증 더 돌려": 3-1 지금 반등 계기·10월 금리 결정 (웹) · 계산 v1.8 (11-23 그날 · 가짜 반등 최소 높이 · 저점 깬 뒤).
 이전 v1.3 — 2026-11-29 — 대본 v5 (반론 4회차): 계산 v1.7 — 금리·달러 같은 구간(큰 반등 확인 뒤 20거래일) · 가짜 반등 확인 뒤 더 오른 꼭대기 · 9월 인상 폭(가장 작은 폭 0.25%p — 앞 편 research 6-2).
@@ -54,7 +55,7 @@ VERSION: v1.6 — 2026-11-29 — 반론 13회차: 저점 깬 다음 거래일 �
 | 2022-07-27 | 연준 +75bp · 파월 '언젠가 인상 속도를 늦추는 게 적절해질 것' 시사 · 그날 나스닥 크게 오름 (여름 가짜 반등 중 — 08-04 꼭대기 → 09-21 저점 깸) | 대본 v2: '언젠가 인상 속도를 늦출 수 있다고 했다' (숫자 안 씀) | 검색 요약 여러 곳 (UPI · Fortune · Advisor Perspectives — 페이지 안 엶) | [UPI](https://www.upi.com/Top_News/US/2022/07/27/markets-gain-fed-rate-hike/2321658953394/) · [Fortune](https://fortune.com/2022/07/27/jerome-powell-recession-fed-interest-rates/) · [Advisor Perspectives](https://www.advisorperspectives.com/articles/2022/07/28/powell-signals-more-hikes-coming-while-markets-detect-pivot) |
 | 2022-08-10 | 7월 물가 8.5% (예상 8.7%) · S&P500 +2.1% | 대본 v2: '예상보다 낮았다' | 기사 | [Yahoo Finance](https://finance.yahoo.com/news/stock-market-news-live-updates-august-10-2022-114314128.html) |
 | 2022-12-14 | 연준 +50bp (앞선 네 번 +75bp 보다 덜 올림) | 대본 v2: '실제로 금리를 전보다 덜 올렸다' | 기사 | 위 금리 표 |
-| 2022-11-02 | 파월 "it's appropriate to slow the pace of increases … it may come as soon as the next meeting or the one after that" · 같은 회견 "very premature … pausing" · **그날 나스닥 −3.4%** | 대본: '인상 속도를 늦출 수 있다고 했다' (그날 올랐다고 쓰지 않음) | 기사 | [CNN](https://www.cnn.com/2022/11/02/business/nightcap-fed-rate-hike/index.html) |
+| 2022-11-02 | 0.75%포인트 인상 (6·7·9월에 이어 같은 폭 — 12-14 에 0.5%포인트로 줄임) · 파월 "it's appropriate to slow the pace of increases … it may come as soon as the next meeting or the one after that" · 같은 회견 "very premature … pausing" · **그날 나스닥 −3.4%** | 대본: '인상 속도를 늦출 수 있다고 했다' (그날 올랐다고 쓰지 않음) | 기사 | [CNN](https://www.cnn.com/2022/11/02/business/nightcap-fed-rate-hike/index.html) |
 | 2022-11-10 | 10월 물가 7.7% (예상 7.9% — 블룸버그) · 나스닥 +7.4% | | 기사 | [Yahoo Finance](https://finance.yahoo.com/news/stock-market-news-live-updates-november-10-2022-123913396.html) |
 | 2022-02-24 · 03-07 | 러시아 우크라이나 침공 · 브렌트유 장중 139.13달러 | 대본에 안 씀 (2월 반등 깬 날 02-23 과 하루 어긋남 — 시간대 문제로 쓰지 않음) | 기사 | [Yahoo Finance](https://finance.yahoo.com/news/oil-set-close-higher-2022-020152562.html) |
 | 2020-03-23 | 연준 "in the amounts needed" 자산 매입 — SOXL 큰 반등 확인 03-24 (계산) | 대본: '돈을 필요한 만큼 풀겠다고 한 다음 날' | 기사 (성명 인용) | [Yahoo Finance](https://finance.yahoo.com/news/know-feds-limitless-asset-purchase-133104030.html) |

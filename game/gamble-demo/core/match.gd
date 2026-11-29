@@ -1,4 +1,5 @@
-# VERSION: v0.8.0 — 2026-11-26 — 턴 30초 · 제스처 없앰 · 시선 머묾 '!' 표시 · 협력자 = 수상한 행동 2.5초로 부르고 이어폰으로 정보 · 방어는 낸 뒤에만(가리기·섞기·바꿔치기) · 밝혀내기 = 물건 확인/몸 수색, 성공하면 그 턴 무효 · 횟수 제한
+# VERSION: v0.8.2 — 2026-11-29 — 턴 시간 제한 끄기(set_time_limit(false): 사람 차례·사람 판단은 고를 때까지 기다림, AI 는 제 속도) — 웹판 v0.8.2-web.1 과 같음
+# 이전 VERSION: v0.8.0 — 2026-11-26 — 턴 30초 · 제스처 없앰 · 시선 머묾 '!' 표시 · 협력자 = 수상한 행동 2.5초로 부르고 이어폰으로 정보 · 방어는 낸 뒤에만(가리기·섞기·바꿔치기) · 밝혀내기 = 물건 확인/몸 수색, 성공하면 그 턴 무효 · 횟수 제한
 # 이전 VERSION: v0.6.0 — 2026-11-26 — 판단 시간(노예가 낸 뒤 왕이 밝혀내기) · why_not() 하나로 행동 가능 여부 (화면 버튼이 같은 규칙을 씀)
 # 이전 VERSION: v0.5.0 — 2026-11-26 — 왕 턴 → 노예 턴 · 물건(사전·게임 중) · 시선 고정 엿보기·협력자 · 가능성 불 · 시선 끌기·제스처 · 가리기·무작위·바꿔치기·밝혀내기
 #
@@ -79,6 +80,7 @@ var info_t := 0.0
 var peeked := false                   # 이번 턴 진짜 반사경으로 봄 (턴 끝 리플레이)
 var judge_left := 0.0
 var judge_limit := 0.0
+var time_limit := true                # false = 턴 시간 제한 없음 (시험용 — 사람 차례·사람 판단은 고를 때까지 기다림)
 var plan: Array = [{}, {}]
 var round_over := false
 var revealed := false
@@ -132,7 +134,18 @@ func actor() -> int:
 
 
 func time_left() -> float:
-	return maxf(limit - t, 0.0)
+	return maxf(limit - t, 0.0) if time_limit else INF
+
+
+## 턴 시간 제한 켜기/끄기 — 언제든 (끄면 시간 초과·판단 시간 끝이 없음, 시간 깎임도 의미 없음)
+func set_time_limit(on: bool) -> Dictionary:
+	time_limit = on
+	GameLog.info("SETUP", {"time_limit": time_limit})
+	return {"ok": true}
+
+
+func _eff_limit() -> float:
+	return limit if time_limit else INF
 
 
 ## 지금 노예가 보고 있는 물건의 머묾 진행 0~1 (게이지 그림용, 물건이 아니면 -1)
@@ -170,7 +183,7 @@ func tick(dt: float, seat0_gaze: String = "") -> void:
 		_update_acc_info(dt)
 		if not _active():
 			return
-	if t >= limit:
+	if time_limit and t >= limit:
 		_timeout()
 
 
@@ -552,7 +565,7 @@ func _ai_tick(s: int, dt: float) -> void:
 		if s == king:
 			if t >= blind_until:
 				_seg_gaze(s, dt, false)
-			if t >= minf(float(p.get("commit_at", 3.0)), limit - 0.5):
+			if t >= minf(float(p.get("commit_at", 3.0)), _eff_limit() - 0.5):
 				_ai_king_commit(s)
 			return
 		_seg_gaze(s, dt, false)
@@ -567,7 +580,7 @@ func _ai_tick(s: int, dt: float) -> void:
 			_seg_gaze(s, dt, true)
 		return
 	_ai_slave_gaze(s, dt)
-	if t >= minf(float(p.get("commit_at", 8.0)), limit - 0.3) or (info_done and t >= info_t + 0.5):
+	if t >= minf(float(p.get("commit_at", 8.0)), _eff_limit() - 0.3) or (info_done and t >= info_t + 0.5):
 		_ai_slave_commit(s)
 
 
@@ -701,6 +714,8 @@ func _ai_judge(k: int) -> void:
 func _tick_judge(dt: float, seat0_gaze: String) -> void:
 	if brains[0] == null:
 		_set_gaze(0, seat0_gaze if seat0_gaze != "" else "table")
+	if not time_limit and brains[king] == null:
+		return   # 시간 제한 없음: 사람 왕은 '판단 끝'을 누를 때까지
 	judge_left -= dt
 	if judge_left <= 0.0:
 		GameLog.info("JUDGE", {"event": "time_up"})

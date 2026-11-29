@@ -1,6 +1,7 @@
 # Gamble Mind (웹판) — Godot 데모 v0.8.0 을 브라우저로
 
-VERSION: v0.8.0-web.1 — 2026-11-27 (Godot `game/gamble-demo/` v0.8.0 규칙·화면을 HTML·자바스크립트로 그대로 옮김)
+VERSION: v0.8.2-web.1 — 2026-11-29 (설정 '턴 시간 제한 (30초)' — 기본 꺼짐: 내 차례·내 판단은 내가 고를 때까지 기다림 · CHANGELOG)
+이전 v0.8.0-web.1 — 2026-11-27 (Godot `game/gamble-demo/` v0.8.0 규칙·화면을 HTML·자바스크립트로 그대로 옮김)
 
 > 연구·교육용 데모입니다. 실제 돈·현금화·유료 칩과 관계없습니다.
 > 사용자 지시 (2026-11-27): "일단 웹 게임 기반으로 똑같이 만들어볼 수 있어? 그럼 이 환경에서 실행해볼 수 있잖아" — Godot 는 이 클라우드 환경에서 받을 수 없지만 브라우저(Chromium)는 있어서, 웹판은 여기서 직접 눌러 보며 확인할 수 있음.
@@ -22,7 +23,7 @@ node game/gamble-web/tools/sim.js 1000
 ```bash
 node game/gamble-web/tests/e2e.js /tmp/shots
 ```
-- `core.test.js`: Godot `tests/run_tests.gd` 와 같은 20묶음 (56개 확인) — 규칙만, 화면 없이.
+- `core.test.js`: Godot `tests/run_tests.gd` 와 같은 21묶음 (63개 확인) — 규칙만, 화면 없이.
 - `sim.js`: AI 대 AI 밸런스 (Godot `tools/simulate.gd` 와 같은 조합).
 - `e2e.js`: Playwright Chromium 으로 페이지를 열어 **사람처럼 눌러** 한 매치를 끝까지 (준비 → 왕 카드 고르기 → 상대 테이블 지켜보기 → '!' 물건 확인 → 판단 → 결과 → 협력자 부르기(버튼 누르고 있기) → 반사경 엿보기(게이지·'!') → … → 매치 끝) · 페이지 오류 0 · 폰 너비 가로 스크롤 없음 · 화면 12장 저장. 시험 때만 4배속(`window.__gm.setSpeed`).
 

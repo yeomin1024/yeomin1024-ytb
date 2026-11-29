@@ -1,4 +1,5 @@
-# VERSION: v0.8.1 — 2026-11-27 — 매치가 끝나면 행동 버튼을 숨김 (웹판에서 찍어 보고 찾음)
+# VERSION: v0.8.2 — 2026-11-29 — 설정에 '턴 시간 제한 (30초)' 체크 (기본 꺼짐 — 내 차례·내 판단은 내가 고를 때까지) · 꺼져 있으면 "제한 없음"
+# 이전 VERSION: v0.8.1 — 2026-11-27 — 매치가 끝나면 행동 버튼을 숨김 (웹판에서 찍어 보고 찾음)
 # 이전 VERSION: v0.8.0 — 2026-11-26 — 내가 고를 땐 내 테이블 / 상대가 고를 땐 상대 테이블 · 상대 시선 불빛·게이지·'!' · 협력자 부르기 = 버튼·키 2 누르고 있기 · 밝혀내기 = 물건 클릭(확인)·상대 클릭(몸 수색) · 의심 표시 칸 · 제스처 없앰
 # 이전 VERSION: v0.7.0 — 2026-11-26 — 기록 창(채팅식) 없앰 → 가운데 알림·턴 결과 창·테이블 표시 · 점수판·지금 할 일·큰 시간 막대 · 큰 행동 버튼 · 버튼 위에선 시선 유지 · 규칙 창
 # 이전 VERSION: v0.6.0 — 2026-11-26 — 기능마다 버튼(노예 열·왕 열, 못 쓰면 흐리게·남은 횟수·단축키) · 판단 시간 안내·타이머·'판단 끝·공개'
@@ -104,6 +105,7 @@ var setup_options: Array = []
 var help_panel: Panel
 var opp_option: OptionButton
 var spot_check: CheckBox
+var time_check: CheckBox
 var turn_notes: Array = []
 var last_reveal: Dictionary = {}
 var last_round_end: Dictionary = {}
@@ -206,6 +208,13 @@ func _build_settings(ui: Control) -> void:
 	spot_check.position = Vector2(8, 44)
 	spot_check.focus_mode = Control.FOCUS_NONE
 	p.add_child(spot_check)
+	time_check = CheckBox.new()
+	time_check.text = "턴 시간 제한 (30초)"
+	time_check.button_pressed = false   # 사용자 지시 2026-11-29 "일단 턴시간 제외해서 내가 선택해야 진행되게" — 기본 꺼짐
+	time_check.position = Vector2(8, 78)
+	time_check.focus_mode = Control.FOCUS_NONE
+	time_check.toggled.connect(_on_time_toggled)
+	p.add_child(time_check)
 
 
 ## 오른쪽 '의심 표시' — 내가 왕: 상대의 '!' 수·협력자 가능성 / 내가 노예: 상대가 본 것·이어폰 상태
@@ -423,6 +432,7 @@ func _new_match() -> void:
 	game = GambleMatch.new()
 	var s := int(Time.get_unix_time_from_system()) % 1000000
 	game.setup(s, null, brain)
+	game.set_time_limit(time_check.button_pressed)
 	table.game = game
 	table.seen_card = -1
 	table.seen_source = ""
@@ -453,6 +463,13 @@ func _on_setup_start() -> void:
 	setup_panel.visible = false
 	game.start()
 	_drain()
+
+
+func _on_time_toggled(on: bool) -> void:
+	if game == null:
+		return
+	game.set_time_limit(on)
+	_toast("턴 시간 제한 켬 — 차례마다 30초" if on else "턴 시간 제한 끔 — 내가 고를 때까지 기다림", "info")
 
 
 func _toggle_help() -> void:
@@ -787,7 +804,7 @@ func _render(ev: Dictionary) -> void:
 				_toast("이번 턴 무효 — 둘 다 다시 고르세요", "warn")
 		"phase_start":
 			var lim := float(ev["limit"])
-			if lim < CheatRules.TURN_SECONDS - 0.01:
+			if bool(game.time_limit) and lim < CheatRules.TURN_SECONDS - 0.01:
 				var mine_turn: bool = int(ev["actor"]) == 0
 				_toast("%s 이번 차례 시간 %.0f초 (깎임)" % ["내" if mine_turn else "상대", lim], "bad" if mine_turn else "good")
 		"object":
@@ -851,7 +868,10 @@ func _render(ev: Dictionary) -> void:
 				_toast("상대가 내 시선을 봤다 — 그 물건에 '!'", "warn")
 		"judge_start":
 			if int(ev["king"]) == 0:
-				_toast("상대가 냈다 — %.0f초 안에 판단 (물건·상대 클릭)" % float(ev["limit"]), "info")
+				if bool(game.time_limit):
+					_toast("상대가 냈다 — %.0f초 안에 판단 (물건·상대 클릭)" % float(ev["limit"]), "info")
+				else:
+					_toast("상대가 냈다 — 판단하고 '판단 끝'을 누르세요", "info")
 		"timeout":
 			var mine := int(ev["seat"]) == 0
 			_toast("%s 시간 초과 — 아무 카드나 냈다" % ("내" if mine else "상대"), "bad" if mine else "info")
@@ -1041,17 +1061,21 @@ func _refresh_banner(ph: int, me_king: bool) -> void:
 	var judging: bool = ph == GambleMatch.Phase.JUDGE
 	var left := 0.0
 	var total := 1.0
-	if active:
+	# 시간 제한이 꺼져 있으면 내 차례·내 판단은 막대를 꽉 채우고 '제한 없음' (AI 판단 1.2초는 그대로 셈)
+	var untimed: bool = not bool(game.time_limit) and (active or (judging and me_king))
+	if untimed:
+		left = 1.0
+	elif active:
 		left = float(game.time_left())
 		total = float(game.limit)
 	elif judging:
 		left = maxf(float(game.judge_left), 0.0)
 		total = float(game.judge_limit)
 	timer_bar.value = clampf(left / maxf(total, 0.01), 0.0, 1.0) * 100.0 if (active or judging) else 0.0
-	timer_label.text = ("%.1f초" % left) if (active or judging) else ""
+	timer_label.text = "제한 없음" if untimed else (("%.1f초" % left) if (active or judging) else "")
 	var fill := "theirs"
 	if my_move:
-		fill = "hurry" if left < 5.0 else "mine"
+		fill = "mine" if untimed else ("hurry" if left < 5.0 else "mine")
 	if fill != _timer_cache:
 		_timer_cache = fill
 		timer_bar.add_theme_stylebox_override("fill", timer_fill[fill])
@@ -1159,6 +1183,8 @@ func _sub_text(id: String, desc: String) -> String:
 		"search":
 			return "%s · %d번 남음" % [desc, int(game.search_left[0])]
 		"judge_done":
+			if not bool(game.time_limit):
+				return "%s · 누를 때까지 기다림" % desc
 			return "%s · %.1f초 남음" % [desc, maxf(float(game.judge_left), 0.0)]
 	return desc
 

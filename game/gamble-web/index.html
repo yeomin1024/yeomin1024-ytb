@@ -1,6 +1,6 @@
 <title>Gamble Mind</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- VERSION: v0.8.0-web.1 — 2026-11-27 — Godot 데모 v0.8.0 을 웹으로 (규칙 core.js · 화면 game.js) — 연구·교육용, 실제 돈과 무관 -->
+<!-- VERSION: v0.8.2-web.1 — 2026-11-29 — 설정에 '턴 시간 제한 (30초)' 체크 (기본 꺼짐) · 이전 v0.8.0-web.1 Godot 데모 v0.8.0 을 웹으로 — 연구·교육용, 실제 돈과 무관 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -57,6 +57,7 @@
   #settings button { cursor: pointer; }
   #settings button:hover { background: #2a2733; }
   #settings label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  #settings label.wide { grid-column: 1 / -1; color: var(--text); }
   #suspect { left: 970px; top: 130px; width: 304px; height: 200px; padding: 10px 14px; }
   #sus-title { font-family: var(--font-display); font-size: 19px; }
   #sus-bar-label { font-size: 14px; margin-top: 6px; color: var(--text); }
@@ -137,6 +138,7 @@
       <button id="btn-new" type="button">새 매치</button>
       <label><input id="chk-spot" type="checkbox"> 시야 제한</label>
       <button id="btn-help" type="button">규칙 (H)</button>
+      <label class="wide" title="끄면 내 차례·내 판단은 내가 고를 때까지 기다림"><input id="chk-time" type="checkbox"> 턴 시간 제한 (30초)</label>
     </div>
     <div class="panel ui" id="suspect">
       <div id="sus-title">의심 표시</div>

@@ -1,4 +1,5 @@
-// VERSION: v0.8.0-web.1 — 2026-11-27 — Godot tests/run_tests.gd v0.8.0 과 같은 시험을 웹판 규칙(core.js)에 (Node 로 실행)
+// VERSION: v0.8.2-web.1 — 2026-11-29 — 시험 더함: 턴 시간 제한 끄기(사람 차례·판단은 기다림, AI 는 제 속도)
+// 이전 VERSION: v0.8.0-web.1 — 2026-11-27 — Godot tests/run_tests.gd v0.8.0 과 같은 시험을 웹판 규칙(core.js)에 (Node 로 실행)
 // 실행: node game/gamble-web/tests/core.test.js   (실패가 있으면 종료 코드 1)
 "use strict";
 const { GameLog, RankCards, CheatRules, AiBrain, GambleMatch, Phase } = require("../core.js");
@@ -148,6 +149,21 @@ const tests = {
   },
   timeout() {
     const m = hm(24, brain("inert")); m.start(); run(m, 30.5, "table"); check(first(m, "timeout") && m.phase === Phase.SLAVE_TURN, "30초 초과 → 무작위 카드");
+  },
+  no_time_limit() {
+    const m = hm(50, brain("inert")); m.set_time_limit(false); m.start();
+    run(m, 40.0, "table");
+    check(m.phase === Phase.KING_TURN && !first(m, "timeout") && m.time_left() === Infinity, "제한 없음: 내 왕 턴 40초가 지나도 기다림");
+    m.commit(m.hands[0][0]); runUntil(m, () => m.phase === Phase.JUDGE, "table");
+    check(m.phase === Phase.JUDGE, "AI 노예는 제 속도로 냄");
+    run(m, 20.0, "table"); check(m.phase === Phase.JUDGE, "제한 없음: 내 판단은 '판단 끝'까지 기다림");
+    check(m.judge_done().ok && m.phase === Phase.REVEALED, "판단 끝 → 공개");
+    const m2 = hm(51, brain("inert")); m2.round_index = 0; m2.set_time_limit(false); m2.start();
+    runUntil(m2, () => m2.phase === Phase.SLAVE_TURN, "table");
+    run(m2, 40.0, "table"); check(m2.phase === Phase.SLAVE_TURN && !first(m2, "timeout"), "제한 없음: 내 노예 턴도 기다림");
+    m2.commit(m2.hands[0][0]); run(m2, 1.3, "table"); check(m2.phase === Phase.REVEALED, "AI 왕 판단 1.2초는 그대로");
+    const m3 = hm(52, brain("inert")); m3.set_time_limit(false); m3.start(); run(m3, 10.0, "table"); m3.set_time_limit(true); run(m3, 21.0, "table");
+    check(!!first(m3, "timeout") && m3.phase === Phase.SLAVE_TURN, "도중에 다시 켜면 30초에 시간 초과");
   },
   tiebreak() {
     const m = new GambleMatch(); m.setup(10, brain("honest"), brain("honest"));

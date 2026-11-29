@@ -1,4 +1,5 @@
-// VERSION: v0.8.0-web.1 — 2026-11-27 — Godot 데모 v0.8.0 화면(scenes/main.gd · scenes/table_view.gd)을 캔버스 + HTML 로 옮김
+// VERSION: v0.8.2-web.1 — 2026-11-29 — '턴 시간 제한' 체크(기본 꺼짐 — 내 차례·내 판단은 내가 고를 때까지) · 꺼져 있으면 시간 막대 대신 "제한 없음"
+// 이전 VERSION: v0.8.0-web.1 — 2026-11-27 — Godot 데모 v0.8.0 화면(scenes/main.gd · scenes/table_view.gd)을 캔버스 + HTML 로 옮김
 //
 // 화면: 내가 고르는 중 = 내 테이블(mine), 그 밖 = 상대 테이블(theirs) · 상대 시선 = 불빛 · 머묾 게이지 → '!'
 // 조작: 마우스(터치) = 내 시선 · 카드 클릭 = 내기 · 상대 테이블에서 물건 클릭 = 물건 확인, 상대 클릭 = 몸 수색
@@ -371,6 +372,7 @@
     game = new GambleMatch();
     const seed = Math.floor(Date.now() % 1000000);
     game.setup(seed, null, brain);
+    game.set_time_limit($("chk-time").checked);
     view.seen_card = -1; view.seen_source = ""; view.hide_my_card = false;
     turnNotes = []; lastReveal = {}; lastRoundEnd = {}; lastMatchEnd = {}; resultMode = ""; pickMode = false;
     $("result").hidden = true; $("help").hidden = true; clearToasts();
@@ -540,7 +542,7 @@
         if (ev.replay) toast("이번 턴 무효 — 둘 다 다시 고르세요", "warn");
         break;
       case "phase_start":
-        if (ev.limit < CheatRules.TURN_SECONDS - 0.01) {
+        if (game.time_limit && ev.limit < CheatRules.TURN_SECONDS - 0.01) {
           const mine = ev.actor === 0;
           toast(`${mine ? "내" : "상대"} 이번 차례 시간 ${Math.round(ev.limit)}초 (깎임)`, mine ? "bad" : "good");
         }
@@ -575,7 +577,7 @@
         if (me) { const msg = ev.why === "cover" ? "칩에 가려 안 보인다" : "상대가 섞어서 알 수 없다"; toast(msg, "warn"); turnNotes.push(msg); }
         break;
       case "mark": toast(me ? "상대가 내 시선을 봤다 — 그 물건에 '!'" : "상대 시선이 물건에 머물렀다 — '!'", "warn"); break;
-      case "judge_start": if (ev.king === 0) toast(`상대가 냈다 — ${Math.round(ev.limit)}초 안에 판단 (물건·상대 클릭)`, "info"); break;
+      case "judge_start": if (ev.king === 0) toast(game.time_limit ? `상대가 냈다 — ${Math.round(ev.limit)}초 안에 판단 (물건·상대 클릭)` : "상대가 냈다 — 판단하고 '판단 끝'을 누르세요", "info"); break;
       case "timeout":
         toast(`${me ? "내" : "상대"} 시간 초과 — 아무 카드나 냈다`, me ? "bad" : "info");
         if (me) turnNotes.push("시간 초과로 아무 카드나 냄");
@@ -669,11 +671,14 @@
     $("title").classList.toggle("mine", myMove);
     const active = ph === Phase.KING_TURN || ph === Phase.SLAVE_TURN, judging = ph === Phase.JUDGE;
     let left = 0, total = 1;
-    if (active) { left = game.time_left(); total = game.limit; } else if (judging) { left = Math.max(game.judge_left, 0); total = game.judge_limit; }
+    // 시간 제한이 꺼져 있으면 내 차례·내 판단은 막대를 꽉 채우고 '제한 없음' (AI 판단 1.2초는 그대로 셈)
+    const untimed = !game.time_limit && (active || (judging && meKing));
+    if (untimed) { left = 1; total = 1; }
+    else if (active) { left = game.time_left(); total = game.limit; } else if (judging) { left = Math.max(game.judge_left, 0); total = game.judge_limit; }
     $("timer-fill").style.width = (active || judging ? Math.max(0, Math.min(1, left / Math.max(total, 0.01))) * 100 : 0) + "%";
-    const fill = myMove ? (left < 5 ? "hurry" : "mine") : "theirs";
+    const fill = myMove && !untimed ? (left < 5 ? "hurry" : "mine") : untimed && myMove ? "mine" : "theirs";
     if (cache.fill !== fill) { cache.fill = fill; $("timer-fill").className = fill; }
-    setText("timer-text", active || judging ? left.toFixed(1) + "초" : "");
+    setText("timer-text", untimed ? "제한 없음" : active || judging ? left.toFixed(1) + "초" : "");
     refreshSuspect(ph, meKing);
     refreshActions(ph, meKing);
   }
@@ -717,7 +722,7 @@
       case "fake": return `${desc} · ${game.fake_left[0]}번 남음`;
       case "inspect": return `${desc} · ${game.inspect_left[0]}번 남음`;
       case "search": return `${desc} · ${game.search_left[0]}번 남음`;
-      case "judge_done": return `${desc} · ${Math.max(game.judge_left, 0).toFixed(1)}초 남음`;
+      case "judge_done": return game.time_limit ? `${desc} · ${Math.max(game.judge_left, 0).toFixed(1)}초 남음` : `${desc} · 누를 때까지 기다림`;
     }
     return desc;
   }
@@ -769,6 +774,11 @@
       actionEls[id] = { btn: b, sub: b.querySelector(".sub") };
     }
     $("btn-new").addEventListener("click", () => { opponentKind = $("opp").value; newMatch(); });
+    $("chk-time").addEventListener("change", () => {
+      if (!game) return;
+      game.set_time_limit($("chk-time").checked);
+      toast($("chk-time").checked ? "턴 시간 제한 켬 — 차례마다 30초" : "턴 시간 제한 끔 — 내가 고를 때까지 기다림", "info");
+    });
     $("btn-help").addEventListener("click", toggleHelp);
     $("btn-help-close").addEventListener("click", toggleHelp);
     $("btn-start").addEventListener("click", setupStart);

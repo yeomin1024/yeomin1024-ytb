@@ -1,4 +1,5 @@
-# VERSION: v0.8.0 — 2026-11-26 — 30초 턴 · 방어는 낸 뒤에만 · '!' 표시·게이지 · 협력자 부르기(주시 → 가능성)·이어폰 정보 · 물건 확인/몸 수색 · 성공 시 그 턴 무효 · 횟수 제한 시험
+# VERSION: v0.8.2 — 2026-11-29 — 시험 더함: 턴 시간 제한 끄기 (사람 차례·판단은 기다림, AI 는 제 속도)
+# 이전 VERSION: v0.8.0 — 2026-11-26 — 30초 턴 · 방어는 낸 뒤에만 · '!' 표시·게이지 · 협력자 부르기(주시 → 가능성)·이어폰 정보 · 물건 확인/몸 수색 · 성공 시 그 턴 무효 · 횟수 제한 시험
 # 이전 VERSION: v0.6.0 — 2026-11-26 — 판단 시간(노예가 낸 뒤 밝혀내기·일찍 공개·AI 왕 1.2초) · 버튼 활성 조건 = 실제 규칙 시험
 # 이전 VERSION: v0.5.0 — 2026-11-26 — 왕 턴/노예 턴 · 시선 고정 엿보기·협력자 · 가능성 불(진짜·미끼) · 가리기·무작위·바꿔치기 · 밝혀내기 · 시선 끌기 · 제스처 시험
 #
@@ -39,6 +40,7 @@ func _initialize() -> void:
 		["buttons_match_rules", _t_buttons_match_rules],
 		["ai_ignores_hidden_card", _t_ai_ignores_hidden_card],
 		["timeout", _t_timeout],
+		["no_time_limit", _t_no_time_limit],
 		["tiebreak", _t_tiebreak],
 		["determinism", _t_determinism],
 		["auto_match_sane", _t_auto_match_sane],
@@ -420,6 +422,37 @@ func _t_timeout() -> void:
 	m.start()
 	_run(m, 30.5, "table")
 	_check(not _first(m, "timeout").is_empty() and int(m.phase) == GambleMatch.Phase.SLAVE_TURN, "왕 턴 30초 초과 → 무작위 카드")
+
+
+func _t_no_time_limit() -> void:
+	var m = _hm(50, _brain("inert"))
+	m.set_time_limit(false)
+	m.start()
+	_run(m, 40.0, "table")
+	_check(int(m.phase) == GambleMatch.Phase.KING_TURN and _first(m, "timeout").is_empty() and float(m.time_left()) == INF, "제한 없음: 내 왕 턴 40초가 지나도 기다림")
+	m.commit(int(m.hands[0][0]))
+	_run_until(m, func(): return int(m.phase) == GambleMatch.Phase.JUDGE, "table")
+	_check(int(m.phase) == GambleMatch.Phase.JUDGE, "AI 노예는 제 속도로 냄")
+	_run(m, 20.0, "table")
+	_check(int(m.phase) == GambleMatch.Phase.JUDGE, "제한 없음: 내 판단은 '판단 끝'까지 기다림")
+	_check(bool(m.judge_done()["ok"]) and int(m.phase) == GambleMatch.Phase.REVEALED, "판단 끝 → 공개")
+	var m2 = _hm(51, _brain("inert"))
+	m2.round_index = 0
+	m2.set_time_limit(false)
+	m2.start()
+	_run_until(m2, func(): return int(m2.phase) == GambleMatch.Phase.SLAVE_TURN, "table")
+	_run(m2, 40.0, "table")
+	_check(int(m2.phase) == GambleMatch.Phase.SLAVE_TURN and _first(m2, "timeout").is_empty(), "제한 없음: 내 노예 턴도 기다림")
+	m2.commit(int(m2.hands[0][0]))
+	_run(m2, 1.3, "table")
+	_check(int(m2.phase) == GambleMatch.Phase.REVEALED, "AI 왕 판단 1.2초는 그대로")
+	var m3 = _hm(52, _brain("inert"))
+	m3.set_time_limit(false)
+	m3.start()
+	_run(m3, 10.0, "table")
+	m3.set_time_limit(true)
+	_run(m3, 21.0, "table")
+	_check(not _first(m3, "timeout").is_empty() and int(m3.phase) == GambleMatch.Phase.SLAVE_TURN, "도중에 다시 켜면 30초에 시간 초과")
 
 
 func _t_tiebreak() -> void:

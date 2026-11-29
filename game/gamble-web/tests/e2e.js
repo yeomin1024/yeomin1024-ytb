@@ -1,4 +1,5 @@
-// VERSION: v0.8.0-web.1 — 2026-11-27 — 브라우저(Playwright Chromium)에서 실제로 한 매치를 눌러 보며 확인 + 화면 찍기
+// VERSION: v0.8.2-web.1 — 2026-11-29 — 확인 더함: '턴 시간 제한' 기본 꺼짐 → 내 왕 턴·내 판단이 시간이 지나도 기다리는지
+// 이전 VERSION: v0.8.0-web.1 — 2026-11-27 — 브라우저(Playwright Chromium)에서 실제로 한 매치를 눌러 보며 확인 + 화면 찍기
 // 실행: node game/gamble-web/tests/e2e.js [화면 저장 폴더]
 // 확인: 페이지 오류 0 · 준비 → 왕(내 테이블) → 상대 테이블(불빛) → 판단 → 결과 → … → 매치 끝까지 · 엿보기 게이지·'!' · 협력자 부르기(누르고 있기)
 "use strict";
@@ -44,6 +45,15 @@ const fs = require("fs");
   await moveStage(640, 200); await page.waitForTimeout(300);
   await moveStage(cardX(0, s.hand.length), 728); await page.waitForTimeout(300);
   await shot("02_king_choose_mine");
+  // 턴 시간 제한 끔(기본): 8배속으로 40초 넘게 기다려도 내 왕 턴이 그대로인지
+  const timeChecked = await page.isChecked("#chk-time");
+  await page.evaluate(() => window.__gm.setSpeed(8));
+  await page.waitForTimeout(5200);
+  await page.evaluate(() => window.__gm.setSpeed(1));
+  s = await st();
+  const timerText = await page.textContent("#timer-text");
+  const untimedOk = !timeChecked && s.phase === P.KT && timerText === "제한 없음";
+  console.log(`[E2E] untimed_king_wait checkbox=${timeChecked} phase=${s.phase} timer="${timerText}" ok=${untimedOk}`);
   await clickStage(cardX(0, s.hand.length), 728);
   await page.waitForTimeout(1500);
   s = await st();
@@ -52,7 +62,7 @@ const fs = require("fs");
   await page.waitForTimeout(1200);
   await shot("03_watch_ai_theirs");
   // '!' 가 뜨면 그 물건을 확인, 아니면 판단 시간에 Enter
-  let inspected = false;
+  let inspected = false, judgeWaitChecked = false, judgeWaitOk = true;
   for (let i = 0; i < 160; i++) {
     s = await st();
     if (s.result || s.over || s.phase === P.KT) break;
@@ -62,6 +72,13 @@ const fs = require("fs");
       await shot("04_mark_hover_inspect");
       await clickStage(T_OBJ[mi][0], T_OBJ[mi][1] - 10); inspected = true; await page.waitForTimeout(400);
       await shot("05_after_inspect");
+    }
+    if (s.phase === P.JUDGE && !judgeWaitChecked) {
+      // 제한 없음: 판단 시간도 내가 누를 때까지 (8배속 2초 = 16초)
+      await page.evaluate(() => window.__gm.setSpeed(8)); await page.waitForTimeout(2000); await page.evaluate(() => window.__gm.setSpeed(1));
+      const s2 = await st(); judgeWaitOk = s2.phase === P.JUDGE || s2.phase === P.KT; judgeWaitChecked = true;
+      console.log(`[E2E] untimed_judge_wait phase=${s2.phase} ok=${judgeWaitOk}`);
+      continue;
     }
     if (s.phase === P.JUDGE) { await page.keyboard.press("Enter"); }
     await page.waitForTimeout(150);
@@ -122,5 +139,5 @@ const fs = require("fs");
   await shot("12_phone_width");
   console.log(`[E2E] phone_horizontal_overflow=${overflow}`);
   await browser.close();
-  process.exit(errors.length === 0 && s.over && !overflow ? 0 : 1);
+  process.exit(errors.length === 0 && s.over && !overflow && untimedOk && judgeWaitOk ? 0 : 1);
 })();

@@ -1,4 +1,5 @@
-// VERSION: v0.8.0-web.1 — 2026-11-27 — Godot 데모 v0.8.0 규칙(core/*.gd)을 자바스크립트로 그대로 옮김 (브라우저·Node 공용)
+// VERSION: v0.8.2-web.1 — 2026-11-29 — 턴 시간 제한 끄기(time_limit=false: 내 차례·내 판단은 내가 고를 때까지 기다림, AI 는 제 속도) — Godot v0.8.2 와 같음
+// 이전 VERSION: v0.8.0-web.1 — 2026-11-27 — Godot 데모 v0.8.0 규칙(core/*.gd)을 자바스크립트로 그대로 옮김 (브라우저·Node 공용)
 //
 // 규칙 원본: game/gamble-demo/core/{rank_cards,cheat_rules,ai_brain,match}.gd — 이름·순서를 그대로 둠 (snake_case 도 그대로)
 // 한 턴 = 왕 턴(왕이 고름) → 노예 턴(노예가 고름) → 판단 시간 → 공개   (차례마다 30초)
@@ -261,6 +262,7 @@
       this.exposed_turn = { inspect: false, search: false }; this.blocked_sent = false;
       this.info_done = false; this.info_source = ""; this.info_t = 0.0; this.peeked = false;
       this.judge_left = 0.0; this.judge_limit = 0.0; this.plan = [{}, {}];
+      this.time_limit = true; // false = 턴 시간 제한 없음 (시험용 — 사람 차례·사람 판단은 고를 때까지 기다림)
       this.round_over = false; this.revealed = false; this.last_award = { seat: -1, points: 0 }; this.events = [];
       this.stats = {}; for (const k of STAT_KEYS) this.stats[k] = [0, 0];
       this._summary_sent = false; this._cursor = 0;
@@ -283,7 +285,14 @@
     is_over() { return this.phase === Phase.MATCH_OVER; }
     pop_events() { const out = this.events.slice(this._cursor); this._cursor = this.events.length; return out; }
     actor() { return this.phase === Phase.KING_TURN ? this.king : this.slave; }
-    time_left() { return Math.max(this.limit - this.t, 0.0); }
+    time_left() { return this.time_limit ? Math.max(this.limit - this.t, 0.0) : Infinity; }
+    // 턴 시간 제한 켜기/끄기 — 언제든 (끄면 시간 초과·판단 시간 끝이 없음, 시간 깎임도 의미 없음)
+    set_time_limit(on) {
+      this.time_limit = !!on;
+      GameLog.info("SETUP", { time_limit: this.time_limit });
+      return { ok: true };
+    }
+    _eff_limit() { return this.time_limit ? this.limit : Infinity; }
     dwell_progress() {
       if (this.phase !== Phase.SLAVE_TURN) return -1.0;
       if (this._obj_index(this.slave, this.gaze[this.slave]) < 0) return -1.0;
@@ -308,7 +317,7 @@
         this._update_acc_info(dt);
         if (!this._active()) return;
       }
-      if (this.t >= this.limit) this._timeout();
+      if (this.time_limit && this.t >= this.limit) this._timeout();
     }
 
     // ── 사람(자리 0) 행동 ──
@@ -527,7 +536,7 @@
       if (this.phase === Phase.KING_TURN) {
         if (s === this.king) {
           if (this.t >= this.blind_until) this._seg_gaze(s, dt, false);
-          if (this.t >= Math.min(p.commit_at !== undefined ? p.commit_at : 3.0, this.limit - 0.5)) this._ai_king_commit(s);
+          if (this.t >= Math.min(p.commit_at !== undefined ? p.commit_at : 3.0, this._eff_limit() - 0.5)) this._ai_king_commit(s);
           return;
         }
         this._seg_gaze(s, dt, false);
@@ -541,7 +550,7 @@
       }
       this._ai_slave_gaze(s, dt);
       const commit_at = p.commit_at !== undefined ? p.commit_at : 8.0;
-      if (this.t >= Math.min(commit_at, this.limit - 0.3) || (this.info_done && this.t >= this.info_t + 0.5)) this._ai_slave_commit(s);
+      if (this.t >= Math.min(commit_at, this._eff_limit() - 0.3) || (this.info_done && this.t >= this.info_t + 0.5)) this._ai_slave_commit(s);
     }
     _seg_gaze(s, dt, watching) {
       this.seg_left[s] -= dt;
@@ -623,6 +632,7 @@
     }
     _tick_judge(dt, seat0_gaze) {
       if (!this.brains[0]) this._set_gaze(0, seat0_gaze !== "" ? seat0_gaze : "table");
+      if (!this.time_limit && !this.brains[this.king]) return; // 시간 제한 없음: 사람 왕은 '판단 끝'을 누를 때까지
       this.judge_left -= dt;
       if (this.judge_left <= 0.0) { GameLog.info("JUDGE", { event: "time_up" }); this._reveal(); }
     }

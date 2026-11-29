@@ -416,20 +416,51 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 9,
+      "at": "2026-11-29T12:39:38Z",
+      "sha": "4978cf45af4d652b",
+      "reviewers": [
+       {
+        "reviewer": "E9-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 130,
+          "why": "가격 세 개(38.5·40.44·42.37달러)가 한 번에 귀로 들어와 따라가기 힘들고, 42.37달러가 어디서 나왔는지(저점 30.88달러 × 37.2%)는 저점 값이 132번 줄에야 나와 바로 위 43.21달러와 헷갈림 — 나는 SOXL이 없는 삼전·하닉 보유자라 여기부턴 '내 얘기 아니네' 싶어 넘기고 싶어짐"
+         }
+        ],
+        "hard_words": [],
+        "keep_watching": true,
+        "best": "88번 — '진짜라고 볼 근거가 아직 없고, 가짜 쪽에 조금 더 가깝다'를 금리·공포 지수·12월 인상 확률로 설명해 줘서, 누구 말이 맞는지 몰라 답답하던 내게 근거 있는 판단으로 들림",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [130]"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "v10: 팔 값 세 개 → '지금 값보다 5%·10%·15%쯤' 한 줄",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_9.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 9,
-     "sha": "4978cf45af4d652b",
+     "n": 10,
+     "sha": "f7ca1379c67cd3d6",
      "reviewers": [
-      "E9-P1"
+      "E10-P1"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_9.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_9",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_10.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_10",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T12:35:08Z"
+     "at": "2026-11-29T12:39:47Z"
     }
    },
    "script_rebuttal": {
@@ -1207,20 +1238,81 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 9,
+      "at": "2026-11-29T12:39:38Z",
+      "sha": "4978cf45af4d652b",
+      "reviewers": [
+       {
+        "reviewer": "K9-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 87,
+          "text": "2022년 여름은 '금리를 다시 크게 올리자' 무너졌다면서, 108줄에선 지금은 0.25%포인트 가장 작은 폭이라고 했죠. 크기가 다른데 같은 일로 봅니까? 게다가 시장이 95% 넘게 보는 인상이면 이미 값에 들어 있는 것 아닌가요? 이게 '더 무거운' 근거가 되는 까닭이 안 보입니다.",
+          "fix": "87줄의 '크게'를 빼고 '좋은 신호가 나온 뒤에도 인상이 이어지자 무너졌다'처럼 크기가 아니라 '인상이 이어진 것'을 견주게 고친다. 2022년 9월 인상도 미리 예상됐던 일이라면(calc·research 로 확인되면) 그 한 마디를 더해 '예상된 인상이라 이미 반영됐다'는 반박을 막는다. 확인이 안 되면 86줄 '더 무거운 건'을 '남은 위험은'처럼 낮춘다."
+         },
+         {
+          "level": "중",
+          "k": "K6",
+          "line": 134,
+          "text": "저점 30.88달러가 깨지면 39.2~80.7% 더 빠졌다면서, 파는 규칙은 기존 보유자의 '줄일 몫'에만 있네요. 지금 한도의 절반을 새로 산 사람은 저점이 깨지면 그냥 들고 가라는 건가요, 같이 팔라는 건가요?",
+          "fix": "133~134줄 근처에 한 문장 — 절반 안의 몫(새로 산 몫 포함)은 저점이 깨지면 어떻게 하는지(다 잃어도 버틸 만큼으로 정한 돈이라 그대로 두는지, 같은 종가 규칙으로 파는지)를 못 박는다. 102줄 '86.4% 빠지면 2.2%'와 이어지게 쓰면 짧게 끝난다."
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 131,
+          "text": "128줄에서 37.2%는 다시 온다는 근거가 아니라고 해 놓고, 파는 값 맨 위는 그 37.2%로 뽑은 42.37달러네요. 129줄 '꼭대기 같은 값까지 기다리지 않는다'면서 42.37달러는 꼭대기 43.21달러와 2%밖에 차이 안 납니다. 127줄 '꼭대기가 이미 지났을 수도'도, 여름처럼 90%까지 간 가짜가 있었으니 이 숫자만으론 말하기 어렵고요.",
+          "fix": "131줄에 '자리를 정하려고 쓴 값일 뿐, 오리라는 뜻은 아니다'를 짧게 넣거나, 129줄을 '꼭대기 43.21달러까지 기다리지 않고'로 바꿔 숫자로 비교되게 한다. 127줄은 '지났을 수도, 더 갈 수도 있다'로 양쪽을 열어 둔다."
+         },
+         {
+          "level": "하",
+          "k": "K3",
+          "line": 25,
+          "text": "30% 기준은 이번 39.9%를 재려고 정했다고 했는데, 35%나 40%로 하면 '다섯 번 중 네 번'이 몇 번으로 바뀌나요? 70% 폭락 기준과 10년이라는 기간도 왜 그 값인지 말이 없습니다. 폭락 세 번·반등 아홉 번으로 낸 잣대라 표본도 적고요.",
+          "fix": "기준을 바꿔도 수가 크게 달라지지 않으면 그 한 마디를, 달라지면 설명란에 기준별 수를 적는다. 51줄의 '아홉 번에서 본 것이라 우연일 수도'를 공포 지수만이 아니라 잣대 전체에 걸리게 정리 쪽(146~147줄)에 한 번 더 짧게 둔다."
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 109,
+          "text": "'덜 올린다는 게, 곧 멈춘다는 뜻'은 처음 들으면 무슨 말인지 한 번에 안 들어옵니다. 109·110줄이 둘 다 '그래서'로 시작해 같은 말을 되풀이하는 것처럼 들려요.",
+          "fix": "'0.25%포인트보다 덜 올릴 수는 없으니, 덜 올리는 다음 단계는 멈추는 것이죠'처럼 까닭을 붙이고, 110줄 첫 '그래서'를 빼거나 '그러니'로 바꾼다."
+         }
+        ],
+        "answer_clear": true,
+        "summary": "숫자는 대본 안에서 서로 맞고(39.9%·18.4%·15.4%·2.2%·6.7%·매도 값 셋), 한계·결과론·기다리는 비용도 스스로 인정해 큰 반박거리는 없다. 다만 '12월 인상'을 가장 무거운 근거로 삼으면서 2022년의 '크게 올림'과 지금의 가장 작은 폭을 같은 일처럼 견준 점과, 새로 산 절반이 저점을 깨면 어떻게 하는지 빠진 점이 댓글로 찔릴 빈틈이다.",
+        "pass": false,
+        "why": [
+         "중 2 > 1"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "v10: '크게' 뺌 — 좋은 신호 뒤 인상이 이어지자 · '남은 위험은' · 절반 안 몫은 저점 깨져도 그대로(다 잃어도 될 돈) · 깨질 때 파는 건 절반 넘는 몫 · '이보다 덜 올릴 수는 없으니 다음은 멈춤'",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_9.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 9,
-     "sha": "4978cf45af4d652b",
+     "n": 10,
+     "sha": "f7ca1379c67cd3d6",
      "reviewers": [
-      "K9-반론"
+      "K10-반론"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_9.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_9",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_10.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_10",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T12:35:08Z"
+     "at": "2026-11-29T12:39:47Z"
     }
    }
   }

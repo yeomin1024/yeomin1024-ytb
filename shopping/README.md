@@ -61,6 +61,7 @@ python3 tools/tag_keywords.py shopping --write-keywords          # 검색어를 
 
 | 때 | 한 일 | 할당량 | 결과 |
 |---|---|---|---|
+| 2026-11-29 해외 생활 꿀팁 | 같은 개념 한국 쇼츠 5개 + 웹 검색 | 503 | 1 클로징 시프트 · 2 5가지 정리법 · 3 이름 없는 집안일 · 4 30일 찜 · 5 선데이 리셋 — `result/next_topic/home_tip_pick.md` |
 | 2026-11-29 해외 생활 흐름 | `life_trends.py` 후보 11개 (소매틱은 못 함) + 넓은 갈래 3개 | 1,918 | 1 일본식 인터벌 걷기 · 2 We Do Not Care Club · 3 데스 클리닝 · 4 입 테이프 — `result/next_topic/life_trend_pick.md` |
 | 2026-11-29 에어프라이어 공감 | `pain_points.py airfryer` — 댓글 1,729개 · 검색 6 | 629 | 1순위 공감 = 코팅 걱정 + 청소 지옥 · 단점 = 무게(손목)·열판·용량 — `result/items/airfryer_empathy.md` |
 | 2026-11-29 해외 화제 물건 | `global_topics.py` 후보 16개 (해외 + 한국 쇼츠 검색) | 3,342 | 1 아이랩 · 2 핑크 스터프 · 3 수건 쉰내 · 4 속이 보이는 에어프라이어 · 5 전동 다지기 — `result/next_topic/global_topic_pick.md` |

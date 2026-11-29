@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.2 — 2026-11-28 — 국면 '폭락 뒤 반등' 따로 (마지막 거래일 반도체 ≥ +4% 또는 나스닥 ≥ +2% 이고 앞 5거래일 안 폭락) — 전에는 앞 2일에 폭락이 있으면
+# VERSION: v1.2.1 — 2026-11-29 — pool_rates: 구독자 수를 숨긴 채널(0·빈칸)은 비교 집단에서 뺌 (100명으로 셈돼 성공으로 들어갔음 · 판 ① 목록은 studio_board v1.13.1) —
+#          사용자 지시 2026-11-29 "왜 성공했는지 분석도 업데이트 했어?" 점검 중.
+# (v1.2) — 2026-11-28 — 국면 '폭락 뒤 반등' 따로 (마지막 거래일 반도체 ≥ +4% 또는 나스닥 ≥ +2% 이고 앞 5거래일 안 폭락) — 전에는 앞 2일에 폭락이 있으면
 #          반등 날도 '폭락 직후'로 묶여 반등 국면 영상(예 11-07 「데드캣 바운스일까 vs 대반등의 신호탄일까」)을 반등 근거로 못 씀 — 사용자 지시 2026-11-28 "왜 주제를 저렇게 정했어 … 주제를 찾는 과정에 문제가 있지 않은지 점검해".
 # (v1.1) — 2026-11-28 — 비교 집단 성공 비율을 주제 묶음 × 국면 · 제목 꼴 × 국면으로도 (어떤 때 어떤 주제·꼴이 잘 되나 — 표본 15개 이상만) · 판단 문서용.
 # (v1.0) — 2026-11-28 — 최초. 성공 사례 전부의 '왜 됐나' 표 + 시기(시장 국면)별 성공 비율·시청자 심리·제목/썸네일 꼴 —
@@ -36,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import market_data as md          # noqa: E402
 import outlier_research as orr    # noqa: E402
 
-VERSION = "v1.2"
+VERSION = "v1.2.1"
 ROOT = Path(__file__).resolve().parent.parent
 KST = dt.timezone(dt.timedelta(hours=9))
 HANGUL = re.compile(r"[가-힣]")
@@ -257,6 +259,8 @@ def pool_rates(folder: str, M: dict, S: dict) -> dict:
         try:
             subs, v, a, m = float(r["subs"] or 0), float(r["views"] or 0), float(r["age_days"] or 0), float(r["minutes"] or 0)
         except ValueError:
+            continue
+        if subs <= 0:                                           # v1.2.1 구독자 수를 숨긴 채널 = 모름 → 비교 집단에서 뺌 (0 이 100명으로 셈돼 성공으로 들어갔음)
             continue
         if subs > S["MAX_SUBS"] or m < S["MIN_MINUTES"] or not (S["MIN_AGE_DAYS"] <= a <= S["MAX_AGE_DAYS"]):
             continue

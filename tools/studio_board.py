@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.13.0 — 2026-11-28 — 저장소 기준 단계 통과(repo_gates) = 뒤 단계 결과물(음성·장면·영상·올린 기록)이 있는 옛 편만 앞 단계를 채움 · Claude 자기 점검(페르소나 통과·썸네일 파일·제목)으로는 대본·제목·썸네일을 넘기지 않음 — 사용자가 판에서 [통과]를 눌러야 (v1.12.1 은 페르소나 통과면 대본 통과로 쳐서 SOXL 대본이 대본 화면에 안 보이고 제목 단계로 감 — 사용자 지시 2026-11-28 "야 대본 칸에 안보이잖아 내가 확인할 수 있게 해야지"). 함수 repo_gates_of · selftest.
+# VERSION: v1.13.2 — 2026-11-29 — 주제 탐색 ① 결과에 실패 사례 문서 (STEP_DOCS t0 += result/next_topic/fail_why/*.md — tools/fail_reasons.py) — 사용자 지시 2026-11-29 "실패 사례 목록도 정리해서 하지말아야 될 것도 분석해".
+# (v1.13.1) — 2026-11-29 — success_rows: ① 구독자 수를 숨긴 채널(compare.csv 구독자 0·빈칸)은 판정하지 않음 ② 자료 받은 성공 사례(analysis.json)가 compare.csv 옛 숫자로 빠지면 받은 때 숫자로 더함 (판 ① = 분석 성공 사례와 같게) — 0 이 100명으로 셈돼 점수가 부풀어 성공으로
+#          들어갔음 (예 fEG_fsoXFG8 · 자료 받은 사례 분석과 같게). 사용자 지시 2026-11-29 "왜 성공했는지 분석도 업데이트 했어?" 점검 중 찾음.
+# (v1.13.0) — 2026-11-28 — 저장소 기준 단계 통과(repo_gates) = 뒤 단계 결과물(음성·장면·영상·올린 기록)이 있는 옛 편만 앞 단계를 채움 · Claude 자기 점검(페르소나 통과·썸네일 파일·제목)으로는 대본·제목·썸네일을 넘기지 않음 — 사용자가 판에서 [통과]를 눌러야 (v1.12.1 은 페르소나 통과면 대본 통과로 쳐서 SOXL 대본이 대본 화면에 안 보이고 제목 단계로 감 — 사용자 지시 2026-11-28 "야 대본 칸에 안보이잖아 내가 확인할 수 있게 해야지"). 함수 repo_gates_of · selftest.
 # 이전 v1.12.1 — 2026-11-28 — 저장소 기준 대본 통과 = 이탈·반론 둘 다 2회차 이상이고 마지막 회차 통과 (v1.12.0 까지는 회차가 하나라도 있으면 통과 — 대본이 주제 바로 뒤로 오며 검증 중인 대본이 제목 단계로 넘어가 보였음).
 # 이전 v1.12.0 — 2026-11-28 — 단계 순서 = 주제 → 대본 → 제목 → 썸네일 → 음성 → 코드 테스트 → 영상 → 업로드 (사용자 지시 2026-11-28 "이거 순서를 주제 탐색 -> 대본 작성으로 가야겠다").
 # 이전 v1.11.0 — 2026-11-28 — 주제 탐색 ① 결과에 성공 사례 한 편 분석 문서 (STEP_DOCS t0 = result/next_topic/success_why/*.md) · 문서 속 그림 줄
@@ -96,7 +99,7 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 
-VERSION = "v1.13.0"
+VERSION = "v1.13.2"
 import topic_state  # noqa: E402  v1.1 꺼 둔 주제
 import outlier_research as orr  # noqa: E402  v1.7.2 성공 판정 (조회수 구간 min_views_for)
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -155,7 +158,7 @@ def off_folders(cfg: dict, off: set[str]) -> set[str]:
 
 
 STEP_DOCS = {                                                   # v1.4 주제 탐색 단계마다 결과 문서 (guides/topic_guide.md 1-0 · tools/next_topic.py)
-    "t0": ["result/next_topic/success_why/*.md"],                 # v1.11 성공 사례 한 편 — 왜 됐나
+    "t0": ["result/next_topic/success_why/*.md", "result/next_topic/fail_why/*.md"],   # v1.11 성공 사례 한 편 — 왜 됐나 · v1.13.2 실패 사례 — 하지 말 것
     "t1": ["result/next_topic/suggest.md", "result/next_topic/keywords.md", "result/next_topic/trends.md", "result/next_topic/trends/*.md"],
     "t2": ["result/next_topic/recent*.md"],
     "t3": ["result/next_topic/big*.md"],
@@ -797,6 +800,8 @@ def success_rows(folder: str, focus, refs: dict) -> tuple[list[dict], dict]:
                     a, sb, v, m = float(r["age_days"] or 0), float(r["subs"] or 0), float(r["views"] or 0), float(r["minutes"] or 0)
                 except ValueError:
                     continue
+                if sb <= 0:                                     # v1.13.1 구독자 수를 숨긴 채널(0·빈칸) = 모름 → 판정 안 함 (100명으로 셈해 점수가 부풀었음)
+                    continue
                 vs = v / max(a, 1) / max(sb, 100)
                 ok_ratio = vs >= R["MIN_VPD_SUBS"] if R["MIN_VPD_SUBS"] else v >= sb * R["MIN_RATIO"]
                 if not (R["MIN_AGE_DAYS"] <= a <= R["MAX_AGE_DAYS"] and sb <= R["MAX_SUBS"] and v >= orr.min_views_for(R, sb) and m >= R["MIN_MINUTES"] and ok_ratio):
@@ -813,6 +818,21 @@ def success_rows(folder: str, focus, refs: dict) -> tuple[list[dict], dict]:
                     if kw[r["id"]]["qa"]:
                         row["qa"] = kw[r["id"]]["qa"]
                 rows.append(row)
+    seen = {x["id"] for x in rows}
+    for c in aj.get("success_cases") or []:                      # v1.13.1 자료 받은 성공 사례인데 compare.csv 옛 숫자로 빠지던 것 — 받은 때 숫자로 더함
+        cid = c.get("id") or c.get("video_id")
+        if not cid or cid in seen or not c.get("subs"):
+            continue
+        t, a, v, sb = c.get("title", ""), float(c.get("age_days") or 0), float(c.get("views") or 0), float(c.get("subs") or 0)
+        row = {"id": cid, "t": t, "ch": c.get("channel", ""), "s": int(sb), "v": int(v), "vs": round(v / max(a, 1) / max(sb, 100), 3), "a": round(a),
+               "p": str(c.get("published", ""))[:10], "m": round(float(c.get("minutes") or 0), 1), "th": c.get("theme", ""), "f": folder,
+               "ko": bool(HANGUL_RE.search(t)), "us": bool(focus.search(t)) if focus else None, "x": cases.get(cid), "fresh": True}
+        if cid in kw:
+            row["q"] = kw[cid]["q"]
+            if kw[cid]["qa"]:
+                row["qa"] = kw[cid]["qa"]
+        rows.append(row)
+        seen.add(cid)
     if not rows and refs.get("titles"):                          # 독립 분석(위기) — 분석이 고른 성공 사례 그대로
         for r in refs["titles"]:
             t = r.get("text", "")

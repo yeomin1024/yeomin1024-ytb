@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.3 — 2026-10-28 — 사용자 지시 2026-10-28 "1은 그렇게하고 최근에 조회수가 높을수록 더 많이 반영되도록 해야해 3은 할당량 남으면
+# VERSION: v1.4 — 2026-11-29 — 채널당 사례 한도(CASES_PER_CHANNEL) 0 = 제한 없음 (성공 쇼츠·하루 조회수 상위·조회수 상위 · 남은 자리) — 사용자 지시 2026-11-29
+#          "다 넣어야지 왜 제한 두는 거야 제한 두지마". 예전엔 0 이면 하나도 안 넣었음. 함수 channel_cap · cap_full · cap_text. 비교 집단 PER_CHANNEL 은 그대로.
+# (v1.3) — 2026-10-28 — 사용자 지시 2026-10-28 "1은 그렇게하고 최근에 조회수가 높을수록 더 많이 반영되도록 해야해 3은 할당량 남으면
 #          진행하도록 해 나머지는 너가 추천하는 방향으로 하고" (값은 주제 analysis_rules.toml — 없으면 예전대로, success_analysis v1.6 과 같은 규칙):
 #          · 성공 쇼츠: [shorts] MIN_VPD_SUBS > 0 = 구독자당 하루 조회수 ≥ 그 값 (orr.success_core) · 점수 큰 순 · WEIGHT "score" = 성공 쇼츠 몫(가중)
 #            (쇼츠마다 무게 = 1 + log2(점수 ÷ 기준) — sa.case_weight, 주제·형식·제목 특징의 성공 쇼츠 몫).
@@ -69,7 +71,7 @@ from outlier_stats import TITLE_FEATURES                            # noqa: E402
 from weekly_analysis import _published, _write_atomic, clean_description   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "v1.3"
+VERSION = "v1.4"
 LOG = logging.getLogger("shorts")
 KST = timezone(timedelta(hours=9))
 SHORTS_DIR = "shorts"
@@ -399,6 +401,25 @@ def load_cases(sdir, infos, subs_map, now, known):
 
 
 # ---------------------------------------------------------------- 판정·비교
+def channel_cap(R):
+    """v1.4 채널당 사례 한도 — 0·없음 = 제한 없음 (사용자 지시 2026-11-29 "다 넣어야지 왜 제한 두는 거야 제한 두지마")."""
+    try:
+        v = int((R or {}).get("CASES_PER_CHANNEL") or 0)
+    except (TypeError, ValueError):
+        v = 0
+    return max(v, 0)
+
+
+def cap_full(n, R):
+    c = channel_cap(R)
+    return bool(c) and n >= c
+
+
+def cap_text(R, short=False):
+    c = channel_cap(R)
+    return (f"채널당{c}" if short else f"채널당 {c}개") if c else "채널 제한 없음"
+
+
 def is_success(x, S, with_age=True):
     """v1.3: orr.success_core (구독자당 하루 조회수 또는 배수 · 작은 채널 · 조회수 · 나이) + 쇼츠 길이."""
     return x["is_short"] and 0 < x["seconds"] <= S["MAX_SECONDS"] and orr.success_core(x, S, with_age)
@@ -485,7 +506,7 @@ def top_group(kind, cases, pool, T, success, rules, others=None):
     per_ch, group, cut = Counter(), [], 0
     for c in sorted((c for c in passed if not c["exclude"]), key=lambda c: -(c[key] or 0)):
         ck = c["channel_id"] or c["channel"]
-        if per_ch[ck] >= res["per_channel"]:
+        if cap_full(per_ch[ck], {"CASES_PER_CHANNEL": res["per_channel"]}):
             cut += 1
             continue
         per_ch[ck] += 1
@@ -531,7 +552,7 @@ def analyze(topic, name, cases, infos, uploads, searches, channels, ac, rules, r
     per_ch, success, cut = Counter(), [], []
     for c in eligible:
         key = c["channel_id"] or c["channel"]
-        if per_ch[key] >= S["CASES_PER_CHANNEL"]:
+        if cap_full(per_ch[key], S):
             cut.append(c)
             continue
         per_ch[key] += 1
@@ -541,7 +562,7 @@ def analyze(topic, name, cases, infos, uploads, searches, channels, ac, rules, r
         c["weight"] = sa.case_weight(c, S)                        # v1.3
     others = [c for c in cases if not any(c is s for s in success)]
     log("SUCCESS", cases=len(cases), passed=len(passed), excluded=len(excluded), channel_cut=len(cut), success=len(success),
-        weight="score" if weighted else "-", rule=f"{S['MIN_AGE_DAYS']}~{S['MAX_AGE_DAYS']}일·구독자≤{S['MAX_SUBS']}·" + (f"구독자당 하루 조회수≥{S['MIN_VPD_SUBS']}" if float(S.get('MIN_VPD_SUBS') or 0) > 0 else f"×{S['MIN_RATIO']}") + f"·{S['MIN_VIEWS']}회·{S['MAX_SECONDS']}초 이하 세로·채널당{S['CASES_PER_CHANNEL']}")
+        weight="score" if weighted else "-", rule=f"{S['MIN_AGE_DAYS']}~{S['MAX_AGE_DAYS']}일·구독자≤{S['MAX_SUBS']}·" + (f"구독자당 하루 조회수≥{S['MIN_VPD_SUBS']}" if float(S.get('MIN_VPD_SUBS') or 0) > 0 else f"×{S['MIN_RATIO']}") + f"·{S['MIN_VIEWS']}회·{S['MAX_SECONDS']}초 이하 세로·{cap_text(S, True)}")
     # 2) 비교 집단 — 쇼츠 탐색에서 본 영상 전부 + 사례 (채널당 최근 PER_CHANNEL 개)
     known = {i for u in uploads.values() for i in u["ids"]}
     pool = {}
@@ -587,11 +608,12 @@ def analyze(topic, name, cases, infos, uploads, searches, channels, ac, rules, r
         in_scope=sum(1 for x in rows_all if x["in_scope"]), group=len(group), channel_cut=ch_cut, success=base["success"], rate=base["rate"],
         from_channel_lists=from_uploads)
     # 자료를 받지 않은 성공 후보 (채널마다 남은 자리만큼)
-    slots = Counter({k: S["CASES_PER_CHANNEL"] - v for k, v in per_ch.items()})
+    cap = channel_cap(S)                                       # v1.4 0 = 제한 없음 → 자리도 늘 남음
+    slots = Counter({k: cap - v for k, v in per_ch.items()})
     missing, miss_ch, missing_full = [], Counter(), 0
     for x in sorted((x for x in rows_all if not x["has_case"] and not x["exclude"] and is_success(x, S)), key=lambda x: -(orr.success_metric(x, S) or 0)):
         key = x["channel_id"] or x["channel"]
-        room = slots[key] if key in per_ch else S["CASES_PER_CHANNEL"]
+        room = (slots[key] if key in per_ch else cap) if cap else 10 ** 9
         if miss_ch[key] >= room:
             missing_full += 1
             continue
@@ -1190,7 +1212,7 @@ def write_md(out, data, success):
           f"기준: 받은 쇼츠 중 올린 지 {S['MIN_AGE_DAYS']}~{S['MAX_AGE_DAYS']}일 · 구독자 {S['MAX_SUBS']:,} 이하 · 조회수 {S['MIN_VIEWS']:,} 이상 · "
           + (f"**구독자당 하루 조회수 ≥ {S['MIN_VPD_SUBS']:g}** (하루 조회수 = 받은 때 조회수 ÷ 받은 때까지 날수, ÷ 구독자)" if float(S.get("MIN_VPD_SUBS") or 0) > 0
              else f"조회수 ≥ 구독자 × {S['MIN_RATIO']}") +
-          f" · {S['MAX_SECONDS']}초 이하 세로·정사각 · 채널당 {S['CASES_PER_CHANNEL']}개 ({'구독자당 하루 조회수' if float(S.get('MIN_VPD_SUBS') or 0) > 0 else '배수'} 큰 순). "
+          f" · {S['MAX_SECONDS']}초 이하 세로·정사각 · {cap_text(S)} ({'구독자당 하루 조회수' if float(S.get('MIN_VPD_SUBS') or 0) > 0 else '배수'} 큰 순). "
           f"통과 {src['success_passed']} − 뺀 것 {len(src['success_excluded'])} − 채널당 제한 {len(src['success_channel_cut'])}", "",
           "| # | 제목 | 채널 | 구독자 | 조회수 | 배수 | 채널 평소 쇼츠 대비 | 하루 조회수 | 길이 | 좋아요/1천 | 올린 때(한국) | 주제 | 형식 | 글 출처 | 첫 줄(첫 3초) |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -1231,7 +1253,7 @@ def write_md(out, data, success):
         L += ["", f"## {title_} ({len(top_['cases'])}개, {kname} 큰 순)", "",
               "경계 = 검색에서 찾은 주제 관련 쇼츠" + (f"(최근 {top_['max_age_days']:g}일 안)" if top_.get("max_age_days") else "(기간 없는 검색 포함)") +
               f" {top_['pool']:,}개(가장 오래된 {top_['oldest_days']}일) 중 {kname} 상위 {top_['pct']:g}% (**{_n(round(top_['threshold']))}{'회/일' if pre == 'V' else '회'} 이상**). "
-              f"자료를 받은 쇼츠 중 넘은 것, 채널당 {top_['per_channel']}개 ({pre}# 번호) · 큰 채널 {top_['big_channels']}개 · 성공 쇼츠에도 든 것 {top_['in_success']}개 · "
+              f"자료를 받은 쇼츠 중 넘은 것, {cap_text({'CASES_PER_CHANNEL': top_['per_channel']})} ({pre}# 번호) · 큰 채널 {top_['big_channels']}개 · 성공 쇼츠에도 든 것 {top_['in_success']}개 · "
               f"1년 넘은 것 {top_['older_than_year_cases']}개 · 기준 통과 {top_['passed']} − 뺀 것 {len(top_['excluded'])} − 채널당 제한 {top_['channel_cut']}.", "",
               f"| {pre}# | 제목 | 채널 | 구독자 | 조회수 | 하루 조회수 | 올린 지 | 길이 | 주제 | 형식 | 글 출처 | 성공 # |" + (" V# |" if pre == "T" else ""),
               "|---|---|---|---|---|---|---|---|---|---|---|---|" + ("---|" if pre == "T" else "")]

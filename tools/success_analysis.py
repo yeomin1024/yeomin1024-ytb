@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.8.0 — 2026-11-29 — [exclude] ON_TOPIC_IDS = 사용자가 주식 관련이라고 정한 영상 ID → '주제 밖(관련어 없음)' 판정만 건너뜀 (라이브·외국·뺀 주제 낱말·광고 의심은 그대로)
+# VERSION: v1.9.0 — 2026-11-29 — 채널당 사례 한도(CASES_PER_CHANNEL) 0 = 제한 없음 (성공 사례·하루 조회수 상위·조회수 상위 · 승인 안 한 성공 후보의 '남은 자리'도) —
+#          사용자 지시 2026-11-29 "다 넣어야지 왜 제한 두는 거야 제한 두지마". 예전엔 0 이면 하나도 안 넣었음. 함수 channel_cap · cap_full · cap_text (글에 '채널 제한 없음').
+#          비교 집단 [compare] PER_CHANNEL(채널당 최근 5개)은 성공 사례를 고르는 한도가 아니라 성공 비율의 바탕이라 그대로.
+# (v1.8.0) — 2026-11-29 — [exclude] ON_TOPIC_IDS = 사용자가 주식 관련이라고 정한 영상 ID → '주제 밖(관련어 없음)' 판정만 건너뜀 (라이브·외국·뺀 주제 낱말·광고 의심은 그대로)
 #          — 사용자 지시 2026-11-29 "100만 가까운 두 편도 넣어 주식 관련된 이슈 잖아". 함수 flags · DEFAULT_RULES. (VERSION 상수가 v1.6.1 로 남아 있던 것도 맞춤.)
 # (v1.7.0) — 2026-11-28 — [exclude] OFF_TOPIC_IDS = 사용자가 고른 주제 밖 영상 ID (제목 낱말로는 다른 영상까지 걸려서 ID 로) → '뺀 영상(사용자)' — 사용자 지시 2026-11-28 "응 승인하고 댓글 받아 시사 6개는 빼고". 함수 flags.
 # (v1.6.1) — 2026-11-28 — [success] VIEWS_TIERS 를 읽음 (구독자 구간별 조회수 하한 — orr v2.8) · 기준 글에 구간 — 사용자 지시 2026-11-28 "성공 사례를 구독자 수가 1000미만이면 조회수 1만 이상, 1000~10000미만이면 5만이상, 10000이상이면 10만으로 성공 사례를 잡고 조건 안되는거 제외해 그리고 외국 영상은 다 제외하고 외국 전용 단어 쓰지마". 함수 DEFAULT_RULES · success_rule_text.
@@ -109,7 +112,7 @@ from outlier_stats import TITLE_FEATURES                          # noqa: E402  
 from weekly_analysis import _published, _write_atomic, clean_description   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "v1.8.0"
+VERSION = "v1.9.0"
 LOG = logging.getLogger("success")
 CASE_DIR_RX = re.compile(r"^(W_|P?\d\d_)")
 NON_VIDEO_CACHE = ("search_", "supply_", "uploads_", "channels.json", "autocomplete.json")   # 영상 정보가 아닌 캐시 파일
@@ -445,6 +448,28 @@ def load_cases(out, cache_infos, cache_subs, now):
     return list(by_id.values())
 
 
+
+
+def channel_cap(R):
+    """v1.9.0 채널당 사례 한도 — 0·없음 = 제한 없음 (사용자 지시 2026-11-29 "다 넣어야지 왜 제한 두는 거야 제한 두지마")."""
+    try:
+        v = int((R or {}).get("CASES_PER_CHANNEL") or 0)
+    except (TypeError, ValueError):
+        v = 0
+    return max(v, 0)
+
+
+def cap_full(n, R):
+    """그 채널이 한도를 다 채웠나 (한도 없음이면 늘 False)."""
+    c = channel_cap(R)
+    return bool(c) and n >= c
+
+
+def cap_text(R, short=False):
+    c = channel_cap(R)
+    return (f"채널당{c}" if short else f"채널당 {c}개") if c else "채널 제한 없음"
+
+
 # ---------------------------------------------------------------- 판정
 def flags(x, rules, rel):
     """뺄 까닭 → '' 이면 쓸 수 있음: 라이브·외국 / 주제 밖(관련어 없음) / 뺀 주제(부동산·코인 …) / 광고 의심."""
@@ -627,7 +652,7 @@ def vpd_top_group(cases, rows_all, searched_ids, success, rules):
     per_ch, group, cut = Counter(), [], 0
     for c in sorted((c for c in passed if not c["exclude"]), key=lambda c: -(c["vpd"] or 0)):
         key = c["channel_id"] or c["channel"]
-        if per_ch[key] >= V["CASES_PER_CHANNEL"]:
+        if cap_full(per_ch[key], V):
             cut += 1
             continue
         per_ch[key] += 1
@@ -680,7 +705,7 @@ def views_top_group(cases, rows_all, pool_ids, success, vgroup, rules):
     per_ch, group, cut = Counter(), [], 0
     for c in sorted((c for c in passed if not c["exclude"]), key=lambda c: -(c["views"] or 0)):
         key = c["channel_id"] or c["channel"]
-        if per_ch[key] >= T["CASES_PER_CHANNEL"]:
+        if cap_full(per_ch[key], T):
             cut += 1
             continue
         per_ch[key] += 1
@@ -728,7 +753,7 @@ def analyze(topic, name, cases, cache_infos, cache_subs, rules, rel, themes, now
     per_ch, success, cut = Counter(), [], []
     for c in eligible:
         key = c["channel_id"] or c["channel"]
-        if per_ch[key] >= S["CASES_PER_CHANNEL"]:
+        if cap_full(per_ch[key], S):
             cut.append(c)
             continue
         per_ch[key] += 1
@@ -737,7 +762,7 @@ def analyze(topic, name, cases, cache_infos, cache_subs, rules, rel, themes, now
         c["no"] = i
         c["weight"] = case_weight(c, S)                           # v1.6: 성공 사례 몫(가중)에 씀
     log("SUCCESS", cases=len(cases), passed=len(passed), excluded=len(excluded), channel_cut=len(cut), success=len(success),
-        rule=success_rule_text(S).replace("**", "") + f"·{S['MIN_MINUTES']:g}분·채널당{S['CASES_PER_CHANNEL']}", weight="score" if weighted else "-",
+        rule=success_rule_text(S).replace("**", "") + f"·{S['MIN_MINUTES']:g}분·{cap_text(S, True)}", weight="score" if weighted else "-",
         weight_median=sorted(c["weight"] for c in success)[len(success) // 2] if success else "-", weight_capped=sum(1 for c in success if c["weight"] >= W_CAP))
     # 2) 비교 집단 — 탐색에서 본 영상 전부(.cache) + 사례, 같은 조건, 채널당 최근 PER_CHANNEL 개
     pool = {}
@@ -781,11 +806,12 @@ def analyze(topic, name, cases, cache_infos, cache_subs, rules, rel, themes, now
         success=base["success"], rate=base["rate"], from_channel_uploads=n_uploads_only, min_age=C["MIN_AGE_DAYS"])
     # 자료를 받지 않은 성공 후보 (승인하면 분석에 들어감)
     # v1.3: 성공 사례가 이미 채널당 한도(CASES_PER_CHANNEL)만큼 있는 채널의 영상은 승인해도 성공 사례가 되지 않으니 뺌, 채널마다 남은 자리만큼
-    slots = Counter({k: S["CASES_PER_CHANNEL"] - v for k, v in per_ch.items()})
+    cap = channel_cap(S)                                       # v1.9 0 = 제한 없음 → 자리도 늘 남음
+    slots = Counter({k: cap - v for k, v in per_ch.items()})
     missing, miss_ch, missing_full = [], Counter(), 0
     for x in sorted((x for x in rows_all if not x["has_case"] and not x["exclude"] and is_success(x, S)), key=lambda x: -(orr.success_metric(x, S) or 0)):
         key = x["channel_id"] or x["channel"]
-        room = slots[key] if key in per_ch else S["CASES_PER_CHANNEL"]
+        room = (slots[key] if key in per_ch else cap) if cap else 10 ** 9
         if miss_ch[key] >= room:
             missing_full += 1
             continue
@@ -1425,7 +1451,7 @@ def write_md(out, data, success):
          "| 자료 | 수 |", "|---|---|",
          f"| 사례 폴더 (설명·자막·댓글·썸네일을 받은 영상) | {src['case_folders']} ({', '.join(f'{k} {v}' for k, v in src['by_kind'].items()) or '-'}) |",
          f"| **성공 사례** — {success_rule_text(S)}·"
-         f"{S['MIN_MINUTES']:g}분 이상, 채널당 {S['CASES_PER_CHANNEL']}개 | **{len(success)}** (기준 통과 {src['success_passed']} − 뺀 것 "
+         f"{S['MIN_MINUTES']:g}분 이상, {cap_text(S)} | **{len(success)}** (기준 통과 {src['success_passed']} − 뺀 것 "
          f"{len(src['success_excluded'])} − 채널당 제한 {len(src['success_channel_cut'])}) |",
          (f"| **하루 조회수 상위** (1-3번 — 성공 사례와 따로) — 검색에서 찾은 주제 관련 {data['vpd_top']['min_minutes']:g}분 이상 영상 {data['vpd_top']['pool']:,}개 중 "
           f"하루 조회수 상위 {data['vpd_top']['pct']:g}% (하루 {_n(round(data['vpd_top']['threshold']))}회 이상), 구독자·올린 날짜 상관없이, 채널당 {data['vpd_top']['per_channel']}개 | "
@@ -1433,7 +1459,7 @@ def write_md(out, data, success):
           f"자료를 받지 않은 후보 {data['vpd_top']['missing_total']} |") if data['vpd_top']['threshold'] is not None else
          f"| 하루 조회수 상위 (1-3번) | 없음 (검색 영상 {data['vpd_top']['pool']}개 — 최소 {data['vpd_top']['min_pool']}개) |",
          *([f"| **조회수 상위** (1-4번 — 올린 날짜·구독자 상관없이) — 검색(기간 없는 검색 포함)에서 찾은 주제 관련 {vw['min_minutes']:g}분 이상 영상 {vw['pool']:,}개"
-            f"(가장 오래된 {vw['oldest_days']}일) 중 조회수 상위 {vw['pct']:g}% ({_n(round(vw['threshold']))}회 이상), 채널당 {vw['per_channel']}개 | "
+            f"(가장 오래된 {vw['oldest_days']}일) 중 조회수 상위 {vw['pct']:g}% ({_n(round(vw['threshold']))}회 이상), {cap_text({'CASES_PER_CHANNEL': vw['per_channel']})} | "
             f"**{len(vw['cases'])}** (기준 통과 {vw['passed']} − 뺀 것 {len(vw['excluded'])} − 채널당 제한 {vw['channel_cut']}) · 자료를 받지 않은 후보 {vw['missing_total']} |"]
            if (vw := data.get("views_top") or {}).get("threshold") is not None else []),
          f"| 성공 사례의 글 출처 (자막·음성인식·설명·없음) | {' · '.join(f'{k} {v}' for k, v in src['success_text_sources'].items()) or '-'} |",
@@ -1469,7 +1495,7 @@ def write_md(out, data, success):
                  f"{c['comments_fetched']:,}/{c['comments_total']:,} |")
     if data["missing_success"]:
         L += ["", f"### 자료를 받지 않은 성공 후보 ({data['missing_success_total']}개 중 배수 큰 {len(data['missing_success'])}개 — 웹 화면 탐색 목록에서 승인하면 분석에 들어감, "
-              f"성공 사례가 이미 채널당 {S['CASES_PER_CHANNEL']}개인 채널은 뺌)", "",
+              f"{'성공 사례가 이미 ' + cap_text(S) + '인 채널은 뺌' if channel_cap(S) else '채널 제한 없음'})", "",
               "| 제목 | 채널 | 구독자 | 조회수 | 배수 | 길이 | 업로드 | 주제 묶음 |", "|---|---|---|---|---|---|---|---|"]
         for x in data["missing_success"]:
             L.append(f"| [{_cell(x['title'], 60)}](https://www.youtube.com/watch?v={x['id']}) | {_cell(x['channel'], 14)} | {_n(x['subs'])} | "
@@ -1507,7 +1533,7 @@ def write_md(out, data, success):
         L += ["", f"## 1-3. 하루 조회수 상위 — 구독자·올린 날짜 상관없이 ({len(vt['cases'])}개, 하루 조회수 큰 순)", "",
               f"하루 조회수 = 받은 때 조회수 ÷ 올린 날부터 받은 때까지 날수. 경계 = 검색에서 찾은 주제 관련 {vt['min_minutes']:g}분 이상 영상"
               + (f"(최근 {vt['max_age_days']:g}일 안 — 최근 트렌드)" if vt.get("max_age_days") else "") + f" {vt['pool']:,}개 중 상위 {vt['pct']:g}% "
-              f"(**하루 {_n(round(vt['threshold']))}회 이상**). 자료를 받은 영상 중 넘은 것, 채널당 {vt['per_channel']}개 (V# 번호). "
+              f"(**하루 {_n(round(vt['threshold']))}회 이상**). 자료를 받은 영상 중 넘은 것, {cap_text({'CASES_PER_CHANNEL': vt['per_channel']})} (V# 번호). "
               f"**성공 사례(1번)와 따로** — 큰 채널 {vt['big_channels']}개, 성공 사례에도 든 것 {vt['in_success']}개(‘성공 #’ 칸). "
               f"글 출처: {' · '.join(f'{k} {v}' for k, v in vt['text_sources'].items()) or '-'} · 댓글 받은/달린 {vt['comments_fetched']:,}/{vt['comments_total']:,}.", "",
               "| V# | 제목 | 채널 | 구독자 | 조회수 | 하루 조회수 | 배수 | 올린 지 | 길이 | 주제 묶음 | 형식 | 글 출처 | 댓글 받은/달린 | 성공 # |",
@@ -1542,7 +1568,7 @@ def write_md(out, data, success):
         L += ["", f"## 1-4. 조회수 상위 — 올린 날짜·구독자 상관없이 ({len(tw['cases'])}개, 조회수 큰 순 — 최근 트렌드에 비슷한 과거 사례)", "",
               f"경계 = 검색(기간 있는 검색 + 할당량이 남을 때 한 기간 없는 검색)에서 찾은 주제 관련 {tw['min_minutes']:g}분 이상 영상 {tw['pool']:,}개 "
               f"(가장 오래된 {tw['oldest_days']}일 · 1년 넘은 {tw['older_than_year']}개) 중 조회수 상위 {tw['pct']:g}% (**{_n(round(tw['threshold']))}회 이상**). "
-              f"자료를 받은 영상 중 넘은 것, 채널당 {tw['per_channel']}개 (T# 번호). 1년 넘은 영상 {tw['older_than_year_cases']}개 · 큰 채널 {tw['big_channels']}개 · "
+              f"자료를 받은 영상 중 넘은 것, {cap_text({'CASES_PER_CHANNEL': tw['per_channel']})} (T# 번호). 1년 넘은 영상 {tw['older_than_year_cases']}개 · 큰 채널 {tw['big_channels']}개 · "
               f"성공 사례에도 든 것 {tw['in_success']}개 · 1-3번에도 든 것 {tw['in_vpd_top']}개. "
               f"글 출처: {' · '.join(f'{k} {v}' for k, v in tw['text_sources'].items()) or '-'} · 댓글 받은/달린 {tw['comments_fetched']:,}/{tw['comments_total']:,}.", "",
               "| T# | 제목 | 채널 | 구독자 | 조회수 | 하루 조회수 | 올린 지 | 길이 | 주제 묶음 | 형식 | 글 출처 | 성공 # | V# |",

@@ -1,0 +1,91 @@
+{
+ "id": "aAwgG9puHL8",
+ "title": "경영권 뺏기고 12번 연패한 형이 1조 4천억 현금 부자가 되고, 이긴 동생은 123층 롯데타워를 은행 담보로 내놓은 기막힌 내막",
+ "channel": "모둠경제",
+ "channel_id": "UCkH-bwQ51ZCyYDWQLKKdYmA",
+ "subs": 14000,
+ "views": 481658,
+ "ratio": 34.4,
+ "age_days": 17,
+ "views_per_day": 29386.6,
+ "minutes": 30.0,
+ "likes": 1711,
+ "comments": 230,
+ "published": "2026-11-12",
+ "queries": "주소",
+ "url": "https://www.youtube.com/watch?v=aAwgG9puHL8",
+ "flag": "",
+ "published_at": "2026-11-12T02:00:09Z",
+ "rank": "W2",
+ "set": "web",
+ "folder": "W_aAwgG9puHL8",
+ "sources": [
+  "주소"
+ ],
+ "source": "web",
+ "tags": [
+  "기업 유동성",
+  "롯데 경영권 분쟁",
+  "롯데월드타워",
+  "롯데케미칼",
+  "롯데홀딩스",
+  "신동빈",
+  "신동주"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "롯데 형제의 엇갈린 운명"
+  },
+  {
+   "start": 47,
+   "title": "롯데의 탄생과 두 아들의 길"
+  },
+  {
+   "start": 262,
+   "title": "풀리카 사업과 장남의 해임"
+  },
+  {
+   "start": 475,
+   "title": "도쿄 본사에서 벌어진 해임전"
+  },
+  {
+   "start": 611,
+   "title": "롯데 경영권을 가른 주주들"
+  },
+  {
+   "start": 748,
+   "title": "끝나지 않은 형의 경영권 도전"
+  },
+  {
+   "start": 879,
+   "title": "상속세 앞에 달라진 형제의 선택"
+  },
+  {
+   "start": 1089,
+   "title": "유통과 화학이 흔들린 롯데"
+  },
+  {
+   "start": 1296,
+   "title": "위기설과 회사채 상환의 압박"
+  },
+  {
+   "start": 1617,
+   "title": "구조조정에 나선 롯데의 선택"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 239,
+ "comments_top_level": 152,
+ "comments_replies": 87,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 230,
+ "tool": "outlier_research.py v2.9",
+ "collected": "2026-11-29T03:29:15",
+ "approved": "2026-11-29T12:29+09:00"
+}

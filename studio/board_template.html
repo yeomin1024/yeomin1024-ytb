@@ -1,6 +1,7 @@
 <title>제작 판</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- VERSION: v1.9.2 — 2026-11-28 — 대본 화면 안내 줄: Claude 검증이 끝난 대본이면 "Claude 검증 끝 — 읽고 [대본 통과] · 고칠 줄은 [피드백]" (studio_board.py v1.13 claude_ready — 페르소나 통과로는 단계가 넘어가지 않음, 사용자 지시 2026-11-28 "야 대본 칸에 안보이잖아 내가 확인할 수 있게 해야지").
+<!-- VERSION: v1.9.3 — 2026-11-29 — 성공 사례 규칙 줄: CASES_PER_CHANNEL 0 = '채널 제한 없음' (예전엔 '채널당 0개'로 보였음) — 사용자 지시 2026-11-29 "다 넣어야지 왜 제한 두는 거야 제한 두지마".
+     (v1.9.2) — 2026-11-28 — 대본 화면 안내 줄: Claude 검증이 끝난 대본이면 "Claude 검증 끝 — 읽고 [대본 통과] · 고칠 줄은 [피드백]" (studio_board.py v1.13 claude_ready — 페르소나 통과로는 단계가 넘어가지 않음, 사용자 지시 2026-11-28 "야 대본 칸에 안보이잖아 내가 확인할 수 있게 해야지").
      이전 v1.9.1 — 2026-11-28 — 대본 화면 페르소나 칩 = 통과 여부 (studio_board.py v1.12.1 <단계>_ok — 회차만 있으면 노란 '검증 중').
      이전 v1.9.0 — 2026-11-28 — 단계·화면 순서 = 주제 → 대본·음성 → 제목 → 썸네일 → 영상 → 업로드 (단계: 주제 → 대본 → 제목 → 썸네일 → 음성 — 음성은 대본 줄 옆이라 대본·음성 화면 그대로) — 사용자 지시 2026-11-28 "이거 순서를 주제 탐색 -> 대본 작성으로 가야겠다".
      이전 v1.8.1 — 2026-11-28 — 문서 속 그림(.docfig — studio_board.py v1.11 data URI) 크기 · 주제 탐색 ① 결과 = 한 편 분석 문서 + 목록 — 사용자 지시 2026-11-28 "가장 최근 성공 사례 하나만 왜 성공했는지 … 분석해서 결과에 표시해봐".
@@ -369,7 +370,7 @@ const BOARD = /*BOARD:BEGIN*/null/*BOARD:END*/;
     L = L.slice().sort((a, b) => K(a) - K(b));
     const hasUs = (SC.rows || []).some(r => r.us != null), hasForeign = (SC.rows || []).some(r => !r.ko);
     const ruleTxt = f => { const c = SC.by_folder[f] || {}, R = c.rules || {};
-      return `<li><b>${e(tname(f))}</b> — 기준 넘은 영상 ${fmtN(c.rows)}${c.now ? ` (이번 검색어로 찾은 것 <b>${fmtN(c.now)}</b> · 탐색 ${e(c.now_at || "?")})` : ""} · 자료 받은 사례 ${fmtN(c.cases)} (채널당 ${e(R.CASES_PER_CHANNEL)}개) · 비교 집단 ${fmtN(c.compare)} · 자료 ${e(c.asof || "?")}<br><span class="small">올린 지 ${e(R.MIN_AGE_DAYS)}~${e(R.MAX_AGE_DAYS)}일 · 구독자 ${fmtN(R.MAX_SUBS)} 이하 · ${R.MIN_VPD_SUBS ? "구독자당 하루 조회수 " + e(R.MIN_VPD_SUBS) + " 이상" : "조회수 ≥ 구독자 × " + e(R.MIN_RATIO)} · 조회수 ${fmtN(R.MIN_VIEWS)} 이상 · ${e(R.MIN_MINUTES)}분 이상 · 라이브·주제 밖·외국·광고 의심 뺌 — <span class="mono">${e(R.from || "")}</span></span></li>`; };
+      return `<li><b>${e(tname(f))}</b> — 기준 넘은 영상 ${fmtN(c.rows)}${c.now ? ` (이번 검색어로 찾은 것 <b>${fmtN(c.now)}</b> · 탐색 ${e(c.now_at || "?")})` : ""} · 자료 받은 사례 ${fmtN(c.cases)} (${Number(R.CASES_PER_CHANNEL) > 0 ? "채널당 " + e(R.CASES_PER_CHANNEL) + "개" : "채널 제한 없음"}) · 비교 집단 ${fmtN(c.compare)} · 자료 ${e(c.asof || "?")}<br><span class="small">올린 지 ${e(R.MIN_AGE_DAYS)}~${e(R.MAX_AGE_DAYS)}일 · 구독자 ${fmtN(R.MAX_SUBS)} 이하 · ${R.MIN_VPD_SUBS ? "구독자당 하루 조회수 " + e(R.MIN_VPD_SUBS) + " 이상" : "조회수 ≥ 구독자 × " + e(R.MIN_RATIO)} · 조회수 ${fmtN(R.MIN_VIEWS)} 이상 · ${e(R.MIN_MINUTES)}분 이상 · 라이브·주제 밖·외국·광고 의심 뺌 — <span class="mono">${e(R.from || "")}</span></span></li>`; };
     const chip = (k, lab) => `<button type="button" class="pill ${F[k] ? "" : "ghostpill"}" data-act="sf" data-k="${k}" aria-pressed="${!!F[k]}">${e(lab)}</button>`;
     const W = SC.words || {};
     const grp = (g, pre) => `<div class="wgroup"><span class="small"><b>${e(pre + (g.name || "갈래 없음"))}</b> ${g.words.length}</span><div class="words">${g.words.map(x => `<span class="word">${e(x.w)}${x.ch ? `<b title="이 낱말을 태그로 쓴 채널 수 · 영상 ${e(x.v)}">${e(x.ch)}</b>` : ""}</span>`).join("")}</div></div>`;

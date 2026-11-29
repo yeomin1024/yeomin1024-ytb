@@ -1,0 +1,92 @@
+{
+ "id": "LPsHlB3x_KE",
+ "title": "이광수 코스피 전망 \"지지선 다 깨졌다\"… 4,800선 내 주식, 지금 버텨도 될까?",
+ "channel": "흥미로운 경제학 개론",
+ "channel_id": "UCC2IcWxpCptqFrNdlTaSYKg",
+ "subs": 1450,
+ "views": 167522,
+ "ratio": 115.53,
+ "age_days": 7,
+ "views_per_day": 23395.9,
+ "minutes": 9.9,
+ "likes": 775,
+ "comments": 749,
+ "published": "2026-11-21",
+ "queries": "검색:주식전망",
+ "url": "https://www.youtube.com/watch?v=LPsHlB3x_KE",
+ "flag": "",
+ "published_at": "2026-11-21T23:00:32Z",
+ "rank": "W1",
+ "set": "web",
+ "folder": "W_LPsHlB3x_KE",
+ "sources": [
+  "검색:주식전망"
+ ],
+ "source": "web",
+ "tags": [
+  "이광수 코스피 전망",
+  "이광수",
+  "이광수 대표",
+  "이광수 코스피",
+  "이광수 주식",
+  "이광수 대표 주식",
+  "이광수 투자",
+  "코스피 전망",
+  "12시에 만나요",
+  "박시동",
+  "권다영",
+  "코스피",
+  "코스피 4800",
+  "PBR",
+  "빅스텝",
+  "PCE",
+  "미국 금리",
+  "주식 대응",
+  "경제 공부",
+  "흥미로운 경제학 개론"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "핵심 발언"
+  },
+  {
+   "start": 28,
+   "title": "1장 · 지지선 다 깨졌다, PBR 1배도 안 되는 시장"
+  },
+  {
+   "start": 71,
+   "title": "2장 · 사려면 이유가 있어야 하는데…"
+  },
+  {
+   "start": 150,
+   "title": "3장 · 금리 걱정은 왜 안 끝나나"
+  },
+  {
+   "start": 297,
+   "title": "4장 · 이광수 코스피 전망 \"12월만 보고 투자했나\""
+  },
+  {
+   "start": 390,
+   "title": "5장 · 20년 버틴 사람의 조언 \"반응 말고 대응\""
+  },
+  {
+   "start": 557,
+   "title": "세 줄 정리"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 749,
+ "comments_top_level": 390,
+ "comments_replies": 359,
+ "comments_by_creator": 300,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 749,
+ "tool": "outlier_research.py v2.9",
+ "collected": "2026-11-29T03:26:37",
+ "approved": "2026-11-29T12:26+09:00"
+}

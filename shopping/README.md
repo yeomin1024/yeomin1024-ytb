@@ -48,6 +48,7 @@ python3 tools/tag_keywords.py shopping --write-keywords          # 검색어를 
 | `source/target_topics.py` | **타깃 물건 갈래 쇼츠 시장 v1.1.0** — 갈래 27개 × 쇼츠 검색 1번(최근 180일) + 쇼츠 6편 인기 댓글 → 작은 채널 성공 · '쓸 수 있는 성공'(유명인·전문가·다이소 고리 뺌) · 살 마음 → `result/next_topic/target_topics.md` (숫자) · 판단 `target_topic_pick.md` · 시험 `--selftest` |
 | `next_topic.toml` | 다음 주제 탐색 네 단계 설정 (`guides/topic_guide.md` 1-0) — 생활 문제 18묶음 · 겹침 후보 3 → `result/next_topic/` |
 | `source/nanbang-mulgeon-2026-11-27/` | **첫 편 '난방비 아끼려고 산 물건, 한 달에 얼마 남나'** — 대본 v1.4 · `calc/heating_calc.py` v1.6 · `대본_근거.md` · 페르소나 기록 `persona_loop.json` (5회차 — 사용자 판단 대기) |
+| `source/setakjo-cheongso-2026-11-29/` | **세탁조 청소 쇼츠 (B 정보형)** — 대본 v1.4 (약 56초 · 페르소나 이탈 ✅·반론 ✅ 5회차) · `calc/setakjo_calc.py` v1.1 · `대본_근거.md` · 제목·썸네일 전 |
 | `excluded_videos.md` | 주제 밖이라 뺀 승인 영상 3개 (연예 소식·골프 여행·반찬 레시피) |
 | `result/outliers/transcript_todo.md` | PC '대본만 받기' 목록 (316편) |
 | `cloud_cache/` | 탐색 캐시 묶음 |
@@ -57,5 +58,6 @@ python3 tools/tag_keywords.py shopping --write-keywords          # 검색어를 
 
 | 때 | 한 일 | 할당량 | 결과 |
 |---|---|---|---|
+| 2026-11-29 세탁조 청소 쇼츠 | 겹침 후보 E (`next_topic.py overlap`) · 대본 B 정보형 · 페르소나 10회 (이탈 5 · 반론 5) | 303 | 대본 v1.4 — 산성·염소계 대신 산소계, 한 달에 한 번 · 제목·썸네일 전 |
 | 2026-11-29 타깃 물건 주제 | `target_topics.py` 갈래 27개 쇼츠 시장 · 댓글 7,079개 | 2,910 (키 장부에 뒤에 적음) | 1위 집안일 줄이는 물건(욕실·세탁·주방 — 쓸 수 있는 성공 18편·18채널 · 살 마음 세탁 9.5%) · 2위 편한 신발 · 3위 여행 준비물 — `result/next_topic/target_topic_pick.md` |
 | 2026-11-27 1회차 | 태그 씨앗 4개 → 검색어 30개 · 롱폼 탐색 26주 · 추천 390 → 주제·타깃 밖 74개 풂(조회수 10만 아래 46 · 남성·아이돌·20대 뷰티·사연·테크·자취 28) → 승인 316 (대본 0 — 클라우드 자막 막힘 · 설명 304) → 주제 밖 3개 더 뺌 | 씨앗 812 + 탐색 7,867 + 승인 1,933 = 하루 9,800 다 씀 (채널 기준선 96곳·댓글 80개·기간 없는 검색 42 는 17:10 KST 뒤 `resume`) | **성공 사례 97** · 비교 집단 501 (27%) · 다이소·가성비 36%·지수 1.7 · 비교 40%·경고형 39% · 페르소나 2명 (5060 46% · 4050 외모 23%) · 밝힌 나이 40대 26%·50대 22%·60대 22% — 판단 `guides/channel.md` v0.2 5번 |

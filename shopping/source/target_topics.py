@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.0.0 — 2026-11-29 — 새로 (사용자 지시 2026-11-29 "아니 일단 우리나라에서 가장 소비를 잘하는 사람을 타겟으로 잡고 물건이랑 관련 있고
+# VERSION: v1.1.0 — 2026-11-29 — 성공 쇼츠 제목의 '따라 할 수 없는 고리' 분류 (HOOKS) + '쓸 수 있는 성공' 칸 · 표를 그 순서로.
+#   v1.0.0 첫 실행에서 성공 쇼츠 제목 다수가 유명인 이름(하지원이 닳도록 신는…)·의사 추천·다이소/이케아 물건이었음 →
+#   우리 채널은 유명인 이름 ✗(부정경쟁방지법 타목) · AI 가상 전문가 ✗ · 다이소 물건은 쿠팡 수수료 없음 → 그런 성공은 따로 셈.
+#   또 밝힌 나이 댓글이 7,079개 중 약 10개뿐이라 나이 칸은 근거로 못 씀 (표에 n 을 같이 냄 — 판단 문서 0번).
+#   + 키 장부(pc_analysis.KeyLedger)에 요청마다 적음 — v1.0.0 은 장부 밖에서 2,910단위를 써서 cloud_run status 가 '0 씀'으로 보였음 (같은 키를 음악과 함께 씀).
+# (v1.0.0 — 2026-11-29 — 새로 (사용자 지시 2026-11-29 "아니 일단 우리나라에서 가장 소비를 잘하는 사람을 타겟으로 잡고 물건이랑 관련 있고
 #   그 타겟이 많이 보는 주제 중 성공 사례를 찾아서 가장 성공 하기 좋은 주제 찾아봐").
 #   물건 갈래(TOPICS)마다 **쇼츠** 시장 + **타깃(40~50대 여성)이 보는지** + **살 마음** 을 잰다 (이 채널은 쇼츠만).
 #   ① 갈래마다 유튜브 검색 1번 (videoDuration=short · 최근 180일 · 조회수 순 50개 · 한국 · 한국어 = 100단위, 캐시 = outlier_research 와 같은 곳·규칙)
@@ -10,7 +15,7 @@
 #      → 밝힌 나이(저는 40대…) · 여성/남성 단서(남편·주부 / 아내·와이프) · 살 마음(어디서·제품명·샀…, item_scan.py 와 같은 낱말) · 광고·도배 뺌
 #   숫자만 낸다 — 판단(추천 순서)은 Claude 가 shopping/result/next_topic/target_topic_pick.md 에.
 #   한계: 검색 상위 50개라 잘된 쪽으로 치우침(갈래끼리 견주는 데만) · 나이·성별은 '밝힌 사람'만 (적음 — 표본 수를 같이 냄) ·
-#        댓글 작성자 이름·채널 ID 는 저장하지 않음 (CLAUDE.md).
+#        댓글 작성자 이름·채널 ID 는 저장하지 않음 (CLAUDE.md).)
 # ※ 연구·교육용 — 구매 권유가 아니다.
 """타깃 물건 갈래 쇼츠 시장 — python3 shopping/source/target_topics.py [--quota 3800] [--refresh] [--comments 6] | --selftest"""
 import argparse
@@ -27,9 +32,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import outlier_research as orr  # noqa: E402
+import pc_analysis as pc  # noqa: E402 — 키 장부 (같은 키를 쓰는 다른 주제·창과 하루 할당량을 함께 셈)
 from item_scan import INTENT, SPAM  # noqa: E402 — 살 마음·광고 낱말은 물건 고르기와 같은 것
 
-VERSION = "v1.0.0"
+VERSION = "v1.1.0"
 TOPIC = "shopping"
 LOG = logging.getLogger("target_topics")
 WINDOW_DAYS = 180
@@ -74,6 +80,14 @@ AGE_SELF = re.compile(
 FEMALE = re.compile(r"주부|아줌마|워킹맘|직장맘|며느리|시어머니|시댁|친정|남편|신랑|애들\s?키우|아이들\s?키우|엄마들|언니들|여자들|갱년기")
 MALE = re.compile(r"아내|와이프|마누라|집사람|남자인데|남자지만|남자도|형님들|아재")
 HANGUL = re.compile(r"[가-힣]")
+# v1.1.0: 성공 쇼츠 제목의 고리 — 우리가 따라 할 수 없는 것 (이름 목록 = 이번 결과 제목을 읽고 Claude 가 적음 — 빠진 이름이 있을 수 있음)
+HOOKS = {
+    "유명인": re.compile(r"하지원|전지현|이영애|김나영|류혜영|선우용녀|이영자|공유(?:가|의|도)|주우재|장나라|서장훈|김성은|신애라|최지수|브라이언|김숙|빽가|이승연|정샘물|이경민"
+                       r"|최화정|한가인|홍진경|고소영|강주은|박명수|김희선|송혜교|최은경|손태영|강희재|장윤주|최강록|이사배|김풍|정재형|최유라|김영란|안소영|이경진|강레오|여배우|셀럽|연예인|아이돌|청소광"),
+    "전문가": re.compile(r"의사|원장|전문의|약사|피부과|정형외과|한의사|교수|박사|간호사|전문가|셰프|쉐프"),
+    "다이소·이케아 등": re.compile(r"다이소|이케아|코스트코|트레이더스|돈키호테|남대문|올리브영"),
+    "물건 아님": re.compile(r"댄스|춤을|애창곡|라인댄스|에어로빅|비포앤애프터|\d+kg의|고양이"),
+}
 
 
 def log(stage, level=logging.INFO, **kv):
@@ -126,7 +140,8 @@ def measure(infos, subs, core_rx, now, rules, off_topic):
         inflated = v >= rules["AD_SUSPECT_MIN_VIEWS"] and likes > 0 and likes / v < rules["AD_SUSPECT_MAX_LIKE_RATE"]
         ok = (rules["MIN_AGE_DAYS"] <= ad <= rules["MAX_AGE_DAYS"] and s is not None and s <= rules["MAX_SUBS"]
               and v >= rules["MIN_VIEWS"] and vpd / max(s, 100) >= rules["MIN_VPD_SUBS"] and not inflated)
-        rows.append({"id": i["id"], "title": t, "channel": i.get("channel"), "channel_id": i.get("channel_id"), "subs": s, "views": v,
+        hooks = [k for k, rx_h in HOOKS.items() if rx_h.search(t)]
+        rows.append({"id": i["id"], "title": t, "hooks": hooks, "channel": i.get("channel"), "channel_id": i.get("channel_id"), "subs": s, "views": v,
                      "likes": likes, "comments": int(i.get("comment_count") or 0), "age": round(ad, 1), "vpd": round(vpd),
                      "score": round(vpd / max(s or 0, 100), 2), "inflated": inflated, "small_win": ok, "recent": ad <= RECENT_DAYS})
     wins, per_ch = [], {}
@@ -134,6 +149,7 @@ def measure(infos, subs, core_rx, now, rules, off_topic):
         if per_ch.get(r["channel_id"], 0) < rules["CASES_PER_CHANNEL"]:
             per_ch[r["channel_id"]] = per_ch.get(r["channel_id"], 0) + 1
             wins.append(r)
+    usable = [r for r in wins if not r["hooks"]]
     views = sorted(r["views"] for r in rows)
     top_ch = max(per_ch.values()) if per_ch else 0
     out = {"n": len(rows), "drop": drop, "median": int(statistics.median(views)) if views else 0,
@@ -142,7 +158,9 @@ def measure(infos, subs, core_rx, now, rules, off_topic):
            "channel_effect": bool(wins) and len(per_ch) <= 2,
            "recent_n": sum(1 for r in rows if r["recent"]),
            "recent_median": int(statistics.median([r["views"] for r in rows if r["recent"]])) if any(r["recent"] for r in rows) else 0,
-           "wins": wins, "top": sorted(rows, key=lambda r: -r["views"])[:3], "top_ch_wins": top_ch}
+           "wins": wins, "top": sorted(rows, key=lambda r: -r["views"])[:3], "top_ch_wins": top_ch,
+           "hook_counts": {k: sum(1 for r in wins if k in r["hooks"]) for k in HOOKS},
+           "usable_wins": len(usable), "usable_channels": len({r["channel_id"] for r in usable}), "usable": usable}
     return out, rows
 
 
@@ -224,17 +242,19 @@ def selftest():
         {"id": "d", "title": "반찬통 부풀림", "channel_id": "c2", "duration": 40, "published": "2026-11-03T00:00:00Z", "view_count": 900000, "like_count": 100, "comment_count": 1},
         {"id": "e", "title": "Food container", "channel_id": "c2", "duration": 40, "published": "2026-11-03T00:00:00Z", "view_count": 9, "like_count": 1},
         {"id": "f", "title": "반찬통 롱폼", "channel_id": "c2", "duration": 600, "published": "2026-11-03T00:00:00Z", "view_count": 9},
+        {"id": "h", "title": "하지원이 쓰는 반찬통", "channel_id": "c3", "duration": 40, "published": "2026-11-03T00:00:00Z", "view_count": 300000, "like_count": 3000, "comment_count": 5},
         {"id": "g", "title": "반찬통 충격 근황", "channel_id": "c2", "duration": 30, "published": "2026-11-03T00:00:00Z", "view_count": 9},
     ]
-    m, rows = measure(infos, {"c1": {"subs": 1000}, "c2": {"subs": 2000}}, "반찬통", now, rules, ["충격 근황"])
-    assert m["n"] == 4 and m["small_wins"] == 2 and m["inflated"] == 1 and m["win_channels"] == 1 and m["channel_effect"], m
+    m, rows = measure(infos, {"c1": {"subs": 1000}, "c2": {"subs": 2000}, "c3": {"subs": 3000}}, "반찬통", now, rules, ["충격 근황"])
+    assert m["n"] == 5 and m["small_wins"] == 3 and m["inflated"] == 1 and m["win_channels"] == 2 and m["channel_effect"], m
+    assert m["hook_counts"]["유명인"] == 1 and m["usable_wins"] == 2 and m["usable_channels"] == 1, (m["hook_counts"], m["usable_wins"])
     assert m["drop"] == {"long": 1, "live": 0, "foreign": 1, "core": 0, "off_topic": 1}, m["drop"]
     s = comment_signals([{"text": "저는 50대 주부인데 이거 어디서 사요?"}, {"text": "40대 후반이라 공감"}, {"text": "와이프가 좋아해요"},
                          {"text": "카톡 문의 주세요"}, {"text": "만든 이 답글", "creator": True}, {"text": "50 중반 남편이 샀어요"}])
     assert s["n"] == 4 and s["spam"] == 1 and s["ages"]["50대"] == 2 and s["ages"]["40대"] == 1 and s["target_age_share"] == 1.0, s
     assert s["female"] == 2 and s["male"] == 1 and s["intent"] == 2, s
-    assert len(pick_for_comments(m, rows, 6)) == 4
-    print("[SELFTEST] ok — 쇼츠", m["n"], "성공", m["small_wins"], "(한 채널 2개까지)", "부풀림", m["inflated"], "· 나이", s["ages"], "· 살 마음", s["intent"])
+    assert len(pick_for_comments(m, rows, 6)) == 5
+    print("[SELFTEST] ok — 쇼츠", m["n"], "성공", m["small_wins"], "(한 채널 2개까지)", "쓸 수 있는 성공", m["usable_wins"], "부풀림", m["inflated"], "· 나이", s["ages"], "· 살 마음", s["intent"])
 
 
 def main(argv=None):
@@ -257,7 +277,8 @@ def main(argv=None):
         return 1
     cache = ROOT / TOPIC / "result" / "outliers" / ".cache"
     cache.mkdir(parents=True, exist_ok=True)
-    api, state = orr.Api(key, a.quota), orr.new_state()
+    kl = pc.KeyLedger(key)
+    api, state = orr.Api(key, min(a.quota, kl.left()), ledger=kl, what="target_topics", topic=TOPIC), orr.new_state()
     since = (t0 - timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     log("START", tool=f"target_topics.py {VERSION}", topics=len(TOPICS), window_days=WINDOW_DAYS, dur="short", quota=a.quota, key_source=src,
         comments_per_topic=a.comments, rule=json.dumps(rules, ensure_ascii=False), off_topic=len(off_topic))
@@ -286,7 +307,8 @@ def main(argv=None):
         sig = comment_signals(all_c)
         m.update(name=name, q=q, items=items, caution=caution, cached=cached, comment_videos=read, signals=sig)
         results.append(m)
-        log("TOPIC", name=name, n=m["n"], median=m["median"], small_wins=m["small_wins"], win_channels=m["win_channels"], over_1m=m["over_1m"],
+        log("TOPIC", name=name, n=m["n"], median=m["median"], small_wins=m["small_wins"], win_channels=m["win_channels"],
+            usable_wins=m["usable_wins"], usable_channels=m["usable_channels"], over_1m=m["over_1m"],
             recent_n=m["recent_n"], comments=sig["n"], age_told=sig["age_told"], target_age=sig["target_age_share"], female_share=sig["female_share"],
             intent_rate=sig["intent_rate"], cached=cached, quota_used=api.used)
     out_dir = ROOT / TOPIC / "result" / "next_topic"
@@ -295,6 +317,9 @@ def main(argv=None):
     (out_dir / "target_topics.json").write_text(json.dumps({"version": VERSION, "asof": t0.isoformat(timespec="seconds"), "rules": rules,
                                                              "window_days": WINDOW_DAYS, "results": slim}, ensure_ascii=False, indent=1), "utf-8")
     write_md(out_dir / "target_topics.md", results, t0, api.used)
+    if api.used:
+        kl.note_run("target_topics", TOPIC, api.used)
+        pc.Ledger(TOPIC).add(api.used, "target_topics", forward=False)
     log("DONE", out="shopping/result/next_topic/target_topics.md", topics=len(results), quota_used=api.used,
         seconds=round((datetime.now(timezone.utc) - t0).total_seconds(), 1))
     return 0
@@ -312,20 +337,25 @@ def write_md(path, results, t0, used):
          "부풀림 의심 뺌 · 한 채널 2개까지). 성공 채널 2곳 이하 = ⚠ 채널 효과일 수 있음. 100만+ = 이미 많이 본 내용(겹침). "
          "밝힌 나이 = '저는 50대…'처럼 자기 나이를 쓴 댓글만 (n = 그 수). 여성 몫 = 여성 단서(남편·주부…) ÷ (여성 + 남성 단서(아내·와이프…)). "
          "살 마음 = 어디서·제품명·링크·샀… 이 든 댓글 몫 (광고·만든 이 댓글 뺌). 검색 상위 50개라 잘된 쪽으로 치우침 — 갈래끼리 견주는 데만.", "",
-         "| 갈래 | 쇼츠 | 조회수 가운데값 | 100만+ | 작은 채널 성공 (채널) | 최근 30일 | 댓글 | 밝힌 나이 n · 40~50대 몫 (40~60대) | 여성 몫 (단서 n) | 살 마음 | 조심 |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for m in sorted(results, key=lambda m: (-m["small_wins"], -m["median"])):
+         "> **쓸 수 있는 성공** (v1.1.0) = 작은 채널 성공 중 제목에 유명인 이름·전문가(의사·원장…)·다이소/이케아 등·물건 아님(댄스…) 고리가 없는 것 — "
+         "우리 채널이 따라 할 수 있는 성공 (유명인 이름 ✗ · AI 가상 전문가 ✗ · 다이소 물건은 쿠팡 수수료 없음). 고리 = 유명인/전문가/다이소 등/물건 아님 개수. "
+         "⚠️ 밝힌 나이는 댓글 대부분이 나이를 쓰지 않아 n 이 아주 작음 — 근거로 쓰지 않음.", "",
+         "| 갈래 | 쇼츠 | 조회수 가운데값 | 100만+ | 작은 채널 성공 (채널) | 고리 유·전·다·물 | **쓸 수 있는 성공 (채널)** | 최근 30일 | 댓글 | 밝힌 나이 n · 40~50대 몫 | 여성 몫 (단서 n) | 살 마음 | 조심 |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for m in sorted(results, key=lambda m: (-m["usable_wins"], -m["small_wins"], -m["median"])):
         s = m["signals"]
+        hc = m["hook_counts"]
         L.append(f"| **{m['name']}** | {m['n']} | {m['median']:,} | {m['over_1m']} | {m['small_wins']} ({m['win_channels']}){' ⚠' if m['channel_effect'] else ''} | "
-                 f"{m['recent_n']} | {s['n']} | {s['age_told']} · {pct(s['target_age_share'])} ({pct(s['target_age_share_4060'])}) | "
+                 f"{hc['유명인']}·{hc['전문가']}·{hc['다이소·이케아 등']}·{hc['물건 아님']} | **{m['usable_wins']}** ({m['usable_channels']}) | "
+                 f"{m['recent_n']} | {s['n']} | {s['age_told']} · {pct(s['target_age_share'])} | "
                  f"{pct(s['female_share'])} ({s['female'] + s['male']}) | {s['intent_rate']:.1%} | {m['caution'] or '—'} |")
-    L += ["", "## 갈래마다 — 작은 채널 성공 쇼츠 (없으면 가장 많이 본 쇼츠) · 살 마음 댓글 예", ""]
-    for m in sorted(results, key=lambda m: (-m["small_wins"], -m["median"])):
-        src = m["wins"][:4] or m["top"][:2]
+    L += ["", "## 갈래마다 — 쓸 수 있는 성공 쇼츠 (없으면 작은 채널 성공 · 그것도 없으면 가장 많이 본 쇼츠) · 살 마음 댓글 예", ""]
+    for m in sorted(results, key=lambda m: (-m["usable_wins"], -m["small_wins"], -m["median"])):
+        src = m["usable"][:5] or m["wins"][:3] or m["top"][:2]
         ex = " / ".join(f"[{(r['title'] or '')[:38]}](https://youtube.com/shorts/{r['id']}) {r['views']:,}회·구독자 "
                         f"{r['subs']:,}" if isinstance(r.get("subs"), int) else f"[{(r['title'] or '')[:38]}](https://youtube.com/shorts/{r['id']}) {r['views']:,}회" for r in src)
         ages = " · ".join(f"{k} {v}" for k, v in m["signals"]["ages"].items() if v)
-        L.append(f"- **{m['name']}** (검색어 '{m['q']}' · 물건: {m['items']}) — {'성공' if m['wins'] else '많이 본'}: {ex or '근거 없음'}")
+        L.append(f"- **{m['name']}** (검색어 '{m['q']}' · 물건: {m['items']}) — {'쓸 수 있는 성공' if m['usable'] else ('성공(고리 있음)' if m['wins'] else '많이 본')}: {ex or '근거 없음'}")
         L.append(f"  - 밝힌 나이: {ages or '없음'} · 살 마음 댓글 예: {' / '.join(m['signals']['intent_examples']) or '없음'}")
     path.write_text("\n".join(L) + "\n", "utf-8")
 

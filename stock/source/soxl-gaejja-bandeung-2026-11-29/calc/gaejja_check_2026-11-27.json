@@ -1,5 +1,5 @@
 {
- "tool": "gaejja_check.py v1.15",
+ "tool": "gaejja_check.py v1.16",
  "decay_example": {
   "index_down_pct": -10.0,
   "index_back_pct": 11.1,
@@ -7,7 +7,7 @@
   "lev_up_pct": 33.3,
   "lev_after_pct": -6.7
  },
- "made": "2026-11-29T15:37:43",
+ "made": "2026-11-29T15:44:09",
  "last_date": "2026-11-27",
  "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",
  "rules": {
@@ -2041,7 +2041,15 @@
     "peak_close": 68.59,
     "back_to_peak": false
    }
-  ]
+  ],
+  "wait_2022": {
+   "confirm": "2022-10-25",
+   "decision": "2022-12-14",
+   "pass": "2023-05-26",
+   "confirm_to_decision_pct": 40.4,
+   "decision_to_pass_pct": 76.0,
+   "fake_top_to_pass_months": 9.7
+  }
  },
  "compare": [
   {

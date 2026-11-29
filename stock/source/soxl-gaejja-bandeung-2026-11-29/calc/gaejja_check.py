@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.15 — 2026-11-29 — 반론 25회차 '주요 악재를 결과 보고 바꿔 끼움': 주요 악재 = 그 반등 저점 바로 앞에서 시장을 끌어내린 악재 (그때 알 수 있는 기준) 로 이름표를 맞춤 · 지금 = AI 투자 의심 (11-20 반도체 지수 −10.7% · 바탕에 금리·유가) · 2022 진짜 = '보도 → 그다음 결정이 같음'으로 확인.
+# VERSION: v1.16 — 2026-11-29 — 반론 26회차 '확인하고 사면 늦는다': 2022 진짜 반등 확인일 → 12월 결정 날 → 8월 4일 가짜 꼭대기 값을 넘은 날 (separate.wait_2022) · 8월 4일 값을 되찾는 데 걸린 달.
+# 이전 v1.15 — 2026-11-29 — 반론 25회차 '주요 악재를 결과 보고 바꿔 끼움': 주요 악재 = 그 반등 저점 바로 앞에서 시장을 끌어내린 악재 (그때 알 수 있는 기준) 로 이름표를 맞춤 · 지금 = AI 투자 의심 (11-20 반도체 지수 −10.7% · 바탕에 금리·유가) · 2022 진짜 = '보도 → 그다음 결정이 같음'으로 확인.
 # 이전 v1.14 — 2026-11-29 — 사용자 대본 흐름 "…2022년 ~월 ~한 후 다시 전고점을 넘어…": 진짜 반등이 '바로 앞 가짜 반등 꼭대기(없으면 폭락 전 최고가)'를 처음 넘은 날 (separate.true_pass) — 2022·2025 는 폭락 전 최고가를 못 되찾아 '전고점' 대신 이 값을 씀.
 # 이전 v1.13 — 2026-11-29 — 사용자 지시 "…진짜 반등을 위해 필요한 건 폭락을 이끈 주요 악재 해소 여부 이게 맞는지 확인하고…": 큰 반등마다 '그 폭락의 주요 악재가 풀렸나' (CAUSE_CHECK — research.md 2·2-1번 표 사건만 · 저점 ~ 확인일 뒤 5거래일) → 진짜·가짜별 셈 (separate.cause_check) · 지금 주요 악재 셋의 상태 (NOW_BAD).
 # 이전 v1.12 — 2026-11-29 — 반론 검토 13회차 '저점 깨지면 다음 날 판다 — 이번 11월 20일 뒤엔 39.9% 올랐잖아': 저점 깬 날 다음 거래일 장 시작 값 (break_next_open — SOXL_ohlc.csv 시가) · 이번 폭락 가짜 반등 공포 지수 (vix_confirm_fake_now_episode 로그).
@@ -53,7 +54,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.15"
+VERSION = "v1.16"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -561,6 +562,15 @@ def build() -> dict:
                    "pass_date": D[hit] if hit is not None else None, "pass_close": round(C[hit], 2) if hit is not None else None,
                    "peak_close": round(soxl.at(e["peak"]), 2), "back_to_peak": bool(hit is not None and C[hit] >= soxl.at(e["peak"]))})
     sep["true_pass"] = tp
+    # v1.16 2022 기다림의 값: 큰 반등 확인일(10-25) → 그다음 결정(12-14) → 8월 4일 가짜 꼭대기 값을 넘은 날
+    t22 = next((x for x in tp if x["tag"] == "2022"), None)
+    if t22 and t22["pass_date"]:
+        cdt, ddt, pdt = "2022-10-25", "2022-12-14", t22["pass_date"]
+        sep["wait_2022"] = {"confirm": cdt, "decision": ddt, "pass": pdt,
+                            "confirm_to_decision_pct": round((soxl.at(ddt) / soxl.at(cdt) - 1) * 100, 1),
+                            "decision_to_pass_pct": round((soxl.at(pdt) / soxl.at(ddt) - 1) * 100, 1),
+                            "fake_top_to_pass_months": round((dt.date.fromisoformat(pdt) - dt.date.fromisoformat(t22["ref_date"])).days / 30.44, 1)}
+        log("WAIT_2022", **sep["wait_2022"])
     log("TRUE_PASS", rows=" | ".join(f"{x['tag']}: {x['ref']} {x['ref_date']} {x['ref_close']} → {x['pass_date']} {x['pass_close']} (폭락 전 최고 {x['peak_close']})" for x in tp))
     ccs = sep["cause_check"]
     log("CAUSE", true=f"{ccs['true_main']}/{ccs['true_n']} 주요 악재 풀림", fake=f"main {ccs['fake_main']}/{ccs['fake_n']} · words {ccs['fake_words']} · side {ccs['fake_side']} · none {ccs['fake_none']}",

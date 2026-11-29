@@ -1,0 +1,126 @@
+{
+ "about": "반등 주간(2026-11-23~27) 투자 전문가·AI 권위자 발언·행동을 바탕으로 지은 제목 후보 (2026-11-29) — 사용자 지시 \"현재 시기에 맞고 어쨋든 시청자의 눈길을 끌만하고 명확한 근거가 있고 믿을 만할 … 경력이 있는 투자 전문가나 AI 관련 산업에서 권위자의 발언, 행동을 찾아서 분석한 내용들 모두 참고해서 조회수가 많이 나올만할 제목 여러 개 지어봐\" · 인용은 기사 원문으로 확인한 것만(`stock/result/news/reports/반등 주간 발언 원문.md` ✅) · 모두 title_fit ✅(모바일·PC 2줄) · 썸네일 문구는 아직 없음(제목만 시험) · ※ 연구·교육용 — 투자 권유가 아님",
+ "packages": [
+  {
+   "id": "W01",
+   "persona": "P1",
+   "format": "대비 (전설 두 사람의 정반대 행동)",
+   "title": "빅쇼트 둘이 갈렸다, 버리 '거의 다 매수' 아이스먼 '모르겠다'",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): 제목에 사람·월가 이름 17.3% (52편·23채널) · 사람 이름+숫자 20.7%",
+   "facts": "버리 11-25 Substack \"I am temporarily almost entirely long.\" (Motley Fool ✅) · 아이스먼 11-24 CNBC \"I really don't know what to do right now\" (Yahoo ✅) · 둘 다 '빅쇼트' 인물 (Stocktwits ✅)",
+   "needs": "새 편 — 대본에 두 사람 말·행동 + 그 말 다음 빈칸(그대로 했으면 실제 종가로 얼마 — A-F)"
+  },
+  {
+   "id": "W02",
+   "persona": "P1",
+   "format": "사람 행동 + 숫자",
+   "title": "버리, 엔비디아 31% 폭등 직전 콜 샀다, 200달러면 다시 판다",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): 사람 이름+숫자 20.7% (29편·16채널)",
+   "facts": "11-20(금) 엔비디아 콜 매수 \"Calls long-dated and far out of the money.\" · \"My plan is to short Nvidia again nearer $200/share during a period of market optimism. That time is not now.\" (TIKR ✅) · 11-23 엔비디아 +31.5% (calc)",
+   "needs": "새 편 — 대본에 버리 매매 순서 + 200달러가 지금(150.49달러)보다 몇 % 위인지 계산"
+  },
+  {
+   "id": "W03",
+   "persona": "P1",
+   "format": "전설 경력 + 말",
+   "title": "한 해도 안 잃은 드러켄밀러, 지금은 '매수도 매도도 안 한다'",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): 사람 이름 17.3% · 월가인사이드 「…드러켄밀러가 보고 있는 AI 투자처…」 평소의 76.6배",
+   "facts": "1981~2010 듀케인 연평균 30% 넘게 · \"never experiencing a full down year\" · \"we are not long equities. We're not short equities\" (Motley Fool 11-23 ✅ — 발언 날짜는 기사에 없음)",
+   "needs": "새 편 — 발언 날짜 원문 확인 필요"
+  },
+  {
+   "id": "W04",
+   "persona": "P1",
+   "format": "목록 (거장 여럿의 실제 행동)",
+   "title": "폭락 뒤 반등, 월가 거장 5명은 '산다'와 '쉰다'로 갈렸다",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): 월가인사이드 「금요일 급락 뒤 월가 10명이 본 '진짜 바닥'」 평소의 271배 · 「폭락장, 살까 버틸까… 거장 6명의 대답은 하나였다」 56.2만",
+   "facts": "산다 = 버리(✅) · 캐시 우드 앤트로픽·알파벳 매수 11-24(검색 요약 — 원문 못 엶) · 피터 틸 팔란티어 1.2억 달러(SEC Form 4 — 미리 정한 계획 매매일 수 있음) / 쉰다 = 드러켄밀러(✅) · 아이스먼(✅)",
+   "needs": "새 편 — 우드·틸 원문 확인 전엔 쓰지 않음"
+  },
+  {
+   "id": "W05",
+   "persona": "P1",
+   "format": "한국 개인 + 계산",
+   "title": "서학개미 2조 원 산 SOXL, 그 주에 산 돈은 지금 최대 반 토막",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): 제목에 서학개미·개미 32.6% (46편·22채널 · 성공 8채널) · SOXL+서학개미 5/7 (A-H — 한 채널 쏠림)",
+   "facts": "한국예탁결제원 11-02~06 SOXL 순매수 약 16억 2,500만 달러(약 2조 2,500억 원) 1위 (한국 매체 검색 요약 — 원문 못 엶) · 그 주 종가 → 11-27 −10.5%~−50.0% (scratchpad 계산 — calc 로 다시)",
+   "needs": "지금 SOXL 편 또는 새 편 — 대본·calc 에 넣어야 쓸 수 있음"
+  },
+  {
+   "id": "W06",
+   "persona": "P1",
+   "format": "한국 개인 + 사람 대비",
+   "title": "SOXL 서학개미 최대 반 토막, 버리는 '거의 전부 매수'",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): 서학개미·개미 32.6% + 사람 이름 17.3% — 두 꼴을 함께",
+   "facts": "W05 숫자 + 버리 \"I am temporarily almost entirely long.\" (✅) — '일시적'·엔비디아는 200달러에서 다시 공매도라는 단서를 대본에서",
+   "needs": "새 편 — W05·W02 조건 모두"
+  },
+  {
+   "id": "W07",
+   "persona": "P1",
+   "format": "결과·실험형 (실제 종가)",
+   "title": "공포가 극에 달한 날 SOXL 샀다면, 7번 중 4번은 반 토막",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): 계산·과거 확인 26.1% (23편 — 성공 2채널 쏠림) · 5-1 결과·실험형 배수 3.72",
+   "facts": "공포 지수(VIX) 35 넘은 첫날(앞 60거래일 35 미만) 10년 7번 — 1년 안 가장 나쁠 때 −50% 넘게 4번 · 1년 뒤 오른 것 4번 (scratchpad market_check v1.4 패치 — 대본 단계에서 calc 로)",
+   "needs": "지금 SOXL 편(5장 보완) 또는 새 편"
+  },
+  {
+   "id": "W08",
+   "persona": "P1",
+   "format": "결과·실험형 (지금 대본 숫자)",
+   "title": "SOXL 39.9% 반등, 과거 큰 반등 9번 중 6번은 저점을 깼다",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): SOXL+계산·과거 확인 5/10 (A-H) · SOXL 국면 맞음 23.1%",
+   "facts": "대본 v10 · calc/market_check.py v1.3 (11-23 +39.9% · 과거 큰 반등 9번 중 6번 실패) ✅",
+   "needs": "지금 SOXL 편 그대로 (대본이 증명)"
+  },
+  {
+   "id": "W09",
+   "persona": "P1",
+   "format": "말 대비 (같은 날 갈린 두 말)",
+   "title": "엔비디아 31% 폭등, 월가는 '질서 회복'과 '아직 위험'",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): 사람 이름+숫자 20.7%",
+   "facts": "11-24 아이브스 \"Jensen back restores order at Nvidia\" (Stocktwits ✅) · 같은 날 아이스먼 \"That doesn't mean that the patient doesn't still have major risks.\" (Yahoo ✅)",
+   "needs": "새 편"
+  },
+  {
+   "id": "W10",
+   "persona": "P1",
+   "format": "AI 권위 + 숫자 엇갈림",
+   "title": "델 'AI 수주 사상 최대', 반도체 지수는 고점보다 37% 아래",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): SOXL·엔비디아·반도체 10.9%",
+   "facts": "델 11-24 보도자료 \"a record $132.3 billion AI backlog\" (✅) · TSMC 11-24 \"Global demand for AI continues to grow…\" (✅) · 필라델피아 반도체 지수 1년 최고가보다 −37.2% (calc 11-27)",
+   "needs": "새 편 또는 지금 편 2장(호재)"
+  },
+  {
+   "id": "W11",
+   "persona": "P1",
+   "format": "결과·실험형 (2번 주제 — 남은 현금)",
+   "title": "'사라'와 '쉬어라'로 갈린 월가, 40년 나스닥 종가로 돌려 보니",
+   "thumb_main": [],
+   "thumb_sub": "",
+   "basis": "근거(지금 국면 — 폭락 직후·폭락 뒤 반등·공포 833편 · 성공 6.4%): A-F 판단(말 → 그대로 했으면 실제 종가) · next_topic.md A-E 2번(남은 현금 — 지수 댓글 매수 타이밍 2.1배)",
+   "facts": "'사라' = 디트릭 \"When you're this oversold, usually that bounce can continue.\"(CNN ✅) 등 · '쉬어라' = 드러켄밀러 \"taking a break\"(✅) · 40년 나스닥 계산은 아직 없음",
+   "needs": "새 편 — 계산 먼저 (결과를 모르고 지은 제목)"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "tool": "persona_gate.py v1.2",
+ "about": "페르소나 반복 검증 기록 — guides/persona_loop.md",
+ "items": {
+  "W06": {
+   "title": {
+    "rounds": [],
+    "pending": {
+     "n": 1,
+     "sha": "d601bf6ad29cd913",
+     "reviewers": [
+      "T1-P1",
+      "T1-반론"
+     ],
+     "prompt": "stock/topics/titles_2026-11-29/persona/W06_title_1.md",
+     "answers": "stock/topics/titles_2026-11-29/persona/answers_W06_title_1",
+     "ours_idx": 8,
+     "text": "제목: SOXL 서학개미 최대 반 토막, 버리는 '거의 전부 매수'\n썸네일 문구: \n보조 문구: ",
+     "at": "2026-11-29T05:42:54Z"
+    }
+   }
+  },
+  "W02": {
+   "title": {
+    "rounds": [],
+    "pending": {
+     "n": 1,
+     "sha": "3292183d55b8a569",
+     "reviewers": [
+      "T1-P1",
+      "T1-반론"
+     ],
+     "prompt": "stock/topics/titles_2026-11-29/persona/W02_title_1.md",
+     "answers": "stock/topics/titles_2026-11-29/persona/answers_W02_title_1",
+     "ours_idx": 5,
+     "text": "제목: 버리, 엔비디아 31% 폭등 직전 콜 샀다, 200달러면 다시 판다\n썸네일 문구: \n보조 문구: ",
+     "at": "2026-11-29T05:42:54Z"
+    }
+   }
+  },
+  "W08": {
+   "title": {
+    "rounds": [],
+    "pending": {
+     "n": 1,
+     "sha": "bfdb2d1ddc5be35d",
+     "reviewers": [
+      "T1-P1",
+      "T1-반론"
+     ],
+     "prompt": "stock/topics/titles_2026-11-29/persona/W08_title_1.md",
+     "answers": "stock/topics/titles_2026-11-29/persona/answers_W08_title_1",
+     "ours_idx": 9,
+     "text": "제목: SOXL 39.9% 반등, 과거 큰 반등 9번 중 6번은 저점을 깼다\n썸네일 문구: \n보조 문구: ",
+     "at": "2026-11-29T05:42:54Z"
+    }
+   }
+  }
+ }
+}

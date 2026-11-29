@@ -1,0 +1,75 @@
+{
+ "id": "Lw-6fImQtMs",
+ "title": "\"앞으로 3년, 목숨걸고 버텨라\" | 갑자기 등장한 빌 게이츠 연이은 '경고와 혼란' | 그가 본 AI와 반도체 전쟁의 서막",
+ "channel": "Just In Timeㅣ저스트인타임",
+ "channel_id": "UCqd9OAUhCn4gXiDT1o49KyQ",
+ "subs": 19800,
+ "views": 988746,
+ "ratio": 49.94,
+ "age_days": 10,
+ "views_per_day": 97829.1,
+ "minutes": 20.4,
+ "likes": 7294,
+ "comments": 1259,
+ "published": "2026-11-18",
+ "queries": "채널:Just In Timeㅣ저스트인타임",
+ "url": "https://www.youtube.com/watch?v=Lw-6fImQtMs",
+ "flag": "",
+ "published_at": "2026-11-18T08:00:38Z",
+ "rank": "W2",
+ "set": "web",
+ "folder": "W_Lw-6fImQtMs",
+ "sources": [
+  "채널:Just In Timeㅣ저스트인타임"
+ ],
+ "source": "web",
+ "tags": null,
+ "chapters": [
+  {
+   "start": 0,
+   "title": "오프닝 — \"가진 신뢰를 다 걸고\""
+  },
+  {
+   "start": 59,
+   "title": "1장. 올해의 게이츠 (오픈AI에 낸 숙제)"
+  },
+  {
+   "start": 273,
+   "title": "2장. 기술은 진짜다"
+  },
+  {
+   "start": 538,
+   "title": "3장. 경고 ① 일자리"
+  },
+  {
+   "start": 640,
+   "title": "4장. 경고 ② 10억 명"
+  },
+  {
+   "start": 748,
+   "title": "5장. 경고 ③ 사이버"
+  },
+  {
+   "start": 899,
+   "title": "6장. 왜 지금인가"
+  },
+  {
+   "start": 1126,
+   "title": "정리"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 1271,
+ "comments_top_level": 996,
+ "comments_replies": 275,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 1259,
+ "tool": "outlier_research.py v2.8",
+ "collected": "2026-11-29T02:52:33",
+ "approved": "2026-11-29T11:52+09:00"
+}

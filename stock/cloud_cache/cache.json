@@ -1,20 +1,20 @@
 {
  "tool": "cloud_run.py v1.8",
  "topic": "stock",
- "saved": "2026-11-28T20:24:57+09:00",
+ "saved": "2026-11-29T11:54:34+09:00",
  "why": "approve",
- "files": 28043,
- "bytes_raw": 72489069,
- "bytes_tgz": 37889273,
- "sha256": "a1e1de2fb4763d76efa1440d72555fc4301b6122c3d914f517934b301efaa6db",
+ "files": 28390,
+ "bytes_raw": 73589786,
+ "bytes_tgz": 38299750,
+ "sha256": "1e6f4be7b5a0d9c007e7b4ce95d33cc69768e97093231a1cee8e5806f4e26cf5",
  "parts": [],
  "kinds": {
   "autocomplete.json": 1,
   "channels.json": 1,
-  "search": 386,
+  "search": 396,
   "shorts": 7161,
-  "uploads": 172,
-  "video": 20316,
+  "uploads": 173,
+  "video": 20652,
   "web": 6
  }
 }

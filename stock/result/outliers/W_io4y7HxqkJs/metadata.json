@@ -1,0 +1,96 @@
+{
+ "id": "io4y7HxqkJs",
+ "title": "앤트로픽인가 중국인가 | 1년간 침묵하던 트럼프가 케비넷을 꺼낸 이유 | 오픈AI는 왜 젠슨황의 손을 놓았나",
+ "channel": "Just In Timeㅣ저스트인타임",
+ "channel_id": "UCqd9OAUhCn4gXiDT1o49KyQ",
+ "subs": 19800,
+ "views": 1091968,
+ "ratio": 55.15,
+ "age_days": 15,
+ "views_per_day": 72840.6,
+ "minutes": 20.9,
+ "likes": 6267,
+ "comments": 600,
+ "published": "2026-11-13",
+ "queries": "검색:엔비디아 | 채널:Just In Timeㅣ저스트인타임",
+ "url": "https://www.youtube.com/watch?v=io4y7HxqkJs",
+ "flag": "",
+ "published_at": "2026-11-13T10:00:16Z",
+ "rank": "W1",
+ "set": "web",
+ "folder": "W_io4y7HxqkJs",
+ "sources": [
+  "검색:엔비디아",
+  "채널:Just In Timeㅣ저스트인타임"
+ ],
+ "source": "web",
+ "tags": null,
+ "chapters": [
+  {
+   "start": 0,
+   "title": "오프닝: 누가, 왜"
+  },
+  {
+   "start": 98,
+   "title": "1장. 칩이 지나간 길"
+  },
+  {
+   "start": 169,
+   "title": "2장. 허용, 차단, 허용"
+  },
+  {
+   "start": 335,
+   "title": "3장. 진짜 해자, 쿠다"
+  },
+  {
+   "start": 466,
+   "title": "4장. 중국의 계산"
+  },
+  {
+   "start": 569,
+   "title": "5장. 미국의 계산"
+  },
+  {
+   "start": 682,
+   "title": "6장. 논리가 부딪힌 날"
+  },
+  {
+   "start": 795,
+   "title": "7장. 오래된 앙숙, 앤트로픽"
+  },
+  {
+   "start": 859,
+   "title": "8장. 미국은 언제부터 알았나"
+  },
+  {
+   "start": 924,
+   "title": "9장. 제작진의 가설"
+  },
+  {
+   "start": 1024,
+   "title": "10장. 흔적"
+  },
+  {
+   "start": 1098,
+   "title": "11장. 오픈AI의 타이밍"
+  },
+  {
+   "start": 1170,
+   "title": "12장. 누가, 왜"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 600,
+ "comments_top_level": 380,
+ "comments_replies": 220,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 600,
+ "tool": "outlier_research.py v2.8",
+ "collected": "2026-11-29T02:52:26",
+ "approved": "2026-11-29T11:52+09:00"
+}

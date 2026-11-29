@@ -1,0 +1,81 @@
+{
+ "id": "mbgl7_PtOSA",
+ "title": "금요일 급락 뒤 월가 10명이 본 '진짜 바닥' | “지나고 나서야 안다”",
+ "channel": "월가인사이드",
+ "channel_id": "UCMYZs0MZtAp7L10vxaeAEnQ",
+ "subs": 17300,
+ "views": 777446,
+ "ratio": 44.94,
+ "age_days": 7,
+ "views_per_day": 120544.9,
+ "minutes": 12.3,
+ "likes": 3376,
+ "comments": 630,
+ "published": "2026-11-21",
+ "queries": "검색:미국주식 | 검색:나스닥 | 검색:미국증시 | 채널:월가인사이드 | 검색(전체 기간):미국주식 | 검색(전체 기간):나스닥 | 검색(전체 기간):미국증시",
+ "url": "https://www.youtube.com/watch?v=mbgl7_PtOSA",
+ "flag": "",
+ "published_at": "2026-11-21T23:00:23Z",
+ "rank": "W3",
+ "set": "web",
+ "folder": "W_mbgl7_PtOSA",
+ "sources": [
+  "검색:미국주식",
+  "검색:나스닥",
+  "검색:미국증시",
+  "채널:월가인사이드",
+  "검색(전체 기간):미국주식",
+  "검색(전체 기간):나스닥",
+  "검색(전체 기간):미국증시"
+ ],
+ "source": "web",
+ "tags": null,
+ "chapters": [
+  {
+   "start": 0,
+   "title": "오프닝: \"애플이 이 자리면 바닥이 아니다\""
+  },
+  {
+   "start": 18,
+   "title": "인트로: 반도체 25년 만에 최악의 한 주"
+  },
+  {
+   "start": 71,
+   "title": "1장 반등이 가깝다는 쪽 — 공포가 꼭대기에 닿았다"
+  },
+  {
+   "start": 195,
+   "title": "2장 최종 바닥은 아니라는 쪽 — 같은 사람이 이어서 한 말"
+  },
+  {
+   "start": 367,
+   "title": "3장 숫자로 확인 — 바닥 신호 다섯 개"
+  },
+  {
+   "start": 470,
+   "title": "4장 반도체와 한국은 다르다"
+  },
+  {
+   "start": 581,
+   "title": "5장 반등이 오면 바닥일까 — 댄 나일스의 두 시나리오"
+  },
+  {
+   "start": 662,
+   "title": "정리: 앞으로 볼 것"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 630,
+ "comments_top_level": 430,
+ "comments_replies": 200,
+ "comments_by_creator": 1,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 630,
+ "tool": "outlier_research.py v2.8",
+ "collected": "2026-11-29T02:52:41",
+ "approved": "2026-11-29T11:52+09:00"
+}

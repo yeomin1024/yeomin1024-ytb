@@ -1,0 +1,96 @@
+{
+ "id": "4sdIXllo8JI",
+ "title": "하락장에서 다 팔면 생기는 일… 가장 많이 오른 날은 가장 무서울 때 왔다",
+ "channel": "월가인사이드",
+ "channel_id": "UCMYZs0MZtAp7L10vxaeAEnQ",
+ "subs": 17300,
+ "views": 164617,
+ "ratio": 9.52,
+ "age_days": 6,
+ "views_per_day": 24716.0,
+ "minutes": 10.5,
+ "likes": 1240,
+ "comments": 134,
+ "published": "2026-11-22",
+ "queries": "검색:하락장 | 채널:월가인사이드",
+ "url": "https://www.youtube.com/watch?v=4sdIXllo8JI",
+ "flag": "",
+ "published_at": "2026-11-22T11:00:29Z",
+ "rank": "W7",
+ "set": "web",
+ "folder": "W_4sdIXllo8JI",
+ "sources": [
+  "검색:하락장",
+  "채널:월가인사이드"
+ ],
+ "source": "web",
+ "tags": [
+  "하락장",
+  "폭락장",
+  "워런 버핏",
+  "찰리 멍거",
+  "피터 린치",
+  "하워드 막스",
+  "켄 피셔",
+  "존 템플턴",
+  "버크셔 해서웨이",
+  "나스닥 급락",
+  "미국주식",
+  "S&P 500",
+  "장기투자",
+  "빚투",
+  "투자 마인드"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "오프닝: \"시장은 언젠가 빠진다\""
+  },
+  {
+   "start": 18,
+   "title": "인트로: 나스닥 고점에서 −18%, 다 팔고 쉴까?"
+  },
+  {
+   "start": 73,
+   "title": "1장 출렁임은 예고가 아니다 — 켄 피셔"
+  },
+  {
+   "start": 152,
+   "title": "2장 하락은 반드시 온다, 언제인지만 모른다 — 피터 린치"
+  },
+  {
+   "start": 261,
+   "title": "3장 50%를 담담하게 — 찰리 멍거"
+  },
+  {
+   "start": 344,
+   "title": "4장 버티기가 통하지 않는 경우 — 워런 버핏"
+  },
+  {
+   "start": 451,
+   "title": "5장 다 빼지 마라, 미리 준비해라 — 하워드 막스"
+  },
+  {
+   "start": 538,
+   "title": "6장 이번엔 다르다는 말 — 존 템플턴과 켄 피셔"
+  },
+  {
+   "start": 582,
+   "title": "정리: 버틸 수 있게 짜 둬라"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 134,
+ "comments_top_level": 89,
+ "comments_replies": 45,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 134,
+ "tool": "outlier_research.py v2.8",
+ "collected": "2026-11-29T02:52:53",
+ "approved": "2026-11-29T11:52+09:00"
+}

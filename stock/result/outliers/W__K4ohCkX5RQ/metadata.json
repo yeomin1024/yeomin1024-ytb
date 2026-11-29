@@ -1,0 +1,96 @@
+{
+ "id": "_K4ohCkX5RQ",
+ "title": "폭락장, 살까 버틸까… 거장 6명의 대답은 하나였다",
+ "channel": "월가인사이드",
+ "channel_id": "UCMYZs0MZtAp7L10vxaeAEnQ",
+ "subs": 17300,
+ "views": 561886,
+ "ratio": 32.48,
+ "age_days": 4,
+ "views_per_day": 131755.9,
+ "minutes": 11.1,
+ "likes": 2553,
+ "comments": 269,
+ "published": "2026-11-24",
+ "queries": "검색:하락장 | 채널:월가인사이드",
+ "url": "https://www.youtube.com/watch?v=_K4ohCkX5RQ",
+ "flag": "",
+ "published_at": "2026-11-24T20:30:22Z",
+ "rank": "W6",
+ "set": "web",
+ "folder": "W__K4ohCkX5RQ",
+ "sources": [
+  "검색:하락장",
+  "채널:월가인사이드"
+ ],
+ "source": "web",
+ "tags": [
+  "하락장",
+  "폭락장",
+  "코스피 급락",
+  "워런 버핏",
+  "존 템플턴",
+  "존 보글",
+  "앙드레 코스톨라니",
+  "세스 클라먼",
+  "레이 달리오",
+  "역발상 투자",
+  "인덱스 펀드",
+  "장기투자",
+  "투자 마인드",
+  "미국주식",
+  "S&P 500"
+ ],
+ "chapters": [
+  {
+   "start": 0,
+   "title": "오프닝: \"비관이 끝까지 갔을 때\""
+  },
+  {
+   "start": 9,
+   "title": "인트로: 다들 겁낼 때, 살까 버틸까"
+  },
+  {
+   "start": 55,
+   "title": "1장 비관이 끝까지 갔을 때 — 존 템플턴"
+  },
+  {
+   "start": 160,
+   "title": "2장 뭘 하려 하지 말고 가만히 — 존 보글"
+  },
+  {
+   "start": 258,
+   "title": "3장 머리를 굴리면 90%가 잃는다 — 앙드레 코스톨라니"
+  },
+  {
+   "start": 338,
+   "title": "4장 남들이 겁낼 때 욕심내라 — 워런 버핏"
+  },
+  {
+   "start": 448,
+   "title": "5장 멀쩡한 것까지 같이 던질 때 — 세스 클라먼"
+  },
+  {
+   "start": 507,
+   "title": "6장 맞혀도 잃는다 — 레이 달리오"
+  },
+  {
+   "start": 607,
+   "title": "정리: 두 쪽이 똑같이 한 말"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 269,
+ "comments_top_level": 203,
+ "comments_replies": 66,
+ "comments_by_creator": 4,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 269,
+ "tool": "outlier_research.py v2.8",
+ "collected": "2026-11-29T02:52:51",
+ "approved": "2026-11-29T11:52+09:00"
+}

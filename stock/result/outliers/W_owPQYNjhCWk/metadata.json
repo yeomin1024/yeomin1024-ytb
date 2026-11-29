@@ -1,0 +1,72 @@
+{
+ "id": "owPQYNjhCWk",
+ "title": "\"AI 대공황을 대비하라\" | 피터 틸은 무엇을 원하는가 | '엔비디아 전량매도' 그의 돈이 향하는 곳의 소름끼치는 진실 | SOXL -90% 역사적 그밤 월가는 쇼핑을 시작했다",
+ "channel": "Just In Timeㅣ저스트인타임",
+ "channel_id": "UCqd9OAUhCn4gXiDT1o49KyQ",
+ "subs": 19800,
+ "views": 202528,
+ "ratio": 10.23,
+ "age_days": 7,
+ "views_per_day": 28797.3,
+ "minutes": 19.2,
+ "likes": 1754,
+ "comments": 152,
+ "published": "2026-11-21",
+ "queries": "검색:팔란티어 | 채널:Just In Timeㅣ저스트인타임",
+ "url": "https://www.youtube.com/watch?v=owPQYNjhCWk",
+ "flag": "",
+ "published_at": "2026-11-21T09:00:22Z",
+ "rank": "W5",
+ "set": "web",
+ "folder": "W_owPQYNjhCWk",
+ "sources": [
+  "검색:팔란티어",
+  "채널:Just In Timeㅣ저스트인타임"
+ ],
+ "source": "web",
+ "tags": null,
+ "chapters": [
+  {
+   "start": 0,
+   "title": "오프닝 — \"인류가 살아남아야 하나요?\" \"잘 모르겠어요\""
+  },
+  {
+   "start": 137,
+   "title": "1장. 페이팔 마피아"
+  },
+  {
+   "start": 293,
+   "title": "2장. 틸의 회사"
+  },
+  {
+   "start": 419,
+   "title": "3장. 틸의 돈 (엔비디아 → 현금 → 전력 → 반도체)"
+  },
+  {
+   "start": 715,
+   "title": "4장. 틸이 원하는 것"
+  },
+  {
+   "start": 860,
+   "title": "5장. 틸의 성적표 (맞힌 것과 틀린 것)"
+  },
+  {
+   "start": 1075,
+   "title": "정리 — 투자자가 가져갈 세 가지"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 153,
+ "comments_top_level": 89,
+ "comments_replies": 64,
+ "comments_by_creator": 0,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 152,
+ "tool": "outlier_research.py v2.8",
+ "collected": "2026-11-29T02:52:48",
+ "approved": "2026-11-29T11:52+09:00"
+}

@@ -1,0 +1,75 @@
+{
+ "id": "7IzRQsND0oE",
+ "title": "“AI 인프라 지난 4년처럼은 못 번다” | 드러켄밀러가 보고 있는 AI 투자처 | 하이닉스·삼성전자 어쩌나",
+ "channel": "월가인사이드",
+ "channel_id": "UCMYZs0MZtAp7L10vxaeAEnQ",
+ "subs": 17300,
+ "views": 329382,
+ "ratio": 19.04,
+ "age_days": 10,
+ "views_per_day": 30447.4,
+ "minutes": 7.7,
+ "likes": 1073,
+ "comments": 121,
+ "published": "2026-11-18",
+ "queries": "채널:월가인사이드",
+ "url": "https://www.youtube.com/watch?v=7IzRQsND0oE",
+ "flag": "",
+ "published_at": "2026-11-18T07:13:23Z",
+ "rank": "W4",
+ "set": "web",
+ "folder": "W_7IzRQsND0oE",
+ "sources": [
+  "채널:월가인사이드"
+ ],
+ "source": "web",
+ "tags": null,
+ "chapters": [
+  {
+   "start": 0,
+   "title": "오프닝: \"인프라는 짧게 사고팔 만하다\""
+  },
+  {
+   "start": 19,
+   "title": "TomorrowX 서밋, 드러켄밀러가 한 말"
+  },
+  {
+   "start": 53,
+   "title": "1장 방어주가 앞선다 — 2027년 하반기 경고, 구리 공매도"
+  },
+  {
+   "start": 117,
+   "title": "2장 인프라는 짧게, 길게는 활용 — 9월 말 13F 장부"
+  },
+  {
+   "start": 185,
+   "title": "3장 가장 흥미로운 활용은 연구소 — 브래드 거스트너"
+  },
+  {
+   "start": 280,
+   "title": "4장 텅 빈 자리 — SK하이닉스 고점 대비 −62%"
+  },
+  {
+   "start": 326,
+   "title": "5장 반대: \"철도처럼 60년\" — 개빈 베이커"
+  },
+  {
+   "start": 401,
+   "title": "결론: 잠깐 튀는 것과 몇 년 오르는 것은 다르다"
+  }
+ ],
+ "transcript_lang": "-",
+ "transcript_status": "ModuleNotFoundError: No module named 'youtube_transcript_api'",
+ "video_lang": "ko",
+ "foreign": false,
+ "comments_fetched": 121,
+ "comments_top_level": 75,
+ "comments_replies": 46,
+ "comments_by_creator": 2,
+ "comments_complete": true,
+ "comments_disabled": false,
+ "comments_reported": 121,
+ "tool": "outlier_research.py v2.8",
+ "collected": "2026-11-29T02:52:46",
+ "approved": "2026-11-29T11:52+09:00"
+}

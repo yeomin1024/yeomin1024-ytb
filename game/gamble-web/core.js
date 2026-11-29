@@ -1,4 +1,5 @@
-// VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자가 서 있음(보면 속임수 경고 · 교섭은 멈춤) · 간파 = 협력자가 카드를 알려 주는 손짓을 들킴(협력자 보기 중) → 협력자 떠남 · 시선 끌기 중 왕이 내도 끝날 때까지 넘어가지 않음 · 경고 2개 패배 없앰 · 봉인 없앰(들킨 반사경 물건만 압수) · 내 노예 턴에도 시선 끌기 중엔 교섭 — Godot v0.11.0 과 같음
+// VERSION: v0.12.0-web.1 — 2026-11-29 — 한 번 교섭하면 매치 동안 협력자 보기 (간파되면 떠남) · 교섭 횟수 제한 없앰 · 시선 끌기는 뒤를 보던 왕도 앞으로 돌림(교섭이 멈춰 있던 버그) · 노예 측 승 4점→2점 · 6판 → 먼저 5점 선취제(왕·노예를 한 번씩 한 두 판마다 판정 · 최대 20판) — Godot 판은 v0.11.0 그대로 (사용자 지시 "godot쪽은 수정하지마" · "협력자 교섭 횟수제한 두지마")
+// 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자가 서 있음(보면 속임수 경고 · 교섭은 멈춤) · 간파 = 협력자가 카드를 알려 주는 손짓을 들킴(협력자 보기 중) → 협력자 떠남 · 시선 끌기 중 왕이 내도 끝날 때까지 넘어가지 않음 · 경고 2개 패배 없앰 · 봉인 없앰(들킨 반사경 물건만 압수) · 내 노예 턴에도 시선 끌기 중엔 교섭 — Godot v0.11.0 과 같음
 // 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — 왕 방어(가리기·바꿔치기·무작위) = 카드를 고르는 중에만 + 속임수 경고('!'·의심 불·경고)가 한 번이라도 떠야 열림 · 뒤돌아보기 = 켜고 끄는 상태(고르는 중·낸 뒤·판단 때 횟수 제한 없이) — 뒤를 보는 동안 테이블이 안 보이고('!' 안 뜸·물건 확인 못 함) 상대는 그걸 봄, 그동안 상대가 교섭하거나 협력자를 보면 바로 간파 · 상대 AI 행동 켜기·끄기(allow) — Godot v0.10.0 과 같음
 // 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 협력자 = 왕 뒤에 선 사람: 왕 턴에 '협력자 교섭'(2.5초 누르기, 보이면 '협력자 의심' 불) → 내 노예 턴에 '협력자 보기'(1.8초 누르기) · 왕: 무작위는 고르는 중에만 · 낸 뒤 뒤돌아보기(그 순간 협력자를 보고 있으면 적중) · 가리기·바꿔치기 매치당 1번 · 몸 수색·이어폰·가능성 % 없앰 — Godot v0.9.0 과 같음
 // 이전 VERSION: v0.8.2-web.1 — 2026-11-29 — 턴 시간 제한 끄기(time_limit=false: 내 차례·내 판단은 내가 고를 때까지 기다림, AI 는 제 속도) — Godot v0.8.2 와 같음
@@ -17,6 +18,8 @@
 //     협력자로 카드 보고 있을 때 손짓하는게 들키면 간파한거야 / 시선끌기를 하면 상대가 결정해도 바로 넘어가는게 아니고 시선 끌기가 끝날때까지
 //     나한테 행동권이 있어야해 / 2번 경고는 없애고 / 한 번 걸리면 속임수 봉인도 없애 / 내 차례일 때는 물건 말고 카드만 보이도록 해 /
 //     그리고 협력자 교섭이 성공해야 그게 협력자 보기가 되는거야 내가 카드 선택 중에도 시선끌기 후 할 수 있으니까 가능하도록 하고"
+//   사용자 지시 2026-11-29 (v0.12.0): "한번 교섭하면 그 다음부턴 보기가 계속 되야지 그리고 왜 시선끌기 할 때 교섭안돼
+//     그리고 노예판 점수를 좀 줄여 몇 점 선취제로 할건지 정해 수정해"
 //   사용자 지시 2026-11-29: "왕 차례 일때 … 무작위 내기는 예외로 선택중 일때만 … 상대쪽 버튼을 클릭하면 상대를 볼 수 있다 …
 //     협력자 의심에 불이 들어온다 (협력자 가능성을 없애) … 뒤돌아서 협력자 확인 가능, 상대가 딱 협력자를 보고 있을 때 써야 …
 //     가리기, 바꿔치기 가능(전체 한 게임당 1번씩만) … 협력자 교섭하기(수상한 짓)는 상대가 카드를 먼저 고르고 있을 때 …
@@ -56,7 +59,8 @@
   const Team = { KING_SIDE: 0, ASSASSIN_SIDE: 1 };
   const CARD_NAMES = { 0: "시민", 1: "왕", 2: "암살자" };
   const SIDE_NAMES = { 0: "왕 측", 1: "암살자 측" };
-  const WIN_POINTS = { 0: 1, 1: 4 };
+  // 판 점수 — 사용자 지시 "노예판 점수를 좀 줄여": 노예(암살자) 측 4 → 2 (시뮬레이션으로 정함, README 4번)
+  const WIN_POINTS = { 0: 1, 1: 2 };
   const RankCards = {
     Card, Team, CARD_NAMES, SIDE_NAMES, WIN_POINTS,
     special_of: (side) => (side === Team.KING_SIDE ? Card.KING : Card.ASSASSIN),
@@ -85,7 +89,8 @@
     ATTENTION_SECONDS: 3.0, ATTENTION_PER_MATCH: 1,
     COVERS_PER_MATCH: 1, FAKES_PER_MATCH: 1,          // 사용자 지시 "가리기, 바꿔치기 … 전체 한 게임당 1번씩만"
     RANDOMS_PER_MATCH: 2, PLACES_PER_MATCH: 2, INSPECTS_PER_MATCH: 3, // 뒤돌아보기는 횟수 제한 없음 (사용자 지시 "계속 사용할 수 있는거야")
-    NEGOTIATIONS_PER_MATCH: 2, NEGOTIATE_SECONDS: 2.5, CATCH_SECONDS: 0.5, ACC_LOOK_SECONDS: 1.8,
+    NEGOTIATE_SECONDS: 2.5, CATCH_SECONDS: 0.5, ACC_LOOK_SECONDS: 1.8, // 교섭 횟수 제한 없음 — 한 번 되면 매치 동안 (v0.12.0)
+    TARGET_SCORE: 5, MAX_ROUNDS: 20, // 먼저 5점 (선취제) — 왕·노예를 한 번씩 한 뒤(두 판마다) 판정 · 최대 20판이면 점수로(같으면 무승부)
     OBJECT_SLOTS: 3, TURN_TIME: 0.4, JUDGE_SECONDS: 5.0, AI_JUDGE_SECONDS: 1.2, // 경고 2개 패배 없앰 (v0.11.0)
     AI_BACK_SECONDS: [1.0, 2.5], // AI 왕이 한 번 뒤를 보는 시간
     OBJECTS: {
@@ -280,7 +285,7 @@
   }
 
   // ───────────────────────── 매치 (match.gd) ─────────────────────────
-  const ROUNDS = 6, EXTRA_ROUNDS = 2, SIM_DT = 0.05, AUTO_GUARD = 600000;
+  const SIM_DT = 0.05, AUTO_GUARD = 600000;
   const Phase = { IDLE: 0, KING_TURN: 1, SLAVE_TURN: 2, JUDGE: 3, REVEALED: 4, MATCH_OVER: 5 };
   const STAT_KEYS = ["info_peek", "info_acc", "info_fake", "marks", "baits", "inspect", "inspect_hit", "turnaround", "turnaround_hit", "caught", "voids",
     "covers", "randoms", "fakes", "attentions", "negotiations", "deals", "negotiation_seen", "negotiate_cancels", "objects_placed", "timeouts"];
@@ -299,7 +304,7 @@
       this.cover_left = two(CheatRules.COVERS_PER_MATCH); this.random_left = two(CheatRules.RANDOMS_PER_MATCH);
       this.fake_left = two(CheatRules.FAKES_PER_MATCH); this.attention_left = two(CheatRules.ATTENTION_PER_MATCH);
       this.place_left = two(CheatRules.PLACES_PER_MATCH); this.inspect_left = two(CheatRules.INSPECTS_PER_MATCH);
-      this.negotiate_left = two(CheatRules.NEGOTIATIONS_PER_MATCH);
+      this.target = CheatRules.TARGET_SCORE; // 먼저 이 점수 (시뮬레이션에서 바꿔 볼 수 있음)
       this.alerted = [false, false];      // 왕 자리: 상대에게 속임수 경고('!'·의심 불·경고)가 한 번이라도 떴음 (매치 동안) → 가리기·바꿔치기·무작위 열림
       this.looking_back = [false, false]; // 뒤돌아보는 중 (테이블이 안 보임 · 상대는 앎)
       this.back_since = [0.0, 0.0]; this.back_end = -1.0; this.lamp_t = [-1.0, -1.0];
@@ -323,7 +328,7 @@
       if (!brain1) throw new Error("자리 1 은 AI 여야 함");
       this.seed_value = seed; this.rng = makeRng(seed); this.brains = [brain0, brain1];
       for (let s = 0; s < 2; s++) if (this.brains[s]) this._set_objects_raw(s, this.brains[s].objects);
-      GameLog.info("MATCH", { event: "setup", seed, seat0: this._brain_name(0), seat1: this._brain_name(1), rounds: ROUNDS,
+      GameLog.info("MATCH", { event: "setup", seed, seat0: this._brain_name(0), seat1: this._brain_name(1), target: this.target, win_points: WIN_POINTS,
         turn_seconds: CheatRules.TURN_SECONDS, peek_fix: CheatRules.PEEK_FIX, negotiate: CheatRules.NEGOTIATE_SECONDS, acc_look: CheatRules.ACC_LOOK_SECONDS });
     }
     set_objects(seat, kinds) {
@@ -458,7 +463,6 @@
             return this.phase === Phase.SLAVE_TURN ? "attention_only" : "king_choosing_only";
           if (this.negotiating[seat]) return "negotiating";
           if (this.acc_deal[seat]) return "deal";
-          if (this.negotiate_left[seat] <= 0) return "no_uses";
           break;
         case "stop_negotiate":
           if (!this.negotiating[seat]) return "not_negotiating";
@@ -541,13 +545,13 @@
       this._emit({ type: "object", seat, kind, slot: this.objects[seat].length - 1, seen });
       return { ok: true, seen };
     }
-    // 협력자 교섭 시작 — 수상한 행동을 NEGOTIATE_SECONDS 계속해야 됨 (시작하면 1번 씀)
+    // 협력자 교섭 시작 — 수상한 행동을 NEGOTIATE_SECONDS 계속해야 됨 (횟수 제한 없음 · 대가는 들킬 위험)
     start_negotiate_by(seat) {
       const w = this.why_not(seat, "negotiate");
       if (w) return this._refuse("negotiate", seat, w);
-      this.negotiate_left[seat] -= 1; this.negotiating[seat] = true; this.negotiate_progress[seat] = 0.0; this.negotiate_watched[seat] = 0.0;
+      this.negotiating[seat] = true; this.negotiate_progress[seat] = 0.0; this.negotiate_watched[seat] = 0.0;
       this.stats.negotiations[seat] += 1;
-      GameLog.info("NEGOTIATE", { seat, event: "start", t: this.t, left: this.negotiate_left[seat] });
+      GameLog.info("NEGOTIATE", { seat, event: "start", t: this.t });
       this._emit({ type: "negotiate_start", seat });
       return { ok: true };
     }
@@ -563,6 +567,7 @@
       if (w) return this._refuse("attention", seat, w);
       this.attention_left[seat] -= 1; this.blind_until = this.t + CheatRules.ATTENTION_SECONDS; this.stats.attentions[seat] += 1;
       const other = 1 - seat;
+      if (this.looking_back[other]) this._turn_front(other, "attention"); // 술잔 쪽으로 고개를 돌림 (뒤를 보던 왕도) — 교섭이 멈춰 있던 버그 고침
       if (this.brains[other]) { this._set_gaze(other, "away"); this.seg_left[other] = CheatRules.ATTENTION_SECONDS; }
       GameLog.info("ATTENTION", { seat, t: this.t, until: this.blind_until });
       this._emit({ type: "attention", seat, until: this.blind_until });
@@ -575,17 +580,14 @@
     _holding() { return this.phase === Phase.KING_TURN && this.committed[this.king] !== -1; }
     _begin_round() {
       this.round_index += 1;
-      if (this.round_index >= ROUNDS) {
-        const tied = this.scores[0] === this.scores[1];
-        if (!tied || this.round_index >= ROUNDS + EXTRA_ROUNDS) { this.round_index -= 1; this._finish_by_score(); return; }
-      }
-      let s0 = this.round_index % 2 === 0 ? Team.KING_SIDE : Team.ASSASSIN_SIDE;
-      if (this.round_index >= ROUNDS) s0 = this.rng.randf() < 0.5 ? Team.KING_SIDE : Team.ASSASSIN_SIDE;
+      if (this.round_index >= CheatRules.MAX_ROUNDS) { this.round_index -= 1; this._finish_by_score(); return; } // 안전장치 (선취가 안 나면 점수로)
+      const s0 = this.round_index % 2 === 0 ? Team.KING_SIDE : Team.ASSASSIN_SIDE; // 판마다 진영을 바꿈
       this.sides = [s0, RankCards.other_side(s0)];
       this.king = s0 === Team.KING_SIDE ? 0 : 1; this.slave = 1 - this.king;
       this.hands = [RankCards.new_hand(this.sides[0]), RankCards.new_hand(this.sides[1])];
       this.turn_in_round = 0; this.round_over = false; this.last_award = { seat: -1, points: 0 };
-      for (let s = 0; s < 2; s++) { this.acc_deal[s] = false; this.acc_lamp[s] = false; this.negotiating[s] = false; this.acc_looking[s] = false; this.lamp_t[s] = -1.0; this.acc_seen[s] = false; }
+      // 교섭(acc_deal)과 '뒤에서 협력자를 봄'(acc_seen)은 매치 동안 이어짐 — 의심 불만 판마다 새로
+      for (let s = 0; s < 2; s++) { this.acc_lamp[s] = false; this.negotiating[s] = false; this.acc_looking[s] = false; this.lamp_t[s] = -1.0; }
       GameLog.info("DEAL", { round: this.round_index + 1, king: this.king, slave: this.slave });
       this._emit({ type: "round_start", sides: this.sides.slice(), king: this.king });
       this._begin_turn(false);
@@ -856,7 +858,7 @@
       if (!signaling) return false;
       this.stats.turnaround_hit[k] += 1;
       this.looking_back[k] = false; this.back_end = this.t;
-      this.acc_deal[s] = false; this.acc_looking[s] = false; // 협력자가 들켜 떠남 (봉인은 없음 — 다시 교섭할 수 있음)
+      this.acc_deal[s] = false; this.acc_looking[s] = false; this.acc_seen[k] = false; // 협력자가 들켜 떠남 (봉인은 없음 — 다시 교섭할 수 있음)
       this._emit({ type: "turn_front", seat: k, why: "caught" });
       this._expose_result(k, "turnaround", true, how, { what: "signaling" });
       return true;
@@ -997,13 +999,16 @@
       if (res === 0) return;
       const w = res > 0 ? 0 : 1, pts = WIN_POINTS[this.sides[w]];
       this.scores[w] += pts; this.last_award = { seat: w, points: pts }; this.round_over = true;
-      GameLog.info("ROUND", { round: this.round_index + 1, winner: w, points: pts, score0: this.scores[0], score1: this.scores[1] });
+      GameLog.info("ROUND", { round: this.round_index + 1, winner: w, points: pts, score0: this.scores[0], score1: this.scores[1], target: this.target });
       this._emit({ type: "round_end", winner: w, points: pts, scores: this.scores.slice() });
       const kb = this.brains[this.king];
       if (kb) {
         const delta = kb.on_round_result(w !== this.king, this.sides[this.slave], this.turn_in_round);
         GameLog.debug("SUSPECT", { seat: this.king, delta, suspicion: kb.suspicion });
       }
+      // 선취 판정: 두 판(둘 다 왕·노예 한 번씩)이 끝날 때만 — 먼저 왕을 한 쪽이 유리하지 않게
+      if (this.round_index % 2 === 1 && Math.max(this.scores[0], this.scores[1]) >= this.target && this.scores[0] !== this.scores[1])
+        this._end_match(this.scores[0] > this.scores[1] ? 0 : 1, "TARGET");
     }
     _emit_turn_summary() {
       if (this._summary_sent) return;
@@ -1032,5 +1037,5 @@
     _brain_name(seat) { return this.brains[seat] ? this.brains[seat].display_name : "human"; }
   }
 
-  return { GameLog, RankCards, CheatRules, AiBrain, GambleMatch, Phase, ROUNDS, SIM_DT, STAT_KEYS, makeRng };
+  return { GameLog, RankCards, CheatRules, AiBrain, GambleMatch, Phase, SIM_DT, STAT_KEYS, makeRng };
 });

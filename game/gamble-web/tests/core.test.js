@@ -1,4 +1,5 @@
-// VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자(경고·교섭 멈춤) · 간파 = 협력자 보기 중 손짓 → 협력자 떠남 · 시선 끌기 중 왕이 내도 붙잡음 · 노예 턴 시선 끌기 중 교섭 · 경고 2개 패배·봉인 없앰 시험
+// VERSION: v0.12.0-web.1 — 2026-11-29 — 교섭은 매치 동안 이어짐 · 교섭 횟수 제한 없음 · 시선 끌기가 뒤를 보던 왕을 앞으로 · 점수(왕 1·노예 2) · 먼저 5점(두 판마다 판정) 시험
+// 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자(경고·교섭 멈춤) · 간파 = 협력자 보기 중 손짓 → 협력자 떠남 · 시선 끌기 중 왕이 내도 붙잡음 · 노예 턴 시선 끌기 중 교섭 · 경고 2개 패배·봉인 없앰 시험
 // 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — 방어(가리기·바꿔치기·무작위) = 고르는 중 + 속임수 경고 뒤 · 뒤돌아보기 = 켜고 끄는 상태(횟수 제한 없음 · 뒤를 보는 동안 테이블 안 보임 · 그동안 교섭·협력자 보기 = 간파) · 경고 · AI 행동 켜기·끄기 시험
 // 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 협력자 교섭·의심 불·협력자 보기·뒤돌아보기 시험 (부르기·몸 수색 시험은 지움) · 무작위는 고르는 중에만 · 가리기·바꿔치기 매치당 1번
 // 이전 VERSION: v0.8.2-web.1 — 2026-11-29 — 시험 더함: 턴 시간 제한 끄기(사람 차례·판단은 기다림, AI 는 제 속도)
@@ -26,6 +27,7 @@ const tests = {
     check(RankCards.resolve(KING, CITIZEN) === 1 && RankCards.resolve(CITIZEN, ASSASSIN) === 1 && RankCards.resolve(ASSASSIN, KING) === 1, "왕 > 시민 > 암살자 > 왕");
     check(RankCards.resolve(CITIZEN, CITIZEN) === 0, "시민 = 시민");
     check(CheatRules.is_mirror("lighter") && !CheatRules.is_mirror("lighter_plain") && CheatRules.TURN_SECONDS === 30, "반사경 여부 · 턴 30초");
+    check(RankCards.WIN_POINTS[RankCards.Team.KING_SIDE] === 1 && RankCards.WIN_POINTS[RankCards.Team.ASSASSIN_SIDE] === 2 && CheatRules.TARGET_SCORE === 5, "점수: 왕 측 1 · 노예 측 2 · 먼저 5점");
   },
   phases() {
     const m = hm(1, brain("inert")); m.start();
@@ -87,14 +89,14 @@ const tests = {
   negotiate() {
     const m = hm(6, brain("inert", { force_watch: "face" }), []); startKingChoosing(m);
     check(m.phase === Phase.KING_TURN && m.slave === 0 && m.why_not(0, "acc_look") === "my_choosing_only", "왕이 고르는 중 · 협력자 보기는 아직");
-    check(m.start_negotiate().ok && m.negotiating[0] && m.negotiate_left[0] === CheatRules.NEGOTIATIONS_PER_MATCH - 1, "교섭 시작 (1번 씀)");
+    check(m.start_negotiate().ok && m.negotiating[0], "교섭 시작");
     run(m, 1.0, "table"); check(m.acc_lamp[0] && first(m, "negotiation_seen"), "보는 중(돌아보는 0.4초 뒤) 0.5초 → 협력자 의심 불");
     run(m, 1.6, "table"); check(m.acc_deal[0] && !m.negotiating[0] && first(m, "acc_deal"), "2.5초 → 교섭 끝");
     check(m.why_not(0, "negotiate") === "deal", "그 판엔 다시 안 해도 됨");
     const m2 = hm(7, brain("inert", { force_watch: "away" }), []); startKingChoosing(m2); m2.start_negotiate(); run(m2, 2.6, "table");
     check(m2.acc_deal[0] && !m2.acc_lamp[0], "안 볼 때 → 불 없이 교섭");
     const m3 = hm(8, brain("inert", { force_watch: "away" }), []); startKingChoosing(m3); m3.start_negotiate(); run(m3, 1.0, "table"); m3.stop_negotiate();
-    check(!m3.acc_deal[0] && m3.negotiate_left[0] === CheatRules.NEGOTIATIONS_PER_MATCH - 1, "손을 떼면 실패 · 횟수 씀");
+    check(!m3.acc_deal[0] && m3.why_not(0, "negotiate") === "", "손을 떼면 실패 · 횟수 제한 없음 — 다시 시도 가능");
     const m4 = hm(9, brain("inert", { force_watch: "away" }), []); startKingChoosing(m4); m4.start_negotiate(); run(m4, 1.0, "table");
     m4.commit_by(m4.king, m4.hands[m4.king][0]);
     check(m4.phase === Phase.SLAVE_TURN && m4.negotiating[0], "왕이 내도 하던 교섭은 이어짐");
@@ -337,12 +339,45 @@ const tests = {
     const m3 = hm(52, brain("inert")); m3.set_time_limit(false); m3.start(); run(m3, 10.0, "table"); m3.set_time_limit(true); run(m3, 21.0, "table");
     check(!!first(m3, "timeout") && m3.phase === Phase.SLAVE_TURN, "도중에 다시 켜면 30초에 시간 초과");
   },
-  tiebreak() {
-    const m = new GambleMatch(); m.setup(10, brain("honest"), brain("honest"));
-    m.round_index = 5; m.scores = [3, 3]; m.round_over = true; m.phase = Phase.REVEALED; m.next();
-    check(m.round_index === 6 && !m.is_over(), "동점 → 연장");
-    m.scores = [5, 4]; m.round_over = true; m.phase = Phase.REVEALED; m.next();
-    check(m.is_over() && m.winner === 0 && m.end_reason === "SCORE", "연장에서 갈리면 끝");
+  target_score() {
+    const m = new GambleMatch(); m.setup(10, brain("honest"), brain("honest")); m.start();
+    const finish = (w) => { // 지금 판을 w 가 이기게 끝냄
+      m.committed = [-1, -1]; m.phase = Phase.REVEALED; m.round_over = false;
+      const k = m.king, wc = w === k ? RankCards.Card.KING : RankCards.Card.ASSASSIN, lc = RankCards.Card.CITIZEN;
+      m.hands[w] = [wc, lc]; m.hands[1 - w] = [lc, lc];
+      if (w === k) { m.committed[w] = RankCards.Card.KING; m.committed[1 - w] = lc; }
+      else { m.committed[w] = RankCards.Card.ASSASSIN; m.committed[1 - w] = RankCards.Card.KING; m.hands[1 - w] = [RankCards.Card.KING, lc]; }
+      m._reveal();
+    };
+    finish(0); check(eq(m.scores, [1, 0]) && !m.is_over(), "1판: 왕(나) 승 +1");
+    m.next(); finish(1); check(eq(m.scores, [1, 1]) && !m.is_over(), "2판: 상대 왕 승 +1 — 두 판 동점");
+    m.next(); finish(1); check(eq(m.scores, [1, 3]) && !m.is_over(), "3판: 상대 노예 승 +2 (아직 판정 안 함)");
+    m.next(); finish(1); check(eq(m.scores, [1, 4]) && !m.is_over(), "4판: 두 판 끝났지만 5점 전");
+    m.next(); finish(0); check(eq(m.scores, [2, 4]) && !m.is_over(), "5판");
+    m.next(); finish(1); check(eq(m.scores, [2, 5]) && m.is_over() && m.winner === 1 && m.end_reason === "TARGET", "6판: 두 판이 끝날 때 먼저 5점 → 승");
+    const m2 = new GambleMatch(); m2.setup(11, brain("honest"), brain("honest")); m2.start();
+    m2.scores = [5, 4]; m2.round_index = 0; m2.round_over = true; m2.phase = Phase.REVEALED; m2.next();
+    check(!m2.is_over() && m2.round_index === 1, "첫 판(두 판의 앞)에선 5점이어도 판정 안 함 — 상대도 왕을 한 번 해야");
+    const m3 = new GambleMatch(); m3.setup(12, brain("honest"), brain("honest")); m3.start();
+    m3.round_index = CheatRules.MAX_ROUNDS - 1; m3.scores = [6, 6]; m3.round_over = true; m3.phase = Phase.REVEALED; m3.next();
+    check(m3.is_over() && m3.winner === 2 && m3.end_reason === "SCORE", "최대 판수에서 같으면 무승부");
+  },
+  deal_persists() {
+    const m = hm(35, brain("inert", { force_watch: "away" }), []); startKingChoosing(m);
+    m.start_negotiate(); run(m, 2.6, "table"); check(m.acc_deal[0], "2판에 교섭");
+    m.round_over = true; m.phase = Phase.REVEALED; m.next(); // 3판 (내가 왕)
+    m.round_over = true; m.phase = Phase.REVEALED; m.next(); // 4판 (다시 노예)
+    check(m.round_index === 3 && m.slave === 0 && m.acc_deal[0], "다음 판에도 교섭이 이어짐");
+    m.plan[m.king].commit_at = 0.2; runUntil(m, () => m.phase === Phase.SLAVE_TURN, "table");
+    check(m.start_acc_look().ok, "다시 교섭 없이 협력자 보기");
+    run(m, 1.9, "table"); check((first(m, "info") || {}).source === "acc", "→ 왕 카드");
+  },
+  attention_turns_king_front() {
+    const m = hm(36, brain("inert", { force_watch: "face" }), []); startKingChoosing(m);
+    m._turnaround(m.king, "test"); m.start_negotiate(); const p0 = m.negotiate_progress[0]; run(m, 0.3, "table");
+    check(m.looking_back[m.king] && m.negotiate_progress[0] === p0, "왕이 뒤를 보면 교섭 멈춤");
+    check(m.attention().ok && !m.looking_back[m.king] && m.gaze[m.king] === "away", "시선 끌기 → 뒤를 보던 왕도 술잔 쪽으로");
+    run(m, 2.6, "table"); check(m.acc_deal[0], "→ 교섭이 이어져 끝남");
   },
   determinism() {
     const ev = (s) => { const m = new GambleMatch(); m.setup(s, brain("cheater"), brain("watcher")); m.run_auto(); return JSON.stringify(m.events); };
@@ -352,9 +387,9 @@ const tests = {
     let ok = true, c2 = 0;
     for (let s = 1; s <= 100; s++) {
       const m = new GambleMatch(); m.setup(s, brain("cheater"), brain("gambler")); m.run_auto();
-      ok = ok && m.is_over() && m.end_reason === "SCORE"; c2 += m.strikes[0] + m.strikes[1];
+      ok = ok && m.is_over() && (m.end_reason === "TARGET" || m.end_reason === "SCORE") && m.round_index < CheatRules.MAX_ROUNDS; c2 += m.strikes[0] + m.strikes[1];
     }
-    check(ok, "AI 대 AI 100판 정상 (점수로만 끝남)"); console.log(`[TEST] auto_matches=100 caught_total=${c2}`);
+    check(ok, "AI 대 AI 100판 정상 (먼저 5점 · 또는 최대 판수에서 점수)"); console.log(`[TEST] auto_matches=100 caught_total=${c2}`);
   },
 };
 const t0 = Date.now();

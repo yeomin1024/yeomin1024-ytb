@@ -1,4 +1,5 @@
-// VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤 화면: 교섭했으면 협력자, 아니면 아무도 없음 · 시선 끌기 중 붙잡음 안내 · 왕이 고르는 중 내 물건 숨김(카드만) · 노예 턴 교섭 버튼(시선 끌기 중) · 경고 ●○·봉인 표시 없앰
+// VERSION: v0.12.0-web.1 — 2026-11-29 — 점수판 '먼저 5점' · 판 이름 'n판' · 교섭은 매치 동안(알림·상태 글) · 교섭 횟수 표시 없앰 · 매치 결과에 마지막 판 카드
+// 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤 화면: 교섭했으면 협력자, 아니면 아무도 없음 · 시선 끌기 중 붙잡음 안내 · 왕이 고르는 중 내 물건 숨김(카드만) · 노예 턴 교섭 버튼(시선 끌기 중) · 경고 ●○·봉인 표시 없앰
 // 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — (상대 보기·뒤돌아보기 중엔 마우스가 버튼 위여도 시선 고정 — 브라우저 시험에서 찾음) 왕: 고르는 중 버튼 = 상대 보기·뒤돌아보기·무작위·가리기·바꿔치기(경고 뒤 열림) · 뒤돌아보기 = 켜고 끄기(W, 고르는 중·낸 뒤·판단 때) — 뒤 화면(뒤에 선 사람)·테이블 안 보임 · 상대 왕이 뒤를 보면 뒤통수·안내 · 설정 '상대 행동 (O)' 창: AI 행동 11가지 켜기·끄기
 // 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 협력자 = 왕 뒤에 선 사람(그림) · 왕: [상대 보기](V) 켜고 끄기 · 무작위는 고르는 중 · 상대 클릭 = 뒤돌아보기 · 노예: [협력자 교섭]·[협력자 보기] 누르고 있기(키 2) · 단계마다 그 단계 버튼만 · 의심 칸 = '협력자 의심' 불
 // 이전 VERSION: v0.8.2-web.1 — 2026-11-29 — '턴 시간 제한' 체크(기본 꺼짐 — 내 차례·내 판단은 내가 고를 때까지) · 꺼져 있으면 시간 막대 대신 "제한 없음"
@@ -13,7 +14,7 @@
 // 연구·교육용 데모 — 실제 돈과 관계없음.
 (function () {
   "use strict";
-  const { GameLog, RankCards, CheatRules, AiBrain, GambleMatch, Phase, ROUNDS } = window.GambleCore;
+  const { GameLog, RankCards, CheatRules, AiBrain, GambleMatch, Phase } = window.GambleCore;
   const W = 1280, H = 800;
   const FONT = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "WenQuanYi Zen Hei", sans-serif';
   const MAX_DT = 0.1; // 프레임이 끊겨도 한 번에 0.1초 넘게 흐르지 않게
@@ -58,11 +59,11 @@
     '<b>협력자</b>는 노예가 교섭해야 왕 뒤에 서요. 노예가 협력자를 봐도 왕 눈엔 <b>자기를 보는 것과 똑같아</b> 보여요.<br><br>' +
     '<span class="s">노예 (공격)</span> 반사경 물건을 <b>1.5초</b> 계속 보면 상대 카드 — 게이지가 차면 상대에게 <span class="lamp">\'!\'</span><br>' +
     '&nbsp;&nbsp;\'협력자 교섭\' <b>2.5초</b> 누르고 있기 — <b>왕이 고르는 동안</b>, 또는 <b>내 차례엔 시선 끌기 중에</b>. 왕이 0.5초 넘게 보면 <span class="red">\'협력자 의심\' 불</span><br>' +
-    '&nbsp;&nbsp;교섭이 되면 그 판 동안 <b>내가 고를 때</b> \'협력자 보기\' <b>1.8초</b> → 왕 카드 · <b>시선 끌기</b> 중엔 왕이 내도 끝날 때까지 내가 계속 행동<br>' +
+    '&nbsp;&nbsp;교섭이 한 번 되면 <b>매치 동안</b>(간파될 때까지) 내가 고를 때 \'협력자 보기\' <b>1.8초</b> → 왕 카드 · 교섭은 횟수 제한 없음 · <b>시선 끌기</b> 중엔 왕이 내도 끝날 때까지 내가 계속 행동<br>' +
     '<span class="k">왕 (방어)</span> <b>고르는 중</b>: 상대 보기 · 뒤돌아보기 · <b>속임수 경고(\'!\'·의심 불·뒤의 협력자)가 한 번이라도 뜨면</b> 무작위로 내기 · 가리기 · 바꿔치기(가리기·바꿔치기는 매치당 1번)<br>' +
     '&nbsp;&nbsp;<b>뒤돌아보기</b>(W, 켜고 끄기, 언제나) — 뒤를 보는 동안 테이블이 안 보이고 상대도 그걸 봐요. 교섭한 노예면 협력자가 서 있고, 그때 협력자가 <b>카드를 알려 주는 손짓</b>을 하면 <span class="red">간파</span><br>' +
     '밝혀내기 성공(물건 확인 · 간파): <b>그 턴 무효 → 다시 고름</b> · 들킨 반사경 물건은 압수 · 간파된 협력자는 떠남(다시 교섭 가능) / 물건 확인 헛짚음: 내 다음 차례 −10초<br><br>' +
-    '카드: 왕 &gt; 시민 &gt; 암살자 &gt; 왕 · 점수: 왕 측 승 +1, 노예 측 승 +4 · 6판 (점수로만 승부)<br>' +
+    `카드: 왕 &gt; 시민 &gt; 암살자 &gt; 왕 · 점수: 왕 측 승 +${RankCards.WIN_POINTS[0]}, 노예 측 승 +${RankCards.WIN_POINTS[1]} · <b>먼저 ${CheatRules.TARGET_SCORE}점</b> (왕·노예를 한 번씩 한 두 판이 끝날 때 판정 · 최대 ${CheatRules.MAX_ROUNDS}판)<br>` +
     '<span class="muted">마우스(터치) = 내 시선 · 버튼 위에선 시선이 그대로 · 설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 실제 돈과 무관</span>';
   const TOAST_SECONDS = 2.8, TOAST_MAX = 3;
 
@@ -639,7 +640,7 @@
       after_commit: "카드를 낸 뒤에만", done: "이번 턴에 이미 함", already_seen: "상대가 이미 봄", already_this_turn: "이번 턴에 이미 함",
       no_target: "확인할 물건이 없음", checked: "이미 확인한 물건", not_judge: "판단 시간에만", choosing_only: "고르는 중에만",
       king_choosing_only: "상대가 고르는 중에만", my_choosing_only: "내가 고르는 중에만", slave_choosing_only: "상대가 고르는 중에만",
-      no_deal: "교섭이 안 됨 — 상대가 고를 때 교섭", deal: "이미 교섭됨 (이번 판)", negotiating: "교섭 중", looking: "보는 중",
+      no_deal: "교섭이 안 됨 — 상대가 고를 때 교섭", deal: "이미 교섭됨 (매치 동안)", negotiating: "교섭 중", looking: "보는 중",
       not_negotiating: "교섭 중이 아님", no_alert: "속임수 경고('!'·의심 불) 뒤에", looking_back: "뒤를 보는 중엔 못 함",
       not_now: "지금은 못 함", not_back: "뒤를 보고 있지 않음", attention_only: "내 차례엔 시선 끌기 중에만",
     };
@@ -672,7 +673,7 @@
     if (code < 0xac00 || code > 0xd7a3) return "를";
     return (code - 0xac00) % 28 !== 0 ? "을" : "를";
   }
-  const roundName = (idx) => (idx >= ROUNDS ? `연장 ${idx - ROUNDS + 1}판` : `${Math.max(idx, 0) + 1}/${ROUNDS}판`);
+  const roundName = (idx) => `${Math.max(idx, 0) + 1}판 · 먼저 ${CheatRules.TARGET_SCORE}점`;
   function drain() {
     for (const ev of game.pop_events()) render(ev);
     if (game.phase === Phase.MATCH_OVER && resultMode !== "match") showResult("match");
@@ -710,7 +711,7 @@
         toast(me ? "상대가 봤다! 상대 쪽 '협력자 의심' 불이 켜짐" : "상대가 당신 뒤쪽에 손짓한다 — '협력자 의심' 불!", me ? "bad" : "warn");
         if (!me) turnNotes.push("상대가 협력자와 교섭하는 걸 봤다");
         break;
-      case "acc_deal": if (me) toast("협력자와 교섭 성공! 이번 판 동안 내가 고를 때 '협력자 보기'", "good"); break;
+      case "acc_deal": if (me) toast("협력자와 교섭 성공! 이제 매치 동안 내가 고를 때 '협력자 보기'", "good"); break;
       case "alert": if (me) toast("속임수 경고! 이제 카드를 고를 때 가리기·바꿔치기·무작위를 쓸 수 있어요", "good"); break;
       case "turn_back": toast(me ? "뒤를 본다 — 테이블이 안 보임 (W 로 앞 보기)" : "상대가 뒤를 본다 — 지금 협력자 보기를 하면 들킴", me ? "info" : "warn"); break;
       case "turn_front": if (!me && ev.why === "ai") toast("상대가 다시 앞을 본다", "info"); break;
@@ -788,7 +789,9 @@
       const reason = lastMatchEnd.reason || game.end_reason;
       title.textContent = w === 0 ? "매치 승리!" : w === 1 ? "매치 패배" : "무승부";
       title.style.color = w === 0 ? "#7dff8a" : w === 1 ? "#ff6b5e" : "#fff";
-      lines.push(`<div class="cards">최종 점수 나 ${game.scores[0]} : ${game.scores[1]} 상대</div>`);
+      const lc = lastReveal.cards;
+      if (lc) lines.push(`<div class="line">마지막 판: 나 <b>${RankCards.CARD_NAMES[lc[0]]}</b> vs 상대 <b>${RankCards.CARD_NAMES[lc[1]]}</b></div>`);
+      lines.push(`<div class="cards">최종 점수 나 ${game.scores[0]} : ${game.scores[1]} 상대 ${reason === "TARGET" ? `(먼저 ${CheatRules.TARGET_SCORE}점)` : `(${CheatRules.MAX_ROUNDS}판 끝)`}</div>`);
       lines.push(`<div class="line">들킨 횟수 — 나 ${game.strikes[0]}번 · 상대 ${game.strikes[1]}번</div>`);
       $("btn-result").textContent = "새 매치 ▶";
     } else {
@@ -799,7 +802,10 @@
       const nm = (c) => (c < 0 ? "?" : RankCards.CARD_NAMES[c]);
       lines.push(`<div class="cards">나 <b>${nm(cards[0])}</b> &nbsp;vs&nbsp; 상대 <b>${nm(cards[1])}</b></div>`);
       if (lastRoundEnd.winner !== undefined) {
-        lines.push(`<div class="line">${lastRoundEnd.winner === 0 ? "내가" : "상대가"} +${lastRoundEnd.points}점 → 점수 <b>${lastRoundEnd.scores[0]} : ${lastRoundEnd.scores[1]}</b></div>`);
+        lines.push(`<div class="line">${lastRoundEnd.winner === 0 ? "내가" : "상대가"} +${lastRoundEnd.points}점 → 점수 <b>${lastRoundEnd.scores[0]} : ${lastRoundEnd.scores[1]}</b> (먼저 ${CheatRules.TARGET_SCORE}점)</div>`);
+        const hi = Math.max(...lastRoundEnd.scores);
+        if (hi >= CheatRules.TARGET_SCORE && game.round_index % 2 === 0) lines.push('<div class="line">5점에 닿았지만 — 상대도 왕을 한 번 더 한 뒤(다음 판 끝에) 판정</div>'.replace("5점", CheatRules.TARGET_SCORE + "점"));
+        else if (hi >= CheatRules.TARGET_SCORE) lines.push('<div class="line">동점이라 계속 — 두 판마다 앞선 쪽이 이김</div>');
       } else lines.push('<div class="line">같은 판, 남은 카드로 다음 턴</div>');
       for (const n of turnNotes) lines.push(`<div class="line">${esc(n)}</div>`);
       const faked = !!lastReveal.faked, got = !!lastReveal.info;
@@ -874,11 +880,11 @@
     } else {
       setText("sus-title", "내 속임수 상태"); $("sus-title").style.color = "var(--slave)";
       setText("lamp-label", lamp ? "상대가 교섭을 봤다 — 의심 불 켜짐" : "상대 의심 불 — 꺼짐 (안 들킴)");
-      let acc = `협력자: 교섭 안 됨 (교섭 ${game.negotiate_left[0]}번 남음)`;
+      let acc = "협력자: 교섭 안 됨 (한 번 되면 매치 동안)";
       if (game.negotiating[0] && game.looking_back[1]) acc = "협력자: 교섭 멈춤 — 왕이 뒤를 봄";
       else if (game.negotiating[0]) acc = "협력자: 교섭 중… 손 떼지 마세요";
       else if (game.acc_looking[0]) acc = "협력자: 신호 보는 중…";
-      else if (game.acc_deal[0]) acc = "협력자: 교섭됨 (이번 판)";
+      else if (game.acc_deal[0]) acc = "협력자: 교섭됨 (매치 동안 — 간파되면 떠남)";
       setText("sus-lines", `상대에게 보인 '!' : 물건 ${marksN}개\n${acc}`);
       const k = game.negotiating[0] ? game.negotiate_progress[0] / CheatRules.NEGOTIATE_SECONDS : game.acc_look_progress();
       $("call-bar").hidden = !(game.negotiating[0] || (game.acc_looking[0] && k >= 0));
@@ -891,7 +897,7 @@
       case "lighter": case "lighter_plain": return `${desc} · ${game.place_left[0]}번 남음`;
       case "negotiate":
         if (game.negotiating[0]) return `교섭 중 ${Math.round(Math.min(1, game.negotiate_progress[0] / CheatRules.NEGOTIATE_SECONDS) * 100)}% — 손 떼지 마세요`;
-        return `${desc} · ${game.negotiate_left[0]}번 남음`;
+        return `${desc} · 횟수 제한 없음`;
       case "acc_look":
         if (game.acc_looking[0]) return game.info_done ? "카드를 알았다 — 손을 떼세요" : `보는 중 ${Math.round(Math.max(0, game.acc_look_progress()) * 100)}% — 손 떼지 마세요`;
         return desc;

@@ -1,0 +1,175 @@
+{
+ "tool": "big_up_days.py v1.0",
+ "rules": {
+  "look_high": 252,
+  "prior_low": 20,
+  "after": 60,
+  "in_drawdown_pct": -10.0
+ },
+ "series": {
+  "IDX_GSPC.csv": {
+   "name": "S&P500",
+   "threshold_pct": 4.0,
+   "days": [
+    {
+     "date": "2018-12-26",
+     "gain_pct": 5.0,
+     "prev_from_1y_high_pct": -19.8,
+     "broke_prior_low_60d": false,
+     "after_days": 60,
+     "worst_after_pct": -0.8
+    },
+    {
+     "date": "2020-03-02",
+     "gain_pct": 4.6,
+     "prev_from_1y_high_pct": -12.8,
+     "broke_prior_low_60d": true,
+     "after_days": 60,
+     "worst_after_pct": -27.6
+    },
+    {
+     "date": "2020-03-04",
+     "gain_pct": 4.2,
+     "prev_from_1y_high_pct": -11.3,
+     "broke_prior_low_60d": true,
+     "after_days": 60,
+     "worst_after_pct": -28.5
+    },
+    {
+     "date": "2020-03-10",
+     "gain_pct": 4.9,
+     "prev_from_1y_high_pct": -18.9,
+     "broke_prior_low_60d": true,
+     "after_days": 60,
+     "worst_after_pct": -22.4
+    },
+    {
+     "date": "2020-03-13",
+     "gain_pct": 9.3,
+     "prev_from_1y_high_pct": -26.7,
+     "broke_prior_low_60d": true,
+     "after_days": 60,
+     "worst_after_pct": -17.5
+    },
+    {
+     "date": "2020-03-17",
+     "gain_pct": 6.0,
+     "prev_from_1y_high_pct": -29.5,
+     "broke_prior_low_60d": true,
+     "after_days": 60,
+     "worst_after_pct": -11.5
+    },
+    {
+     "date": "2020-03-24",
+     "gain_pct": 9.4,
+     "prev_from_1y_high_pct": -33.9,
+     "broke_prior_low_60d": false,
+     "after_days": 60,
+     "worst_after_pct": 0.9
+    },
+    {
+     "date": "2020-03-26",
+     "gain_pct": 6.2,
+     "prev_from_1y_high_pct": -26.9,
+     "broke_prior_low_60d": false,
+     "after_days": 60,
+     "worst_after_pct": -6.1
+    },
+    {
+     "date": "2020-04-06",
+     "gain_pct": 7.0,
+     "prev_from_1y_high_pct": -26.5,
+     "broke_prior_low_60d": false,
+     "after_days": 60,
+     "worst_after_pct": -0.2
+    },
+    {
+     "date": "2022-11-10",
+     "gain_pct": 5.5,
+     "prev_from_1y_high_pct": -21.8,
+     "broke_prior_low_60d": false,
+     "after_days": 60,
+     "worst_after_pct": -4.4
+    },
+    {
+     "date": "2025-04-09",
+     "gain_pct": 9.5,
+     "prev_from_1y_high_pct": -18.9,
+     "broke_prior_low_60d": false,
+     "after_days": 60,
+     "worst_after_pct": -5.5
+    },
+    {
+     "date": "2026-11-23",
+     "gain_pct": 4.7,
+     "prev_from_1y_high_pct": -11.6,
+     "broke_prior_low_60d": false,
+     "after_days": 3,
+     "worst_after_pct": -0.8
+    }
+   ],
+   "n": 12,
+   "in_drawdown": 12,
+   "full_60d": 11,
+   "broke_in_60d": 5
+  },
+  "IDX_SOX.csv": {
+   "name": "필라델피아 반도체 지수",
+   "threshold_pct": 10.0,
+   "days": [
+    {
+     "date": "2020-03-13",
+     "gain_pct": 10.9,
+     "prev_from_1y_high_pct": -29.7,
+     "broke_prior_low_60d": true,
+     "after_days": 60,
+     "worst_after_pct": -16.7
+    },
+    {
+     "date": "2020-03-24",
+     "gain_pct": 11.2,
+     "prev_from_1y_high_pct": -32.2,
+     "broke_prior_low_60d": false,
+     "after_days": 60,
+     "worst_after_pct": -4.3
+    },
+    {
+     "date": "2020-04-06",
+     "gain_pct": 10.4,
+     "prev_from_1y_high_pct": -27.1,
+     "broke_prior_low_60d": false,
+     "after_days": 60,
+     "worst_after_pct": -0.5
+    },
+    {
+     "date": "2022-11-10",
+     "gain_pct": 10.2,
+     "prev_from_1y_high_pct": -40.0,
+     "broke_prior_low_60d": false,
+     "after_days": 60,
+     "worst_after_pct": -8.2
+    },
+    {
+     "date": "2025-04-09",
+     "gain_pct": 18.7,
+     "prev_from_1y_high_pct": -39.7,
+     "broke_prior_low_60d": false,
+     "after_days": 60,
+     "worst_after_pct": -11.3
+    },
+    {
+     "date": "2026-11-23",
+     "gain_pct": 14.0,
+     "prev_from_1y_high_pct": -42.5,
+     "broke_prior_low_60d": false,
+     "after_days": 3,
+     "worst_after_pct": -8.5
+    }
+   ],
+   "n": 6,
+   "in_drawdown": 6,
+   "full_60d": 5,
+   "broke_in_60d": 1
+  }
+ }
+}

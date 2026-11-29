@@ -131,21 +131,40 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 5,
+      "at": "2026-11-29T16:15:08Z",
+      "sha": "bffcd3a2f7de5a50",
+      "reviewers": [
+       {
+        "reviewer": "E5-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 10,
+          "why": "뻔함 — 음식물 쓰레기 자기 전에 버리기·뚜껑 닫기는 살림 오래 한 사람은 다 아는 말이라 여기서 손가락이 잠깐 넘기기로 감"
+         }
+        ],
+        "hard_words": [],
+        "keep_watching": true,
+        "best": "9번 — 타이머 울리면 다 못 했어도 멈추면 된다는 말이 '다 해야 잔다'는 부담을 덜어 줘서 나도 해 볼 만하다 싶었음",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [10]"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "고치지 않음 — 5회차 멈춤 (남은 끄고 싶은 줄 1: 음식물 쓰레기 줄이 뻔함) · 사용자 결정",
+      "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_5.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
-    "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
-    "pending": {
-     "n": 5,
-     "sha": "bffcd3a2f7de5a50",
-     "reviewers": [
-      "E5-P1"
-     ],
-     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_5.md",
-     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_exit_5",
-     "ours_idx": null,
-     "text": null,
-     "at": "2026-11-29T16:13:17Z"
-    }
+    "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt"
    },
    "script_rebuttal": {
     "rounds": [
@@ -386,21 +405,82 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 5,
+      "at": "2026-11-29T16:15:08Z",
+      "sha": "bffcd3a2f7de5a50",
+      "reviewers": [
+       {
+        "reviewer": "K5-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 8,
+          "text": "핵심은 끝나는 시간을 정하는 거라면서 설거지는 무조건 다 끝내라고요? 저녁에 손님 치르면 설거지만 40분인데 그럼 시간 정하는 의미가 없죠.",
+          "fix": "6번 원칙과 맞게 '설거지가 많은 날은 설거지가 곧 그날 마감' 또는 '설거지도 타이머 안에서, 남으면 물에 담가 두기'처럼 설거지가 길어질 때 어떻게 하는지 한 마디 넣기"
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 13,
+          "text": "앞에선 싱크대 먼저 끝내고 나머지에 타이머라더니, 끝에선 타이머 먼저 맞추고 싱크대래요. 설거지하다 타이머 울리면 멈춰요?",
+          "fix": "순서를 8~9번과 같게 — '오늘 밤 싱크대부터 끝내고, 타이머를 맞춰 보세요'"
+         },
+         {
+          "level": "하",
+          "k": "K8",
+          "line": 3,
+          "text": "이게 무슨 미국 틱톡 유행이에요, 우리 엄마들은 원래 자기 전에 부엌 정리하고 잤어요.",
+          "fix": "'원래 하던 습관에 이름을 붙인 것'처럼 익숙한 습관임을 한 구절 인정하면 반발이 줄어듦"
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 5,
+          "text": "보통 20~30분이라는 건 누가 한 말이에요? '이라는데'라 근거가 없어 보여요.",
+          "fix": "'틱톡 영상들에선 보통 20~30분' 처럼 누가 그렇게 하는지 밝히거나, 숫자를 '짧게 정한 시간'으로 바꾸기 (출처는 설명란)"
+         },
+         {
+          "level": "하",
+          "k": "K6",
+          "line": 12,
+          "text": "자기 컵 씻으라고 하면 식구들이 씻나요, 결국 제가 다시 씻어요.",
+          "fix": "'처음엔 컵을 싱크대에 갖다 놓기만 해도' 처럼 더 작은 부탁으로 낮추기"
+         },
+         {
+          "level": "하",
+          "k": "K1",
+          "line": 10,
+          "text": "우리 단지는 음식물 쓰레기 버리는 시간이 정해져 있어서 밤엔 못 버려요.",
+          "fix": "이미 '못 버리면 뚜껑'이 있어 괜찮음 — 필요하면 '버리는 시간이 정해진 곳은'으로 조건을 앞에 붙이기"
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 11,
+          "text": "'정리 전문가들도 있고요'는 누가요? 권위만 빌린 말 같아요.",
+          "fix": "전문가를 빼고 '다음 날 쓸 컵·도시락 통을 미리 꺼내 두면 아침이 짧아지죠'처럼 까닭으로 말하기"
+         }
+        ],
+        "answer_clear": true,
+        "summary": "숫자·결론을 뒤집는 반박은 없음. 6번 '끝나는 시간이 핵심'과 8번 '설거지만은 다 끝냄'이 부딪히는 빈틈(중 1)과 13번 순서가 8~9번과 거꾸로인 점만 고치면 됨 — 할 일(싱크대 먼저, 나머지는 타이머, 울리면 멈춤)은 대체로 분명함.",
+        "pass": true,
+        "why": []
+       }
+      ],
+      "pass": true,
+      "fixed_after": "고치지 않음 (통과 — 남은 중 1 '설거지가 길어질 때' · 하 6은 사용자 판단)",
+      "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_5.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
-    "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
-    "pending": {
-     "n": 5,
-     "sha": "bffcd3a2f7de5a50",
-     "reviewers": [
-      "K5-반론"
-     ],
-     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_5.md",
-     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_rebuttal_5",
-     "ours_idx": null,
-     "text": null,
-     "at": "2026-11-29T16:13:17Z"
-    }
+    "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt"
    }
   }
  }

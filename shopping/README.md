@@ -52,6 +52,7 @@ python3 tools/tag_keywords.py shopping --write-keywords          # 검색어를 
 | `next_topic.toml` | 다음 주제 탐색 네 단계 설정 (`guides/topic_guide.md` 1-0) — 생활 문제 18묶음 · 겹침 후보 3 → `result/next_topic/` |
 | `source/nanbang-mulgeon-2026-11-27/` | **첫 편 '난방비 아끼려고 산 물건, 한 달에 얼마 남나'** — 대본 v1.4 · `calc/heating_calc.py` v1.6 · `대본_근거.md` · 페르소나 기록 `persona_loop.json` (5회차 — 사용자 판단 대기) |
 | `source/setakjo-cheongso-2026-11-29/` | **세탁조 청소 쇼츠 (B 정보형)** — 대본 v1.4 (약 56초 · 페르소나 이탈 ✅·반론 ✅ 5회차) · `calc/setakjo_calc.py` v1.1 · `대본_근거.md` · 제목·썸네일 전 |
+| `source/closing-shift-2026-11-29/` | **클로징 시프트 쇼츠 (B 정보형)** — 대본 v1.4 (약 53초 · 반론 ✅ · 이탈 ❌ 5회차 멈춤 — 사용자 결정) · `calc/closing_facts.py` · `대본_근거.md` · 제목·썸네일 전 |
 | `excluded_videos.md` | 주제 밖이라 뺀 승인 영상 3개 (연예 소식·골프 여행·반찬 레시피) |
 | `result/outliers/transcript_todo.md` | PC '대본만 받기' 목록 (316편) |
 | `cloud_cache/` | 탐색 캐시 묶음 |
@@ -61,6 +62,7 @@ python3 tools/tag_keywords.py shopping --write-keywords          # 검색어를 
 
 | 때 | 한 일 | 할당량 | 결과 |
 |---|---|---|---|
+| 2026-11-29 클로징 시프트 쇼츠 | 대본 B 정보형 · 페르소나 10회 (이탈 5 · 반론 5) | 0 | 대본 v1.4 — 반론 ✅ · 이탈 5회차 멈춤 (남은 줄 1) |
 | 2026-11-29 해외 생활 꿀팁 | 같은 개념 한국 쇼츠 5개 + 웹 검색 | 503 | 1 클로징 시프트 · 2 5가지 정리법 · 3 이름 없는 집안일 · 4 30일 찜 · 5 선데이 리셋 — `result/next_topic/home_tip_pick.md` |
 | 2026-11-29 해외 생활 흐름 | `life_trends.py` 후보 11개 (소매틱은 못 함) + 넓은 갈래 3개 | 1,918 | 1 일본식 인터벌 걷기 · 2 We Do Not Care Club · 3 데스 클리닝 · 4 입 테이프 — `result/next_topic/life_trend_pick.md` |
 | 2026-11-29 에어프라이어 공감 | `pain_points.py airfryer` — 댓글 1,729개 · 검색 6 | 629 | 1순위 공감 = 코팅 걱정 + 청소 지옥 · 단점 = 무게(손목)·열판·용량 — `result/items/airfryer_empathy.md` |

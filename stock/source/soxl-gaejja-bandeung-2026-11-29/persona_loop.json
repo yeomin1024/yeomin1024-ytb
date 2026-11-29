@@ -377,20 +377,59 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 8,
+      "at": "2026-11-29T12:33:57Z",
+      "sha": "c9a98ef13bb6f0c0",
+      "reviewers": [
+       {
+        "reviewer": "E8-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 46,
+          "why": "45줄에서 한 말을 바로 되풀이함 — 2022년 연준 날짜(11월 초·그다음 주·12월 중순)가 줄줄이 이어져 '지금 사도 되느냐는 얘기는 언제 하나' 싶어 지루함"
+         },
+         {
+          "line": 62,
+          "why": "두 번째 장에 이어 또 2022년 연준 발언·물가 날짜 나열 — 앞 장과 비슷한 옛날 이야기라 지루함 (바로 다음 64줄 손실 숫자에서 다시 붙잡힘)"
+         }
+        ],
+        "hard_words": [
+         "가장 작은 폭 (109줄 — 9월에 얼마 올렸는지 숫자가 없어 '덜 올린다 = 멈춘다'가 바로 이해 안 됨)",
+         "지금 시세로 센 몫 (120줄)"
+        ],
+        "keep_watching": true,
+        "best": "28 — '가짜 반등 꼭대기에서 샀다면 68.6~86.4%를 더 잃었다'는 말에 지금 반등도 그럴까 겁이 나서, 진짜·가짜를 어떻게 가리는지 끝까지 보고 싶어짐",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [46, 62]",
+         "모르는 말 [\"가장 작은 폭 (109줄 — 9월에 얼마 올렸는지 숫자가 없어 '덜 올린다 = 멈춘다'가 바로 이해 안 됨)\", '지금 시세로 센 몫 (120줄)']"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "v9: 2장·3장 2022 날짜 나열 줄임 · 9월 0.25%포인트 · '지금 남아 있는 평가 금액'",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_8.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 8,
-     "sha": "c9a98ef13bb6f0c0",
+     "n": 9,
+     "sha": "4978cf45af4d652b",
      "reviewers": [
-      "E8-P1"
+      "E9-P1"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_8.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_8",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_9.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_9",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T12:28:10Z"
+     "at": "2026-11-29T12:35:08Z"
     }
    },
    "script_rebuttal": {
@@ -1102,20 +1141,86 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 8,
+      "at": "2026-11-29T12:33:57Z",
+      "sha": "c9a98ef13bb6f0c0",
+      "reviewers": [
+       {
+        "reviewer": "K8-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K5",
+          "line": 87,
+          "text": "'금리와 유가가 풀린 날이 아니었다'를 가짜 쪽 근거로 쓰는데, 진짜 세 번만 보여 주고 가짜 여섯 번은 확인된 날 원인 쪽 좋은 소식이 있었는지 없었는지 말을 안 함. 59~61줄을 보면 2022년 여름 가짜 반등 중에도 의장 발언과 낮은 물가가 나왔는데, 그럼 이 잣대로 진짜와 가짜가 갈리는 거 맞나?",
+          "fix": "calc 에서 가짜 여섯 번 가운데 '확인된 날 금리·유가가 풀렸거나 원인 쪽 좋은 소식이 있던' 횟수를 세어 73줄이나 87줄에 한 마디 넣는다. 가짜 쪽에도 그런 날이 있었다면 87·143줄은 '진짜 세 번에 있던 원인 쪽 소식이 이번엔 없다'까지만 말하고, '가짜 쪽에 조금 더'의 무게는 12월 인상(2022년 여름이 무너진 길, 63·65줄)과 공포 지수(단서 52줄)에 두도록 89줄 앞 문장을 바꾼다."
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 32,
+          "text": "폭락마다 진짜는 바닥 뒤 하나로 정의돼 있으니 '다섯 번 중 네 번이 가짜'(9·141줄)는 그해 반등이 다섯 번 나왔다는 뜻일 뿐이고, 이번 반등이 가짜일 확률이 80%라는 말은 아니지 않나.",
+          "fix": "32줄 뒤에 '그래서 다섯 중 넷이라는 숫자는 이번이 가짜일 확률이 아니라, 바닥 전에 큰 반등이 그만큼 자주 나왔다는 뜻이죠.' 같은 한 문장을 붙인다."
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 107,
+          "text": "앞에서는 '금리와 유가가 함께 올라' 폭락했다(12·21·73줄)고 해 놓고, 더 살 기준은 기준금리 하나로 좁히고 유가와 이란 전쟁은 '참고'(115줄)로 내림. 전쟁이 안 끝나도 동결만 나오면 채우라는 건가?",
+          "fix": "107줄 앞이나 뒤에 '유가는 물가를 거쳐 금리 결정으로 이어지니, 113줄 물가 조건으로 같이 봅니다' 같은 까닭을 한 문장 넣어, 유가를 뺀 게 아니라 물가로 본다는 것을 밝힌다."
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 127,
+          "text": "'더 높은 값을 기다리지 않는다'면서 바로 다음 줄에서 '지금 값보다 높은 세 곳에 판다'고 함. 그리고 하루 10%씩 움직이는 3배 상품에서 '조금씩'이 몇 %인지 없어 따라 할 수가 없음.",
+          "fix": "127줄을 '11월 23일 꼭대기 43.21달러 같은 값까지 기다리지 않는 겁니다'로 바꾸고, 128줄 '조금씩'은 calc 로 정한 간격(예: 지금 값보다 ○%·○%·○% 높은 곳)으로 바꾼다."
+         },
+         {
+          "level": "하",
+          "k": "K2",
+          "line": 118,
+          "text": "'기다려도 그 뒤 89.2% 더 올랐다'는 결국 진짜로 끝난 2022년 한 번의 결과라 결과론. 기다렸는데 가짜였던 때는?",
+          "fix": "118줄을 '2022년 그 한 번은, 그 뒤 …'처럼 한 번의 사례라는 것을 밝히고, 이 숫자가 기다림의 보상을 약속하지 않는다는 뜻이 남게 한다."
+         },
+         {
+          "level": "하",
+          "k": "K8",
+          "line": 5,
+          "text": "'개미를 꼬시는 가짜 반등'이라고 열어 놓고 29줄에서 누가 꼬셨는지는 모른다고 함 — 첫머리만 들은 사람은 누가 일부러 띄운 반등으로 받아들임.",
+          "fix": "29줄의 단서를 27줄 '가짜 반등' 정의 바로 뒤로 붙여 가까이 두거나, 5줄을 '개미를 꼬이는 가짜 반등은 아닐까요?'처럼 의도가 덜 실린 말로 바꾼다."
+         }
+        ],
+        "answer_clear": true,
+        "summary": "숫자는 대본 안에서 앞뒤가 다 맞고(30.88·36.57·43.21달러, 2.2%, 6.7%, 아홉 번 = 진짜 셋·가짜 여섯) 결론도 '조금 더 가깝다'·'절충'으로 낮춰 말해 단정이 없음. 가장 큰 빈틈은 '풀린 날이 아니었다'를 가짜 쪽 근거로 쓰면서 가짜 여섯 번에는 같은 잣대를 대 보지 않은 것 하나(중)이고, 나머지는 말 다듬기 수준.",
+        "pass": true,
+        "why": []
+       }
+      ],
+      "pass": true,
+      "fixed_after": "v9: '가짜 쪽' 근거 = 진짜 세 번에 있던 원인 쪽 소식이 이번엔 없음 + 12월 인상(2022 여름이 무너진 길) + 공포 지수 · 여름 가짜 중에도 좋은 소식 있었음을 인정",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_8.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
     "pending": {
-     "n": 8,
-     "sha": "c9a98ef13bb6f0c0",
+     "n": 9,
+     "sha": "4978cf45af4d652b",
      "reviewers": [
-      "K8-반론"
+      "K9-반론"
      ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_8.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_8",
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/rebuttal_9.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_9",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T12:28:10Z"
+     "at": "2026-11-29T12:35:08Z"
     }
    }
   }

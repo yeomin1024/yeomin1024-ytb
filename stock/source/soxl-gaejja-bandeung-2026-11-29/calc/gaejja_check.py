@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.9 — 2026-11-29 — 이탈 검토 6회차 '값이 깎이는 숫자 예': decay_example (지수 −10% 뒤 다음 날 제자리 → 세 배 상품은 어디에).
+# VERSION: v1.10 — 2026-11-29 — 반론 검토 8회차 '조금씩이 몇 %인지': sell_ladder (지금 값과 가짜 반등 최소 높이 값 사이를 셋으로 — 예시일 뿐, 예측 아님).
+# 이전 v1.9 — 2026-11-29 — 이탈 검토 6회차 '값이 깎이는 숫자 예': decay_example (지수 −10% 뒤 다음 날 제자리 → 세 배 상품은 어디에).
 # 이전 v1.8 — 2026-11-29 — 사용자 지시 "네 가지 조사해서 고치고 검증 더 돌려": 11-23 그날 (엔비디아·나스닥·반도체 지수·SOXL 와 10년 금리·브렌트유·달러·공포 지수 — nov23) ·
 #          가짜 반등이 바닥보다 오른 폭 (fake_top_from_low · 이번 바닥 기준 값) · 저점 깬 날 종가 → 그 뒤 가장 낮을 때 (break_to_later_low) · 큰 반등 문턱 25%·35% 더함.
 # 이전 v1.7 — 2026-11-29 — 반론 검토 4회차 '같은 구간으로': 가짜 6번도 큰 반등 확인 뒤 20거래일 금리·달러 (fake_after20) · 큰 반등 확인 뒤 더 오른 꼭대기 (confirm_to_top — 가짜 6번 전부).
@@ -22,6 +23,7 @@
 #   사용자 지시 2026-11-29 "현재 상황과 가장 비슷한 과거 사레에서 가짜 반등이 몇 번, 폭락 후 진짜 반등 어떤 상황 … 가짜 반등 사례에서 재폭락 전 어떤 상황
 #   … 비교해봤을 때 현재 상황은 어떤쪽에 더 가까운지 … 간단한 대응 방법(어느 시기에, 비중 얼마나?)".
 # CHANGELOG
+#   v1.10 2026-11-29  sell_ladder
 #   v1.9 2026-11-29  decay_example
 #   v1.8 2026-11-29  nov23 · fake_top_from_low · break_to_later_low · sensitivity 0.25·0.35 · SYMS NVDA·IXIC
 #   v1.7 2026-11-29  fake_after20 · fake_confirm_to_top
@@ -46,7 +48,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.9"
+VERSION = "v1.10"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -459,13 +461,16 @@ def build() -> dict:
     log("NOV23", **{k: " ".join(f"{d[5:]}:{v['chg']}" for d, v in r.items()) for k, r in nov.items()})
     low_now = nr["low"]
     level = round(low_now * (1 + min(ftl) / 100), 2)
+    ladder = [round(C[-1] + (level - C[-1]) * k / 3, 2) for k in (1, 2, 3)]          # v1.10 예시 — 셋으로 나눈 값
+    ladder_pct = [round((x / C[-1] - 1) * 100, 1) for x in ladder]
+    log("LADDER", last=round(C[-1], 2), ladder=ladder, ladder_pct=ladder_pct)
     log("LEVEL", now_low=low_now, fake_min_top_pct=min(ftl), price_level=level, confirm_close=round(soxl.at(nr["confirm_date"]), 2), last=round(C[-1], 2),
         last_to_level_pct=round((level / C[-1] - 1) * 100, 1))
     now_info = {"last_date": last, "soxl_last": round(C[-1], 2), "rally_low": nr["low"], "rally_low_date": nr["low_date"],
                 "rally_confirm": nr["confirm_date"], "last_vs_low_pct": round((C[-1] / nr["low"] - 1) * 100, 1),
                 "last_vs_confirm_pct": round((C[-1] / soxl.at(nr["confirm_date"]) - 1) * 100, 1),
                 "soxl_from_1y_high_pct": soxl.from_high(last), "state_last": now_state, "since_confirm": since,
-                "nov23": nov, "fake_min_top_level": level, "last_to_level_pct": round((level / C[-1] - 1) * 100, 1)}
+                "nov23": nov, "fake_min_top_level": level, "sell_ladder": ladder, "sell_ladder_pct": ladder_pct, "last_to_level_pct": round((level / C[-1] - 1) * 100, 1)}
     log("NOW", **{k: now_info[k] for k in ("last_date", "soxl_last", "last_vs_low_pct", "last_vs_confirm_pct", "soxl_from_1y_high_pct")})
     down = -0.10                                                   # v1.9 값 깎임 예 — 계산식만 (자료 아님)
     back = 1 / (1 + down) - 1                                      # 지수가 제자리로 오려면 오를 폭

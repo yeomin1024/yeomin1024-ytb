@@ -1,4 +1,5 @@
-// VERSION: v0.12.1-web.1 — 2026-11-29 — 시험 더함: 시선 끌기 동안 왕 뒤돌아보기 안 됨 (사람·AI)
+// VERSION: v0.13.0-web.1 — 2026-11-29 — 시험 바꿈: 시선 끌기 세 판마다 1번 (1~3판에 1번 · 4판부터 다시)
+// 이전 VERSION: v0.12.1-web.1 — 2026-11-29 — 시험 더함: 시선 끌기 동안 왕 뒤돌아보기 안 됨 (사람·AI)
 // 이전 VERSION: v0.12.0-web.1 — 2026-11-29 — 교섭은 매치 동안 이어짐 · 교섭 횟수 제한 없음 · 시선 끌기가 뒤를 보던 왕을 앞으로 · 점수(왕 1·노예 2) · 먼저 5점(두 판마다 판정) 시험
 // 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자(경고·교섭 멈춤) · 간파 = 협력자 보기 중 손짓 → 협력자 떠남 · 시선 끌기 중 왕이 내도 붙잡음 · 노예 턴 시선 끌기 중 교섭 · 경고 2개 패배·봉인 없앰 시험
 // 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — 방어(가리기·바꿔치기·무작위) = 고르는 중 + 속임수 경고 뒤 · 뒤돌아보기 = 켜고 끄는 상태(횟수 제한 없음 · 뒤를 보는 동안 테이블 안 보임 · 그동안 교섭·협력자 보기 = 간파) · 경고 · AI 행동 켜기·끄기 시험
@@ -268,7 +269,13 @@ const tests = {
     const m = hm(16, brain("inert", { perception: 1.0, force_watch: "face" }), ["lighter"]); startSlave(m);
     check(m.attention().ok && m.gaze[1] === "away", "시선 끌기 → 딴 곳");
     run(m, 1.6, "obj0"); check(first(m, "info") && !m.marks[0], "그동안 '!' 안 뜸");
-    check(!m.attention().ok, "매치 한 번");
+    const r = m.attention(); check(!r.ok && r.why === "attention_used" && m.attention_next_round() === 4, "1~3판엔 1번 — 4판부터 다시");
+    m.round_over = true; m.phase = Phase.REVEALED; m.next(); // 3판 (내가 왕)
+    m.round_over = true; m.phase = Phase.REVEALED; m.next(); // 4판 (노예) — 새 묶음
+    check(m.round_index === 3 && m.slave === 0 && m.why_not(0, "attention") === "", "4판(새 세 판)엔 다시 씀");
+    check(m.attention().ok && m.why_not(0, "attention") === "attention_used" && m.attention_next_round() === 7, "4~6판에 1번 → 7판부터");
+    const m2 = hm(39, brain("inert"), []); m2.round_index = 0; m2.start(); m2.round_index = 2;
+    check(m2.why_not(1, "attention") === "not_slave" && m2.attention_block_now() === 0, "묶음 번호: 1~3판 = 0");
   },
   ai_judge() {
     const m = hm(17, brain("inert", { expose_rate: 10.0 }), ["lighter"]); startSlave(m); run(m, 1.6, "obj0"); m.commit(m.hands[0][0]);

@@ -1,4 +1,5 @@
-// VERSION: v0.12.1-web.1 — 2026-11-29 — 시선 끌기 동안 왕의 [상대 보기]·[뒤돌아보기] 못 씀 (켜져 있던 상대 보기는 꺼짐 · 알림·안내)
+// VERSION: v0.13.0-web.1 — 2026-11-29 — 시선 끌기 버튼 '세 판마다 1번' · 쓴 묶음엔 'n~m판엔 썼음 — k판부터 다시'
+// 이전 VERSION: v0.12.1-web.1 — 2026-11-29 — 시선 끌기 동안 왕의 [상대 보기]·[뒤돌아보기] 못 씀 (켜져 있던 상대 보기는 꺼짐 · 알림·안내)
 // 이전 VERSION: v0.12.0-web.1 — 2026-11-29 — 점수판 '먼저 5점' · 판 이름 'n판' · 교섭은 매치 동안(알림·상태 글) · 교섭 횟수 표시 없앰 · 매치 결과에 마지막 판 카드
 // 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤 화면: 교섭했으면 협력자, 아니면 아무도 없음 · 시선 끌기 중 붙잡음 안내 · 왕이 고르는 중 내 물건 숨김(카드만) · 노예 턴 교섭 버튼(시선 끌기 중) · 경고 ●○·봉인 표시 없앰
 // 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — (상대 보기·뒤돌아보기 중엔 마우스가 버튼 위여도 시선 고정 — 브라우저 시험에서 찾음) 왕: 고르는 중 버튼 = 상대 보기·뒤돌아보기·무작위·가리기·바꿔치기(경고 뒤 열림) · 뒤돌아보기 = 켜고 끄기(W, 고르는 중·낸 뒤·판단 때) — 뒤 화면(뒤에 선 사람)·테이블 안 보임 · 상대 왕이 뒤를 보면 뒤통수·안내 · 설정 '상대 행동 (O)' 창: AI 행동 11가지 켜기·끄기
@@ -60,7 +61,7 @@
     '<b>협력자</b>는 노예가 교섭해야 왕 뒤에 서요. 노예가 협력자를 봐도 왕 눈엔 <b>자기를 보는 것과 똑같아</b> 보여요.<br><br>' +
     '<span class="s">노예 (공격)</span> 반사경 물건을 <b>1.5초</b> 계속 보면 상대 카드 — 게이지가 차면 상대에게 <span class="lamp">\'!\'</span><br>' +
     '&nbsp;&nbsp;\'협력자 교섭\' <b>2.5초</b> 누르고 있기 — <b>왕이 고르는 동안</b>, 또는 <b>내 차례엔 시선 끌기 중에</b>. 왕이 0.5초 넘게 보면 <span class="red">\'협력자 의심\' 불</span><br>' +
-    '&nbsp;&nbsp;교섭이 한 번 되면 <b>매치 동안</b>(간파될 때까지) 내가 고를 때 \'협력자 보기\' <b>1.8초</b> → 왕 카드 · 교섭은 횟수 제한 없음 · <b>시선 끌기</b>(3초) 중엔 왕이 내도 끝날 때까지 내가 계속 행동 · 그동안 왕은 상대 보기·뒤돌아보기 못 함<br>' +
+    '&nbsp;&nbsp;교섭이 한 번 되면 <b>매치 동안</b>(간파될 때까지) 내가 고를 때 \'협력자 보기\' <b>1.8초</b> → 왕 카드 · 교섭은 횟수 제한 없음 · <b>시선 끌기</b>(3초 · 세 판마다 1번) 중엔 왕이 내도 끝날 때까지 내가 계속 행동 · 그동안 왕은 상대 보기·뒤돌아보기 못 함<br>' +
     '<span class="k">왕 (방어)</span> <b>고르는 중</b>: 상대 보기 · 뒤돌아보기 · <b>속임수 경고(\'!\'·의심 불·뒤의 협력자)가 한 번이라도 뜨면</b> 무작위로 내기 · 가리기 · 바꿔치기(가리기·바꿔치기는 매치당 1번)<br>' +
     '&nbsp;&nbsp;<b>뒤돌아보기</b>(W, 켜고 끄기, 언제나) — 뒤를 보는 동안 테이블이 안 보이고 상대도 그걸 봐요. 교섭한 노예면 협력자가 서 있고, 그때 협력자가 <b>카드를 알려 주는 손짓</b>을 하면 <span class="red">간파</span><br>' +
     '밝혀내기 성공(물건 확인 · 간파): <b>그 턴 무효 → 다시 고름</b> · 들킨 반사경 물건은 압수 · 간파된 협력자는 떠남(다시 교섭 가능) / 물건 확인 헛짚음: 내 다음 차례 −10초<br><br>' +
@@ -646,7 +647,9 @@
       not_negotiating: "교섭 중이 아님", no_alert: "속임수 경고('!'·의심 불) 뒤에", looking_back: "뒤를 보는 중엔 못 함",
       not_now: "지금은 못 함", not_back: "뒤를 보고 있지 않음", attention_only: "내 차례엔 시선 끌기 중에만",
       distracted: "상대가 시선을 끄는 중엔 못 함",
+      attention_used: "", // 아래에서 '다음 n판부터' 로 채움
     };
+    if (code === "attention_used") { const b = game.attention_block_now() * CheatRules.ATTENTION_EVERY_ROUNDS; return `${b + 1}~${b + CheatRules.ATTENTION_EVERY_ROUNDS}판엔 썼음 — ${game.attention_next_round()}판부터 다시`; }
     if (code === "choosing_only" && (id === "cover" || id === "fake" || id === "random")) return "카드를 고르는 중에만";
     return m[code] || code;
   }
@@ -909,7 +912,7 @@
       case "acc_look":
         if (game.acc_looking[0]) return game.info_done ? "카드를 알았다 — 손을 떼세요" : `보는 중 ${Math.round(Math.max(0, game.acc_look_progress()) * 100)}% — 손 떼지 마세요`;
         return desc;
-      case "attention": return `${desc} · ${game.attention_left[0]}번`;
+      case "attention": return `${desc} · 세 판마다 1번`;
       case "cover": return `${desc} · ${game.cover_left[0]}번 남음`;
       case "random": return `${desc} · ${game.random_left[0]}번 남음`;
       case "fake": return `${desc} · ${game.fake_left[0]}번 남음`;

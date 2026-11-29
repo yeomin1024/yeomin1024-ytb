@@ -1,4 +1,5 @@
-// VERSION: v0.12.1-web.1 — 2026-11-29 — 시선 끌기 동안 왕은 뒤돌아보기 못 함(why_not "distracted" — 화면의 상대 보기도 꺼짐) — Godot 판은 v0.11.0 그대로
+// VERSION: v0.13.0-web.1 — 2026-11-29 — 시선 끌기 = 매치 1번 → 세 판마다 1번 (1~3판·4~6판·… 묶음마다, 안 쓴 건 넘어가지 않음) — Godot 판은 v0.11.0 그대로
+// 이전 VERSION: v0.12.1-web.1 — 2026-11-29 — 시선 끌기 동안 왕은 뒤돌아보기 못 함(why_not "distracted" — 화면의 상대 보기도 꺼짐) — Godot 판은 v0.11.0 그대로
 // 이전 VERSION: v0.12.0-web.1 — 2026-11-29 — 한 번 교섭하면 매치 동안 협력자 보기 (간파되면 떠남) · 교섭 횟수 제한 없앰 · 시선 끌기는 뒤를 보던 왕도 앞으로 돌림(교섭이 멈춰 있던 버그) · 노예 측 승 4점→2점 · 6판 → 먼저 5점 선취제(왕·노예를 한 번씩 한 두 판마다 판정 · 최대 20판) — Godot 판은 v0.11.0 그대로 (사용자 지시 "godot쪽은 수정하지마" · "협력자 교섭 횟수제한 두지마")
 // 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자가 서 있음(보면 속임수 경고 · 교섭은 멈춤) · 간파 = 협력자가 카드를 알려 주는 손짓을 들킴(협력자 보기 중) → 협력자 떠남 · 시선 끌기 중 왕이 내도 끝날 때까지 넘어가지 않음 · 경고 2개 패배 없앰 · 봉인 없앰(들킨 반사경 물건만 압수) · 내 노예 턴에도 시선 끌기 중엔 교섭 — Godot v0.11.0 과 같음
 // 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — 왕 방어(가리기·바꿔치기·무작위) = 카드를 고르는 중에만 + 속임수 경고('!'·의심 불·경고)가 한 번이라도 떠야 열림 · 뒤돌아보기 = 켜고 끄는 상태(고르는 중·낸 뒤·판단 때 횟수 제한 없이) — 뒤를 보는 동안 테이블이 안 보이고('!' 안 뜸·물건 확인 못 함) 상대는 그걸 봄, 그동안 상대가 교섭하거나 협력자를 보면 바로 간파 · 상대 AI 행동 켜기·끄기(allow) — Godot v0.10.0 과 같음
@@ -22,6 +23,7 @@
 //   사용자 지시 2026-11-29 (v0.12.0): "한번 교섭하면 그 다음부턴 보기가 계속 되야지 그리고 왜 시선끌기 할 때 교섭안돼
 //     그리고 노예판 점수를 좀 줄여 몇 점 선취제로 할건지 정해 수정해"
 //   사용자 지시 2026-11-29 (v0.12.1): "그리고 시선 끌기하면 상대보기, 뒤돌아보기도 안되게 해"
+//   사용자 지시 2026-11-29 (v0.13.0): "시선 끌기는 세 판마다 한 번씩 쓸 수 있게 해"
 //   사용자 지시 2026-11-29: "왕 차례 일때 … 무작위 내기는 예외로 선택중 일때만 … 상대쪽 버튼을 클릭하면 상대를 볼 수 있다 …
 //     협력자 의심에 불이 들어온다 (협력자 가능성을 없애) … 뒤돌아서 협력자 확인 가능, 상대가 딱 협력자를 보고 있을 때 써야 …
 //     가리기, 바꿔치기 가능(전체 한 게임당 1번씩만) … 협력자 교섭하기(수상한 짓)는 상대가 카드를 먼저 고르고 있을 때 …
@@ -88,7 +90,7 @@
   // ───────────────────────── 값 (cheat_rules.gd) ─────────────────────────
   const CheatRules = {
     PEEK_FIX: 1.5, TURN_SECONDS: 30.0, MIN_TURN_SECONDS: 5.0, EXPOSE_CUT: 10.0, EXPOSE_FAIL_CUT: 10.0,
-    ATTENTION_SECONDS: 3.0, ATTENTION_PER_MATCH: 1,
+    ATTENTION_SECONDS: 3.0, ATTENTION_EVERY_ROUNDS: 3, // 시선 끌기: 세 판(1~3·4~6·…)마다 1번
     COVERS_PER_MATCH: 1, FAKES_PER_MATCH: 1,          // 사용자 지시 "가리기, 바꿔치기 … 전체 한 게임당 1번씩만"
     RANDOMS_PER_MATCH: 2, PLACES_PER_MATCH: 2, INSPECTS_PER_MATCH: 3, // 뒤돌아보기는 횟수 제한 없음 (사용자 지시 "계속 사용할 수 있는거야")
     NEGOTIATE_SECONDS: 2.5, CATCH_SECONDS: 0.5, ACC_LOOK_SECONDS: 1.8, // 교섭 횟수 제한 없음 — 한 번 되면 매치 동안 (v0.12.0)
@@ -143,7 +145,7 @@
   // slave = [cheat(엿보기·협력자 보기), negotiate(교섭), bluff, attention, boldness] · king = [cover, random, fake, expose]
   const PRESETS = {
     honest: [[0, 0, 0, 0, 0], [0.4, 0.25, 0.3, 0.75], 1.0, 1.0, ["glass"]],
-    cheater: [[0.7, 0.4, 0.3, 0.5, 0.3], [0.2, 0.05, 0.2, 0.5], 0.8, 0.8, ["lighter", "lighter_plain"]],
+    cheater: [[0.7, 0.4, 0.3, 0.3, 0.3], [0.2, 0.05, 0.2, 0.5], 0.8, 0.8, ["lighter", "lighter_plain"]],
     watcher: [[0.25, 0.1, 0.1, 0.3, 0.05], [0.5, 0.2, 0.3, 0.6], 1.4, 1.3, ["cigcase_plain", "cigcase"]],
     gambler: [[0.5, 0.3, 0.6, 0.5, 0.6], [0.3, 0.1, 0.4, 0.4], 1.0, 1.0, ["cigcase_plain", "cigcase", "glass"]],
     inert: [[0, 0, 0, 0, 0], [0, 0, 0, 0], 0.0, 0.0, []],
@@ -304,7 +306,7 @@
       this.covered = false; this.randomized = false; this.faked = false;
       const two = (v) => [v, v];
       this.cover_left = two(CheatRules.COVERS_PER_MATCH); this.random_left = two(CheatRules.RANDOMS_PER_MATCH);
-      this.fake_left = two(CheatRules.FAKES_PER_MATCH); this.attention_left = two(CheatRules.ATTENTION_PER_MATCH);
+      this.fake_left = two(CheatRules.FAKES_PER_MATCH); this.attention_block = two(-1); // 자리마다 시선 끌기를 쓴 묶음 번호 (세 판 = 한 묶음)
       this.place_left = two(CheatRules.PLACES_PER_MATCH); this.inspect_left = two(CheatRules.INSPECTS_PER_MATCH);
       this.target = CheatRules.TARGET_SCORE; // 먼저 이 점수 (시뮬레이션에서 바꿔 볼 수 있음)
       this.alerted = [false, false];      // 왕 자리: 상대에게 속임수 경고('!'·의심 불·경고)가 한 번이라도 떴음 (매치 동안) → 가리기·바꿔치기·무작위 열림
@@ -363,6 +365,9 @@
       return clampf((this.t - this.gaze_since[this.slave]) / CheatRules.ACC_LOOK_SECONDS, 0.0, 1.0);
     }
     // 왕이 지금 노예 시선을 볼 수 있나 (시선 끌기 중이거나 뒤를 보는 중이면 못 봄)
+    // 시선 끌기 묶음 번호 (0 = 1~3판, 1 = 4~6판, …) · 다음 묶음이 시작하는 판(1부터)
+    attention_block_now() { return Math.floor(Math.max(this.round_index, 0) / CheatRules.ATTENTION_EVERY_ROUNDS); }
+    attention_next_round() { return (this.attention_block_now() + 1) * CheatRules.ATTENTION_EVERY_ROUNDS + 1; }
     slave_visible() { return this.t >= this.blind_until && !this.looking_back[this.king]; }
 
     tick(dt, seat0_gaze = "") {
@@ -477,7 +482,7 @@
           break;
         case "attention":
           if (seat !== this.slave || !this._active()) return "not_slave";
-          if (this.attention_left[seat] <= 0) return "no_uses";
+          if (this.attention_block[seat] === this.attention_block_now()) return "attention_used";
           break;
         case "random": case "cover": case "fake": {   // 왕이 카드를 고르는 중에만 · 속임수 경고가 한 번이라도 떠야
           if (seat !== this.king) return "not_king";
@@ -568,11 +573,11 @@
     attention_by(seat) {
       const w = this.why_not(seat, "attention");
       if (w) return this._refuse("attention", seat, w);
-      this.attention_left[seat] -= 1; this.blind_until = this.t + CheatRules.ATTENTION_SECONDS; this.stats.attentions[seat] += 1;
+      this.attention_block[seat] = this.attention_block_now(); this.blind_until = this.t + CheatRules.ATTENTION_SECONDS; this.stats.attentions[seat] += 1;
       const other = 1 - seat;
       if (this.looking_back[other]) this._turn_front(other, "attention"); // 술잔 쪽으로 고개를 돌림 (뒤를 보던 왕도) — 교섭이 멈춰 있던 버그 고침
       if (this.brains[other]) { this._set_gaze(other, "away"); this.seg_left[other] = CheatRules.ATTENTION_SECONDS; }
-      GameLog.info("ATTENTION", { seat, t: this.t, until: this.blind_until });
+      GameLog.info("ATTENTION", { seat, t: this.t, until: this.blind_until, round: this.round_index + 1, block: this.attention_block[seat], next_round: this.attention_next_round() });
       this._emit({ type: "attention", seat, until: this.blind_until });
       return { ok: true };
     }
@@ -637,7 +642,7 @@
       }
       if (s === this.king) return { glance_key: -1.0, glance_decided: true, back_until: 0.0 };
       return b.slave_plan(this.rng, { objects: this.objects[s], acc_deal: this.acc_deal[s], lamp: this.acc_lamp[s] || this.acc_seen[this.king],
-        covered: this.covered, randomized: this.randomized, strikes: this.strikes[s], attention_left: this.attention_left[s] });
+        covered: this.covered, randomized: this.randomized, strikes: this.strikes[s], attention_left: this.attention_block[s] === this.attention_block_now() ? 0 : 1 });
     }
     _ai_tick(s, dt) {
       const p = this.plan[s];

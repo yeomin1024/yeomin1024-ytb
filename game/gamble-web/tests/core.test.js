@@ -1,4 +1,5 @@
-// VERSION: v0.10.0-web.1 — 2026-11-29 — 방어(가리기·바꿔치기·무작위) = 고르는 중 + 속임수 경고 뒤 · 뒤돌아보기 = 켜고 끄는 상태(횟수 제한 없음 · 뒤를 보는 동안 테이블 안 보임 · 그동안 교섭·협력자 보기 = 간파) · 경고 · AI 행동 켜기·끄기 시험
+// VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자(경고·교섭 멈춤) · 간파 = 협력자 보기 중 손짓 → 협력자 떠남 · 시선 끌기 중 왕이 내도 붙잡음 · 노예 턴 시선 끌기 중 교섭 · 경고 2개 패배·봉인 없앰 시험
+// 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — 방어(가리기·바꿔치기·무작위) = 고르는 중 + 속임수 경고 뒤 · 뒤돌아보기 = 켜고 끄는 상태(횟수 제한 없음 · 뒤를 보는 동안 테이블 안 보임 · 그동안 교섭·협력자 보기 = 간파) · 경고 · AI 행동 켜기·끄기 시험
 // 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 협력자 교섭·의심 불·협력자 보기·뒤돌아보기 시험 (부르기·몸 수색 시험은 지움) · 무작위는 고르는 중에만 · 가리기·바꿔치기 매치당 1번
 // 이전 VERSION: v0.8.2-web.1 — 2026-11-29 — 시험 더함: 턴 시간 제한 끄기(사람 차례·판단은 기다림, AI 는 제 속도)
 // 이전 VERSION: v0.8.0-web.1 — 2026-11-27 — Godot tests/run_tests.gd v0.8.0 과 같은 시험을 웹판 규칙(core.js)에 (Node 로 실행)
@@ -96,7 +97,24 @@ const tests = {
     check(!m3.acc_deal[0] && m3.negotiate_left[0] === CheatRules.NEGOTIATIONS_PER_MATCH - 1, "손을 떼면 실패 · 횟수 씀");
     const m4 = hm(9, brain("inert", { force_watch: "away" }), []); startKingChoosing(m4); m4.start_negotiate(); run(m4, 1.0, "table");
     m4.commit_by(m4.king, m4.hands[m4.king][0]);
-    check(!m4.negotiating[0] && !m4.acc_deal[0] && m4.why_not(0, "negotiate") === "king_choosing_only", "왕이 내면 교섭 끊김 · 노예 턴엔 못 함");
+    check(m4.phase === Phase.SLAVE_TURN && m4.negotiating[0], "왕이 내도 하던 교섭은 이어짐");
+    run(m4, 1.6, "table"); check(m4.acc_deal[0], "내 차례에 교섭 끝 → 협력자 보기 가능");
+    const m5 = hm(10, brain("inert", { force_watch: "away" }), []); startSlave(m5);
+    check(m5.why_not(0, "negotiate") === "attention_only", "내 차례엔 시선 끌기 없이 교섭 못 함");
+    check(m5.attention().ok && m5.start_negotiate().ok, "시선 끌기 뒤엔 교섭 시작");
+    run(m5, 2.6, "table"); check(m5.acc_deal[0] && m5.why_not(0, "acc_look") === "", "교섭 성공 → 협력자 보기");
+  },
+  attention_holds_turn() {
+    const m = hm(28, brain("inert", { force_watch: "face" }), []); m.round_index = 0; m.start();
+    m.plan[m.king].commit_at = 1.0; m.plan[m.king].random = false;
+    check(m.attention().ok, "왕이 고르는 중 시선 끌기");
+    run(m, 1.5, "table");
+    check(m.committed[m.king] !== -1 && m.phase === Phase.KING_TURN && m.hold_until > m.t && !!first(m, "hold"), "왕이 냈어도 시선 끌기가 끝날 때까지 넘어가지 않음");
+    check(m.start_negotiate().ok, "그동안 나는 계속 행동 (교섭)");
+    run(m, 1.6, "table");
+    check(m.phase === Phase.SLAVE_TURN && m.negotiating[0], "시선 끌기 끝 → 내 차례 (교섭은 이어짐)");
+    const m2 = hm(29, brain("inert"), []); m2.round_index = 0; m2.start(); m2.plan[m2.king].commit_at = 1.0;
+    run(m2, 1.2, "table"); check(m2.phase === Phase.SLAVE_TURN && !first(m2, "hold"), "시선 끌기 없으면 바로 넘어감");
   },
   negotiate_ai_seen_by_human_king() {
     const m = hm(26, brain("inert", { acc_rate: 1.0 }), []); m.start();
@@ -124,16 +142,16 @@ const tests = {
     const m = hm(11, brain("inert")); m.start(); m.commit(m.hands[0][0]);
     m.acc_deal[1] = true; m._set_gaze(1, "accomplice");
     const r = m.turnaround();
-    check(r.ok && r.hit && m.strikes[1] === 1 && m.sealed[1].acc && !m.acc_deal[1] && m.phase === Phase.KING_TURN && !m.looking_back[0], "협력자를 보는 순간 뒤돌아봄 → 간파 · 무효 · 앞을 봄");
+    check(r.ok && r.hit && m.strikes[1] === 1 && !m.acc_deal[1] && m.phase === Phase.KING_TURN && !m.looking_back[0], "협력자가 카드를 알려 주는 순간 뒤돌아봄 → 간파 · 협력자 떠남 · 무효");
     check(m.alerted[0], "간파 = 경고");
-    m.commit(m.hands[0][0]); check(m.why_not(0, "turnaround") === "sealed", "간파된 노예엔 더 안 씀");
+    m.commit(m.hands[0][0]); check(m.why_not(0, "turnaround") === "" && m.why_not(1, "negotiate") === "attention_only", "봉인 없음 — 뒤돌아보기도 그대로, 노예는 다시 교섭할 수 있음");
     const m2 = hm(12, brain("inert")); m2.start(); m2.commit(m2.hands[0][0]);
     m2.acc_deal[1] = true; m2._set_gaze(1, "face");
     const r2 = m2.turnaround();
     check(r2.ok && !r2.hit && m2.looking_back[0] && m2.gaze[0] === "back" && !m2.slave_visible() && m2.pending_time[0] === 0, "왕(나)만 보고 있었으면 그냥 뒤를 보는 중 · 벌칙 없음");
     check(m2.why_not(0, "inspect") === "looking_back" && m2.why_not(0, "turnaround") === "looking_back", "뒤를 보는 동안 물건 확인 ✗");
     m2._set_gaze(1, "accomplice"); m2._check_back("watch");
-    check(m2.strikes[1] === 1 && m2.sealed[1].acc && !m2.looking_back[0], "뒤를 보는 동안 협력자를 보면 바로 간파");
+    check(m2.strikes[1] === 1 && !m2.acc_deal[1] && !m2.looking_back[0], "뒤를 보는 동안 협력자가 손짓하면 바로 간파");
     const m3 = hm(14, brain("inert")); m3.start(); m3.commit(m3.hands[0][0]);
     for (let i = 0; i < 3; i++) { m3.turnaround(); run(m3, 0.2, "table"); m3.turn_front(); run(m3, 0.2, "table"); }
     check(m3.stats.turnaround[0] === 3 && m3.why_not(0, "turnaround") === "" && !first(m3, "expose"), "횟수 제한 없음 · 헛짚어도 밝혀내기 기록 없음");
@@ -141,11 +159,15 @@ const tests = {
   turnaround_while_choosing() {
     const m = hm(15, brain("inert", { acc_rate: 1.0 }), []); m.start();
     runUntil(m, () => m.negotiating[1], "table", 10);
-    const r = m.turnaround();
-    check(r.ok && r.hit && m.strikes[1] === 1 && m.sealed[1].acc && !m.negotiating[1] && m.phase === Phase.KING_TURN, "고르는 중: 교섭하는 순간 뒤돌아봄 → 간파");
+    const r = m.turnaround(); const bv = first(m, "back_view");
+    check(r.ok && !r.hit && bv && bv.present && m.strikes[1] === 0 && m.alerted[0] && m.acc_seen[0], "교섭 중에 뒤돌아봄 → 협력자가 서 있음 = 속임수 경고 (간파는 아님)");
+    const p0 = m.negotiate_progress[1]; run(m, 0.5, "table");
+    check(m.negotiating[1] && m.negotiate_progress[1] === p0, "왕이 뒤를 보는 동안 교섭이 멈춤");
+    const m1 = hm(20, brain("inert"), []); m1.start(); m1.turnaround();
+    check(first(m1, "back_view") && !first(m1, "back_view").present && !m1.alerted[0], "교섭 안 했으면 뒤에 아무도 없음");
     const m2 = hm(16, brain("inert"), []); startKingChoosing(m2);
     m2.start_negotiate(); m2._turnaround(m2.king, "test");
-    check(m2.strikes[0] === 1 && m2.sealed[0].acc && !m2.negotiating[0], "AI 왕이 뒤돌아봄 → 내 교섭 간파");
+    check(m2.strikes[0] === 0 && m2.negotiating[0] && m2.acc_seen[m2.king] && m2.alerted[m2.king], "AI 왕이 뒤돌아봄 → 내 협력자를 봄 (경고) · 간파는 아님");
     const m3 = hm(17, brain("inert"), []); m3.start(); m3.turnaround(); run(m3, 0.5, "table");
     check(m3.looking_back[0] && m3.phase === Phase.KING_TURN, "고르는 중 뒤를 보는 상태 유지");
     m3.commit(m3.hands[0][0]);
@@ -164,7 +186,7 @@ const tests = {
     m2._turnaround(m2.king, "test");
     check(m2.start_acc_look().ok, "버튼은 눌리지만");
     m2.tick(DT, "table");
-    check(m2.strikes[0] === 1 && m2.sealed[0].acc, "뒤를 보는 왕 앞에서 협력자를 보면 간파");
+    check(m2.strikes[0] === 1 && !m2.acc_deal[0], "뒤를 보는 왕 앞에서 협력자 보기 → 간파");
   },
   ai_turnaround() {
     let hits = 0, wrong = 0;
@@ -192,9 +214,9 @@ const tests = {
     for (let seed = 93; seed < 103; seed++) {
       const k = hm(seed, brain("inert", { expose_rate: 10.0, perception: 1.0, force_watch: "face" }), []); startKingChoosing(k);
       k.start_negotiate(); run(k, 1.5, "table");
-      if (k.sealed[0].acc && k.strikes[0] === 1) kt++;
+      if (k.acc_seen[k.king] && k.strikes[0] === 0) kt++;
     }
-    check(kt >= 7, `고르는 중 교섭 손짓을 보면 AI 왕이 뒤돌아봐 간파 (${kt}/10)`);
+    check(kt >= 7, `고르는 중 교섭 손짓을 보면 AI 왕이 뒤돌아봐 협력자를 봄 (${kt}/10)`);
   },
   ai_allow() {
     const b = brain("cheater"); b.set_allowed("peek", false); b.set_allowed("bait", false); b.set_allowed("attention", false);
@@ -218,7 +240,7 @@ const tests = {
     const b = brain("inert"); b.objects = ["lighter", "glass"];
     const m = hm(9, b); m.start(); m.commit(m.hands[0][0]);
     const r = m.inspect(0);
-    check(r.ok && r.hit && m.strikes[1] === 1 && m.sealed[1].peek && eq(m.objects[1], ["glass"]), "반사경 확인 → 적중·압수·봉인");
+    check(r.ok && r.hit && m.strikes[1] === 1 && eq(m.objects[1], ["glass"]), "반사경 확인 → 적중 · 그 물건 압수");
     check(m.phase === Phase.KING_TURN && m.turn_in_round === 1 && eq(m.committed, [-1, -1]) && first(m, "turn_void"), "그 턴 무효 → 다시 고름");
     m.commit(m.hands[0][0]); check(m.phase === Phase.SLAVE_TURN && m.limit === 20, "노예 다시 고르는 턴 −10초");
     const b2 = brain("inert"); b2.objects = ["lighter", "glass"];
@@ -247,14 +269,16 @@ const tests = {
   },
   ai_judge() {
     const m = hm(17, brain("inert", { expose_rate: 10.0 }), ["lighter"]); startSlave(m); run(m, 1.6, "obj0"); m.commit(m.hands[0][0]);
-    check(m.strikes[0] === 1 && m.sealed[0].peek && m.phase === Phase.KING_TURN && m.objects[0].length === 0, "AI 판단: '!' 반사경 확인 → 무효");
+    check(m.strikes[0] === 1 && m.phase === Phase.KING_TURN && m.objects[0].length === 0, "AI 판단: '!' 반사경 확인 → 압수 · 무효");
     const m2 = hm(18, brain("inert"), ["lighter"]); startSlave(m2); run(m2, 1.6, "obj0"); m2.commit(m2.hands[0][0]);
     check(m2.strikes[0] === 0 && m2.phase === Phase.JUDGE && m2.judge_limit === CheatRules.AI_JUDGE_SECONDS, "확인 확률 0 → 안 함, 1.2초");
     run(m2, 1.3, "table"); check(m2.phase === Phase.REVEALED, "AI 판단 끝 → 공개");
   },
-  two_strikes() {
-    const m = hm(19, brain("inert", { expose_rate: 10.0 }), ["lighter"]); startSlave(m); m.strikes[0] = 1; run(m, 1.6, "obj0"); m.commit(m.hands[0][0]);
-    check(m.is_over() && m.winner === 1 && m.end_reason === "CAUGHT_TWICE", "경고 2개 → 패배");
+  no_strike_loss_no_seal() {
+    const m = hm(19, brain("inert", { expose_rate: 10.0 }), ["lighter", "cigcase"]); startSlave(m); m.strikes[0] = 1; run(m, 1.6, "obj0"); m.commit(m.hands[0][0]);
+    check(!m.is_over() && m.strikes[0] === 2 && m.phase === Phase.KING_TURN && eq(m.objects[0], ["cigcase"]), "두 번 들켜도 패배 없음 · 그 턴 무효 · 들킨 물건만 압수");
+    runUntil(m, () => m.phase === Phase.SLAVE_TURN, "table"); run(m, 1.6, "obj0");
+    check((first(m, "info") || {}).source === "peek", "봉인 없음 — 다른 반사경으로 다시 엿볼 수 있음");
   },
   judge() {
     const m = hm(23, brain("inert")); m.start(); m.commit(m.hands[0][0]); runUntil(m, () => m.phase === Phase.JUDGE, "table");
@@ -274,14 +298,18 @@ const tests = {
       if (kind === "king_slave_turn") m.commit(m.hands[0][0]);
       else if (kind === "king_slave_turn_back") { m.commit(m.hands[0][0]); m.turnaround(); }
       else if (kind === "king_judge") { m.commit(m.hands[0][0]); runUntil(m, () => m.phase === Phase.JUDGE, "table"); }
-      else if (kind.startsWith("slave_slave_turn")) { runUntil(m, () => m.phase === Phase.SLAVE_TURN, "table"); if (kind.endsWith("deal")) m.acc_deal[0] = true; }
+      else if (kind.startsWith("slave_slave_turn")) {
+        runUntil(m, () => m.phase === Phase.SLAVE_TURN, "table");
+        if (kind.endsWith("deal")) m.acc_deal[0] = true;
+        if (kind.endsWith("attention")) m.blind_until = m.t + 3.0;
+      }
       return m;
     };
     const rule = (id) => (id === "lighter" || id === "lighter_plain" ? ["object", id] : id === "inspect" ? ["inspect", "0"] : [id, ""]);
     const act = (m, id) => ({ lighter: () => m.place_object("lighter"), lighter_plain: () => m.place_object("lighter_plain"), negotiate: () => m.start_negotiate(),
       acc_look: () => m.start_acc_look(), attention: () => m.attention(), cover: () => m.cover(), random: () => m.play_random(), fake: () => m.fake(),
       inspect: () => m.inspect(0), turnaround: () => m.turnaround(), turn_front: () => m.turn_front(), judge_done: () => m.judge_done() })[id]().ok;
-    for (const st of ["king_turn", "king_turn_alerted", "king_back", "king_slave_turn", "king_slave_turn_back", "king_judge", "slave_king_turn", "slave_slave_turn", "slave_slave_turn_deal"]) {
+    for (const st of ["king_turn", "king_turn_alerted", "king_back", "king_slave_turn", "king_slave_turn_back", "king_judge", "slave_king_turn", "slave_slave_turn", "slave_slave_turn_deal", "slave_slave_turn_attention"]) {
       const bad = ids.filter((id) => { const m = state(st); const pred = m.why_not(0, ...rule(id)) === ""; return pred !== !!act(m, id); });
       check(bad.length === 0, `버튼과 규칙이 다름 ${st} ${bad}`);
     }
@@ -324,9 +352,9 @@ const tests = {
     let ok = true, c2 = 0;
     for (let s = 1; s <= 100; s++) {
       const m = new GambleMatch(); m.setup(s, brain("cheater"), brain("gambler")); m.run_auto();
-      ok = ok && m.is_over() && Math.max(...m.strikes) <= 2; if (m.end_reason === "CAUGHT_TWICE") c2++;
+      ok = ok && m.is_over() && m.end_reason === "SCORE"; c2 += m.strikes[0] + m.strikes[1];
     }
-    check(ok, "AI 대 AI 100판 정상"); console.log(`[TEST] auto_matches=100 caught_twice=${c2}`);
+    check(ok, "AI 대 AI 100판 정상 (점수로만 끝남)"); console.log(`[TEST] auto_matches=100 caught_total=${c2}`);
   },
 };
 const t0 = Date.now();

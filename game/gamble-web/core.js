@@ -1,4 +1,5 @@
-// VERSION: v0.10.0-web.1 — 2026-11-29 — 왕 방어(가리기·바꿔치기·무작위) = 카드를 고르는 중에만 + 속임수 경고('!'·의심 불·경고)가 한 번이라도 떠야 열림 · 뒤돌아보기 = 켜고 끄는 상태(고르는 중·낸 뒤·판단 때 횟수 제한 없이) — 뒤를 보는 동안 테이블이 안 보이고('!' 안 뜸·물건 확인 못 함) 상대는 그걸 봄, 그동안 상대가 교섭하거나 협력자를 보면 바로 간파 · 상대 AI 행동 켜기·끄기(allow) — Godot v0.10.0 과 같음
+// VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자가 서 있음(보면 속임수 경고 · 교섭은 멈춤) · 간파 = 협력자가 카드를 알려 주는 손짓을 들킴(협력자 보기 중) → 협력자 떠남 · 시선 끌기 중 왕이 내도 끝날 때까지 넘어가지 않음 · 경고 2개 패배 없앰 · 봉인 없앰(들킨 반사경 물건만 압수) · 내 노예 턴에도 시선 끌기 중엔 교섭 — Godot v0.11.0 과 같음
+// 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — 왕 방어(가리기·바꿔치기·무작위) = 카드를 고르는 중에만 + 속임수 경고('!'·의심 불·경고)가 한 번이라도 떠야 열림 · 뒤돌아보기 = 켜고 끄는 상태(고르는 중·낸 뒤·판단 때 횟수 제한 없이) — 뒤를 보는 동안 테이블이 안 보이고('!' 안 뜸·물건 확인 못 함) 상대는 그걸 봄, 그동안 상대가 교섭하거나 협력자를 보면 바로 간파 · 상대 AI 행동 켜기·끄기(allow) — Godot v0.10.0 과 같음
 // 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 협력자 = 왕 뒤에 선 사람: 왕 턴에 '협력자 교섭'(2.5초 누르기, 보이면 '협력자 의심' 불) → 내 노예 턴에 '협력자 보기'(1.8초 누르기) · 왕: 무작위는 고르는 중에만 · 낸 뒤 뒤돌아보기(그 순간 협력자를 보고 있으면 적중) · 가리기·바꿔치기 매치당 1번 · 몸 수색·이어폰·가능성 % 없앰 — Godot v0.9.0 과 같음
 // 이전 VERSION: v0.8.2-web.1 — 2026-11-29 — 턴 시간 제한 끄기(time_limit=false: 내 차례·내 판단은 내가 고를 때까지 기다림, AI 는 제 속도) — Godot v0.8.2 와 같음
 // 이전 VERSION: v0.8.0-web.1 — 2026-11-27 — Godot 데모 v0.8.0 규칙(core/*.gd)을 자바스크립트로 그대로 옮김 (브라우저·Node 공용)
@@ -12,6 +13,10 @@
 //   사용자 지시 2026-11-29 (v0.10.0): "바꿔치기, 가리기, 무작위 내기는 내가 카드 선택 중일 때만 하는거야 속임수 경고가 한번이라도 떳으면 가능하고
 //     그리고 선택 끝나도 협력자 확인 가능하게 해야지 하면 뒤쪽을 보는거니까 상대 테이블을 못 보는거고 상대도 내가 뒤를 보고 있다는 걸 모션으로 알 수 있으니까
 //     그리고 옵션으로 상대가 취할 수 있는 모션을 체크해서 on/off 할 수 있도록 해봐" · "뒤돌아보기는 선택 중, 후에도 계속 사용할 수 있는거야"
+//   사용자 지시 2026-11-29 (v0.11.0): "뒤돌아봤을 때 상대가 교섭을 안했으면 협력자가 없어야지 했으면 협력자 있는거고
+//     협력자로 카드 보고 있을 때 손짓하는게 들키면 간파한거야 / 시선끌기를 하면 상대가 결정해도 바로 넘어가는게 아니고 시선 끌기가 끝날때까지
+//     나한테 행동권이 있어야해 / 2번 경고는 없애고 / 한 번 걸리면 속임수 봉인도 없애 / 내 차례일 때는 물건 말고 카드만 보이도록 해 /
+//     그리고 협력자 교섭이 성공해야 그게 협력자 보기가 되는거야 내가 카드 선택 중에도 시선끌기 후 할 수 있으니까 가능하도록 하고"
 //   사용자 지시 2026-11-29: "왕 차례 일때 … 무작위 내기는 예외로 선택중 일때만 … 상대쪽 버튼을 클릭하면 상대를 볼 수 있다 …
 //     협력자 의심에 불이 들어온다 (협력자 가능성을 없애) … 뒤돌아서 협력자 확인 가능, 상대가 딱 협력자를 보고 있을 때 써야 …
 //     가리기, 바꿔치기 가능(전체 한 게임당 1번씩만) … 협력자 교섭하기(수상한 짓)는 상대가 카드를 먼저 고르고 있을 때 …
@@ -81,7 +86,7 @@
     COVERS_PER_MATCH: 1, FAKES_PER_MATCH: 1,          // 사용자 지시 "가리기, 바꿔치기 … 전체 한 게임당 1번씩만"
     RANDOMS_PER_MATCH: 2, PLACES_PER_MATCH: 2, INSPECTS_PER_MATCH: 3, // 뒤돌아보기는 횟수 제한 없음 (사용자 지시 "계속 사용할 수 있는거야")
     NEGOTIATIONS_PER_MATCH: 2, NEGOTIATE_SECONDS: 2.5, CATCH_SECONDS: 0.5, ACC_LOOK_SECONDS: 1.8,
-    OBJECT_SLOTS: 3, TURN_TIME: 0.4, STRIKES_TO_LOSE: 2, JUDGE_SECONDS: 5.0, AI_JUDGE_SECONDS: 1.2,
+    OBJECT_SLOTS: 3, TURN_TIME: 0.4, JUDGE_SECONDS: 5.0, AI_JUDGE_SECONDS: 1.2, // 경고 2개 패배 없앰 (v0.11.0)
     AI_BACK_SECONDS: [1.0, 2.5], // AI 왕이 한 번 뒤를 보는 시간
     OBJECTS: {
       lighter: { name: "라이터", mirror: true, look: "lighter" },
@@ -91,7 +96,7 @@
       glass: { name: "술잔", mirror: false, look: "glass" },
       phone: { name: "휴대폰", mirror: false, look: "phone" },
     },
-    SUSPICION_ADD: { object: 0.5, negotiation_seen: 0.5, mark: 0.3 },
+    SUSPICION_ADD: { object: 0.5, negotiation_seen: 0.5, mark: 0.3, accomplice: 0.8 },
     is_mirror: (kind) => !!(CheatRules.OBJECTS[kind] && CheatRules.OBJECTS[kind].mirror),
     is_watching: (target) => target === "face" || target === "hands",
     // 왕 쪽을 보는 시선 — 왕 얼굴이든 왕 뒤 협력자든 왕 눈엔 똑같이 보임
@@ -130,7 +135,7 @@
   const TURN_LAMP = 1.0, TURN_NO_LAMP = 0.12; // 뒤돌아보기: 협력자 의심 불이 켜졌을 때/아닐 때 확인 확률 배수 (× expose_rate)
   // slave = [cheat(엿보기·협력자 보기), negotiate(교섭), bluff, attention, boldness] · king = [cover, random, fake, expose]
   const PRESETS = {
-    honest: [[0, 0, 0, 0, 0], [0.4, 0.25, 0.3, 0.7], 1.0, 1.0, ["glass"]],
+    honest: [[0, 0, 0, 0, 0], [0.4, 0.25, 0.3, 0.75], 1.0, 1.0, ["glass"]],
     cheater: [[0.7, 0.4, 0.3, 0.5, 0.3], [0.2, 0.05, 0.2, 0.5], 0.8, 0.8, ["lighter", "lighter_plain"]],
     watcher: [[0.25, 0.1, 0.1, 0.3, 0.05], [0.5, 0.2, 0.3, 0.6], 1.4, 1.3, ["cigcase_plain", "cigcase"]],
     gambler: [[0.5, 0.3, 0.6, 0.5, 0.6], [0.3, 0.1, 0.4, 0.4], 1.0, 1.0, ["cigcase_plain", "cigcase", "glass"]],
@@ -235,8 +240,8 @@
         if (!m && decoy_idx < 0) decoy_idx = i;
       });
       const rate = this.cheat_rate * (ctx.strikes >= 1 ? CAUTION : 1.0);
-      const can_peek = mirror_idx >= 0 && !ctx.sealed_peek && !ctx.covered && !ctx.randomized;
-      const can_acc = ctx.acc_deal && !ctx.sealed_acc && !ctx.randomized;
+      const can_peek = mirror_idx >= 0 && !ctx.covered && !ctx.randomized;
+      const can_acc = ctx.acc_deal && !ctx.randomized;
       const acc_rate = rate * (ctx.lamp ? this.boldness : 1.0); // 의심 불이 켜졌으면 대담한 만큼만
       const plan = { peek_obj: -1, bait_obj: -1, acc_look: false, attention: false, commit_at: 0.0 };
       const r_peek = rng.randf(), r_bait = rng.randf(), r_att = rng.randf(), r_acc = rng.randf();
@@ -298,7 +303,8 @@
       this.alerted = [false, false];      // 왕 자리: 상대에게 속임수 경고('!'·의심 불·경고)가 한 번이라도 떴음 (매치 동안) → 가리기·바꿔치기·무작위 열림
       this.looking_back = [false, false]; // 뒤돌아보는 중 (테이블이 안 보임 · 상대는 앎)
       this.back_since = [0.0, 0.0]; this.back_end = -1.0; this.lamp_t = [-1.0, -1.0];
-      this.sealed = [{ peek: false, acc: false }, { peek: false, acc: false }];
+      this.hold_until = -1.0;           // 시선 끌기 중 왕이 냄 → 이 시각(시선 끌기 끝)까지 왕 턴을 붙잡음
+      this.acc_seen = [false, false];   // 왕 자리: 뒤돌아봐서 협력자가 서 있는 걸 봄 (그 판 동안)
       this.negotiating = [false, false]; this.negotiate_progress = [0.0, 0.0]; this.negotiate_watched = [0.0, 0.0];
       this.acc_deal = [false, false];   // 협력자와 교섭 끝 (그 판 동안)
       this.acc_lamp = [false, false];   // 상대(왕)가 교섭하는 걸 봄 → 왕 쪽 '협력자 의심' 불 (그 판 동안)
@@ -368,6 +374,10 @@
       if (this.phase === Phase.SLAVE_TURN) {
         this._update_fixation();
         if (!this._active()) return;
+      }
+      if (this._holding()) {
+        if (this.t >= this.hold_until) { GameLog.info("HOLD", { event: "end", t: this.t }); this._start_phase(Phase.SLAVE_TURN); }
+        return; // 붙잡는 동안 왕 시간 초과 없음
       }
       if (this.time_limit && this.t >= this.limit) this._timeout();
     }
@@ -442,10 +452,10 @@
           if (this.objects[seat].length >= CheatRules.OBJECT_SLOTS) return "full";
           if (this.place_left[seat] <= 0) return "no_uses";
           break;
-        case "negotiate":   // 협력자 교섭: 상대(왕)가 고르는 중에만
+        case "negotiate":   // 협력자 교섭: 상대(왕)가 고르는 중 · 또는 내가 고르는 중 시선 끌기 동안
           if (seat !== this.slave) return "not_slave";
-          if (this.phase !== Phase.KING_TURN) return "king_choosing_only";
-          if (this.sealed[seat].acc) return "sealed";
+          if (!(this.phase === Phase.KING_TURN || (this.phase === Phase.SLAVE_TURN && this.committed[seat] === -1 && this.t < this.blind_until)))
+            return this.phase === Phase.SLAVE_TURN ? "attention_only" : "king_choosing_only";
           if (this.negotiating[seat]) return "negotiating";
           if (this.acc_deal[seat]) return "deal";
           if (this.negotiate_left[seat] <= 0) return "no_uses";
@@ -456,7 +466,6 @@
         case "acc_look":    // 협력자 보기: 내가 고르는 중, 교섭이 됐을 때
           if (seat !== this.slave) return "not_slave";
           if (this.phase !== Phase.SLAVE_TURN || this.committed[seat] !== -1) return "my_choosing_only";
-          if (this.sealed[seat].acc) return "sealed";
           if (!this.acc_deal[seat]) return "no_deal";
           if (this.acc_looking[seat]) return "looking";
           break;
@@ -491,7 +500,6 @@
           if (seat !== this.king) return "not_king";
           if (this.phase !== Phase.KING_TURN && this.phase !== Phase.SLAVE_TURN && this.phase !== Phase.JUDGE) return "not_now";
           if (this.looking_back[seat]) return "looking_back";
-          if (this.sealed[this.slave].acc) return "sealed";
           break;
         case "turn_front":
           if (!this.looking_back[seat]) return "not_back";
@@ -512,7 +520,13 @@
       if (this.looking_back[seat]) this._turn_front(seat, "commit");
       this.committed[seat] = card;
       GameLog.info("COMMIT", { seat, role: seat === this.king ? "king" : "slave", t: this.t, limit: this.limit, card: CARD_NAMES[card], info: this.info_source, random: this.randomized });
-      if (this.phase === Phase.KING_TURN) this._start_phase(Phase.SLAVE_TURN); else this._start_judge();
+      if (this.phase === Phase.KING_TURN && this.t < this.blind_until) {
+        // 노예가 시선을 끄는 중: 끝날 때까지 왕 턴 그대로 (노예는 계속 행동 — 사용자 지시 "시선 끌기가 끝날때까지 나한테 행동권")
+        this.hold_until = this.blind_until;
+        GameLog.info("HOLD", { t: this.t, until: this.hold_until });
+        this._emit({ type: "hold", until: this.hold_until });
+      } else if (this.phase === Phase.KING_TURN) this._start_phase(Phase.SLAVE_TURN);
+      else this._start_judge();
       return { ok: true };
     }
     place_object_by(seat, kind) {
@@ -557,6 +571,8 @@
 
     // ── 진행 ──
     _active() { return this.phase === Phase.KING_TURN || this.phase === Phase.SLAVE_TURN; }
+    // 왕이 냈지만 노예의 시선 끌기가 끝날 때까지 왕 턴을 붙잡는 중
+    _holding() { return this.phase === Phase.KING_TURN && this.committed[this.king] !== -1; }
     _begin_round() {
       this.round_index += 1;
       if (this.round_index >= ROUNDS) {
@@ -569,7 +585,7 @@
       this.king = s0 === Team.KING_SIDE ? 0 : 1; this.slave = 1 - this.king;
       this.hands = [RankCards.new_hand(this.sides[0]), RankCards.new_hand(this.sides[1])];
       this.turn_in_round = 0; this.round_over = false; this.last_award = { seat: -1, points: 0 };
-      for (let s = 0; s < 2; s++) { this.acc_deal[s] = false; this.acc_lamp[s] = false; this.negotiating[s] = false; this.acc_looking[s] = false; this.lamp_t[s] = -1.0; }
+      for (let s = 0; s < 2; s++) { this.acc_deal[s] = false; this.acc_lamp[s] = false; this.negotiating[s] = false; this.acc_looking[s] = false; this.lamp_t[s] = -1.0; this.acc_seen[s] = false; }
       GameLog.info("DEAL", { round: this.round_index + 1, king: this.king, slave: this.slave });
       this._emit({ type: "round_start", sides: this.sides.slice(), king: this.king });
       this._begin_turn(false);
@@ -588,13 +604,13 @@
       this._start_phase(Phase.KING_TURN);
     }
     _start_phase(ph) {
-      this.phase = ph; this.t = 0.0;
+      this.phase = ph; this.t = 0.0; this.hold_until = -1.0;
       const who = this.actor();
       this.limit = Math.max(CheatRules.TURN_SECONDS + this.pending_time[who], CheatRules.MIN_TURN_SECONDS);
       this.pending_time[who] = 0.0;
       this.gaze_since = [0.0, 0.0]; this.seg_left = [0.0, 0.0]; this.blind_until = -1.0; this.back_end = -1.0;
       if (ph === Phase.SLAVE_TURN) {
-        for (let s = 0; s < 2; s++) if (this.negotiating[s]) this.stop_negotiate_by(s, "king_committed"); // 교섭은 왕이 고르는 동안만
+        // 진행 중인 교섭은 그대로 이어짐 (v0.11.0 — 내 차례에도 시선 끌기 중엔 교섭 가능)
         this.marks = this.objects[this.slave].map(() => false);
         this.info_done = false; this.info_source = ""; this.peeked = false; this.acc_used = false; this.blocked_sent = false;
         this.exposed_turn = { inspect: false };
@@ -615,7 +631,7 @@
         return { negotiate: want && this.why_not(s, "negotiate") === "", negotiate_after: after, bold_checked: false, watched_at: -1.0 };
       }
       if (s === this.king) return { glance_key: -1.0, glance_decided: true, back_until: 0.0 };
-      return b.slave_plan(this.rng, { objects: this.objects[s], sealed_peek: this.sealed[s].peek, sealed_acc: this.sealed[s].acc, acc_deal: this.acc_deal[s], lamp: this.acc_lamp[s],
+      return b.slave_plan(this.rng, { objects: this.objects[s], acc_deal: this.acc_deal[s], lamp: this.acc_lamp[s] || this.acc_seen[this.king],
         covered: this.covered, randomized: this.randomized, strikes: this.strikes[s], attention_left: this.attention_left[s] });
     }
     _ai_tick(s, dt) {
@@ -627,6 +643,7 @@
       if (this.phase === Phase.KING_TURN) {
         if (s === this.king) {
           if (this.t >= this.blind_until) this._seg_gaze(s, dt, false);
+          if (this.committed[s] !== -1) return; // 냈고 시선 끌기 끝을 기다리는 중
           if (this._ai_turn_on_lamp(s, p)) return;
           if (this.t >= Math.min(p.commit_at !== undefined ? p.commit_at : 3.0, this._eff_limit() - 0.5)) this._ai_king_commit(s, p);
           return;
@@ -672,7 +689,7 @@
       if (p.glance_decided || this.t - this.gaze_since[s] < this.brains[k].reaction()) return;
       p.glance_decided = true;
       if (this.why_not(k, "turnaround") !== "") return;
-      if (this.brains[k].decide_turnaround(this.rng, this.acc_lamp[s])) this._ai_turn(k, p);
+      if (this.brains[k].decide_turnaround(this.rng, this.acc_lamp[s] || this.acc_seen[k])) this._ai_turn(k, p);
     }
     // AI 왕 (고르는 중): 교섭하는 손짓을 보고 의심 불이 켜지면, 반응 시간 뒤 한 번 뒤돌아볼지 정함 (아직 교섭 중이면 적중)
     _ai_turn_on_lamp(k, p) {
@@ -696,8 +713,8 @@
       const p = this.plan[s], b = this.brains[s];
       let target = "", dur = 0.0;
       const peek_obj = p.peek_obj !== undefined ? p.peek_obj : -1;
-      const want_peek = peek_obj >= 0 && peek_obj < this.objects[s].length && !this.info_done && !this.sealed[s].peek && !this.covered && !this.randomized;
-      const want_acc = !!p.acc_look && !this.info_done && this.acc_deal[s] && !this.sealed[s].acc && !this.randomized && !this.looking_back[this.king];
+      const want_peek = peek_obj >= 0 && peek_obj < this.objects[s].length && !this.info_done && !this.covered && !this.randomized;
+      const want_acc = !!p.acc_look && !this.info_done && this.acc_deal[s] && !this.randomized && !this.looking_back[this.king];
       const bait = p.bait_obj !== undefined ? p.bait_obj : -1;
       if (bait >= 0 && bait < this.objects[s].length) {
         target = "obj" + bait; dur = CheatRules.PEEK_FIX + 0.3; p.bait_obj = -1;
@@ -739,6 +756,7 @@
     }
     _start_judge() {
       if (this.looking_back[this.king]) this._turn_front(this.king, "slave_committed");
+      for (let s = 0; s < 2; s++) if (this.negotiating[s]) this.stop_negotiate_by(s, "committed"); // 내면 교섭도 끝
       this.phase = Phase.JUDGE;
       this.acc_looking = [false, false];
       this.judge_limit = this.brains[this.king] ? CheatRules.AI_JUDGE_SECONDS : CheatRules.JUDGE_SECONDS;
@@ -793,8 +811,7 @@
       if (hit) {
         this.stats.inspect_hit[by] += 1;
         this.objects[s].splice(idx, 1); this.checked[s].splice(idx, 1);
-        if (idx < this.marks.length) this.marks.splice(idx, 1);
-        this.sealed[s].peek = true;
+        if (idx < this.marks.length) this.marks.splice(idx, 1); // 들킨 그 물건만 압수 (봉인 없음 — 다른 반사경은 그대로)
       } else this.checked[s][idx] = true;
       return this._expose_result(by, "inspect", hit, how, { obj: idx, obj_kind: kind });
     }
@@ -809,6 +826,7 @@
       GameLog.info("TURN_BACK", { seat: by, how, phase: this.phase, t: this.t, slave_gaze: this.gaze[this.slave], negotiating: this.negotiating[this.slave] });
       this._emit({ type: "turn_back", seat: by });
       const hit = this._check_back(how);
+      if (!hit) this._see_back(by);
       return { ok: true, hit };
     }
     _turn_front(by, why) {
@@ -818,20 +836,29 @@
       GameLog.info("TURN_FRONT", { seat: by, why, t: this.t, looked: +(this.t - this.back_since[by]).toFixed(2) });
       this._emit({ type: "turn_front", seat: by, why });
     }
-    // 왕이 뒤를 보고 있는데 노예가 협력자와 엮여 있으면 적중 (고르는 중 = 교섭 중 · 낸 뒤 = 협력자를 봄)
+    // 뒤에 협력자가 있나 — 노예가 교섭했거나(교섭 끝) 교섭 중일 때만 서 있음
+    acc_present() { return this.acc_deal[this.slave] || this.negotiating[this.slave]; }
+    // 뒤를 봤을 때: 협력자가 서 있으면 속임수 경고 (간파는 아님 — 협력자가 카드를 알려 주는 손짓을 봐야 간파)
+    _see_back(k) {
+      const present = this.acc_present();
+      GameLog.info("BACK_VIEW", { seat: k, present, negotiating: this.negotiating[this.slave], t: this.t });
+      this._emit({ type: "back_view", seat: k, present });
+      if (!present || this.acc_seen[k]) return;
+      this.acc_seen[k] = true;
+      if (this.brains[k]) this.brains[k].on_seen("accomplice");
+      this._alert(k, "accomplice");
+    }
+    // 간파: 왕이 뒤를 보는데 협력자가 카드를 알려 주는 손짓을 함 (= 노예가 협력자 보기 중) → 협력자 떠남 · 그 턴 무효
     _check_back(how) {
       const k = this.king, s = this.slave;
       if (!this.looking_back[k]) return false; // 켜는 순간("딱 볼 때")과 뒤를 보는 동안 계속 봄
-      const engaged = (this.phase === Phase.KING_TURN && this.negotiating[s]) ||
-        (this.phase === Phase.SLAVE_TURN && this.gaze[s] === "accomplice" && this.acc_deal[s] && !this.sealed[s].acc);
-      if (!engaged) return false;
-      const what = this.phase === Phase.KING_TURN ? "negotiating" : "looking";
+      const signaling = this.phase === Phase.SLAVE_TURN && this.gaze[s] === "accomplice" && this.acc_deal[s];
+      if (!signaling) return false;
       this.stats.turnaround_hit[k] += 1;
       this.looking_back[k] = false; this.back_end = this.t;
-      if (this.negotiating[s]) { this.negotiating[s] = false; this.stats.negotiate_cancels[s] += 1; }
-      this.sealed[s].acc = true; this.acc_deal[s] = false; this.acc_looking[s] = false;
+      this.acc_deal[s] = false; this.acc_looking[s] = false; // 협력자가 들켜 떠남 (봉인은 없음 — 다시 교섭할 수 있음)
       this._emit({ type: "turn_front", seat: k, why: "caught" });
-      this._expose_result(k, "turnaround", true, how, { what });
+      this._expose_result(k, "turnaround", true, how, { what: "signaling" });
       return true;
     }
     _expose_result(by, kind, hit, how, extra) {
@@ -843,8 +870,7 @@
       GameLog.info("EXPOSE", { by, kind, how, hit, phase: this.phase, t: this.t, strikes: this.strikes[s],
         slave_pending: this.pending_time[s], king_pending: this.pending_time[by], extra });
       this._emit(ev);
-      if (hit && this.strikes[s] >= CheatRules.STRIKES_TO_LOSE) this._end_match(by, "CAUGHT_TWICE");
-      else if (hit) this._void_turn(kind);
+      if (hit) this._void_turn(kind); // 들키면 그 턴 무효 (경고 2개 패배는 없앰)
       return { ok: true, hit };
     }
     _void_turn(kind) {
@@ -887,7 +913,7 @@
       const s = this.slave, k = this.king;
       const g = this.gaze[s];
       if (g === "accomplice") {
-        if (this.acc_deal[s] && !this.sealed[s].acc && !this.info_done && this.t - this.gaze_since[s] >= CheatRules.ACC_LOOK_SECONDS) {
+        if (this.acc_deal[s] && !this.info_done && this.t - this.gaze_since[s] >= CheatRules.ACC_LOOK_SECONDS) {
           if (this.randomized) {
             if (!this.blocked_sent) { this.blocked_sent = true; this._emit({ type: "info_blocked", seat: s, source: "acc", why: "random" }); }
           } else { this._give_info("acc"); this.acc_used = true; }
@@ -899,7 +925,7 @@
       const dur = this.t - this.gaze_since[s];
       const vis = this.looking_back[k] ? -1.0 : this.t - Math.max(this.gaze_since[s], this.blind_until, this.back_end); // 뒤를 보는 동안·돌아선 뒤 새로
       const kind = this.objects[s][idx];
-      const real = CheatRules.is_mirror(kind) && !this.sealed[s].peek;
+      const real = CheatRules.is_mirror(kind);
       if (real && !this.info_done && dur >= CheatRules.PEEK_FIX) {
         if (this.randomized || this.covered) {
           if (!this.blocked_sent) {
@@ -929,8 +955,9 @@
     _update_negotiations(dt) {
       for (let s = 0; s < 2; s++) {
         if (!this.negotiating[s]) continue;
-        this.negotiate_progress[s] += dt;
         const other = 1 - s;
+        if (this.looking_back[other]) continue; // 왕이 뒤(협력자)를 보는 동안엔 교섭이 멈춤
+        this.negotiate_progress[s] += dt;
         if (this._watched_by_opp(s)) {
           this.negotiate_watched[s] += dt;
           if (!this.acc_lamp[s] && this.negotiate_watched[s] >= CheatRules.CATCH_SECONDS) {

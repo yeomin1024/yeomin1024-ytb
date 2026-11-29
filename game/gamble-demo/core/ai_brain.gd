@@ -1,4 +1,5 @@
-# VERSION: v0.10.0 — 2026-11-29 — 행동 켜기·끄기(allow · allowed · set_allowed — 난수 수는 같게) · 왕 가리기·바꿔치기·무작위는 고르는 중(경고 뒤) · 정직 왕 [0.4, 0.25, 0.3, 0.7] — 웹판 v0.10.0-web.1 과 같음
+# VERSION: v0.11.0 — 2026-11-29 — 봉인 없앰(slave_plan) · 정직 왕 확인 0.7→0.75 — 웹판 v0.11.0-web.1 과 같음
+# 이전 VERSION: v0.10.0 — 2026-11-29 — 행동 켜기·끄기(allow · allowed · set_allowed — 난수 수는 같게) · 왕 가리기·바꿔치기·무작위는 고르는 중(경고 뒤) · 정직 왕 [0.4, 0.25, 0.3, 0.7] — 웹판 v0.10.0-web.1 과 같음
 # 이전 VERSION: v0.9.0 — 2026-11-29 — 협력자 교섭(왕이 고를 때, 안 보일 때 시작 · 보이면 대담함만큼 계속) · 협력자 보기(교섭됐으면 · 의심 불이면 대담함만큼) · 왕: 무작위는 고를 때 · 낸 뒤 가리기·바꿔치기 · 노예가 이쪽을 볼 때 뒤돌아보기(의심 불이면 자주) · 몸 수색 없앰 — 웹판 v0.9.0-web.1 과 같음
 # 이전 VERSION: v0.8.0 — 2026-11-26 — 제스처 없앰 · 협력자 부르기(안 보일 때 시작, 보이면 대담함만큼 계속) · 왕: 낸 뒤 방어 · 판단 때 '!' 물건 확인·협력자 가능성으로 몸 수색
 # 이전 VERSION: v0.5.0 — 2026-11-26 — 역할별 AI: 노예(물건 고정 엿보기·협력자·미끼·시선 끌기·제스처) / 왕(지켜보기·가리기·무작위·바꿔치기·밝혀내기)
@@ -47,7 +48,7 @@ func configure(kind: String) -> void:
 	display_name = kind
 	match kind:
 		"honest":
-			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.4, 0.25, 0.3, 0.7], 1.0, 1.0, ["glass"])
+			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.4, 0.25, 0.3, 0.75], 1.0, 1.0, ["glass"])
 		"cheater":
 			_apply([0.7, 0.4, 0.3, 0.5, 0.3], [0.2, 0.05, 0.2, 0.5], 0.8, 0.8, ["lighter", "lighter_plain"])
 		"watcher":
@@ -58,7 +59,7 @@ func configure(kind: String) -> void:
 			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], 0.0, 0.0, [])
 		_:
 			push_warning("[AI] unknown preset=%s → honest" % kind)
-			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.4, 0.25, 0.3, 0.7], 1.0, 1.0, ["glass"])
+			_apply([0.0, 0.0, 0.0, 0.0, 0.0], [0.4, 0.25, 0.3, 0.75], 1.0, 1.0, ["glass"])
 
 
 ## slave = [cheat, acc, bluff, attention, boldness] · king = [cover, random, fake, expose]
@@ -213,8 +214,8 @@ func slave_plan(rng: RandomNumberGenerator, ctx: Dictionary) -> Dictionary:
 		if not m and decoy_idx < 0:
 			decoy_idx = i
 	var rate := cheat_rate * (CAUTION if int(ctx["strikes"]) >= 1 else 1.0)
-	var can_peek: bool = mirror_idx >= 0 and not bool(ctx["sealed_peek"]) and not bool(ctx["covered"]) and not bool(ctx["randomized"])
-	var can_acc: bool = bool(ctx["acc_deal"]) and not bool(ctx["sealed_acc"]) and not bool(ctx["randomized"])
+	var can_peek: bool = mirror_idx >= 0 and not bool(ctx["covered"]) and not bool(ctx["randomized"])
+	var can_acc: bool = bool(ctx["acc_deal"]) and not bool(ctx["randomized"])
 	var acc_rate_now := rate * (boldness if bool(ctx["lamp"]) else 1.0)   # 의심 불이 켜졌으면 대담한 만큼만
 	var plan := {"peek_obj": -1, "bait_obj": -1, "acc_look": false, "attention": false, "commit_at": 0.0}
 	var r_peek := rng.randf()

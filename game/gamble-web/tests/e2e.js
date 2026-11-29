@@ -1,4 +1,5 @@
-// VERSION: v0.10.0-web.1 — 2026-11-29 — 확인 바꿈: 고르는 중 버튼 5개(방어는 경고 전 잠김) · 뒤돌아보기 켜고 끄기(뒤 화면) · 상대 행동 창(O) 체크·모두 켜기 · AI 왕이 뒤를 볼 때 화면
+// VERSION: v0.11.0-web.1 — 2026-11-29 — 노예 턴 버튼에 교섭 더함 (시선 끌기 중에만 켜짐)
+// 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — 확인 바꿈: 고르는 중 버튼 5개(방어는 경고 전 잠김) · 뒤돌아보기 켜고 끄기(뒤 화면) · 상대 행동 창(O) 체크·모두 켜기 · AI 왕이 뒤를 볼 때 화면
 // 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 확인 바꿈: [상대 보기] 켜고 끄기 · 단계마다 보이는 버튼 · 뒤돌아보기 · 협력자 교섭·협력자 보기 누르고 있기 (부르기 확인은 지움)
 // 이전 VERSION: v0.8.2-web.1 — 2026-11-29 — 확인 더함: '턴 시간 제한' 기본 꺼짐 → 내 왕 턴·내 판단이 시간이 지나도 기다리는지
 // 이전 VERSION: v0.8.0-web.1 — 2026-11-27 — 브라우저(Playwright Chromium)에서 실제로 한 매치를 눌러 보며 확인 + 화면 찍기
@@ -28,7 +29,7 @@ const fs = require("fs");
       view: window.__gm.view.mode, peekOpp: window.__gm.view.peek_opp, scores: g.scores.slice(), strikes: g.strikes.slice(), round: g.round_index,
       lookingBack0: g.looking_back[0], lookingBack1: g.looking_back[1], alerted0: g.alerted[0],
       coverDisabled: document.getElementById("act-cover").disabled, coverSub: document.querySelector("#act-cover .sub").textContent,
-      negotiating: g.negotiating[0], deal: g.acc_deal[0], lamp0: g.acc_lamp[0], lamp1: g.acc_lamp[1], sealedAcc: g.sealed[0].acc,
+      negotiating: g.negotiating[0], deal: g.acc_deal[0], lamp0: g.acc_lamp[0], lamp1: g.acc_lamp[1], caughtMe: g.strikes[0],
       info: g.info_done, infoSource: g.info_source, gaze0: g.gaze[0], gaze1: g.gaze[1],
       buttons: Array.from(document.querySelectorAll("#act-list .act")).filter((b) => !b.hidden).map((b) => b.id.slice(4)) };
   });
@@ -43,7 +44,7 @@ const fs = require("fs");
   const P = { IDLE: 0, KT: 1, ST: 2, JUDGE: 3, REVEALED: 4, OVER: 5 };
   const btnCheck = {}; // 단계마다 보이는 버튼 = 기대값
   const WANT = { "king,1": "view_opp,turnaround,random,cover,fake", "king,2": "turnaround,inspect", "king,3": "turnaround,inspect,judge_done",
-    "slave,1": "lighter,lighter_plain,negotiate,attention", "slave,2": "lighter,lighter_plain,acc_look,attention" };
+    "slave,1": "lighter,lighter_plain,negotiate,attention", "slave,2": "lighter,lighter_plain,negotiate,acc_look,attention" };
   const noteButtons = (s) => {
     const key = `${s.king === 0 ? "king" : "slave"},${s.phase}`;
     if (!WANT[key] || btnCheck[key] !== undefined) return;
@@ -168,7 +169,7 @@ const fs = require("fs");
     noteButtons(s);
     if (s.slave === 0 && s.lookingBack1 && !aiBackShot) { await page.evaluate(() => window.__gm.setSpeed(1)); await shot("17_ai_king_back"); aiBackShot = true; await page.evaluate(() => window.__gm.setSpeed(4)); }
     const myTurn = (s.phase === P.KT || s.phase === P.ST) && s.actor === 0 && s.committed[0] === -1;
-    if (s.phase === P.KT && s.slave === 0 && !negShot && !s.deal && !s.sealedAcc) {
+    if (s.phase === P.KT && s.slave === 0 && !negShot && !s.deal) {
       // 상대(왕)가 고르는 중 — 협력자 교섭 버튼을 2.5초 넘게 누르고 있기
       if (await hold("negotiate", 900, "09_negotiate_hold", 1900)) {
         negShot = true; s = await st(); negLog = `deal=${s.deal} lamp0=${s.lamp0}`; console.log(`[E2E] negotiate ${negLog}`); continue;
@@ -178,7 +179,7 @@ const fs = require("fs");
       // 내가 고르는 중 — 협력자 보기 1.8초 누르고 있기
       if (!mineSlaveShot) { await moveStage(640, 600); await page.waitForTimeout(100); await shot("10_slave_mine_deal"); mineSlaveShot = true; }
       if (await hold("acc_look", 900, "11_acc_look_hold", 1300)) {
-        accShot = true; s = await st(); accLog = `info=${s.infoSource} sealed=${s.sealedAcc} strikes=${s.strikes}`; console.log(`[E2E] acc_look ${accLog}`); continue;
+        accShot = true; s = await st(); accLog = `info=${s.infoSource} strikes=${s.strikes}`; console.log(`[E2E] acc_look ${accLog}`); continue;
       }
     }
     if (myTurn && s.phase === P.ST && !peekShot) {

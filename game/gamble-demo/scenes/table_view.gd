@@ -1,4 +1,5 @@
-# VERSION: v0.10.0 — 2026-11-29 — 뒤 화면(view "back": 벽·뒤에 선 사람 · 테이블 안 보임) · 상대 왕이 뒤를 보면 뒤통수·'뒤돌아봄'·협력자 이름표 '왕이 이쪽을 보는 중!' · 뒤를 보면 시선 불빛 없음 · 왕이 고르는 중 준비한 가리기·바꿔치기 표시 — 웹판 v0.10.0-web.1 과 같음
+# VERSION: v0.11.0 — 2026-11-29 — 뒤 화면: 교섭했으면 협력자, 아니면 '뒤에 아무도 없다' · 교섭 전 협력자 자리는 흐리게 · 왕이 고르는 중 내 물건 숨김(카드만) · 봉인 표시 없앰 — 웹판 v0.11.0-web.1 과 같음
+# 이전 VERSION: v0.10.0 — 2026-11-29 — 뒤 화면(view "back": 벽·뒤에 선 사람 · 테이블 안 보임) · 상대 왕이 뒤를 보면 뒤통수·'뒤돌아봄'·협력자 이름표 '왕이 이쪽을 보는 중!' · 뒤를 보면 시선 불빛 없음 · 왕이 고르는 중 준비한 가리기·바꿔치기 표시 — 웹판 v0.10.0-web.1 과 같음
 # 이전 VERSION: v0.9.0 — 2026-11-29 — 협력자 = 왕 뒤에 선 사람(노예 화면에만 그림 · 교섭·보기 게이지) · 노예가 협력자를 봐도 왕 화면엔 '당신 쪽을 보는 중'(같음) · 상대 클릭 = 뒤돌아보기 · 왕이 고르는 중엔 내 테이블에 상대 시선 안 그림([상대 보기]로만) · AI 노예 교섭 손짓 — 웹판 v0.9.0-web.1 과 같음
 # 이전 VERSION: v0.8.1 — 2026-11-27 — 글 겹침 고침 (웹판에서 찍어 보고 찾음): 내 테이블 상대 시선 글을 오른쪽(860,225)으로 · '클릭: 몸 수색' 을 위 안내판 밖으로 · 공개·매치 끝엔 상대 시선 불빛 안 그림
 # 이전 VERSION: v0.8.0 — 2026-11-26 — 두 화면: 내가 고를 땐 내 테이블만 / 상대가 고를 땐 상대 테이블만 · 상대 시선 = 불빛 · 물건에 머물면 게이지 → 다 차면 '!' · 협력자 = 귀 만지기(수상한 행동) · 클릭 대상(물건 확인·몸 수색) 표시
@@ -72,7 +73,7 @@ func gaze_target(p: Vector2) -> String:
 	if view == "theirs" and int(game.phase) == GambleMatch.Phase.KING_TURN and int(game.king) == 0:
 		return "face"   # [상대 보기] = 상대를 지켜봄
 	if view == "mine":
-		for i in mini(game.objects[0].size(), 3):
+		for i in (0 if _king_choosing_mine() else mini(game.objects[0].size(), 3)):
 			if _in_obj(p, M_OBJ[i]):
 				return "obj%d" % i
 		if p.y < M_TOP_Y:
@@ -136,6 +137,11 @@ func _draw() -> void:
 		_draw_theirs()
 
 
+## 내가 왕이고 고르는 중 (내 테이블) — 물건은 숨기고 카드만 (사용자 지시 "내 차례일 때는 물건 말고 카드만")
+func _king_choosing_mine() -> bool:
+	return int(game.king) == 0 and int(game.phase) == GambleMatch.Phase.KING_TURN
+
+
 ## 노예 시선이 상대에게 보이나 (시선 끌기 중이면 안 보임)
 func _slave_visible() -> bool:
 	return float(game.t) >= float(game.blind_until)
@@ -154,7 +160,7 @@ func _draw_theirs() -> void:
 		_draw_accomplice(ACC_T, 1.0, k)
 	_draw_opponent(blind)
 	if int(game.slave) == 0 and bool(game.looking_back[1]):
-		_text(Vector2(640, 288), "상대가 뒤를 본다 — 지금 교섭하면 바로 들킴", 17, Color(1, 0.55, 0.45))
+		_text(Vector2(640, 288), "상대가 뒤를 본다 — 내 협력자를 봄 · 교섭 멈춤" if game.acc_present() else "상대가 뒤를 본다 — 아무도 없음", 17, Color(1, 0.55, 0.45))
 	draw_colored_polygon(PackedVector2Array([Vector2(190, 440), Vector2(1090, 440), Vector2(1280, 800), Vector2(0, 800)]), C_FELT)
 	draw_line(Vector2(190, 440), Vector2(1090, 440), C_WOOD, 10.0)
 	_draw_opponent_hands()
@@ -294,7 +300,7 @@ func _draw_mine() -> void:
 	# 내 물건 (+ 내 게이지 · '!' = 상대가 봄)
 	var me_slave: bool = int(game.slave) == 0
 	var dwell_idx := _dwell_index(0) if me_slave else -1
-	for i in mini(game.objects[0].size(), 3):
+	for i in (0 if _king_choosing_mine() else mini(game.objects[0].size(), 3)):   # 왕이 고르는 중엔 카드만
 		var c: Vector2 = M_OBJ[i]
 		_draw_object(c, str(game.objects[0][i]), true, my_gaze == "obj%d" % i, 1.25)
 		if i == dwell_idx:
@@ -370,18 +376,19 @@ func _draw_figure(c: Vector2, sc: float, a: float, eyes: bool) -> void:
 
 ## 협력자 (왕 뒤에 선 사람, 내가 노예일 때) — k = 교섭·보기 게이지 0~1 (−1 = 없음)
 func _draw_accomplice(c: Vector2, sc: float, k: float) -> void:
-	var sealed_acc: bool = bool(game.sealed[0]["acc"])
 	var deal: bool = bool(game.acc_deal[0])
+	var neg: bool = bool(game.negotiating[0])
 	var king_back: bool = bool(game.looking_back[1])
-	var a := 0.3 if sealed_acc else (1.0 if deal or k >= 0.0 or king_back else 0.65)
-	_draw_figure(c, sc, a, k >= 0.0 or deal or king_back)
+	var label_at := c + Vector2(0, -62.0 * sc - 8.0)   # 모자 위 (아래는 상대 몸·테이블에 가림)
+	if not deal and not neg and k < 0.0:
+		_draw_figure(c, sc, 0.18, false)   # 교섭 전: 아직 왕 뒤에 아무도 없음 — 자리만 흐리게
+		_text(label_at, "협력자 (교섭하면 섬)", 14, Color(1, 1, 1, 0.45))
+		return
+	_draw_figure(c, sc, 1.0, true)
 	if k >= 0.0:
 		_gauge(c + Vector2(0, 4) * sc, k)
-	var label_at := c + Vector2(0, -62.0 * sc - 8.0)   # 모자 위 (아래는 상대 몸·테이블에 가림)
-	if sealed_acc:
-		_text(label_at, "협력자 — 간파됨", 14, Color(1.0, 0.45, 0.4))
-	elif king_back:
-		_text(label_at, "왕이 이쪽을 보는 중!", 14, Color(1.0, 0.5, 0.4))
+	if king_back:
+		_text(label_at, "왕이 이쪽을 봄 — 교섭 멈춤" if neg else "왕이 이쪽을 보는 중!", 14, Color(1.0, 0.5, 0.4))
 	elif deal:
 		_text(label_at, "협력자 — 교섭됨", 14, Color(0.5, 1.0, 0.6))
 	else:
@@ -397,12 +404,16 @@ func _draw_back() -> void:
 		x += 80.0
 	draw_rect(Rect2(0, 640, 1280, 160), Color(0.15, 0.106, 0.086))
 	draw_line(Vector2(0, 640), Vector2(1280, 640), Color(0.235, 0.165, 0.125), 6.0)
-	var sealed_opp: bool = bool(game.sealed[int(game.slave)]["acc"])
-	_draw_figure(Vector2(640, 330), 1.9, 0.35 if sealed_opp else 1.0, true)
-	_text(Vector2(640, 330 - 62 * 1.9 - 10), "간파된 협력자 — 이제 신호를 못 보냄" if sealed_opp else "뒤에 선 사람 — 지금은 가만히 있다", 17,
-		Color(1, 0.5, 0.4) if sealed_opp else Color(1, 1, 1, 0.75))
+	if game.acc_present():   # 노예가 교섭했으면(또는 교섭 중) 협력자가 서 있음
+		_draw_figure(Vector2(640, 330), 1.9, 1.0, true)
+		var neg: bool = bool(game.negotiating[int(game.slave)])
+		_text(Vector2(640, 330 - 62 * 1.9 - 10), "누군가 상대와 눈짓을 주고받다 멈칫한다 — 상대의 협력자!" if neg else "뒤에 누군가 서 있다 — 상대의 협력자!", 18, Color(1, 0.6, 0.4))
+		_text(Vector2(640, 620), "협력자가 카드를 알려 주는 손짓을 하는 순간 뒤를 보면 간파", 15, Color(1, 1, 1, 0.65))
+	else:
+		_text(Vector2(640, 330), "뒤에 아무도 없다", 22, Color(1, 1, 1, 0.6))
+		_text(Vector2(640, 362), "(상대가 협력자와 교섭하지 않았음)", 15, Color(1, 1, 1, 0.45))
 	_text(Vector2(640, 672), "뒤를 보는 중 — 테이블과 상대가 안 보여요 ('!'·시선 불빛도 안 보임)", 16, Color(1, 0.9, 0.45))
-	_text(Vector2(640, 700), "상대도 당신이 뒤를 보는 걸 알아요 · 이때 상대가 협력자와 신호하면 바로 간파", 15, Color(1, 1, 1, 0.7))
+	_text(Vector2(640, 700), "상대도 당신이 뒤를 보는 걸 알아요", 15, Color(1, 1, 1, 0.7))
 	_text(Vector2(640, 732), "W · '뒤돌아보기' 버튼 · 화면 클릭 = 다시 앞을 봄", 15, Color(0.5, 0.95, 1.0))
 
 
@@ -416,10 +427,7 @@ func _draw_hints() -> void:
 	for k in game.objects[0]:
 		if CheatRules.is_mirror(str(k)):
 			has_mirror = true
-	if bool(game.sealed[0]["peek"]):
-		msg = "엿보기 봉인됨 — 반사경이 압수됨"
-		col = Color(1.0, 0.45, 0.4)
-	elif bool(game.randomized):
+	if bool(game.randomized):
 		msg = "상대가 무작위로 냄 — 엿보기·협력자 안 통함"
 		col = Color(1.0, 0.45, 0.4)
 	elif bool(game.covered):
@@ -432,7 +440,9 @@ func _draw_hints() -> void:
 	_text(Vector2(640, 530), msg, 15, col)
 	if bool(game.looking_back[1]):
 		_text(Vector2(640, 554), "상대가 뒤를 보는 중 — 반사경은 들키지 않지만, 협력자를 보면 바로 간파", 15, Color(1, 0.7, 0.5))
-	elif bool(game.acc_deal[0]) and not bool(game.sealed[0]["acc"]) and not bool(game.randomized) and not bool(game.info_done):
+	elif not bool(game.acc_deal[0]) and not bool(game.negotiating[0]) and float(game.t) < float(game.blind_until) and str(game.why_not(0, "negotiate")) == "":
+		_text(Vector2(640, 554), "시선 끌기 중 — 지금 '협력자 교섭'(키 2)을 할 수 있어요", 15, Color(0.5, 0.95, 1.0))
+	elif bool(game.acc_deal[0]) and not bool(game.randomized) and not bool(game.info_done):
 		_text(Vector2(640, 554), "'협력자 보기'를 %.1f초 누르고 있으면 상대 카드 — 상대가 뒤돌아보면 간파" % CheatRules.ACC_LOOK_SECONDS, 15, Color(0.5, 0.95, 1.0))
 
 

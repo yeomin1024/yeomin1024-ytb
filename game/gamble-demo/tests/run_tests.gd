@@ -1,4 +1,5 @@
-# VERSION: v0.10.0 — 2026-11-29 — 방어(가리기·바꿔치기·무작위) = 고르는 중 + 속임수 경고 뒤 · 뒤돌아보기 = 켜고 끄는 상태(횟수 제한 없음 · 뒤를 보는 동안 테이블 안 보임 · 그동안 교섭·협력자 보기 = 간파) · 경고 · AI 행동 켜기·끄기 — 웹판 tests/core.test.js v0.10.0-web.1 과 같은 시험
+# VERSION: v0.11.0 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자(경고·교섭 멈춤) · 간파 = 협력자 보기 중 손짓 → 협력자 떠남 · 시선 끌기 중 왕이 내도 붙잡음 · 노예 턴 시선 끌기 중 교섭 · 경고 2개 패배·봉인 없앰 — 웹판 tests/core.test.js v0.11.0-web.1 과 같은 시험
+# 이전 VERSION: v0.10.0 — 2026-11-29 — 방어(가리기·바꿔치기·무작위) = 고르는 중 + 속임수 경고 뒤 · 뒤돌아보기 = 켜고 끄는 상태(횟수 제한 없음 · 뒤를 보는 동안 테이블 안 보임 · 그동안 교섭·협력자 보기 = 간파) · 경고 · AI 행동 켜기·끄기 — 웹판 tests/core.test.js v0.10.0-web.1 과 같은 시험
 # 이전 VERSION: v0.9.0 — 2026-11-29 — 협력자 교섭·의심 불·협력자 보기·뒤돌아보기 시험 (부르기·몸 수색 시험은 지움) · 무작위는 고르는 중에만 · 가리기·바꿔치기 매치당 1번 — 웹판 tests/core.test.js v0.9.0-web.1 과 같은 시험
 # 이전 VERSION: v0.8.2 — 2026-11-29 — 시험 더함: 턴 시간 제한 끄기 (사람 차례·판단은 기다림, AI 는 제 속도)
 # 이전 VERSION: v0.8.0 — 2026-11-26 — 30초 턴 · 방어는 낸 뒤에만 · '!' 표시·게이지 · 협력자 부르기(주시 → 가능성)·이어폰 정보 · 물건 확인/몸 수색 · 성공 시 그 턴 무효 · 횟수 제한 시험
@@ -7,7 +8,7 @@
 #
 # 실행 (저장소 맨 위에서):
 #   godot --headless --path game/gamble-demo --script res://tests/run_tests.gd
-# 실패가 하나라도 있으면 종료 코드 1. (같은 시험을 웹판 core.js 로 먼저 돌려 114개 통과 확인 — node game/gamble-web/tests/core.test.js)
+# 실패가 하나라도 있으면 종료 코드 1. (같은 시험을 웹판 core.js 로 먼저 돌려 127개 통과 확인 — node game/gamble-web/tests/core.test.js)
 extends SceneTree
 
 const RankCards = preload("res://core/rank_cards.gd")
@@ -34,6 +35,7 @@ func _initialize() -> void:
 		["peek_gauge", _t_peek_gauge],
 		["marks_regardless", _t_marks_regardless],
 		["negotiate", _t_negotiate],
+		["attention_holds_turn", _t_attention_holds_turn],
 		["negotiate_ai_seen_by_human_king", _t_negotiate_ai_seen_by_human_king],
 		["attention_hides_negotiation", _t_attention_hides_negotiation],
 		["acc_look", _t_acc_look],
@@ -46,7 +48,7 @@ func _initialize() -> void:
 		["defenses", _t_defenses],
 		["attention", _t_attention],
 		["ai_judge", _t_ai_judge],
-		["two_strikes", _t_two_strikes],
+		["no_strike_loss_no_seal", _t_no_strike_loss_no_seal],
 		["judge", _t_judge],
 		["buttons_match_rules", _t_buttons_match_rules],
 		["ai_ignores_hidden_card", _t_ai_ignores_hidden_card],
@@ -279,8 +281,38 @@ func _t_negotiate() -> void:
 	m4.start_negotiate()
 	_run(m4, 1.0, "table")
 	m4.commit_by(int(m4.king), int(m4.hands[m4.king][0]))
-	_check(not bool(m4.negotiating[0]) and not bool(m4.acc_deal[0]) and str(m4.why_not(0, "negotiate")) == "king_choosing_only",
-		"왕이 내면 교섭 끊김 · 노예 턴엔 못 함")
+	_check(int(m4.phase) == GambleMatch.Phase.SLAVE_TURN and bool(m4.negotiating[0]), "왕이 내도 하던 교섭은 이어짐")
+	_run(m4, 1.6, "table")
+	_check(bool(m4.acc_deal[0]), "내 차례에 교섭 끝 → 협력자 보기 가능")
+	var m5 = _hm(10, w2, [])
+	_start_slave(m5)
+	_check(str(m5.why_not(0, "negotiate")) == "attention_only", "내 차례엔 시선 끌기 없이 교섭 못 함")
+	_check(bool(m5.attention()["ok"]) and bool(m5.start_negotiate()["ok"]), "시선 끌기 뒤엔 교섭 시작")
+	_run(m5, 2.6, "table")
+	_check(bool(m5.acc_deal[0]) and str(m5.why_not(0, "acc_look")) == "", "교섭 성공 → 협력자 보기")
+
+
+func _t_attention_holds_turn() -> void:
+	var w = _brain("inert")
+	w.force_watch = "face"
+	var m = _hm(28, w, [])
+	m.round_index = 0
+	m.start()
+	m.plan[m.king]["commit_at"] = 1.0
+	m.plan[m.king]["random"] = false
+	_check(bool(m.attention()["ok"]), "왕이 고르는 중 시선 끌기")
+	_run(m, 1.5, "table")
+	_check(int(m.committed[m.king]) != -1 and int(m.phase) == GambleMatch.Phase.KING_TURN and float(m.hold_until) > float(m.t) and not _first(m, "hold").is_empty(),
+		"왕이 냈어도 시선 끌기가 끝날 때까지 넘어가지 않음")
+	_check(bool(m.start_negotiate()["ok"]), "그동안 나는 계속 행동 (교섭)")
+	_run(m, 1.6, "table")
+	_check(int(m.phase) == GambleMatch.Phase.SLAVE_TURN and bool(m.negotiating[0]), "시선 끌기 끝 → 내 차례 (교섭은 이어짐)")
+	var m2 = _hm(29, _brain("inert"), [])
+	m2.round_index = 0
+	m2.start()
+	m2.plan[m2.king]["commit_at"] = 1.0
+	_run(m2, 1.2, "table")
+	_check(int(m2.phase) == GambleMatch.Phase.SLAVE_TURN and _first(m2, "hold").is_empty(), "시선 끌기 없으면 바로 넘어감")
 
 
 func _t_negotiate_ai_seen_by_human_king() -> void:
@@ -333,11 +365,11 @@ func _t_turnaround_after_commit() -> void:
 	m.acc_deal[1] = true
 	m._set_gaze(1, "accomplice")
 	var r: Dictionary = m.turnaround()
-	_check(bool(r["ok"]) and bool(r["hit"]) and int(m.strikes[1]) == 1 and bool(m.sealed[1]["acc"]) and not bool(m.acc_deal[1]) \
-		and int(m.phase) == GambleMatch.Phase.KING_TURN and not bool(m.looking_back[0]), "협력자를 보는 순간 뒤돌아봄 → 간파 · 무효 · 앞을 봄")
+	_check(bool(r["ok"]) and bool(r["hit"]) and int(m.strikes[1]) == 1 and not bool(m.acc_deal[1]) \
+		and int(m.phase) == GambleMatch.Phase.KING_TURN and not bool(m.looking_back[0]), "협력자가 카드를 알려 주는 순간 뒤돌아봄 → 간파 · 협력자 떠남 · 무효")
 	_check(bool(m.alerted[0]), "간파 = 경고")
 	m.commit(int(m.hands[0][0]))
-	_check(str(m.why_not(0, "turnaround")) == "sealed", "간파된 노예엔 더 안 씀")
+	_check(str(m.why_not(0, "turnaround")) == "" and str(m.why_not(1, "negotiate")) == "attention_only", "봉인 없음 — 뒤돌아보기도 그대로, 노예는 다시 교섭할 수 있음")
 	var m2 = _hm(12, _brain("inert"))
 	m2.start()
 	m2.commit(int(m2.hands[0][0]))
@@ -349,7 +381,7 @@ func _t_turnaround_after_commit() -> void:
 	_check(str(m2.why_not(0, "inspect")) == "looking_back" and str(m2.why_not(0, "turnaround")) == "looking_back", "뒤를 보는 동안 물건 확인 ✗")
 	m2._set_gaze(1, "accomplice")
 	m2._check_back("watch")
-	_check(int(m2.strikes[1]) == 1 and bool(m2.sealed[1]["acc"]) and not bool(m2.looking_back[0]), "뒤를 보는 동안 협력자를 보면 바로 간파")
+	_check(int(m2.strikes[1]) == 1 and not bool(m2.acc_deal[1]) and not bool(m2.looking_back[0]), "뒤를 보는 동안 협력자가 손짓하면 바로 간파")
 	var m3 = _hm(14, _brain("inert"))
 	m3.start()
 	m3.commit(int(m3.hands[0][0]))
@@ -369,13 +401,23 @@ func _t_turnaround_while_choosing() -> void:
 	m.start()
 	_run_until(m, func(): return bool(m.negotiating[1]), "table", 10.0)
 	var r: Dictionary = m.turnaround()
-	_check(bool(r["ok"]) and bool(r["hit"]) and int(m.strikes[1]) == 1 and bool(m.sealed[1]["acc"]) and not bool(m.negotiating[1]) \
-		and int(m.phase) == GambleMatch.Phase.KING_TURN, "고르는 중: 교섭하는 순간 뒤돌아봄 → 간파")
+	var bv := _first(m, "back_view")
+	_check(bool(r["ok"]) and not bool(r["hit"]) and not bv.is_empty() and bool(bv["present"]) and int(m.strikes[1]) == 0 and bool(m.alerted[0]) and bool(m.acc_seen[0]),
+		"교섭 중에 뒤돌아봄 → 협력자가 서 있음 = 속임수 경고 (간파는 아님)")
+	var p0 := float(m.negotiate_progress[1])
+	_run(m, 0.5, "table")
+	_check(bool(m.negotiating[1]) and float(m.negotiate_progress[1]) == p0, "왕이 뒤를 보는 동안 교섭이 멈춤")
+	var m1 = _hm(20, _brain("inert"), [])
+	m1.start()
+	m1.turnaround()
+	var bv1 := _first(m1, "back_view")
+	_check(not bv1.is_empty() and not bool(bv1["present"]) and not bool(m1.alerted[0]), "교섭 안 했으면 뒤에 아무도 없음")
 	var m2 = _hm(16, _brain("inert"), [])
 	_start_king_choosing(m2)
 	m2.start_negotiate()
 	m2._turnaround(int(m2.king), "test")
-	_check(int(m2.strikes[0]) == 1 and bool(m2.sealed[0]["acc"]) and not bool(m2.negotiating[0]), "AI 왕이 뒤돌아봄 → 내 교섭 간파")
+	_check(int(m2.strikes[0]) == 0 and bool(m2.negotiating[0]) and bool(m2.acc_seen[m2.king]) and bool(m2.alerted[m2.king]),
+		"AI 왕이 뒤돌아봄 → 내 협력자를 봄 (경고) · 간파는 아님")
 	var m3 = _hm(17, _brain("inert"), [])
 	m3.start()
 	m3.turnaround()
@@ -401,7 +443,7 @@ func _t_back_blinds_table() -> void:
 	m2._turnaround(int(m2.king), "test")
 	_check(bool(m2.start_acc_look()["ok"]), "버튼은 눌리지만")
 	m2.tick(DT, "table")
-	_check(int(m2.strikes[0]) == 1 and bool(m2.sealed[0]["acc"]), "뒤를 보는 왕 앞에서 협력자를 보면 간파")
+	_check(int(m2.strikes[0]) == 1 and not bool(m2.acc_deal[0]), "뒤를 보는 왕 앞에서 협력자 보기 → 간파")
 
 
 func _ai_king_watcher():
@@ -460,9 +502,9 @@ func _t_ai_turnaround() -> void:
 		_start_king_choosing(k)
 		k.start_negotiate()
 		_run(k, 1.5, "table")
-		if bool(k.sealed[0]["acc"]) and int(k.strikes[0]) == 1:
+		if bool(k.acc_seen[k.king]) and int(k.strikes[0]) == 0:
 			kt += 1
-	_check(kt >= 7, "고르는 중 교섭 손짓을 보면 AI 왕이 뒤돌아봐 간파 (%d/10)" % kt)
+	_check(kt >= 7, "고르는 중 교섭 손짓을 보면 AI 왕이 뒤돌아봐 협력자를 봄 (%d/10)" % kt)
 
 
 func _t_ai_allow() -> void:
@@ -474,7 +516,7 @@ func _t_ai_allow() -> void:
 	for i in 40:
 		var r := RandomNumberGenerator.new()
 		r.seed = i
-		var p: Dictionary = b.slave_plan(r, {"objects": ["lighter", "glass"], "sealed_peek": false, "sealed_acc": false, "acc_deal": true, "lamp": false,
+		var p: Dictionary = b.slave_plan(r, {"objects": ["lighter", "glass"], "acc_deal": true, "lamp": false,
 			"covered": false, "randomized": false, "strikes": 0, "attention_left": 1})
 		if int(p["peek_obj"]) >= 0 or int(p["bait_obj"]) >= 0 or bool(p["attention"]):
 			ok = false
@@ -522,7 +564,7 @@ func _t_inspect() -> void:
 	m.start()
 	m.commit(int(m.hands[0][0]))
 	var r: Dictionary = m.inspect(0)
-	_check(bool(r["ok"]) and bool(r["hit"]) and int(m.strikes[1]) == 1 and bool(m.sealed[1]["peek"]) and m.objects[1] == ["glass"],
+	_check(bool(r["ok"]) and bool(r["hit"]) and int(m.strikes[1]) == 1 and m.objects[1] == ["glass"],
 		"반사경 물건 확인 → 적중 · 압수 · 봉인")
 	_check(int(m.phase) == GambleMatch.Phase.KING_TURN and int(m.turn_in_round) == 1 and m.committed == [-1, -1] and not _first(m, "turn_void").is_empty(),
 		"그 턴 무효 → 같은 턴 다시 고름")
@@ -587,7 +629,7 @@ func _t_ai_judge() -> void:
 	_start_slave(m)
 	_run(m, 1.6, "obj0")
 	m.commit(int(m.hands[0][0]))
-	_check(int(m.strikes[0]) == 1 and bool(m.sealed[0]["peek"]) and int(m.phase) == GambleMatch.Phase.KING_TURN and m.objects[0].is_empty(),
+	_check(int(m.strikes[0]) == 1 and int(m.phase) == GambleMatch.Phase.KING_TURN and m.objects[0].is_empty(),
 		"AI 왕이 판단 때 '!' 반사경 물건을 확인 → 적중 · 무효")
 	var m2 = _hm(18, _brain("inert"), ["lighter"])
 	_start_slave(m2)
@@ -599,15 +641,19 @@ func _t_ai_judge() -> void:
 	_check(int(m2.phase) == GambleMatch.Phase.REVEALED, "AI 판단 끝 → 공개")
 
 
-func _t_two_strikes() -> void:
+func _t_no_strike_loss_no_seal() -> void:
 	var k = _brain("inert")
 	k.expose_rate = 10.0
-	var m = _hm(19, k, ["lighter"])
+	var m = _hm(19, k, ["lighter", "cigcase"])
 	_start_slave(m)
 	m.strikes[0] = 1
 	_run(m, 1.6, "obj0")
 	m.commit(int(m.hands[0][0]))
-	_check(m.is_over() and int(m.winner) == 1 and str(m.end_reason) == "CAUGHT_TWICE", "경고 2개 → 즉시 패배")
+	_check(not m.is_over() and int(m.strikes[0]) == 2 and int(m.phase) == GambleMatch.Phase.KING_TURN and m.objects[0] == ["cigcase"],
+		"두 번 들켜도 패배 없음 · 그 턴 무효 · 들킨 물건만 압수")
+	_run_until(m, func(): return int(m.phase) == GambleMatch.Phase.SLAVE_TURN, "table")
+	_run(m, 1.6, "obj0")
+	_check(str(_first(m, "info").get("source", "")) == "peek", "봉인 없음 — 다른 반사경으로 다시 엿볼 수 있음")
 
 
 func _t_judge() -> void:
@@ -623,7 +669,7 @@ func _t_judge() -> void:
 ## 화면 버튼이 켜지는 조건(why_not == "")과 실제 행동 결과가 같은지 — 상태 9가지 × 행동 12가지
 func _t_buttons_match_rules() -> void:
 	var ids := ["lighter", "lighter_plain", "negotiate", "acc_look", "attention", "cover", "random", "fake", "inspect", "turnaround", "turn_front", "judge_done"]
-	for st in ["king_turn", "king_turn_alerted", "king_back", "king_slave_turn", "king_slave_turn_back", "king_judge", "slave_king_turn", "slave_slave_turn", "slave_slave_turn_deal"]:
+	for st in ["king_turn", "king_turn_alerted", "king_back", "king_slave_turn", "king_slave_turn_back", "king_judge", "slave_king_turn", "slave_slave_turn", "slave_slave_turn_deal", "slave_slave_turn_attention"]:
 		var bad := PackedStringArray()
 		for id in ids:
 			var m = _state(str(st))
@@ -660,6 +706,8 @@ func _state(kind: String):
 		_run_until(m, func(): return int(m.phase) == GambleMatch.Phase.SLAVE_TURN, "table")
 		if kind.ends_with("deal"):
 			m.acc_deal[0] = true
+		if kind.ends_with("attention"):
+			m.blind_until = float(m.t) + 3.0
 	return m
 
 
@@ -788,8 +836,7 @@ func _t_auto_match_sane() -> void:
 		var m = GambleMatch.new()
 		m.setup(s, _brain("cheater"), _brain("gambler"))
 		m.run_auto()
-		ok = ok and m.is_over() and maxi(int(m.strikes[0]), int(m.strikes[1])) <= CheatRules.STRIKES_TO_LOSE
-		if str(m.end_reason) == "CAUGHT_TWICE":
-			caught2 += 1
-	_check(ok, "AI 대 AI 100판: 끝까지 가고, 경고 ≤ 2")
-	print("[TEST] auto_matches=100 caught_twice=%d" % caught2)
+		ok = ok and m.is_over() and str(m.end_reason) == "SCORE"
+		caught2 += int(m.strikes[0]) + int(m.strikes[1])
+	_check(ok, "AI 대 AI 100판: 끝까지 가고 점수로만 끝남")
+	print("[TEST] auto_matches=100 caught_total=%d" % caught2)

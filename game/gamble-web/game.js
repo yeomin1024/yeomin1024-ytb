@@ -1,4 +1,5 @@
-// VERSION: v0.10.0-web.1 — 2026-11-29 — (상대 보기·뒤돌아보기 중엔 마우스가 버튼 위여도 시선 고정 — 브라우저 시험에서 찾음) 왕: 고르는 중 버튼 = 상대 보기·뒤돌아보기·무작위·가리기·바꿔치기(경고 뒤 열림) · 뒤돌아보기 = 켜고 끄기(W, 고르는 중·낸 뒤·판단 때) — 뒤 화면(뒤에 선 사람)·테이블 안 보임 · 상대 왕이 뒤를 보면 뒤통수·안내 · 설정 '상대 행동 (O)' 창: AI 행동 11가지 켜기·끄기
+// VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤 화면: 교섭했으면 협력자, 아니면 아무도 없음 · 시선 끌기 중 붙잡음 안내 · 왕이 고르는 중 내 물건 숨김(카드만) · 노예 턴 교섭 버튼(시선 끌기 중) · 경고 ●○·봉인 표시 없앰
+// 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — (상대 보기·뒤돌아보기 중엔 마우스가 버튼 위여도 시선 고정 — 브라우저 시험에서 찾음) 왕: 고르는 중 버튼 = 상대 보기·뒤돌아보기·무작위·가리기·바꿔치기(경고 뒤 열림) · 뒤돌아보기 = 켜고 끄기(W, 고르는 중·낸 뒤·판단 때) — 뒤 화면(뒤에 선 사람)·테이블 안 보임 · 상대 왕이 뒤를 보면 뒤통수·안내 · 설정 '상대 행동 (O)' 창: AI 행동 11가지 켜기·끄기
 // 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 협력자 = 왕 뒤에 선 사람(그림) · 왕: [상대 보기](V) 켜고 끄기 · 무작위는 고르는 중 · 상대 클릭 = 뒤돌아보기 · 노예: [협력자 교섭]·[협력자 보기] 누르고 있기(키 2) · 단계마다 그 단계 버튼만 · 의심 칸 = '협력자 의심' 불
 // 이전 VERSION: v0.8.2-web.1 — 2026-11-29 — '턴 시간 제한' 체크(기본 꺼짐 — 내 차례·내 판단은 내가 고를 때까지) · 꺼져 있으면 시간 막대 대신 "제한 없음"
 // 이전 VERSION: v0.8.0-web.1 — 2026-11-27 — Godot 데모 v0.8.0 화면(scenes/main.gd · scenes/table_view.gd)을 캔버스 + HTML 로 옮김
@@ -42,7 +43,7 @@
     ["judge_done", "king", "판단 끝 · 공개", "Enter", "바로 카드 공개", [JG]],
     ["lighter", "slave", "반사경 라이터 놓기", "1", "1.5초 보면 상대 카드", [KT, ST]],
     ["lighter_plain", "slave", "빈 라이터 놓기", "3", "미끼 — '!' 만 뜸", [KT, ST]],
-    ["negotiate", "slave", "협력자 교섭 (누르고 있기)", "2", "2.5초 — 상대가 보면 의심 불", [KT]],
+    ["negotiate", "slave", "협력자 교섭 (누르고 있기)", "2", "2.5초 — 상대가 보면 의심 불", [KT, ST]],
     ["acc_look", "slave", "협력자 보기 (누르고 있기)", "2", "1.8초 — 상대가 뒤돌아보면 간파", [ST]],
     ["attention", "slave", "시선 끌기", "F", "3초간 상대가 내 행동을 못 봄", [KT, ST]],
   ];
@@ -54,13 +55,14 @@
   const RULES_HTML =
     '<h3>한 턴의 흐름</h3>' +
     '<span class="k">왕</span>이 카드를 고름 → <span class="s">노예</span>가 엿보고 고름 → 왕이 판단 → 공개 · 차례마다 <b>30초</b>(설정에서 끄기)<br>' +
-    '<b>협력자</b>는 왕 뒤에 서 있어요. 노예가 협력자를 봐도 왕 눈엔 <b>자기를 보는 것과 똑같아</b> 보여요.<br><br>' +
+    '<b>협력자</b>는 노예가 교섭해야 왕 뒤에 서요. 노예가 협력자를 봐도 왕 눈엔 <b>자기를 보는 것과 똑같아</b> 보여요.<br><br>' +
     '<span class="s">노예 (공격)</span> 반사경 물건을 <b>1.5초</b> 계속 보면 상대 카드 — 게이지가 차면 상대에게 <span class="lamp">\'!\'</span><br>' +
-    '&nbsp;&nbsp;<b>왕이 고르는 동안</b> \'협력자 교섭\' <b>2.5초</b> 누르고 있기 — 왕이 0.5초 넘게 보면 <span class="red">\'협력자 의심\' 불</span> → 교섭되면 그 판 동안 <b>내가 고를 때</b> \'협력자 보기\' <b>1.8초</b><br>' +
-    '<span class="k">왕 (방어)</span> <b>고르는 중</b>: 상대 보기 · 뒤돌아보기 · <b>속임수 경고(\'!\'·의심 불)가 한 번이라도 뜨면</b> 무작위로 내기 · 가리기 · 바꿔치기(가리기·바꿔치기는 매치당 1번)<br>' +
-    '&nbsp;&nbsp;<b>낸 뒤</b>: 물건 클릭 = 물건 확인 · 뒤돌아보기 &nbsp;/&nbsp; <b>뒤돌아보기</b>(W, 켜고 끄기, 횟수 제한 없음) — 뒤를 보는 동안 테이블이 안 보이고(\'!\' 안 뜸) 상대도 그걸 봐요. 그때 상대가 교섭하거나 협력자를 보면 <span class="red">간파</span><br>' +
-    '밝혀내기 성공: 상대 <span class="red">경고</span> +1 · 그 속임수 봉인 · <b>그 턴 무효 → 다시 고름</b> / 물건 확인 헛짚음: 내 다음 차례 −10초<br><br>' +
-    '<span class="red">경고 2개 = 즉시 패배</span> · 카드: 왕 &gt; 시민 &gt; 암살자 &gt; 왕 · 점수: 왕 측 승 +1, 노예 측 승 +4 · 6판<br>' +
+    '&nbsp;&nbsp;\'협력자 교섭\' <b>2.5초</b> 누르고 있기 — <b>왕이 고르는 동안</b>, 또는 <b>내 차례엔 시선 끌기 중에</b>. 왕이 0.5초 넘게 보면 <span class="red">\'협력자 의심\' 불</span><br>' +
+    '&nbsp;&nbsp;교섭이 되면 그 판 동안 <b>내가 고를 때</b> \'협력자 보기\' <b>1.8초</b> → 왕 카드 · <b>시선 끌기</b> 중엔 왕이 내도 끝날 때까지 내가 계속 행동<br>' +
+    '<span class="k">왕 (방어)</span> <b>고르는 중</b>: 상대 보기 · 뒤돌아보기 · <b>속임수 경고(\'!\'·의심 불·뒤의 협력자)가 한 번이라도 뜨면</b> 무작위로 내기 · 가리기 · 바꿔치기(가리기·바꿔치기는 매치당 1번)<br>' +
+    '&nbsp;&nbsp;<b>뒤돌아보기</b>(W, 켜고 끄기, 언제나) — 뒤를 보는 동안 테이블이 안 보이고 상대도 그걸 봐요. 교섭한 노예면 협력자가 서 있고, 그때 협력자가 <b>카드를 알려 주는 손짓</b>을 하면 <span class="red">간파</span><br>' +
+    '밝혀내기 성공(물건 확인 · 간파): <b>그 턴 무효 → 다시 고름</b> · 들킨 반사경 물건은 압수 · 간파된 협력자는 떠남(다시 교섭 가능) / 물건 확인 헛짚음: 내 다음 차례 −10초<br><br>' +
+    '카드: 왕 &gt; 시민 &gt; 암살자 &gt; 왕 · 점수: 왕 측 승 +1, 노예 측 승 +4 · 6판 (점수로만 승부)<br>' +
     '<span class="muted">마우스(터치) = 내 시선 · 버튼 위에선 시선이 그대로 · 설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 실제 돈과 무관</span>';
   const TOAST_SECONDS = 2.8, TOAST_MAX = 3;
 
@@ -111,7 +113,7 @@
     if (view.mode === "back") return "back";
     if (view.mode === "theirs" && game.phase === Phase.KING_TURN && game.king === 0) return "face"; // [상대 보기] = 상대를 지켜봄
     if (view.mode === "mine") {
-      for (let i = 0; i < Math.min(game.objects[0].length, 3); i++) if (inObj(p, M_OBJ[i])) return "obj" + i;
+      if (!kingChoosingMine()) for (let i = 0; i < Math.min(game.objects[0].length, 3); i++) if (inObj(p, M_OBJ[i])) return "obj" + i;
       if (p[1] < M_TOP_Y) return game.slave === 0 ? "face" : "table"; // 노예: 위쪽 = 왕을 봄 (미끼) · 왕은 [상대 보기]로
       if (p[1] >= HAND_ZONE_Y) return "own_card";
       return "table";
@@ -140,6 +142,8 @@
 
   // ───────────────────────── 테이블 그리기 ─────────────────────────
   const slaveVisible = () => game.t >= game.blind_until;
+  // 내가 왕이고 고르는 중 (내 테이블) — 물건은 숨기고 카드만 (사용자 지시 "내 차례일 때는 물건 말고 카드만")
+  const kingChoosingMine = () => game.king === 0 && game.phase === Phase.KING_TURN;
   function dwellIndex(seat) {
     if (game.phase !== Phase.SLAVE_TURN || game.slave !== seat) return -1;
     const g = game.gaze[seat];
@@ -159,7 +163,7 @@
     const blind = aiSlave && game.phase === Phase.SLAVE_TURN && !slaveVisible();
     if (game.slave === 0) drawAccompliceAt(ACC_T, 1.0, game.negotiating[0] ? Math.min(1, game.negotiate_progress[0] / CheatRules.NEGOTIATE_SECONDS) : -1);
     drawOpponent(blind);
-    if (game.slave === 0 && game.looking_back[1]) text(640, 112 + 176, "상대가 뒤를 본다 — 지금 교섭하면 바로 들킴", 17, "rgb(255,140,115)");
+    if (game.slave === 0 && game.looking_back[1]) text(640, 112 + 176, game.acc_present() ? "상대가 뒤를 본다 — 내 협력자를 봄 · 교섭 멈춤" : "상대가 뒤를 본다 — 아무도 없음", 17, "rgb(255,140,115)");
     poly([[190, 440], [1090, 440], [1280, 800], [0, 800]], rgba(C_FELT));
     line(190, 440, 1090, 440, rgba(C_WOOD), 10);
     drawOpponentHands();
@@ -280,7 +284,7 @@
     }
     const meSlave = game.slave === 0;
     const dwellIdx = meSlave ? dwellIndex(0) : -1;
-    for (let i = 0; i < Math.min(game.objects[0].length, 3); i++) {
+    for (let i = 0; i < (kingChoosingMine() ? 0 : Math.min(game.objects[0].length, 3)); i++) { // 왕이 고르는 중엔 카드만
       const c = M_OBJ[i];
       drawObject(c, game.objects[0][i], true, view.my_gaze === "obj" + i, 1.25);
       if (i === dwellIdx) {
@@ -340,12 +344,16 @@
   }
   // 협력자 (왕 뒤에 선 사람, 내가 노예일 때) — k = 교섭·보기 게이지 0~1 (−1 = 없음)
   function drawAccompliceAt(c, sc, k) {
-    const sealed = game.sealed[0].acc, deal = game.acc_deal[0], kingBack = game.looking_back[1];
-    drawFigure(c, sc, sealed ? 0.3 : deal || k >= 0 || kingBack ? 1.0 : 0.65, k >= 0 || deal || kingBack);
+    const deal = game.acc_deal[0], neg = game.negotiating[0], kingBack = game.looking_back[1];
+    if (!deal && !neg && k < 0) { // 교섭 전: 아직 왕 뒤에 아무도 없음 — 자리만 흐리게
+      drawFigure(c, sc, 0.18, false);
+      text(c[0], c[1] - 62 * sc - 8, "협력자 (교섭하면 섬)", 14, "rgba(255,255,255,0.45)", 500);
+      return;
+    }
+    drawFigure(c, sc, 1.0, true);
     if (k >= 0) gauge(c[0], c[1] + 4 * sc, k);
     const ly = c[1] - 62 * sc - 8; // 모자 위 (아래는 상대 몸·테이블에 가림)
-    if (sealed) text(c[0], ly, "협력자 — 간파됨", 14, "rgb(255,115,102)");
-    else if (kingBack) text(c[0], ly, "왕이 이쪽을 보는 중!", 14, "rgb(255,128,102)");
+    if (kingBack) text(c[0], ly, neg ? "왕이 이쪽을 봄 — 교섭 멈춤" : "왕이 이쪽을 보는 중!", 14, "rgb(255,128,102)");
     else if (deal) text(c[0], ly, "협력자 — 교섭됨", 14, "rgb(128,255,153)");
     else text(c[0], ly, "협력자", 14, "rgba(255,255,255,0.6)", 500);
   }
@@ -355,25 +363,32 @@
     for (let x = 40; x < W; x += 80) line(x, 0, x, 640, "rgba(255,255,255,0.035)", 2);
     rect(0, 640, W, H - 640, "rgb(38,27,22)");
     line(0, 640, W, 640, "rgb(60,42,32)", 6);
-    const sealedOpp = game.sealed[game.slave].acc;
-    drawFigure([640, 330], 1.9, sealedOpp ? 0.35 : 1.0, true);
-    text(640, 330 - 62 * 1.9 - 10, sealedOpp ? "간파된 협력자 — 이제 신호를 못 보냄" : "뒤에 선 사람 — 지금은 가만히 있다", 17, sealedOpp ? "rgb(255,128,102)" : "rgba(255,255,255,0.75)");
+    if (game.acc_present()) { // 노예가 교섭했으면(또는 교섭 중) 협력자가 서 있음
+      drawFigure([640, 330], 1.9, 1.0, true);
+      const neg = game.negotiating[game.slave];
+      text(640, 330 - 62 * 1.9 - 10, neg ? "누군가 상대와 눈짓을 주고받다 멈칫한다 — 상대의 협력자!" : "뒤에 누군가 서 있다 — 상대의 협력자!", 18, "rgb(255,153,102)");
+      text(640, 620, "협력자가 카드를 알려 주는 손짓을 하는 순간 뒤를 보면 간파", 15, "rgba(255,255,255,0.65)", 500);
+    } else {
+      text(640, 330, "뒤에 아무도 없다", 22, "rgba(255,255,255,0.6)");
+      text(640, 362, "(상대가 협력자와 교섭하지 않았음)", 15, "rgba(255,255,255,0.45)", 500);
+    }
     text(640, 672, "뒤를 보는 중 — 테이블과 상대가 안 보여요 ('!'·시선 불빛도 안 보임)", 16, "rgb(255,230,115)");
-    text(640, 700, "상대도 당신이 뒤를 보는 걸 알아요 · 이때 상대가 협력자와 신호하면 바로 간파", 15, "rgba(255,255,255,0.7)", 500);
+    text(640, 700, "상대도 당신이 뒤를 보는 걸 알아요", 15, "rgba(255,255,255,0.7)", 500);
     text(640, 732, "W · '뒤돌아보기' 버튼 · 화면 클릭 = 다시 앞을 봄", 15, "rgb(128,242,255)");
   }
   function drawHints() {
     if (game.slave !== 0 || game.phase !== Phase.SLAVE_TURN || game.committed[0] !== -1) return;
     let msg, col = "rgb(255,230,115)";
     const hasMirror = game.objects[0].some((k) => CheatRules.is_mirror(k));
-    if (game.sealed[0].peek) { msg = "엿보기 봉인됨 — 반사경이 압수됨"; col = "rgb(255,115,102)"; }
-    else if (game.randomized) { msg = "상대가 무작위로 냄 — 엿보기·협력자 안 통함"; col = "rgb(255,115,102)"; }
+    if (game.randomized) { msg = "상대가 무작위로 냄 — 엿보기·협력자 안 통함"; col = "rgb(255,115,102)"; }
     else if (game.covered) { msg = "상대가 칩으로 가림 — 반사경 안 통함"; col = "rgb(255,115,102)"; }
     else if (hasMirror) msg = "반사경 물건을 1.5초 계속 보면 상대 카드 (게이지가 차면 상대에게 '!')";
     else msg = "반사경 물건이 없음 — 왼쪽 버튼으로 놓기";
     text(640, 530, msg, 15, col);
     if (game.looking_back[1]) text(640, 554, "상대가 뒤를 보는 중 — 반사경은 들키지 않지만, 협력자를 보면 바로 간파", 15, "rgb(255,178,128)");
-    else if (game.acc_deal[0] && !game.sealed[0].acc && !game.randomized && !game.info_done)
+    else if (!game.acc_deal[0] && !game.negotiating[0] && game.t < game.blind_until && game.why_not(0, "negotiate") === "")
+      text(640, 554, "시선 끌기 중 — 지금 '협력자 교섭'(키 2)을 할 수 있어요", 15, "rgb(128,242,255)");
+    else if (game.acc_deal[0] && !game.randomized && !game.info_done)
       text(640, 554, "'협력자 보기'를 1.8초 누르고 있으면 상대 카드 — 상대가 뒤돌아보면 간파", 15, "rgb(128,242,255)");
   }
   function drawHand() {
@@ -572,7 +587,7 @@
   // 누르고 있기: 상대(왕)가 고르는 중 = 협력자 교섭 · 내가 고르는 중 = 협력자 보기 (키 2 는 단계에 맞는 쪽)
   function holdDown(id) {
     if (!game || paused() || holding) return;
-    const which = id || (game.phase === Phase.KING_TURN ? "negotiate" : "acc_look");
+    const which = id || (game.phase === Phase.KING_TURN || !game.acc_deal[0] ? "negotiate" : "acc_look");
     const r = which === "negotiate" ? game.start_negotiate() : game.start_acc_look();
     if (!r.ok) toast("지금은 못 해요 — " + shortWhy(which, r.why || ""), "info");
     else holding = which;
@@ -626,10 +641,9 @@
       king_choosing_only: "상대가 고르는 중에만", my_choosing_only: "내가 고르는 중에만", slave_choosing_only: "상대가 고르는 중에만",
       no_deal: "교섭이 안 됨 — 상대가 고를 때 교섭", deal: "이미 교섭됨 (이번 판)", negotiating: "교섭 중", looking: "보는 중",
       not_negotiating: "교섭 중이 아님", no_alert: "속임수 경고('!'·의심 불) 뒤에", looking_back: "뒤를 보는 중엔 못 함",
-      not_now: "지금은 못 함", not_back: "뒤를 보고 있지 않음",
+      not_now: "지금은 못 함", not_back: "뒤를 보고 있지 않음", attention_only: "내 차례엔 시선 끌기 중에만",
     };
     if (code === "choosing_only" && (id === "cover" || id === "fake" || id === "random")) return "카드를 고르는 중에만";
-    if (code === "sealed") return id === "turnaround" ? "이미 협력자를 간파함" : id === "negotiate" || id === "acc_look" ? "협력자 간파됨 — 못 씀" : "봉인됨";
     return m[code] || code;
   }
 
@@ -698,8 +712,15 @@
         break;
       case "acc_deal": if (me) toast("협력자와 교섭 성공! 이번 판 동안 내가 고를 때 '협력자 보기'", "good"); break;
       case "alert": if (me) toast("속임수 경고! 이제 카드를 고를 때 가리기·바꿔치기·무작위를 쓸 수 있어요", "good"); break;
-      case "turn_back": toast(me ? "뒤를 본다 — 테이블이 안 보임 (W 로 앞 보기)" : "상대가 뒤를 본다 — 지금 협력자와 신호하면 들킴", me ? "info" : "warn"); break;
+      case "turn_back": toast(me ? "뒤를 본다 — 테이블이 안 보임 (W 로 앞 보기)" : "상대가 뒤를 본다 — 지금 협력자 보기를 하면 들킴", me ? "info" : "warn"); break;
       case "turn_front": if (!me && ev.why === "ai") toast("상대가 다시 앞을 본다", "info"); break;
+      case "back_view":
+        if (me) toast(ev.present ? "뒤에 누군가 서 있다 — 상대의 협력자! (속임수 경고)" : "뒤에 아무도 없다", ev.present ? "good" : "info");
+        else if (ev.present) toast("상대가 내 협력자를 봤다 — 교섭은 멈추고, 상대 방어가 열림", "bad");
+        break;
+      case "hold":
+        toast(game.slave === 0 ? "왕이 냈지만 시선 끌기 중 — 끝날 때까지 계속 행동할 수 있어요" : "상대가 시선을 끌었다 — 끝날 때까지 넘어가지 않음", game.slave === 0 ? "good" : "warn");
+        break;
       case "attention": toast(me ? "시선 끌기 — 3초 동안 상대가 못 봄" : "상대가 술잔을 쏟았다 — 3초간 상대 시선이 안 보임", me ? "good" : "warn"); break;
       case "cover": toast(me ? "가리기 준비 — 낼 카드에 칩 (반사경 차단)" : "상대가 칩을 올려 둠 — 반사경 안 통함", me ? "good" : "warn"); break;
       case "random":
@@ -735,15 +756,14 @@
     const turn = ev.kind === "turnaround", cut = game.time_limit ? ` −${CheatRules.EXPOSE_FAIL_CUT}초` : "";
     let msg, tone;
     if (turn) {
-      const doing = ev.what === "negotiating" ? "교섭하던" : "신호하던";
-      if (ev.by === 0 && ev.hit) { msg = `뒤돌아보기 적중! 협력자가 ${doing} 중 — 간파 · 상대 경고 ${ev.strikes[1]}/${CheatRules.STRIKES_TO_LOSE}`; tone = "good"; }
-      else if (ev.by === 0) { msg = `뒤돌아봤지만 아무 일 없음 — 헛짚음${cut ? " · 내 다음 차례" + cut : ""}`; tone = "bad"; }
-      else if (ev.hit) { msg = `들켰다! 상대가 뒤돌아봐 ${doing} 협력자를 간파 — 내 경고 ${ev.strikes[0]}/${CheatRules.STRIKES_TO_LOSE}`; tone = "bad"; }
-      else { msg = `상대가 뒤돌아봤다 — 헛짚음${cut ? " · 상대 다음 차례" + cut : ""}`; tone = "good"; }
+      if (ev.by === 0 && ev.hit) { msg = "뒤돌아보기 적중! 협력자가 카드를 알려 주던 손짓 — 간파 (협력자 떠남) · 그 턴 무효"; tone = "good"; }
+      else if (ev.by === 0) { msg = "뒤돌아봤지만 아무 일 없음"; tone = "bad"; }
+      else if (ev.hit) { msg = "들켰다! 협력자가 카드를 알려 주는 손짓을 상대가 봄 — 협력자 떠남 · 그 턴 무효"; tone = "bad"; }
+      else { msg = "상대가 뒤돌아봤다 — 아무것도 못 찾음"; tone = "good"; }
     } else {
-      if (ev.by === 0 && ev.hit) { msg = `물건 확인 적중! 반사경 발견 — 상대 경고 ${ev.strikes[1]}/${CheatRules.STRIKES_TO_LOSE}`; tone = "good"; }
+      if (ev.by === 0 && ev.hit) { msg = "물건 확인 적중! 반사경 발견 — 그 물건 압수 · 그 턴 무효"; tone = "good"; }
       else if (ev.by === 0) { msg = `물건 확인 헛짚음 — 빈 것${cut ? " · 내 다음 차례" + cut : ""}`; tone = "bad"; }
-      else if (ev.hit) { msg = `들켰다! 상대가 물건 확인 — 반사경 압수 · 내 경고 ${ev.strikes[0]}/${CheatRules.STRIKES_TO_LOSE}`; tone = "bad"; }
+      else if (ev.hit) { msg = "들켰다! 상대가 물건 확인 — 반사경 압수 · 그 턴 무효"; tone = "bad"; }
       else { msg = `상대 물건 확인 헛짚음${cut ? " · 상대 다음 차례" + cut : ""}`; tone = "good"; }
     }
     toast(msg, tone);
@@ -768,9 +788,8 @@
       const reason = lastMatchEnd.reason || game.end_reason;
       title.textContent = w === 0 ? "매치 승리!" : w === 1 ? "매치 패배" : "무승부";
       title.style.color = w === 0 ? "#7dff8a" : w === 1 ? "#ff6b5e" : "#fff";
-      if (reason === "CAUGHT_TWICE") lines.push(`<div class="cards">${w === 0 ? "상대가 두 번 들켰다" : "두 번 들켰다 — 즉시 패배"}</div>`);
       lines.push(`<div class="cards">최종 점수 나 ${game.scores[0]} : ${game.scores[1]} 상대</div>`);
-      if (reason === "CAUGHT_TWICE") for (const n of turnNotes) lines.push(`<div class="line">${esc(n)}</div>`);
+      lines.push(`<div class="line">들킨 횟수 — 나 ${game.strikes[0]}번 · 상대 ${game.strikes[1]}번</div>`);
       $("btn-result").textContent = "새 매치 ▶";
     } else {
       const r = lastReveal.result || 0;
@@ -801,21 +820,21 @@
     // 점수판
     const role = ph === Phase.IDLE ? "-" : meKing ? '<span class="role-king">왕 (방어)</span>' : '<span class="role-slave">노예 (공격)</span>';
     const pend = game.time_limit && game.pending_time[0] < 0 ? ` <span class="pend">다음 내 차례 ${Math.round(game.pending_time[0])}초</span>` : "";
-    const dots = (n) => '<span class="strike">' + "●".repeat(n) + "</span>" + "○".repeat(Math.max(CheatRules.STRIKES_TO_LOSE - n, 0));
     setHTML("score", `<div class="opp">${roundName(game.round_index)} · 상대: ${OPP_NAMES[opponentKind]}</div>` +
-      `<div class="big">나 ${game.scores[0]} : ${game.scores[1]} 상대</div><div>당신: ${role}${pend}</div>` +
-      `<div>경고 &nbsp;나 ${dots(game.strikes[0])} &nbsp; 상대 ${dots(game.strikes[1])}</div>`);
+      `<div class="big">나 ${game.scores[0]} : ${game.scores[1]} 상대</div><div>당신: ${role}${pend}</div>`);
     // 지금 할 일
     let title = "", sub = "", myMove = false;
     if (ph === Phase.IDLE) title = "책상 위 물건을 고르고 시작하세요";
+    else if (game._holding() && game.slave === 0) { title = "왕이 냈다 — 시선 끌기가 끝날 때까지 내가 행동"; sub = `${Math.max(0, game.hold_until - game.t).toFixed(1)}초 남음 · 협력자 교섭(키 2)·라이터 놓기`; myMove = true; }
+    else if (game._holding() && !game.looking_back[0]) { title = "상대가 시선을 끌었다 — 끝날 때까지 기다림"; sub = `${Math.max(0, game.hold_until - game.t).toFixed(1)}초 남음 · 뒤돌아보기(W)는 됨`; }
     else if (meKing && game.looking_back[0]) { title = "뒤를 보는 중 — 뒤에 선 사람을 확인하세요"; sub = "테이블이 안 보여요 · W(또는 화면 클릭)로 앞 보기"; myMove = true; }
     else if (ph === Phase.KING_TURN && meKing && view.peek_opp) { title = "상대를 지켜보는 중 — 수상한 손짓을 잡으세요"; sub = "0.5초 넘게 보면 '협력자 의심' 불 · 카드를 고르려면 '상대 보기'(V)를 다시"; myMove = true; }
     else if (ph === Phase.KING_TURN && meKing) { title = "내 차례 — 카드를 골라 엎으세요"; sub = game.alerted[0] ? "고르는 중: 가리기·바꿔치기·무작위 · 상대 보기(V) · 뒤돌아보기(W)" : "상대 보기(V)·뒤돌아보기(W) · 속임수 경고가 뜨면 가리기·바꿔치기·무작위"; myMove = true; }
-    else if (ph === Phase.KING_TURN && game.looking_back[1]) { title = "상대(왕)가 뒤를 본다 — 지금 교섭하면 들킴"; sub = "앞을 볼 때까지 기다리세요"; }
+    else if (ph === Phase.KING_TURN && game.looking_back[1]) { title = "상대(왕)가 뒤를 본다 — 교섭이 멈춤"; sub = "교섭했다면 협력자를 들켰어요 · 앞을 볼 때까지 기다리세요"; }
     else if (ph === Phase.KING_TURN) { title = "상대(왕)가 고르는 중 — 상대 시선을 보세요"; sub = "상대가 안 볼 때 '협력자 교섭'을 2.5초 누르고 있기 (키 2)"; }
     else if (ph === Phase.SLAVE_TURN && meKing) { title = "상대가 고르는 중 — 불빛과 '!' 를 보세요"; sub = "물건 클릭 = 물건 확인 · 상대 클릭(W) = 뒤돌아보기 — 그동안 테이블은 안 보임"; }
     else if (ph === Phase.SLAVE_TURN && game.looking_back[1]) { title = "내 차례 — 상대가 뒤를 보는 중!"; sub = "반사경은 안 들킴 · 협력자를 보면 바로 간파"; myMove = true; }
-    else if (ph === Phase.SLAVE_TURN) { title = "내 차례 — 엿보고 카드를 내세요"; sub = game.acc_deal[0] && !game.sealed[0].acc ? "반사경 1.5초 보기 · '협력자 보기' 1.8초 누르기 (키 2)" : "반사경 물건 1.5초 계속 보기 (상대에게 '!')"; myMove = true; }
+    else if (ph === Phase.SLAVE_TURN) { title = "내 차례 — 엿보고 카드를 내세요"; sub = game.acc_deal[0] ? "반사경 1.5초 보기 · '협력자 보기' 1.8초 누르기 (키 2)" : "반사경 물건 1.5초 보기 · 시선 끌기 뒤엔 협력자 교섭도 됨"; myMove = true; }
     else if (ph === Phase.JUDGE && meKing) { title = "판단하세요 — 상대가 속임수를 썼을까?"; sub = "'!' 물건을 클릭해 확인 · 아니면 '판단 끝' · 뒤돌아보기(W)도 됨"; myMove = true; }
     else if (ph === Phase.JUDGE) title = "상대가 판단 중…";
     else if (ph === Phase.REVEALED) title = "공개!";
@@ -849,15 +868,14 @@
       setText("lamp-label", lamp ? "협력자 의심 — 켜짐!" : "협력자 의심 — 꺼짐");
       let lines = `엿보기 '!' : 물건 ${marksN}개 · 물건 확인 ${game.inspect_left[0]}번 남음\n` +
         (game.alerted[0] ? "방어 열림 — 고를 때 가리기·바꿔치기·무작위" : "방어 잠김 — 속임수 경고가 뜨면 열림");
-      if (game.sealed[1].peek) lines += "\n반사경 압수함 (봉인)";
-      if (game.sealed[1].acc) lines += "\n협력자 간파함 (봉인)";
+      if (game.acc_seen[0]) lines += "\n뒤에서 상대의 협력자를 봤음";
       setText("sus-lines", lines);
       $("call-bar").hidden = true;
     } else {
       setText("sus-title", "내 속임수 상태"); $("sus-title").style.color = "var(--slave)";
       setText("lamp-label", lamp ? "상대가 교섭을 봤다 — 의심 불 켜짐" : "상대 의심 불 — 꺼짐 (안 들킴)");
       let acc = `협력자: 교섭 안 됨 (교섭 ${game.negotiate_left[0]}번 남음)`;
-      if (game.sealed[0].acc) acc = "협력자: 간파됨 — 못 씀";
+      if (game.negotiating[0] && game.looking_back[1]) acc = "협력자: 교섭 멈춤 — 왕이 뒤를 봄";
       else if (game.negotiating[0]) acc = "협력자: 교섭 중… 손 떼지 마세요";
       else if (game.acc_looking[0]) acc = "협력자: 신호 보는 중…";
       else if (game.acc_deal[0]) acc = "협력자: 교섭됨 (이번 판)";

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.17 — 2026-11-29 — 반론 27회차 '꼭대기 손실은 지금 사는 사람에겐 과장': 과거 가짜 반등 여섯 번에서 '저점보다 지금만큼(+18.4%) 오른 값'에 샀다면 그 폭락의 바닥까지 몇 % (separate.buy_now_like).
+# VERSION: v1.18 — 2026-11-29 — 반론 28회차 '주요 악재 고르는 규칙': 반등 저점마다 그 앞 30거래일 반도체 지수(^SOX)가 가장 크게 빠진 날 셋 (separate.worst_days_before_low) — 대본 '바닥 직전 지수가 크게 빠진 날들에 나온 소식'의 근거 (까닭은 research 사건 표 · 2022 진짜 = 09-13 물가 −6.2% · 10-07 수출 규제 −6.1% 둘 다).
+# 이전 v1.17 — 2026-11-29 — 반론 27회차 '꼭대기 손실은 지금 사는 사람에겐 과장': 과거 가짜 반등 여섯 번에서 '저점보다 지금만큼(+18.4%) 오른 값'에 샀다면 그 폭락의 바닥까지 몇 % (separate.buy_now_like).
 # 이전 v1.16 — 2026-11-29 — 반론 26회차 '확인하고 사면 늦는다': 2022 진짜 반등 확인일 → 12월 결정 날 → 8월 4일 가짜 꼭대기 값을 넘은 날 (separate.wait_2022) · 8월 4일 값을 되찾는 데 걸린 달.
 # 이전 v1.15 — 2026-11-29 — 반론 25회차 '주요 악재를 결과 보고 바꿔 끼움': 주요 악재 = 그 반등 저점 바로 앞에서 시장을 끌어내린 악재 (그때 알 수 있는 기준) 로 이름표를 맞춤 · 지금 = AI 투자 의심 (11-20 반도체 지수 −10.7% · 바탕에 금리·유가) · 2022 진짜 = '보도 → 그다음 결정이 같음'으로 확인.
 # 이전 v1.14 — 2026-11-29 — 사용자 대본 흐름 "…2022년 ~월 ~한 후 다시 전고점을 넘어…": 진짜 반등이 '바로 앞 가짜 반등 꼭대기(없으면 폭락 전 최고가)'를 처음 넘은 날 (separate.true_pass) — 2022·2025 는 폭락 전 최고가를 못 되찾아 '전고점' 대신 이 값을 씀.
@@ -55,7 +56,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.17"
+VERSION = "v1.18"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -590,6 +591,17 @@ def build() -> dict:
                            "min": min(x["to_trough_pct"] for x in bnl) if bnl else None, "max": max(x["to_trough_pct"] for x in bnl) if bnl else None}
     log("BUY_NOW_LIKE", up_now=sep["buy_now_like"]["up_now_pct"], rows=" ".join(f"{x['low']}:{x['to_trough_pct']}" for x in bnl),
         range=f"{sep['buy_now_like']['min']}~{sep['buy_now_like']['max']}")
+    # v1.18 반등 저점마다 그 앞 30거래일 반도체 지수 하루 낙폭 큰 날 셋
+    sx = S["^SOX"]
+    wd = []
+    for e in eps:
+        for r in e["rallies"]:
+            i = sx.idx(r["low_date"])
+            days = [(sx.d[j], round((sx.v[j] / sx.v[j - 1] - 1) * 100, 1)) for j in range(max(1, i - 29), i + 1)]
+            wd.append({"tag": e["tag"], "low": r["low_date"], "result": "가짜" if r["broken"] else ("진짜" if not e["ongoing"] else "지금"),
+                       "worst": [{"date": a, "pct": b} for a, b in sorted(days, key=lambda x: x[1])[:3]]})
+    sep["worst_days_before_low"] = wd
+    log("WORST_DAYS", rows=" | ".join(f"{x['tag']} {x['low']}: " + ",".join(f"{w['date'][5:]} {w['pct']}" for w in x["worst"]) for x in wd))
     ccs = sep["cause_check"]
     log("CAUSE", true=f"{ccs['true_main']}/{ccs['true_n']} 주요 악재 풀림", fake=f"main {ccs['fake_main']}/{ccs['fake_n']} · words {ccs['fake_words']} · side {ccs['fake_side']} · none {ccs['fake_none']}",
         now=" | ".join(f"{a}={b}" for a, b, _ in NOW_BAD))

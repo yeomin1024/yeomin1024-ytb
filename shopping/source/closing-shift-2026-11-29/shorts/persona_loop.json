@@ -1,0 +1,40 @@
+{
+ "tool": "persona_gate.py v1.2",
+ "about": "페르소나 반복 검증 기록 — guides/persona_loop.md",
+ "items": {
+  "closing-shift-2026-11-29-shorts": {
+   "script_exit": {
+    "rounds": [],
+    "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
+    "pending": {
+     "n": 1,
+     "sha": "c214e55b80c7d1f2",
+     "reviewers": [
+      "E1-P1"
+     ],
+     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_1.md",
+     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_exit_1",
+     "ours_idx": null,
+     "text": null,
+     "at": "2026-11-29T16:04:38Z"
+    }
+   },
+   "script_rebuttal": {
+    "rounds": [],
+    "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
+    "pending": {
+     "n": 1,
+     "sha": "c214e55b80c7d1f2",
+     "reviewers": [
+      "K1-반론"
+     ],
+     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_1.md",
+     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_rebuttal_1",
+     "ours_idx": null,
+     "text": null,
+     "at": "2026-11-29T16:04:38Z"
+    }
+   }
+  }
+ }
+}

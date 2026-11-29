@@ -1,0 +1,53 @@
+{
+ "version": "v1.0",
+ "sources": {
+  "minutes": {
+   "value": [
+    20,
+    30
+   ],
+   "note": "#closingshiftathome 은 보통 자기 전 20~30분 (여러 기사)",
+   "urls": [
+    "https://www.huffingtonpost.co.uk/entry/how-to-master-a-closing-shift-in-your-home-according-to-experts_uk_65e1d2f2e4b013678e14ed73",
+    "https://www.aol.com/20-minute-cleaning-routine-every-174300867.html"
+   ]
+  },
+  "steps": {
+   "value": [
+    "식탁·조리대 위 그릇·양념 치우기",
+    "손이 많이 닿는 곳 닦기",
+    "높은 곳부터 아래로 — 마지막에 바닥 쓸기",
+    "그릇 정리·싱크대 닦기"
+   ],
+   "note": "허프포스트 영국 — 세제 회사 Method 조언을 옮긴 순서 (항균 스프레이 단계는 대본에서 '행주로 닦기'로만 — 살균·항균 말 ✗)",
+   "urls": [
+    "https://www.huffingtonpost.co.uk/entry/how-to-master-a-closing-shift-in-your-home-according-to-experts_uk_65e1d2f2e4b013678e14ed73"
+   ]
+  },
+  "next_day": {
+   "value": "다음 날 준비 (도시락 싸기·커피 기계 준비 등)",
+   "note": "정리 전문가 판 (AOL)",
+   "urls": [
+    "https://www.aol.com/20-minute-cleaning-routine-every-174300867.html",
+    "https://www.aol.com/articles/nightly-game-changer-try-closing-231027760.html"
+   ]
+  },
+  "korea_step": {
+   "value": "음식물 쓰레기·분리수거할 것 한곳에 모으기",
+   "note": "⚖️ Claude 가 더한 한국 집 단계 (해외 원문에는 없음 — 대본에서 '한국 집이라면'으로 밝힘)"
+  },
+  "origin": {
+   "value": "틱톡 '#closingshiftathome' — 2023 무렵 바이럴 영상 (기사마다 만든 사람 이름이 다름 → 대본에 이름·연도 안 씀)"
+  },
+  "checked": "2026-11-29 검색 발췌 — ⚠️ 업로드 전 원문 확인"
+ },
+ "minutes": [
+  20,
+  30
+ ],
+ "steps": 4,
+ "say": {
+  "minutes": "20분에서 30분",
+  "tonight": "20분"
+ }
+}

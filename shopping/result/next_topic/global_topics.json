@@ -1,0 +1,2632 @@
+{
+ "version": "v1.0.1",
+ "asof": "2026-11-29T12:53:37+00:00",
+ "rules": {
+  "MAX_SECONDS": 180,
+  "MIN_AGE_DAYS": 3,
+  "MAX_AGE_DAYS": 180,
+  "MAX_SUBS": 50000,
+  "MIN_VIEWS": 50000,
+  "MIN_VPD_SUBS": 0.1,
+  "CASES_PER_CHANNEL": 2,
+  "AD_SUSPECT_MIN_VIEWS": 50000,
+  "AD_SUSPECT_MAX_LIKE_RATE": 0.002
+ },
+ "results": [
+  {
+   "name": "전동 회전 청소솔",
+   "kq": "전동 청소솔",
+   "fq": "electric spin scrubber",
+   "region": "US",
+   "why": "미국 틱톡 'TikTok made me buy it' 2026 목록 단골",
+   "items": "무선 전동 청소솔",
+   "caution": "",
+   "abroad": {
+    "n": 38,
+    "median": 5608,
+    "over_1m": 1,
+    "sum": 1939641,
+    "top": [
+     {
+      "id": "9QCpdXe1Rmg",
+      "title": "700x500 Electric Jharu #Electricjharu #￼Scrubbermachine #spinscriber #Cleaning",
+      "channel": "How To Clean ",
+      "views": 1018531,
+      "age": 83.0
+     },
+     {
+      "id": "mCrbJ2jYzYU",
+      "title": "Cordless Electric Spin Scrubber-Cleaning Brush",
+      "channel": "setup wizard",
+      "views": 513603,
+      "age": 16.4
+     },
+     {
+      "id": "Zwqe3SGs6Ho",
+      "title": "Electric brush scrubber #reels #shopping # #diwali2026",
+      "channel": "Cric Smart",
+      "views": 106844,
+      "age": 8.0
+     }
+    ],
+    "dropped_lang": 8
+   },
+   "korea": {
+    "n": 41,
+    "drop": {
+     "long": 1,
+     "live": 0,
+     "foreign": 0,
+     "core": 8,
+     "off_topic": 0
+    },
+    "median": 2378,
+    "p75": 5344,
+    "over_1m": 0,
+    "small_wins": 0,
+    "win_channels": 0,
+    "inflated": 1,
+    "channel_effect": false,
+    "recent_n": 5,
+    "recent_median": 1971,
+    "wins": [],
+    "top": [
+     {
+      "id": "-l3HgImfYls",
+      "title": "바비큐 끝나고 손목 안 아프게 그릴 닦는 무선 전동 브러시",
+      "hooks": [],
+      "channel": "어쩌다 주부",
+      "channel_id": "UCs6CiYQGDnFsxdl2SEMCfZQ",
+      "subs": 36100,
+      "views": 80001,
+      "likes": 129,
+      "comments": 19,
+      "age": 63.2,
+      "vpd": 1266,
+      "score": 0.04,
+      "inflated": true,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "8WWpDDTwecM",
+      "title": "테무에서 찾은 2만원 대 찐 가성비 무선 전동브러쉬",
+      "hooks": [],
+      "channel": "살림살림",
+      "channel_id": "UCHDoSsAuTymqINcnxpqXc5w",
+      "subs": 43700,
+      "views": 65543,
+      "likes": 141,
+      "comments": 2,
+      "age": 115.5,
+      "vpd": 568,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "ZPZQdVKInQA",
+      "title": "“30초면 끝! 전동 BBQ 그릴 청소기”",
+      "hooks": [],
+      "channel": "득템마켓",
+      "channel_id": "UCEKMjAm7CyaIlTZkDJHrUmw",
+      "subs": 24900,
+      "views": 54118,
+      "likes": 113,
+      "comments": 0,
+      "age": 133.6,
+      "vpd": 405,
+      "score": 0.02,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 0,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 14,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 0,
+     "intent_rate": 0.0,
+     "intent_examples": []
+    }
+   },
+   "opportunity": 0.02,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "핑크 스터프 (만능 세정 페이스트)",
+   "kq": "핑크스터프",
+   "fq": "the pink stuff cleaning paste",
+   "region": "US",
+   "why": "영국 발 · 미국 틱톡 저가 만능 세정제",
+   "items": "만능 세정 페이스트",
+   "caution": "생활화학제품 표시",
+   "abroad": {
+    "n": 22,
+    "median": 76712,
+    "over_1m": 2,
+    "sum": 5163634,
+    "top": [
+     {
+      "id": "UrFWx53B-l4",
+      "title": "my favourite the pink stuff products 💞🧽🫧 #shorts #cleantok #cleaningmotivation #cleaningproducts",
+      "channel": "Ida | Cleaning & Home",
+      "views": 1406884,
+      "age": 74.8
+     },
+     {
+      "id": "riJIbdNLTgU",
+      "title": "Dirt be gone with the ✨NEW✨ The Pink Stuff Platinum Kitchen Cleaner.",
+      "channel": "Jottie",
+      "views": 1039694,
+      "age": 145.8
+     },
+     {
+      "id": "GFPOjBm2dlM",
+      "title": "5 ways to use the pink stuff paste 💞💞 #shorts #cleantok #cleaningtips #cleaninghacks #cleaning",
+      "channel": "Ida | Cleaning & Home",
+      "views": 765893,
+      "age": 116.8
+     }
+    ],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 16,
+    "drop": {
+     "long": 1,
+     "live": 0,
+     "foreign": 13,
+     "core": 20,
+     "off_topic": 0
+    },
+    "median": 1660,
+    "p75": 2288,
+    "over_1m": 0,
+    "small_wins": 1,
+    "win_channels": 1,
+    "inflated": 0,
+    "channel_effect": true,
+    "recent_n": 2,
+    "recent_median": 674,
+    "wins": [
+     {
+      "id": "Pt3AKtlZ7EA",
+      "title": "청소한다현🧺🧹🫧 | 브이로그 | 청소브이로그 | 핑크스터프 | 샤워 | 세안 | 샤워루틴 | 세수루틴 | 브이로그 | vlog | 일상 | 데일리",
+      "hooks": [],
+      "channel": "많을 다,나타날 현",
+      "channel_id": "UCtFB6iOH1mbwDOAFUL3htyA",
+      "subs": 9440,
+      "views": 79996,
+      "likes": 994,
+      "comments": 64,
+      "age": 81.5,
+      "vpd": 981,
+      "score": 0.1,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     }
+    ],
+    "top": [
+     {
+      "id": "Pt3AKtlZ7EA",
+      "title": "청소한다현🧺🧹🫧 | 브이로그 | 청소브이로그 | 핑크스터프 | 샤워 | 세안 | 샤워루틴 | 세수루틴 | 브이로그 | vlog | 일상 | 데일리",
+      "hooks": [],
+      "channel": "많을 다,나타날 현",
+      "channel_id": "UCtFB6iOH1mbwDOAFUL3htyA",
+      "subs": 9440,
+      "views": 79996,
+      "likes": 994,
+      "comments": 64,
+      "age": 81.5,
+      "vpd": 981,
+      "score": 0.1,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     },
+     {
+      "id": "CQN1mfACGQ0",
+      "title": "365일 깨끗하게 유지되는 욕실청소루틴#욕실템#핑크스터프",
+      "hooks": [],
+      "channel": "살구홈",
+      "channel_id": "UCQDEukZSlzU4ivoYNAeGYKw",
+      "subs": 91800,
+      "views": 43088,
+      "likes": 371,
+      "comments": 106,
+      "age": 94.3,
+      "vpd": 457,
+      "score": 0.0,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "oMfWW6iioug",
+      "title": "싱크대 벅벅 개운하게 #kitchen #clean#sinkcleaning#pinkstuff#싱크대청소#핑크스터프#싱크대",
+      "hooks": [],
+      "channel": "꿀벌",
+      "channel_id": "UCr6p_LSegyvNrEz6x5QKPuA",
+      "subs": 16,
+      "views": 2773,
+      "likes": 8,
+      "comments": 0,
+      "age": 167.1,
+      "vpd": 17,
+      "score": 0.17,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 1,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 1,
+    "usable_channels": 1,
+    "usable": [
+     {
+      "id": "Pt3AKtlZ7EA",
+      "title": "청소한다현🧺🧹🫧 | 브이로그 | 청소브이로그 | 핑크스터프 | 샤워 | 세안 | 샤워루틴 | 세수루틴 | 브이로그 | vlog | 일상 | 데일리",
+      "hooks": [],
+      "channel": "많을 다,나타날 현",
+      "channel_id": "UCtFB6iOH1mbwDOAFUL3htyA",
+      "subs": 9440,
+      "views": 79996,
+      "likes": 994,
+      "comments": 64,
+      "age": 81.5,
+      "vpd": 981,
+      "score": 0.1,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     }
+    ],
+    "signals": {
+     "n": 80,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 2,
+     "intent_rate": 0.025,
+     "intent_examples": [
+      "언니 안녕하세요! 화장실 바닥 청소하실 때 쓰시는 청소솔 어디꺼에용?",
+      "샴프린스 담은 샤워실 선반 어디꺼인지 알수있을까요 ?"
+     ]
+    }
+   },
+   "opportunity": 0.12,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "가스레인지 틈새 커버",
+   "kq": "가스레인지 틈새",
+   "fq": "stove gap cover",
+   "region": "US",
+   "why": "미국 #KitchenTok 목록",
+   "items": "실리콘 틈새 커버",
+   "caution": "",
+   "abroad": {
+    "n": 34,
+    "median": 1199,
+    "over_1m": 0,
+    "sum": 172771,
+    "top": [
+     {
+      "id": "Ocxx27vuIag",
+      "title": "HOW TO COVER KITCHEN COUNTER GAPS",
+      "channel": "Technology Shorts",
+      "views": 96851,
+      "age": 46.8
+     },
+     {
+      "id": "UolOQXsSEwc",
+      "title": "This Clever Kitchen Tool Makes Stove Cleaning So Much Easier! #workshoptools",
+      "channel": "FLY & RISE_STUDIO",
+      "views": 17568,
+      "age": 51.0
+     },
+     {
+      "id": "JNMcy4vP7nI",
+      "title": "A fix for the stove gap 🍳",
+      "channel": "Star Tea Facts",
+      "views": 15616,
+      "age": 4.8
+     }
+    ],
+    "dropped_lang": 1
+   },
+   "korea": {
+    "n": 48,
+    "drop": {
+     "long": 0,
+     "live": 0,
+     "foreign": 0,
+     "core": 2,
+     "off_topic": 0
+    },
+    "median": 1896,
+    "p75": 3849,
+    "over_1m": 0,
+    "small_wins": 0,
+    "win_channels": 0,
+    "inflated": 0,
+    "channel_effect": false,
+    "recent_n": 4,
+    "recent_median": 1336,
+    "wins": [],
+    "top": [
+     {
+      "id": "k4ekm2kRcUU",
+      "title": "가스레인지 청소 이렇게 하세요! 가장자리 찌든때까지 한 번에",
+      "hooks": [],
+      "channel": "리꼬 Rico",
+      "channel_id": "UCzkxIBjPXRwmCOxM5pGBmsQ",
+      "subs": 169000,
+      "views": 29886,
+      "likes": 51,
+      "comments": 2,
+      "age": 112.2,
+      "vpd": 266,
+      "score": 0.0,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "hf0XEHo7DeU",
+      "title": "가스레인지에 쇠톱날 달궜더니 생긴 일! 깊은 틈새 물건 1초 컷으로 구출하는 비밀  #생활꿀팁",
+      "hooks": [],
+      "channel": "라이프쇼크",
+      "channel_id": "UCAmo8dfpMtGsmqCkT9tpG4Q",
+      "subs": 50000,
+      "views": 21903,
+      "likes": 50,
+      "comments": 6,
+      "age": 30.6,
+      "vpd": 715,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "z8NkdO4r9sw",
+      "title": "주방 틈새 이걸로 막으세요",
+      "hooks": [],
+      "channel": "꿀템스낵",
+      "channel_id": "UCNe3DiLRtyWZpLCJZvnPXiA",
+      "subs": 3870,
+      "views": 14703,
+      "likes": 62,
+      "comments": 1,
+      "age": 70.6,
+      "vpd": 208,
+      "score": 0.05,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 0,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 9,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 0,
+     "intent_rate": 0.0,
+     "intent_examples": []
+    }
+   },
+   "opportunity": 0.0,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "실리콘 늘어나는 뚜껑",
+   "kq": "실리콘 뚜껑",
+   "fq": "silicone stretch lids",
+   "region": "US",
+   "why": "미국 #KitchenTok '왜 이제 알았지' 물건",
+   "items": "실리콘 스트레치 뚜껑",
+   "caution": "",
+   "abroad": {
+    "n": 36,
+    "median": 17299,
+    "over_1m": 0,
+    "sum": 1581820,
+    "top": [
+     {
+      "id": "F0DugCo7Q10",
+      "title": "Must-Have Kitchen Gadget: pack of 6 Reusable Silicone Stretch Lids! 🤩 #Shorts #siliconelid #ytshorts",
+      "channel": "Healthy Home YouTube Channel",
+      "views": 552989,
+      "age": 100.0
+     },
+     {
+      "id": "C5moSAetkiE",
+      "title": "✨ Stretchable Silicone Food Cover | Reusable Bowl & Container Lid 🥣✨ #shorts",
+      "channel": "Gadget Buzz Hub",
+      "views": 390955,
+      "age": 73.3
+     },
+     {
+      "id": "IUOtvUS87Ng",
+      "title": "Stretchable silicone lids #shorts #siliconelids #gadgets #products",
+      "channel": "GadgetHub",
+      "views": 51291,
+      "age": 170.2
+     }
+    ],
+    "dropped_lang": 4
+   },
+   "korea": {
+    "n": 43,
+    "drop": {
+     "long": 0,
+     "live": 0,
+     "foreign": 0,
+     "core": 6,
+     "off_topic": 1
+    },
+    "median": 3519,
+    "p75": 12156,
+    "over_1m": 0,
+    "small_wins": 1,
+    "win_channels": 1,
+    "inflated": 0,
+    "channel_effect": true,
+    "recent_n": 9,
+    "recent_median": 2873,
+    "wins": [
+     {
+      "id": "OQHXw3wyNFM",
+      "title": "남대문시장 그릇상가 품절대란템! 거꾸로 들어도 안 떨어지는 국산 실리콘 냄비뚜껑  ",
+      "hooks": [
+       "다이소·이케아 등"
+      ],
+      "channel": "키치잇",
+      "channel_id": "UCWAekfV5MoDYnPWsqZ_JIIQ",
+      "subs": 7510,
+      "views": 125261,
+      "likes": 301,
+      "comments": 1,
+      "age": 7.1,
+      "vpd": 17540,
+      "score": 2.34,
+      "inflated": false,
+      "small_win": true,
+      "recent": true
+     }
+    ],
+    "top": [
+     {
+      "id": "Ro6nB6rss14",
+      "title": "요즘 코스트코, 트레이더스에서 난리난 이거! 백화수복 뚜껑 세트!",
+      "hooks": [
+       "다이소·이케아 등"
+      ],
+      "channel": "더리테이블 THE LEE TABLE  ",
+      "channel_id": "UC2nniDjweRFsNVRfl8fg_Tw",
+      "subs": 66300,
+      "views": 445868,
+      "likes": 1561,
+      "comments": 37,
+      "age": 175.0,
+      "vpd": 2547,
+      "score": 0.04,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "OQHXw3wyNFM",
+      "title": "남대문시장 그릇상가 품절대란템! 거꾸로 들어도 안 떨어지는 국산 실리콘 냄비뚜껑  ",
+      "hooks": [
+       "다이소·이케아 등"
+      ],
+      "channel": "키치잇",
+      "channel_id": "UCWAekfV5MoDYnPWsqZ_JIIQ",
+      "subs": 7510,
+      "views": 125261,
+      "likes": 301,
+      "comments": 1,
+      "age": 7.1,
+      "vpd": 17540,
+      "score": 2.34,
+      "inflated": false,
+      "small_win": true,
+      "recent": true
+     },
+     {
+      "id": "Fh6ab5HvIos",
+      "title": "다이소의 실리콘뚜껑의 미친활용법4가지",
+      "hooks": [
+       "다이소·이케아 등"
+      ],
+      "channel": "우리살림",
+      "channel_id": "UCftOKSV4zEiTyPVHoilopJg",
+      "subs": 26000,
+      "views": 72750,
+      "likes": 279,
+      "comments": 4,
+      "age": 122.3,
+      "vpd": 595,
+      "score": 0.02,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 1,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 1,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 37,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 3,
+     "intent_rate": 0.081,
+     "intent_examples": [
+      "실리콘뚜껑까지 함께 넣어 파네요..그렇게 뚜껑 사기 힘들어 겨우 샀는데 똑같은 실리콘 뚜껑이넹😢",
+      "코스코나트레이더스말고구입할곳없나요",
+      "오오....하나 사놓고 다음은 큰거 사서 소분해 먹어봐야겠다!!!ㅎㅎㅎ 솔직히 사케보다 백화수복이 깔끔하고 "
+     ]
+    }
+   },
+   "opportunity": 0.0,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "틈새 청소 도구",
+   "kq": "틈새 청소 브러시",
+   "fq": "gap cleaning brush",
+   "region": "US",
+   "why": "미국 틱톡숍 생활용품 매출 상위 (2026-10 넷째 주 — TokConnect·FastMoss)",
+   "items": "틈새·창틀 청소 솔",
+   "caution": "",
+   "abroad": {
+    "n": 35,
+    "median": 16793,
+    "over_1m": 1,
+    "sum": 2664182,
+    "top": [
+     {
+      "id": "Z9dDLN0iLac",
+      "title": "Gap cleaning brush 🔥",
+      "channel": "Mohit Burad",
+      "views": 1222630,
+      "age": 42.1
+     },
+     {
+      "id": "Acrapsyhvfs",
+      "title": "The Dyson CameraJetᵀᴹ toothbrush: finds gaps and flosses as you brush",
+      "channel": "Dyson",
+      "views": 343536,
+      "age": 89.1
+     },
+     {
+      "id": "9ah5E6Cg1T0",
+      "title": "Dyson CameraJet Toothbrush vs Cavities!?",
+      "channel": "Dental Digest",
+      "views": 198915,
+      "age": 58.0
+     }
+    ],
+    "dropped_lang": 3
+   },
+   "korea": {
+    "n": 43,
+    "drop": {
+     "long": 0,
+     "live": 0,
+     "foreign": 0,
+     "core": 7,
+     "off_topic": 0
+    },
+    "median": 2838,
+    "p75": 5687,
+    "over_1m": 1,
+    "small_wins": 0,
+    "win_channels": 0,
+    "inflated": 0,
+    "channel_effect": false,
+    "recent_n": 2,
+    "recent_median": 11681,
+    "wins": [],
+    "top": [
+     {
+      "id": "FTyVuHPGfTA",
+      "title": "[광고] 틈새 청소 브러쉬 추천 | 선풍기 송풍구 먼지 제거 먼지털이",
+      "hooks": [],
+      "channel": "홈앤코지",
+      "channel_id": "UCD7DR3UbyEOzFmacFtLze3A",
+      "subs": 62100,
+      "views": 3523017,
+      "likes": 16729,
+      "comments": 240,
+      "age": 143.1,
+      "vpd": 24617,
+      "score": 0.4,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "pKdbEYlbc6A",
+      "title": "도로 및 조경 청소 장비 회전식 와이어 브러시(Weed Brush) 보도블럭 잡초 제거 공정 #worker #process #landscaping #weedremoval",
+      "hooks": [],
+      "channel": "LocalWorks",
+      "channel_id": "UCngAb0xmcx2ktwjN8xGO-Eg",
+      "subs": 37600,
+      "views": 28871,
+      "likes": 40,
+      "comments": 0,
+      "age": 79.9,
+      "vpd": 361,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "jMNO1RVzJaQ",
+      "title": "기와지붕 용마루 이음부 청소 방법 | 꺾인 손잡이 와이어 브러시로 좁은 틈 정리하기 #worker #process #roofing #roofmaintenance #tileroof",
+      "hooks": [],
+      "channel": "Oddly Built",
+      "channel_id": "UCOUg9FGV2rx0_cf246A7zcw",
+      "subs": 11700,
+      "views": 21774,
+      "likes": 14,
+      "comments": 0,
+      "age": 14.4,
+      "vpd": 1511,
+      "score": 0.13,
+      "inflated": false,
+      "small_win": false,
+      "recent": true
+     }
+    ],
+    "top_ch_wins": 0,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 103,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 1,
+     "male": 0,
+     "female_share": 1.0,
+     "intent": 47,
+     "intent_rate": 0.456,
+     "intent_examples": [
+      "어디서  살수있는지도  알려주셔야지요",
+      "사고싶어요",
+      "어디서  살수있는지   알여주세요"
+     ]
+    }
+   },
+   "opportunity": 0.02,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "싱크대 무선 LED 조명",
+   "kq": "싱크대 조명",
+   "fq": "under cabinet lights",
+   "region": "US",
+   "why": "미국 틱톡 2026 '가장 바이럴한 집 물건' 목록",
+   "items": "무선 센서 LED 바",
+   "caution": "",
+   "abroad": {
+    "n": 47,
+    "median": 7247,
+    "over_1m": 2,
+    "sum": 14182127,
+    "top": [
+     {
+      "id": "HfXO8hlUucc",
+      "title": "Light That Turns On Automatically 😱 | Motion Sensor Cabinet Light",
+      "channel": "Best Deals Here",
+      "views": 10643622,
+      "age": 157.0
+     },
+     {
+      "id": "JaR96sIKfJs",
+      "title": "Light That Turns On Automatically Cabinet Light| Motion Sensor #shorts",
+      "channel": "A.S.Facters ",
+      "views": 1363243,
+      "age": 94.1
+     },
+     {
+      "id": "Ym1f2uXujzU",
+      "title": "LED Cabinet Lighting Installation | Hidden Lighting Tips for Interior Furniture",
+      "channel": "Diymechabox",
+      "views": 658764,
+      "age": 128.8
+     }
+    ],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 40,
+    "drop": {
+     "long": 0,
+     "live": 0,
+     "foreign": 1,
+     "core": 8,
+     "off_topic": 1
+    },
+    "median": 1299,
+    "p75": 3021,
+    "over_1m": 1,
+    "small_wins": 1,
+    "win_channels": 1,
+    "inflated": 0,
+    "channel_effect": true,
+    "recent_n": 7,
+    "recent_median": 1363,
+    "wins": [
+     {
+      "id": "YrKk-r4nAYU",
+      "title": "다이소에서 이거 사서 간접등 시공 안해요",
+      "hooks": [
+       "다이소·이케아 등"
+      ],
+      "channel": "디호홈",
+      "channel_id": "UCRa4HWm7Xrm5_U4Dt5R4Tbg",
+      "subs": 34200,
+      "views": 1625562,
+      "likes": 6380,
+      "comments": 164,
+      "age": 104.6,
+      "vpd": 15544,
+      "score": 0.45,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     }
+    ],
+    "top": [
+     {
+      "id": "YrKk-r4nAYU",
+      "title": "다이소에서 이거 사서 간접등 시공 안해요",
+      "hooks": [
+       "다이소·이케아 등"
+      ],
+      "channel": "디호홈",
+      "channel_id": "UCRa4HWm7Xrm5_U4Dt5R4Tbg",
+      "subs": 34200,
+      "views": 1625562,
+      "likes": 6380,
+      "comments": 164,
+      "age": 104.6,
+      "vpd": 15544,
+      "score": 0.45,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     },
+     {
+      "id": "F1Z2EMOALBQ",
+      "title": "주방이 밋밋하다면 조명부터 바꿔보세요",
+      "hooks": [],
+      "channel": "자취남",
+      "channel_id": "UCtYHCl8yhhvpWfcvdA_sCVg",
+      "subs": 1010000,
+      "views": 36925,
+      "likes": 141,
+      "comments": 17,
+      "age": 9.6,
+      "vpd": 3859,
+      "score": 0.0,
+      "inflated": false,
+      "small_win": false,
+      "recent": true
+     },
+     {
+      "id": "-yCtlHo_I1o",
+      "title": "**다가가기만 하면 자동 ON! 6만원으로 만든 싱크대 센서 조명💡 #shorts**",
+      "hooks": [],
+      "channel": "꿈꾸는삼촌 Dreaming Uncle",
+      "channel_id": "UC7yTtbCGtJ5M4jsmKXBi7PA",
+      "subs": 30100,
+      "views": 11652,
+      "likes": 53,
+      "comments": 6,
+      "age": 71.5,
+      "vpd": 163,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 1,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 1,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 118,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 3,
+     "intent_rate": 0.025,
+     "intent_examples": [
+      "다이소라 하고 매국기업 쿠팡링크?그렇게 살지마라!!!",
+      "다이소 어디서 팜?",
+      "저런 종류 전등을 2번이나 샀는데, 하루 쓰면 고장나서 계속 환불했네요. 중국제."
+     ]
+    }
+   },
+   "opportunity": 0.05,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "전동 다지기",
+   "kq": "무선 다지기",
+   "fq": "electric vegetable chopper",
+   "region": "US",
+   "why": "미국 틱톡 2026 '가장 바이럴한 집 물건' 목록",
+   "items": "무선 전동 다지기",
+   "caution": "",
+   "abroad": {
+    "n": 32,
+    "median": 715554,
+    "over_1m": 13,
+    "sum": 47494384,
+    "top": [
+     {
+      "id": "54KZ3zR0XG4",
+      "title": "Agaro Elite Mini Electric⚡ Chopper 🎉",
+      "channel": "Naa Meena",
+      "views": 11793043,
+      "age": 101.2
+     },
+     {
+      "id": "iKNZA8wMgYo",
+      "title": "Professional Vegetable Chopper | Slice & Chop Like a Pro! 🥕 #Shorts",
+      "channel": "Gadget Buzz Hub",
+      "views": 4931022,
+      "age": 141.3
+     },
+     {
+      "id": "4TK-G1eSqKY",
+      "title": "Vegetable Chopper Vs Hand Crank Juicer And Portable USB Electric Juicer Unboxing 😍",
+      "channel": "Smart Toys1",
+      "views": 3650417,
+      "age": 155.0
+     }
+    ],
+    "dropped_lang": 3
+   },
+   "korea": {
+    "n": 41,
+    "drop": {
+     "long": 2,
+     "live": 0,
+     "foreign": 0,
+     "core": 6,
+     "off_topic": 1
+    },
+    "median": 3367,
+    "p75": 6488,
+    "over_1m": 1,
+    "small_wins": 1,
+    "win_channels": 1,
+    "inflated": 0,
+    "channel_effect": true,
+    "recent_n": 3,
+    "recent_median": 3451,
+    "wins": [
+     {
+      "id": "0O11spDM3wA",
+      "title": "친구가 저녁반찬 10분만에 끝낸 다이소 꿀템 #다지기 #주방꿀템",
+      "hooks": [
+       "다이소·이케아 등"
+      ],
+      "channel": "쇼핑꿀템 연구소",
+      "channel_id": "UCEDiNh6UkkFcjU9zxB-2Lrw",
+      "subs": 36500,
+      "views": 1272592,
+      "likes": 10545,
+      "comments": 301,
+      "age": 90.2,
+      "vpd": 14113,
+      "score": 0.39,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     }
+    ],
+    "top": [
+     {
+      "id": "0O11spDM3wA",
+      "title": "친구가 저녁반찬 10분만에 끝낸 다이소 꿀템 #다지기 #주방꿀템",
+      "hooks": [
+       "다이소·이케아 등"
+      ],
+      "channel": "쇼핑꿀템 연구소",
+      "channel_id": "UCEDiNh6UkkFcjU9zxB-2Lrw",
+      "subs": 36500,
+      "views": 1272592,
+      "likes": 10545,
+      "comments": 301,
+      "age": 90.2,
+      "vpd": 14113,
+      "score": 0.39,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     },
+     {
+      "id": "6MRgZ-mh4Qc",
+      "title": "내 손목 지켜요! 미니믹서기 같은 무선 다지기! 레꼴뜨 무선초퍼 공구 오픈🔥",
+      "hooks": [],
+      "channel": "햇림",
+      "channel_id": "UCaUbzfTPZyMNgmv7S5vow2Q",
+      "subs": 94100,
+      "views": 55254,
+      "likes": 413,
+      "comments": 61,
+      "age": 45.5,
+      "vpd": 1214,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "khOViQ2S43o",
+      "title": "[공구종료] 30년 요리 경력 김선영이 준비한 데코아르 무선 글라스 초퍼 공구 예고🔥",
+      "hooks": [],
+      "channel": "신나는셰프 김선영",
+      "channel_id": "UC7kL_BjLwKUawdsKlRgNv-w",
+      "subs": 256000,
+      "views": 32907,
+      "likes": 0,
+      "comments": 253,
+      "age": 48.5,
+      "vpd": 679,
+      "score": 0.0,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 1,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 1,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 261,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 13,
+     "intent_rate": 0.05,
+     "intent_examples": [
+      "나도 사고싶네요",
+      "나도 사고싶다",
+      "칼을샀어요  쓰지못한칼이 3개들었어요"
+     ]
+    }
+   },
+   "opportunity": 0.31,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "속이 보이는 에어프라이어",
+   "kq": "투명 에어프라이어",
+   "fq": "見える エアフライヤー",
+   "region": "JP",
+   "why": "닛케이 트렌디 2026 히트 상품 22위",
+   "items": "창 있는 에어프라이어",
+   "caution": "",
+   "abroad": {
+    "n": 19,
+    "median": 1695,
+    "over_1m": 2,
+    "sum": 5267310,
+    "top": [
+     {
+      "id": "waOfyHgJME8",
+      "title": "【エアフライヤーがもっと快適に！知って得する便利ハック3選】 #エアフライヤー #airfryerhacks #ノンフライヤー #cosori",
+      "channel": "まき⌇エアフライヤー料理研究所",
+      "views": 3051149,
+      "age": 179.1
+     },
+     {
+      "id": "BFaZBA-RF4k",
+      "title": "エアフライヤー",
+      "channel": "さば | ズボライフ",
+      "views": 1172005,
+      "age": 80.0
+     },
+     {
+      "id": "x1p5FXQG7yA",
+      "title": "【革命】ガチで買ってよかった「中が見える＆丸洗いOK」神ノンフライヤー／エペイオス エアフライヤー  #料理 #簡単レシピ",
+      "channel": "kattyanneru/かっちゃんねる",
+      "views": 423014,
+      "age": 169.4
+     }
+    ],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 45,
+    "drop": {
+     "long": 3,
+     "live": 0,
+     "foreign": 0,
+     "core": 2,
+     "off_topic": 0
+    },
+    "median": 5347,
+    "p75": 9982,
+    "over_1m": 1,
+    "small_wins": 0,
+    "win_channels": 0,
+    "inflated": 5,
+    "channel_effect": false,
+    "recent_n": 4,
+    "recent_median": 2627,
+    "wins": [],
+    "top": [
+     {
+      "id": "L05dVlmR638",
+      "title": "친구가 에어프라이어 가격 듣고 깜짝 놀랐어요!",
+      "hooks": [],
+      "channel": "Timix",
+      "channel_id": "UC5wV4TVJlVCfXrOVOt8cy5Q",
+      "subs": 195,
+      "views": 1315858,
+      "likes": 1647,
+      "comments": 0,
+      "age": 172.1,
+      "vpd": 7645,
+      "score": 39.2,
+      "inflated": true,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "A9XTjGMfUMo",
+      "title": "갓성비 1위라고 소문난 에어프라이어 최저가 링크 OPEN~!",
+      "hooks": [],
+      "channel": "Timix",
+      "channel_id": "UC5wV4TVJlVCfXrOVOt8cy5Q",
+      "subs": 195,
+      "views": 788208,
+      "likes": 699,
+      "comments": 4,
+      "age": 165.2,
+      "vpd": 4770,
+      "score": 24.46,
+      "inflated": true,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "D63v7wclkRA",
+      "title": "요즘 유행하는 에어프라이어, 진짜 좋을까",
+      "hooks": [],
+      "channel": "요정엄마 fairymom",
+      "channel_id": "UCu-lDxVxNLHN_w--hQDwyyg",
+      "subs": 226000,
+      "views": 226297,
+      "likes": 1124,
+      "comments": 927,
+      "age": 168.9,
+      "vpd": 1340,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 0,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 117,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 5,
+     "intent_rate": 0.043,
+     "intent_examples": [
+      "닌자 유리용기는 세척  개 편함 그러나 상채 열파는 청소 어려움 ! 나사풀고 힘들게 조립푸르고 씻어도 안쪽은",
+      "유투브에서 좋다해서 샀는데 고기구이용으로는 화력이 약해서 구이와 수육 중간맛",
+      "구매완료요~ 저번 공구때 산 장바구니? 캐리어? 요긴하게 잘쓰고 있어요 고민하다 한컬러남아서 그거라도 어디냐"
+     ]
+    }
+   },
+   "opportunity": 0.04,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "욕실에 뿌려 두는 세정제",
+   "kq": "욕실 뿌리는 세정제",
+   "fq": "お風呂にピタッ",
+   "region": "JP",
+   "why": "닛케이 트렌디 2026 히트 상품 23위 (가오 매직클린)",
+   "items": "욕실 세정 스프레이",
+   "caution": "생활화학제품 표시",
+   "abroad": {
+    "n": 6,
+    "median": 1005,
+    "over_1m": 0,
+    "sum": 9536,
+    "top": [
+     {
+      "id": "s-6GyLW9Xqk",
+      "title": "＼ ヌメリ、カビ、水垢を撲滅！お風呂アイテム🛁✨ ／",
+      "channel": "こさじ🏠使い勝手を極めたシンプルな暮らし🌿",
+      "views": 4116,
+      "age": 118.4
+     },
+     {
+      "id": "5v02dwc3LAY",
+      "title": "花王  動画 マジックリンお風呂にピタッのカートリッジのセット方法",
+      "channel": "KaoJapan",
+      "views": 2913,
+      "age": 74.3
+     },
+     {
+      "id": "vRzq-c1RH5M",
+      "title": "磁石でピタッと！ニトリのお風呂の浮かせる収納3選 #Shorts",
+      "channel": "見逃したら損",
+      "views": 1378,
+      "age": 31.6
+     }
+    ],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 26,
+    "drop": {
+     "long": 0,
+     "live": 0,
+     "foreign": 0,
+     "core": 2,
+     "off_topic": 0
+    },
+    "median": 901,
+    "p75": 1616,
+    "over_1m": 0,
+    "small_wins": 0,
+    "win_channels": 0,
+    "inflated": 0,
+    "channel_effect": false,
+    "recent_n": 7,
+    "recent_median": 697,
+    "wins": [],
+    "top": [
+     {
+      "id": "H9ty1hC4WM0",
+      "title": "샤워전 끝내는 10분컷 욕실청소 vlog",
+      "hooks": [],
+      "channel": "예썰홈",
+      "channel_id": "UCSe-5rX3YZJqXnLdGrqxJFA",
+      "subs": 6710,
+      "views": 5956,
+      "likes": 27,
+      "comments": 10,
+      "age": 17.1,
+      "vpd": 348,
+      "score": 0.05,
+      "inflated": false,
+      "small_win": false,
+      "recent": true
+     },
+     {
+      "id": "gxKJYPsCZwk",
+      "title": "문지를 필요 없이 뿌리는 향기로운 욕실 청소 세정제 스프레이1",
+      "hooks": [],
+      "channel": "hanxiaashop",
+      "channel_id": "UCW0bD5OXW7D08QKv_K-5fkg",
+      "subs": 614,
+      "views": 5757,
+      "likes": 8,
+      "comments": 0,
+      "age": 74.2,
+      "vpd": 78,
+      "score": 0.13,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "OA1wxi4F_xg",
+      "title": "세제 세 통 뿌리던 욕실, 이거 하나로 끝났어요",
+      "hooks": [],
+      "channel": "홈끌",
+      "channel_id": "UCDehFhNrZPDQ_bDCpqLmZLA",
+      "subs": 1410,
+      "views": 2618,
+      "likes": 8,
+      "comments": 4,
+      "age": 102.2,
+      "vpd": 26,
+      "score": 0.02,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 0,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 7,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 0,
+     "intent_rate": 0.0,
+     "intent_examples": []
+    }
+   },
+   "opportunity": 0.0,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "아이랩 (끓는 물에 쓰는 비닐 팩)",
+   "kq": "아이랩",
+   "fq": "アイラップ",
+   "region": "JP",
+   "why": "일본 SNS '시간 절약 물건' 단골 (이와타니)",
+   "items": "내열 폴리 팩",
+   "caution": "식품 — 효능 말 ✗",
+   "abroad": {
+    "n": 31,
+    "median": 58800,
+    "over_1m": 2,
+    "sum": 6600225,
+    "top": [
+     {
+      "id": "qGJnkSSUvzM",
+      "title": "【夫が寝たあとに】アイラップ活用術 #夫が寝たあとに #藤本美貴 #ミキティ #横澤夏子#shorts",
+      "channel": "夫が寝たあとに【公式】",
+      "views": 1453709,
+      "age": 129.4
+     },
+     {
+      "id": "g00b1-tFzLs",
+      "title": "アイラッププレートが最高すぎて...",
+      "channel": "けんきゅ I   暮らしのライフハック",
+      "views": 1133207,
+      "age": 152.2
+     },
+     {
+      "id": "2xVZonUu7qU",
+      "title": "【材料2つで🍚絶品レシピ】#ライフハック #アイラップ #炊飯器レシピ #簡単レシピ #裏技",
+      "channel": "きのきの_3児ママの暮らしの小ワザ集",
+      "views": 791792,
+      "age": 166.1
+     }
+    ],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 35,
+    "drop": {
+     "long": 3,
+     "live": 0,
+     "foreign": 2,
+     "core": 9,
+     "off_topic": 0
+    },
+    "median": 35,
+    "p75": 398,
+    "over_1m": 0,
+    "small_wins": 0,
+    "win_channels": 0,
+    "inflated": 0,
+    "channel_effect": false,
+    "recent_n": 13,
+    "recent_median": 35,
+    "wins": [],
+    "top": [
+     {
+      "id": "y_FyqugHub8",
+      "title": "전자레인지에 돌려도 되는 일본 비닐! #아이랩 #이와타니 #계란찜 #순두부 #두부 #일본쇼핑 #일본쇼핑리스트",
+      "hooks": [],
+      "channel": "수봉식탁 | 일본의 맛을 담은 일상",
+      "channel_id": "UCeZ-u0T9ySYHjf827HOXXww",
+      "subs": 15800,
+      "views": 2026,
+      "likes": 17,
+      "comments": 4,
+      "age": 27.9,
+      "vpd": 73,
+      "score": 0.0,
+      "inflated": false,
+      "small_win": false,
+      "recent": true
+     },
+     {
+      "id": "SpvHd3SrVhg",
+      "title": "초미니 초경량 드라이기 한뼘드라이기 아이랩",
+      "hooks": [],
+      "channel": "썸띵뉴",
+      "channel_id": "UC7qIej7nDWvY2Nz1GNyI2Rg",
+      "subs": 309,
+      "views": 1712,
+      "likes": 5,
+      "comments": 1,
+      "age": 76.0,
+      "vpd": 23,
+      "score": 0.07,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "AFMlQQoW4pM",
+      "title": "드라잉 타월 필요없다고 날려버리는(?) 아이랩 윈드 블라스터, 장단점은?!",
+      "hooks": [],
+      "channel": "상구의 일상 리뷰",
+      "channel_id": "UCZZHfWxkF40wBOmulH17X6w",
+      "subs": 2490,
+      "views": 1413,
+      "likes": 1,
+      "comments": 1,
+      "age": 47.3,
+      "vpd": 30,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 0,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 2,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 0,
+     "intent_rate": 0.0,
+     "intent_examples": []
+    }
+   },
+   "opportunity": 0.06,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "눌러서 재는 세제 디스펜서",
+   "kq": "세제 디스펜서",
+   "fq": "ニトリ 計量 ボトル",
+   "region": "JP",
+   "why": "일본 니토리 — SNS 화제로 품절 (2026 검색 발췌)",
+   "items": "계량 펌프 디스펜서",
+   "caution": "",
+   "abroad": {
+    "n": 0,
+    "median": 0,
+    "over_1m": 0,
+    "sum": 0,
+    "top": [],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 32,
+    "drop": {
+     "long": 1,
+     "live": 0,
+     "foreign": 2,
+     "core": 15,
+     "off_topic": 0
+    },
+    "median": 2190,
+    "p75": 4553,
+    "over_1m": 1,
+    "small_wins": 0,
+    "win_channels": 0,
+    "inflated": 1,
+    "channel_effect": false,
+    "recent_n": 5,
+    "recent_median": 1927,
+    "wins": [],
+    "top": [
+     {
+      "id": "MKEurGEzb2c",
+      "title": "설거지할 때 세제통 계속 들고 계셨나요?#세제디스펜서 #싱크대용품 #주방용품 #설거지꿀템 #생활꿀템",
+      "hooks": [],
+      "channel": "심쿵마켓",
+      "channel_id": "UCQYxGmA2PAzV6Qr7s1OxfAA",
+      "subs": 24000,
+      "views": 2149638,
+      "likes": 2754,
+      "comments": 46,
+      "age": 80.6,
+      "vpd": 26677,
+      "score": 1.11,
+      "inflated": true,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "5SXF23Eb1fo",
+      "title": "똥손 남편 탈출시키는 5분설치 싱크대 세제 디스펜서 #세제디스펜서 #싱크대정리 #주방용품",
+      "hooks": [],
+      "channel": "살림헬퍼",
+      "channel_id": "UC_twQ_NskpnyDuvKS1w0Hig",
+      "subs": 5640,
+      "views": 9621,
+      "likes": 19,
+      "comments": 1,
+      "age": 79.5,
+      "vpd": 121,
+      "score": 0.02,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "TxWdunj31w0",
+      "title": "참착한 세제 디스펜서",
+      "hooks": [],
+      "channel": "조각도각",
+      "channel_id": "UCJ3MNX7FfQ3II99eCRG3rLQ",
+      "subs": 14100,
+      "views": 8682,
+      "likes": 44,
+      "comments": 5,
+      "age": 99.5,
+      "vpd": 87,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 0,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 38,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 0,
+     "intent_rate": 0.0,
+     "intent_examples": []
+    }
+   },
+   "opportunity": 0.0,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "일회용 도마 시트",
+   "kq": "일회용 도마",
+   "fq": "使い捨て まな板シート",
+   "region": "JP",
+   "why": "일본 '편리 물건' 순위 상위",
+   "items": "일회용 도마 시트",
+   "caution": "",
+   "abroad": {
+    "n": 2,
+    "median": 10128,
+    "over_1m": 0,
+    "sum": 20257,
+    "top": [
+     {
+      "id": "0dhxy80QSOQ",
+      "title": "【ダイソー】切れてるまな板シート #ダイソー #100均",
+      "channel": "きのっこ / Kinocco",
+      "views": 19060,
+      "age": 155.1
+     },
+     {
+      "id": "924I2AejN3w",
+      "title": "【3COINS330円】まな板、何度も洗う前にコレ😳",
+      "channel": "るな⌇ママがときめく神アイテム",
+      "views": 1197,
+      "age": 37.2
+     }
+    ],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 42,
+    "drop": {
+     "long": 0,
+     "live": 0,
+     "foreign": 0,
+     "core": 0,
+     "off_topic": 0
+    },
+    "median": 1005,
+    "p75": 1323,
+    "over_1m": 0,
+    "small_wins": 0,
+    "win_channels": 0,
+    "inflated": 0,
+    "channel_effect": false,
+    "recent_n": 15,
+    "recent_median": 1195,
+    "wins": [],
+    "top": [
+     {
+      "id": "Zl1DHHOoc_I",
+      "title": "이제부터 도마 위에서 일회용 비닐장갑을 쓸 때는 반드시 2가지 꿀팁은 지켜주셔야 합니다.",
+      "hooks": [],
+      "channel": "먹킷리스트",
+      "channel_id": "UCvQ26myeojatRMcE0pM0QSQ",
+      "subs": 119000,
+      "views": 12283,
+      "likes": 89,
+      "comments": 4,
+      "age": 44.1,
+      "vpd": 278,
+      "score": 0.0,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "DAfskgs0ZIs",
+      "title": "와… 요리할 때 진짜 필수네요 도마 설거지 끝#일회용롤도마#주방꿀템#도마세척",
+      "hooks": [],
+      "channel": "잘해놓은집",
+      "channel_id": "UCWIQjCnI9TYZX13DnuQEE-Q",
+      "subs": 21400,
+      "views": 5525,
+      "likes": 23,
+      "comments": 1,
+      "age": 17.1,
+      "vpd": 323,
+      "score": 0.02,
+      "inflated": false,
+      "small_win": false,
+      "recent": true
+     },
+     {
+      "id": "TKiCD9nyVI0",
+      "title": "칼집 냄새 걱정 없는 1초 컷 일회용 자르는 도마",
+      "hooks": [],
+      "channel": "우리살림",
+      "channel_id": "UCftOKSV4zEiTyPVHoilopJg",
+      "subs": 26000,
+      "views": 3243,
+      "likes": 16,
+      "comments": 3,
+      "age": 13.1,
+      "vpd": 248,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": true
+     }
+    ],
+    "top_ch_wins": 0,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 6,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 0,
+     "intent_rate": 0.0,
+     "intent_examples": []
+    }
+   },
+   "opportunity": 0.0,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "일회용 변기솔",
+   "kq": "일회용 변기솔",
+   "fq": "流せる トイレブラシ",
+   "region": "JP",
+   "why": "일본 '편리 물건' 순위 상위",
+   "items": "일회용 변기솔",
+   "caution": "생활화학제품 표시",
+   "abroad": {
+    "n": 16,
+    "median": 1910,
+    "over_1m": 0,
+    "sum": 405327,
+    "top": [
+     {
+      "id": "qBuGK-V4W_I",
+      "title": "【検証】「流せるトイレ用品」本当に流して大丈夫！？4種類を水に入れて試してみた😳🚽",
+      "channel": "ちょい得ライフハック",
+      "views": 335674,
+      "age": 78.4
+     },
+     {
+      "id": "Mgx2yIsuhAo",
+      "title": "流せるトイレクリーナー、全部そのまま流して大丈夫？徹底検証🫧",
+      "channel": "SparkleHome-s36",
+      "views": 20149,
+      "age": 78.5
+     },
+     {
+      "id": "6rHZpo4llWw",
+      "title": "もう戻れない！DAISOの神トイレブラシが便利すぎた✨",
+      "channel": "LittleHappyDays",
+      "views": 16296,
+      "age": 121.4
+     }
+    ],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 45,
+    "drop": {
+     "long": 1,
+     "live": 0,
+     "foreign": 1,
+     "core": 1,
+     "off_topic": 2
+    },
+    "median": 1657,
+    "p75": 2022,
+    "over_1m": 0,
+    "small_wins": 0,
+    "win_channels": 0,
+    "inflated": 0,
+    "channel_effect": false,
+    "recent_n": 10,
+    "recent_median": 1518,
+    "wins": [],
+    "top": [
+     {
+      "id": "QB37N0aqcTU",
+      "title": "매일 쓰던 화장실 변기솔의 최후",
+      "hooks": [],
+      "channel": "껌씹는햄스터",
+      "channel_id": "UC92uzVvoOc4lqW0md2velOg",
+      "subs": 30500,
+      "views": 18325,
+      "likes": 63,
+      "comments": 14,
+      "age": 112.2,
+      "vpd": 163,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "eps2uOut88g",
+      "title": "일회용 변기솔, 써보니 왜 인기인지 알겠네요",
+      "hooks": [],
+      "channel": "꿀템연구소 lab",
+      "channel_id": "UCPRlwh8A2UomQMLBC7hdemQ",
+      "subs": 45200,
+      "views": 8085,
+      "likes": 38,
+      "comments": 4,
+      "age": 136.4,
+      "vpd": 59,
+      "score": 0.0,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "uGDA1tHcMxU",
+      "title": "[광고]  이걸 또 나만 몰랐네? 역대급 편한 화장실 변기솔 🚽✨ #shorts",
+      "hooks": [],
+      "channel": "꿀템 쇼핑 인사이트",
+      "channel_id": "UCWBXBw8IVG3fvAxPFqDHM3Q",
+      "subs": 174,
+      "views": 5062,
+      "likes": 13,
+      "comments": 1,
+      "age": 162.1,
+      "vpd": 31,
+      "score": 0.18,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 0,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 9,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 1,
+     "intent_rate": 0.111,
+     "intent_examples": [
+      "예전에 이런거 홈쇼핑에서 팔길래 사서 써봤는데 처음 써보고 다음부턴 그냥 락스하고 직접 닦았음 ㅋㅋ 보기에만"
+     ]
+    }
+   },
+   "opportunity": 0.0,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "수건 스트리핑 (쉰내 빼기)",
+   "kq": "수건 쉰내",
+   "fq": "laundry stripping towels",
+   "region": "US",
+   "why": "미국 틱톡 — 한 영상 680만 회 (2020년대 초부터 이어짐)",
+   "items": "산소계 표백제·세탁 세제",
+   "caution": "생활화학제품 표시",
+   "abroad": {
+    "n": 10,
+    "median": 1260,
+    "over_1m": 0,
+    "sum": 26357,
+    "top": [
+     {
+      "id": "5_gevXMRKFU",
+      "title": "It works wonders 🙏#laundrystripping #sahmlife #momlife #laundryhack #utahmom",
+      "channel": "Madeline Lawrence",
+      "views": 16137,
+      "age": 115.4
+     },
+     {
+      "id": "7TjKkarXZnc",
+      "title": "Have you tried laundry stripping with 20 Mule Team® Borax? One of my favorite seasonal chores is",
+      "channel": "Hailey Becnel",
+      "views": 2690,
+      "age": 86.0
+     },
+     {
+      "id": "m_l68zxIlNY",
+      "title": "Laundry stripping is elite for work out clothes, kids sports clothes, towels, sheets, pillows &",
+      "channel": "Hailey Becnel",
+      "views": 2162,
+      "age": 44.0
+     }
+    ],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 45,
+    "drop": {
+     "long": 1,
+     "live": 1,
+     "foreign": 1,
+     "core": 0,
+     "off_topic": 2
+    },
+    "median": 28447,
+    "p75": 73115,
+    "over_1m": 0,
+    "small_wins": 2,
+    "win_channels": 2,
+    "inflated": 1,
+    "channel_effect": true,
+    "recent_n": 1,
+    "recent_median": 48588,
+    "wins": [
+     {
+      "id": "_Ooibo2uS4E",
+      "title": "여름 빨래 쉰내 잡는 브라이언 세탁 꿀팁",
+      "hooks": [
+       "유명인"
+      ],
+      "channel": "꿀팁담아",
+      "channel_id": "UC8yz1qLoDKUIG8kMCYbqg4A",
+      "subs": 310,
+      "views": 56181,
+      "likes": 171,
+      "comments": 1,
+      "age": 134.9,
+      "vpd": 416,
+      "score": 1.34,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     },
+     {
+      "id": "WmBeCRB6ENY",
+      "title": "6개월 넘은 수건, 그냥 빨면 각질 덮고 쓰는 거래요...",
+      "hooks": [],
+      "channel": "곰주부",
+      "channel_id": "UCiCNNuYjbJ8ZHF4twVQtS3w",
+      "subs": 19200,
+      "views": 704230,
+      "likes": 3704,
+      "comments": 841,
+      "age": 43.4,
+      "vpd": 16239,
+      "score": 0.85,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     }
+    ],
+    "top": [
+     {
+      "id": "WmBeCRB6ENY",
+      "title": "6개월 넘은 수건, 그냥 빨면 각질 덮고 쓰는 거래요...",
+      "hooks": [],
+      "channel": "곰주부",
+      "channel_id": "UCiCNNuYjbJ8ZHF4twVQtS3w",
+      "subs": 19200,
+      "views": 704230,
+      "likes": 3704,
+      "comments": 841,
+      "age": 43.4,
+      "vpd": 16239,
+      "score": 0.85,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     },
+     {
+      "id": "4RIaKN18SQI",
+      "title": "안 삶아도 됩니다;; 수건 쉰내 제거법🧺빨래 쉰내 없애는 삶음 세탁세제 샤르띠에 고체 세탁세제 후기",
+      "hooks": [],
+      "channel": "김박박",
+      "channel_id": "UCu4jAc1jKuqbKOyt0w1gelQ",
+      "subs": 13500,
+      "views": 509486,
+      "likes": 504,
+      "comments": 3,
+      "age": 70.1,
+      "vpd": 7266,
+      "score": 0.54,
+      "inflated": true,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "OT_wiJ5GIkM",
+      "title": "수건 냄새 절대 섬유유연제 넣지마세요",
+      "hooks": [],
+      "channel": "건강백단 - 건강정보",
+      "channel_id": "UCSqJOwP528MNmSBHjLQRW1A",
+      "subs": 221000,
+      "views": 472672,
+      "likes": 8862,
+      "comments": 10,
+      "age": 145.1,
+      "vpd": 3257,
+      "score": 0.01,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 1,
+    "hook_counts": {
+     "유명인": 1,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 1,
+    "usable_channels": 1,
+    "usable": [
+     {
+      "id": "WmBeCRB6ENY",
+      "title": "6개월 넘은 수건, 그냥 빨면 각질 덮고 쓰는 거래요...",
+      "hooks": [],
+      "channel": "곰주부",
+      "channel_id": "UCiCNNuYjbJ8ZHF4twVQtS3w",
+      "subs": 19200,
+      "views": 704230,
+      "likes": 3704,
+      "comments": 841,
+      "age": 43.4,
+      "vpd": 16239,
+      "score": 0.85,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     }
+    ],
+    "signals": {
+     "n": 210,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 2,
+     "intent_rate": 0.01,
+     "intent_examples": [
+      "팍팍삻은게. 제일좋아요. 세균도 죽고 의생도 살아나고 확. 이할망당구가 어디서 확 재수없게",
+      "다이소 세탁조 크리닝 천원 이천원 사서 쓰면 간단해요ㅋㅋ"
+     ]
+    }
+   },
+   "opportunity": 0.0,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "반려동물 털 롤러",
+   "kq": "고양이털 제거",
+   "fq": "chom chom roller",
+   "region": "US",
+   "why": "미국 버즈피드 틱톡 물건 목록",
+   "items": "재사용 털 제거 롤러",
+   "caution": "",
+   "abroad": {
+    "n": 40,
+    "median": 1283,
+    "over_1m": 0,
+    "sum": 53117,
+    "top": [
+     {
+      "id": "9RpY75p74y0",
+      "title": "The Roller That Ends Pet Hair forever #Shorts #PetHacks #ChomChom #GadgetFinds #australia #ad",
+      "channel": "Woofworthy",
+      "views": 4196,
+      "age": 114.2
+     },
+     {
+      "id": "xJKj-5zM6Ac",
+      "title": "Say Goodbye To Pet Hair In Seconds #pethair #pethacks",
+      "channel": "Peter Unboxed",
+      "views": 2768,
+      "age": 102.7
+     },
+     {
+      "id": "uHfE1Kk8gZY",
+      "title": "Cat Hair? ChomChom Roller Lifts Fur from the Couch",
+      "channel": "RAGN Finds",
+      "views": 2532,
+      "age": 86.6
+     }
+    ],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 46,
+    "drop": {
+     "long": 0,
+     "live": 0,
+     "foreign": 0,
+     "core": 4,
+     "off_topic": 0
+    },
+    "median": 6958,
+    "p75": 19792,
+    "over_1m": 0,
+    "small_wins": 2,
+    "win_channels": 2,
+    "inflated": 0,
+    "channel_effect": true,
+    "recent_n": 6,
+    "recent_median": 8719,
+    "wins": [
+     {
+      "id": "4JReon99FI0",
+      "title": "집안에 날아다니는 고양이 털 한 방에 정리하는 신박한 방법",
+      "hooks": [
+       "물건 아님"
+      ],
+      "channel": "요상히",
+      "channel_id": "UCEzfev73Yl_02OtZ_d1pBeA",
+      "subs": 7020,
+      "views": 156934,
+      "likes": 365,
+      "comments": 50,
+      "age": 79.4,
+      "vpd": 1976,
+      "score": 0.28,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     },
+     {
+      "id": "tSjfHkceO5E",
+      "title": "작은 고양이 털 속에 이게 바글바글함",
+      "hooks": [
+       "물건 아님"
+      ],
+      "channel": "세동이의 도파민케어",
+      "channel_id": "UCX3Q0s0ljlclteIkTvZhL-A",
+      "subs": 30100,
+      "views": 88069,
+      "likes": 317,
+      "comments": 12,
+      "age": 10.5,
+      "vpd": 8391,
+      "score": 0.28,
+      "inflated": false,
+      "small_win": true,
+      "recent": true
+     }
+    ],
+    "top": [
+     {
+      "id": "fp1yMn99LRc",
+      "title": "고양이 털❣️",
+      "hooks": [
+       "물건 아님"
+      ],
+      "channel": "1분모먼트",
+      "channel_id": "UCSxKp-JdQ4e6RCEIj37-88g",
+      "subs": 48800,
+      "views": 204625,
+      "likes": 441,
+      "comments": 10,
+      "age": 75.6,
+      "vpd": 2706,
+      "score": 0.06,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     },
+     {
+      "id": "4JReon99FI0",
+      "title": "집안에 날아다니는 고양이 털 한 방에 정리하는 신박한 방법",
+      "hooks": [
+       "물건 아님"
+      ],
+      "channel": "요상히",
+      "channel_id": "UCEzfev73Yl_02OtZ_d1pBeA",
+      "subs": 7020,
+      "views": 156934,
+      "likes": 365,
+      "comments": 50,
+      "age": 79.4,
+      "vpd": 1976,
+      "score": 0.28,
+      "inflated": false,
+      "small_win": true,
+      "recent": false
+     },
+     {
+      "id": "iRHKavrtC78",
+      "title": "고양이 털을 모으더니 집사가 만들어버린 물건",
+      "hooks": [
+       "물건 아님"
+      ],
+      "channel": "재밌는거볼사람?",
+      "channel_id": "UCM5Pxlb8O2P4PL6IC0D8A6g",
+      "subs": 149000,
+      "views": 155599,
+      "likes": 761,
+      "comments": 11,
+      "age": 44.7,
+      "vpd": 3484,
+      "score": 0.02,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 1,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 2
+    },
+    "usable_wins": 0,
+    "usable_channels": 0,
+    "usable": [],
+    "signals": {
+     "n": 115,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 3,
+     "intent_rate": 0.026,
+     "intent_examples": [
+      "전에 구입했는디 서랍에 쳐박혀 이뜸",
+      "고양이 청소기 주문하겠습니다 ❤",
+      "어디에서구입하낭ㅛ"
+     ]
+    }
+   },
+   "opportunity": 0.0,
+   "cached": [
+    true,
+    true
+   ]
+  },
+  {
+   "name": "해외에서 화제 된 한국 살림템",
+   "kq": "외국인 한국 살림템",
+   "fq": "korean household items",
+   "region": "US",
+   "why": "영국·미국에서 빨간 목장갑 등 (2026-06 기사) · 영국 #KoreanSkincare +189% (2026)",
+   "items": "목장갑·수세미 등 한국 생활용품",
+   "caution": "",
+   "abroad": {
+    "n": 16,
+    "median": 1690,
+    "over_1m": 0,
+    "sum": 369899,
+    "top": [
+     {
+      "id": "z1uTHh20izU",
+      "title": "Korean Kitchen Find From amazon 😱😲 #shorts #kitchenfind @MonikaKraftyArts #amazonfinds #unboxing",
+      "channel": "Monika Krafty Arts",
+      "views": 130525,
+      "age": 58.4
+     },
+     {
+      "id": "b5EEBOp_Jqc",
+      "title": "Homemade diy cute Korean lipbalm✨️🌷 #cute #korean #lipbalm #aesthetic #foryou #shortfeed #trending",
+      "channel": "𝑺𝒖𝒎𝒊𝒏_♡",
+      "views": 97241,
+      "age": 46.3
+     },
+     {
+      "id": "FJv1IDvJj-s",
+      "title": "🇰🇷🏠 Learn Korean House Vocabulary | Korean Language Shorts #korean #koreanlanguage #shorts",
+      "channel": "THAKUREE ",
+      "views": 58453,
+      "age": 29.4
+     }
+    ],
+    "dropped_lang": 0
+   },
+   "korea": {
+    "n": 18,
+    "drop": {
+     "long": 0,
+     "live": 0,
+     "foreign": 0,
+     "core": 0,
+     "off_topic": 1
+    },
+    "median": 2096,
+    "p75": 9950,
+    "over_1m": 0,
+    "small_wins": 1,
+    "win_channels": 1,
+    "inflated": 0,
+    "channel_effect": true,
+    "recent_n": 7,
+    "recent_median": 3499,
+    "wins": [
+     {
+      "id": "zZltwEenH24",
+      "title": "외국인이 감탄한 한국 부엌 살림 7가지",
+      "hooks": [],
+      "channel": "팩트한입 - 해외감동사연",
+      "channel_id": "UC8DtjdWghS8osyQSWvXCW0g",
+      "subs": 21200,
+      "views": 732334,
+      "likes": 13011,
+      "comments": 66,
+      "age": 20.1,
+      "vpd": 36473,
+      "score": 1.72,
+      "inflated": false,
+      "small_win": true,
+      "recent": true
+     }
+    ],
+    "top": [
+     {
+      "id": "zZltwEenH24",
+      "title": "외국인이 감탄한 한국 부엌 살림 7가지",
+      "hooks": [],
+      "channel": "팩트한입 - 해외감동사연",
+      "channel_id": "UC8DtjdWghS8osyQSWvXCW0g",
+      "subs": 21200,
+      "views": 732334,
+      "likes": 13011,
+      "comments": 66,
+      "age": 20.1,
+      "vpd": 36473,
+      "score": 1.72,
+      "inflated": false,
+      "small_win": true,
+      "recent": true
+     },
+     {
+      "id": "49rxHiGxTjg",
+      "title": "우리집 살림이 해외에서 대박! 외국인이 쓸어담는 한국물건 10가지",
+      "hooks": [],
+      "channel": "솜사탕이슈",
+      "channel_id": "UCJ8kIyvTVSBAnhEpZ9po49Q",
+      "subs": 87400,
+      "views": 231987,
+      "likes": 6436,
+      "comments": 47,
+      "age": 29.4,
+      "vpd": 7887,
+      "score": 0.09,
+      "inflated": false,
+      "small_win": false,
+      "recent": true
+     },
+     {
+      "id": "-2XcSepArvo",
+      "title": "팩 떼었는데 왜 이래? #한국화장품 #외국인반응 #K뷰티 #마스크팩 #콜라겐팩",
+      "hooks": [],
+      "channel": "쇼핑요정픽 | 살림템 | 꿀템",
+      "channel_id": "UCAKVUFNb6mvLHtO-iovTMWQ",
+      "subs": 80,
+      "views": 25060,
+      "likes": 139,
+      "comments": 1,
+      "age": 87.1,
+      "vpd": 288,
+      "score": 2.88,
+      "inflated": false,
+      "small_win": false,
+      "recent": false
+     }
+    ],
+    "top_ch_wins": 1,
+    "hook_counts": {
+     "유명인": 0,
+     "전문가": 0,
+     "다이소·이케아 등": 0,
+     "물건 아님": 0
+    },
+    "usable_wins": 1,
+    "usable_channels": 1,
+    "usable": [
+     {
+      "id": "zZltwEenH24",
+      "title": "외국인이 감탄한 한국 부엌 살림 7가지",
+      "hooks": [],
+      "channel": "팩트한입 - 해외감동사연",
+      "channel_id": "UC8DtjdWghS8osyQSWvXCW0g",
+      "subs": 21200,
+      "views": 732334,
+      "likes": 13011,
+      "comments": 66,
+      "age": 20.1,
+      "vpd": 36473,
+      "score": 1.72,
+      "inflated": false,
+      "small_win": true,
+      "recent": true
+     }
+    ],
+    "signals": {
+     "n": 98,
+     "spam": 0,
+     "ages": {
+      "20대": 0,
+      "30대": 0,
+      "40대": 0,
+      "50대": 0,
+      "60대": 0,
+      "70대": 0
+     },
+     "age_told": 0,
+     "target_age_share": null,
+     "target_age_share_4060": null,
+     "female": 0,
+     "male": 0,
+     "female_share": null,
+     "intent": 1,
+     "intent_rate": 0.01,
+     "intent_examples": [
+      "딤채 김치냉장고 지금까지 20년동안 잘 사용하고 있어요. 새거 사고 싶은데 고장이 안나네요. 저 같은 사람 "
+     ]
+    }
+   },
+   "opportunity": 0.0,
+   "cached": [
+    true,
+    true
+   ]
+  }
+ ]
+}

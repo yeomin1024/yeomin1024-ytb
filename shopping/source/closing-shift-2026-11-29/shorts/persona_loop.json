@@ -4,35 +4,132 @@
  "items": {
   "closing-shift-2026-11-29-shorts": {
    "script_exit": {
-    "rounds": [],
+    "rounds": [
+     {
+      "n": 1,
+      "at": "2026-11-29T16:06:39Z",
+      "sha": "c214e55b80c7d1f2",
+      "reviewers": [
+       {
+        "reviewer": "E1-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 10,
+          "why": "뻔함 — 8~11줄 설거지·행주질·위에서 아래로 닦고 바닥 쓸기는 평생 해 온 살림이라 새로 배울 게 없어 '다 아는 얘기네' 하고 넘기고 싶어짐 (12줄 음식물 쓰레기 얘기가 나와서 다시 붙잡힘)"
+         }
+        ],
+        "hard_words": [
+         "클로징 시프트"
+        ],
+        "keep_watching": true,
+        "best": "2줄 — 아침에 싱크대에 그릇 쌓인 걸 보면 하루가 무겁다는 말이 딱 내 얘기라 바로 붙잡힘",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [10]",
+         "모르는 말 ['클로징 시프트']"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "8~11줄 순서를 2문장으로 줄임 · '가게 마감 근무라는 뜻' 풀이",
+      "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_1.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
+     }
+    ],
     "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
     "pending": {
-     "n": 1,
-     "sha": "c214e55b80c7d1f2",
+     "n": 2,
+     "sha": "8b8fc8632a6e6995",
      "reviewers": [
-      "E1-P1"
+      "E2-P1"
      ],
-     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_1.md",
-     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_exit_1",
+     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_exit_2.md",
+     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_exit_2",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T16:04:38Z"
+     "at": "2026-11-29T16:07:03Z"
     }
    },
    "script_rebuttal": {
-    "rounds": [],
+    "rounds": [
+     {
+      "n": 1,
+      "at": "2026-11-29T16:06:39Z",
+      "sha": "c214e55b80c7d1f2",
+      "reviewers": [
+       {
+        "reviewer": "K1-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 11,
+          "text": "10번 줄에서 '마지막에 바닥'이라더니 11번 줄에서 또 '끝으로 싱크대'? 높은 데서 낮은 데로라면서 바닥 다음에 싱크대 닦으면 물이 바닥에 떨어지잖아요.",
+          "fix": "순서를 하나로 맞춘다 — 싱크대 닦기를 바닥 쓸기 앞으로 옮기고 '마지막 = 바닥' 하나만 남기거나, 싱크대를 마지막으로 두려면 '높은 곳부터…마지막에 바닥' 원칙 문장을 고친다."
+         },
+         {
+          "level": "중",
+          "k": "K6",
+          "line": 5,
+          "text": "식구 넷 저녁 설거지만 해도 20분인데, 닦고 바닥 쓸고 분리수거까지 20~30분은 혼자 사는 사람 기준 아닌가요?",
+          "fix": "'설거지를 뺀 정리는' 또는 '주방만 하면'처럼 시간이 무엇을 기준으로 한 것인지 붙이고, 바닥도 주방 바닥인지 집 전체인지 10번 줄에서 밝힌다."
+         },
+         {
+          "level": "하",
+          "k": "K8",
+          "line": 3,
+          "text": "미국 사람들이 다 자기 전에 이렇게 마감하는 건 아니죠. 틱톡에서 유행한 방법일 뿐인데 '미국에서는'은 과장 같아요.",
+          "fix": "'미국에서는 …마감합니다' 대신 '미국에서는 자기 전에 집을 가게처럼 마감하는 사람들이 있습니다'처럼 일부의 방법으로 줄인다."
+         },
+         {
+          "level": "하",
+          "k": "K4",
+          "line": 12,
+          "text": "음식물 쓰레기를 밤에 한곳에 모아 두면 아침까지 냄새나고 초파리 꼬여요. 모아서 어떻게 하라는 건지가 빠졌어요.",
+          "fix": "'뚜껑 있는 통에 모아 현관에 두고 아침에 들고 나간다'처럼 모은 뒤 할 일까지 한 문장에 넣는다."
+         },
+         {
+          "level": "하",
+          "k": "K1",
+          "line": 9,
+          "text": "'손이 자주 닿는 곳'이 어딘데요? 주방 행주로 문손잡이·스위치까지 닦으라는 건가요?",
+          "fix": "닦을 곳을 낱말로 짚는다(예: 식탁 위·냉장고 손잡이·전등 스위치) — 주방 밖까지라면 행주 대신 다른 걸레를 말한다."
+         }
+        ],
+        "answer_clear": true,
+        "summary": "고를 보기가 없는 생활 정보 쇼츠라 메시지(밤에 짧게 마감, 오늘은 식탁 하나만)는 분명하지만, 마지막 단계가 바닥인지 싱크대인지 부딪히고 20~30분이 어떤 집 기준인지 빠져 살림하는 시청자에게 바로 반박받을 빈틈이 둘 있다.",
+        "pass": false,
+        "why": [
+         "중 2 > 1"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "순서 하나로(설거지 → 싱크대·식탁 닦기 → 마지막 주방 바닥) · 시간은 '집과 식구 수에 따라 다름' · '미국에는 …사람들이' · 음식물 쓰레기 = 뚜껑 있는 통 · 현관 · 아침에 · 닦을 곳 = 싱크대·식탁",
+      "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_1.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
+     }
+    ],
     "path": "shopping/source/closing-shift-2026-11-29/shorts/closing-shift-2026-11-29-shorts.txt",
     "pending": {
-     "n": 1,
-     "sha": "c214e55b80c7d1f2",
+     "n": 2,
+     "sha": "8b8fc8632a6e6995",
      "reviewers": [
-      "K1-반론"
+      "K2-반론"
      ],
-     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_1.md",
-     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_rebuttal_1",
+     "prompt": "shopping/source/closing-shift-2026-11-29/shorts/persona/prompt_script_rebuttal_2.md",
+     "answers": "shopping/source/closing-shift-2026-11-29/shorts/persona/answers_closing-shift-2026-11-29-shorts_script_rebuttal_2",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T16:04:38Z"
+     "at": "2026-11-29T16:07:04Z"
     }
    }
   }

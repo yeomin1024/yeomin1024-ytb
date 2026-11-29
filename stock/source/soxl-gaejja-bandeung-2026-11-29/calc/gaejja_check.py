@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.10 — 2026-11-29 — 반론 검토 8회차 '조금씩이 몇 %인지': sell_ladder (지금 값과 가짜 반등 최소 높이 값 사이를 셋으로 — 예시일 뿐, 예측 아님).
+# VERSION: v1.11 — 2026-11-29 — 반론 검토 12회차 '지금 깊이는 2022 바닥과 같은데 가짜는 얕은 저점': 반등마다 시작 저점이 1년 최고 종가보다 몇 % 아래 (low_from_1y_high_pct) · 진짜·가짜·지금 깊이 (separate.depth).
+# 이전 v1.10 — 2026-11-29 — 반론 검토 8회차 '조금씩이 몇 %인지': sell_ladder (지금 값과 가짜 반등 최소 높이 값 사이를 셋으로 — 예시일 뿐, 예측 아님).
 # 이전 v1.9 — 2026-11-29 — 이탈 검토 6회차 '값이 깎이는 숫자 예': decay_example (지수 −10% 뒤 다음 날 제자리 → 세 배 상품은 어디에).
 # 이전 v1.8 — 2026-11-29 — 사용자 지시 "네 가지 조사해서 고치고 검증 더 돌려": 11-23 그날 (엔비디아·나스닥·반도체 지수·SOXL 와 10년 금리·브렌트유·달러·공포 지수 — nov23) ·
 #          가짜 반등이 바닥보다 오른 폭 (fake_top_from_low · 이번 바닥 기준 값) · 저점 깬 날 종가 → 그 뒤 가장 낮을 때 (break_to_later_low) · 큰 반등 문턱 25%·35% 더함.
@@ -48,7 +49,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v1.10"
+VERSION = "v1.11"
 RALLY_UP = 0.30            # 큰 반등 = 그 구간의 그때까지 가장 낮은 종가보다 30% 넘게 (market_check v1.3 와 같음)
 YEAR = 252                 # 1년 = 252 거래일
 M1 = 21                    # 1개월
@@ -259,6 +260,7 @@ def build() -> dict:
         for r in R:                                         # 반등마다 확인일·꼭대기·(깬 날 앞날) 지표
             r["state_confirm"] = state(S, r["confirm_date"])
             r["state_top"] = state(S, r["top_date"])
+            r["low_from_1y_high_pct"] = soxl.from_high(r["low_date"])          # v1.11 시작 저점 깊이 (그날까지 1년 최고 종가 기준)
             if r["broken"]:
                 bi = D.index(r["broken"])
                 r["state_before_break"] = state(S, D[bi - 1])
@@ -396,6 +398,13 @@ def build() -> dict:
            "fake_drops_all": [{"tag": e["tag"], "top": r["top_date"], "drop": r["top_to_later_low_pct"]} for e in eps if not e["ongoing"] for r in e["rallies"] if r["broken"]],
            "dxy_from_high_fake_all": [r["state_confirm"]["dxy_from_1y_high_pct"] for r in fakes_all],
            "dxy_from_high_true_all": [r["state_confirm"]["dxy_from_1y_high_pct"] for _, r in trues]}
+    # v1.11 시작 저점 깊이 — 진짜 · 가짜 · 지금
+    sep["depth"] = {"true": [{"tag": tg, "low": r["low_date"], "pct": r["low_from_1y_high_pct"]} for tg, r in trues],
+                    "fake": [{"tag": e["tag"], "low": r["low_date"], "pct": r["low_from_1y_high_pct"]} for e in eps if not e["ongoing"] for r in e["rallies"] if r["broken"]],
+                    "now": [{"low": r["low_date"], "pct": r["low_from_1y_high_pct"], "broken": r["broken"]} for r in now_ep["rallies"]]}
+    log("DEPTH", true=" ".join(f"{x['tag']}:{x['low']}:{x['pct']}" for x in sep["depth"]["true"]),
+        fake=" ".join(f"{x['tag']}:{x['low']}:{x['pct']}" for x in sep["depth"]["fake"]),
+        now=" ".join(f"{x['low']}:{x['pct']}" for x in sep["depth"]["now"]))
     # v1.6 진짜 반등 확인 뒤 20거래일 금리·달러 · 가짜 6번 꼭대기→깬 날 앞날 금리·달러
     tn, dxs = S["^TNX"], S["DX-Y.NYB"]
     def after20(day, n=M1 - 1):

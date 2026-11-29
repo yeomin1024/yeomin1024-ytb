@@ -1,5 +1,5 @@
 {
- "tool": "gaejja_check.py v1.10",
+ "tool": "gaejja_check.py v1.11",
  "decay_example": {
   "index_down_pct": -10.0,
   "index_back_pct": 11.1,
@@ -7,7 +7,7 @@
   "lev_up_pct": 33.3,
   "lev_after_pct": -6.7
  },
- "made": "2026-11-29T12:34:12",
+ "made": "2026-11-29T12:58:06",
  "last_date": "2026-11-27",
  "source": "Yahoo Finance 일별 종가 (calc/data — soxl-bandeung-2026-11-28 에서 복사) · 하락 구간 = soxl_check.py v1.7",
  "rules": {
@@ -153,6 +153,7 @@
       "sox_from_1y_high_pct": 0.0,
       "sox_vs_200d_pct": 27.1
      },
+     "low_from_1y_high_pct": -80.4,
      "after_confirm_min_date": "2020-04-01",
      "after_confirm_min_pct": -15.3
     }
@@ -249,6 +250,7 @@
       "sox_from_1y_high_pct": -9.6,
       "sox_vs_200d_pct": 6.3
      },
+     "low_from_1y_high_pct": -50.2,
      "state_before_break": {
       "date": "2022-02-22",
       "tnx": 1.948,
@@ -326,6 +328,7 @@
       "sox_from_1y_high_pct": -10.2,
       "sox_vs_200d_pct": 4.2
      },
+     "low_from_1y_high_pct": -61.8,
      "state_before_break": {
       "date": "2022-04-08",
       "tnx": 2.713,
@@ -403,6 +406,7 @@
       "sox_from_1y_high_pct": -21.8,
       "sox_vs_200d_pct": -7.9
      },
+     "low_from_1y_high_pct": -73.8,
      "state_before_break": {
       "date": "2022-06-09",
       "tnx": 3.044,
@@ -480,6 +484,7 @@
       "sox_from_1y_high_pct": -23.7,
       "sox_vs_200d_pct": -6.7
      },
+     "low_from_1y_high_pct": -84.1,
      "state_before_break": {
       "date": "2022-09-20",
       "tnx": 3.571,
@@ -554,6 +559,7 @@
       "sox_from_1y_high_pct": 0.0,
       "sox_vs_200d_pct": 28.9
      },
+     "low_from_1y_high_pct": -90.5,
      "after_confirm_min_date": "2022-11-03",
      "after_confirm_min_pct": -14.8
     }
@@ -650,6 +656,7 @@
       "sox_from_1y_high_pct": -10.8,
       "sox_vs_200d_pct": 12.8
      },
+     "low_from_1y_high_pct": -61.8,
      "state_before_break": {
       "date": "2024-09-05",
       "tnx": 3.731,
@@ -727,6 +734,7 @@
       "sox_from_1y_high_pct": -8.0,
       "sox_vs_200d_pct": 10.8
      },
+     "low_from_1y_high_pct": -62.2,
      "state_before_break": {
       "date": "2025-01-24",
       "tnx": 4.626,
@@ -801,6 +809,7 @@
       "sox_from_1y_high_pct": 0.0,
       "sox_vs_200d_pct": 31.5
      },
+     "low_from_1y_high_pct": -88.0,
      "after_confirm_min_date": "2025-04-21",
      "after_confirm_min_pct": -31.8
     }
@@ -897,6 +906,7 @@
       "sox_from_1y_high_pct": -10.0,
       "sox_vs_200d_pct": 27.1
      },
+     "low_from_1y_high_pct": -69.4,
      "state_before_break": {
       "date": "2026-10-21",
       "tnx": 5.146,
@@ -974,6 +984,7 @@
       "sox_from_1y_high_pct": -20.2,
       "sox_vs_200d_pct": 8.7
      },
+     "low_from_1y_high_pct": -72.7,
      "state_before_break": {
       "date": "2026-10-29",
       "tnx": 4.989,
@@ -1051,6 +1062,7 @@
       "sox_from_1y_high_pct": -27.8,
       "sox_vs_200d_pct": -2.8
      },
+     "low_from_1y_high_pct": -86.4,
      "state_before_break": {
       "date": "2026-11-19",
       "tnx": 5.052,
@@ -1125,6 +1137,7 @@
       "sox_from_1y_high_pct": -34.5,
       "sox_vs_200d_pct": -12.3
      },
+     "low_from_1y_high_pct": -89.7,
      "after_confirm_min_date": "2026-11-23",
      "after_confirm_min_pct": 0.0
     }
@@ -1524,6 +1537,79 @@
    -3.9,
    -8.3
   ],
+  "depth": {
+   "true": [
+    {
+     "tag": "2020",
+     "low": "2020-03-20",
+     "pct": -80.4
+    },
+    {
+     "tag": "2022",
+     "low": "2022-10-14",
+     "pct": -90.5
+    },
+    {
+     "tag": "2025",
+     "low": "2025-04-08",
+     "pct": -88.0
+    }
+   ],
+   "fake": [
+    {
+     "tag": "2022",
+     "low": "2022-01-27",
+     "pct": -50.2
+    },
+    {
+     "tag": "2022",
+     "low": "2022-03-14",
+     "pct": -61.8
+    },
+    {
+     "tag": "2022",
+     "low": "2022-05-24",
+     "pct": -73.8
+    },
+    {
+     "tag": "2022",
+     "low": "2022-07-01",
+     "pct": -84.1
+    },
+    {
+     "tag": "2025",
+     "low": "2024-08-07",
+     "pct": -61.8
+    },
+    {
+     "tag": "2025",
+     "low": "2024-09-06",
+     "pct": -62.2
+    }
+   ],
+   "now": [
+    {
+     "low": "2026-07-29",
+     "pct": -69.4,
+     "broken": "2026-10-22"
+    },
+    {
+     "low": "2026-10-22",
+     "pct": -72.7,
+     "broken": "2026-10-30"
+    },
+    {
+     "low": "2026-11-05",
+     "pct": -86.4,
+     "broken": "2026-11-20"
+    },
+    {
+     "low": "2026-11-20",
+     "pct": -89.7,
+     "broken": null
+    }
+   ]
+  },
   "true_after20": [
    {
     "tag": "2020",

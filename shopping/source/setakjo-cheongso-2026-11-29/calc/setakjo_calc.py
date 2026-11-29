@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.0 — 2026-11-29 — 새로 (사용자 지시 2026-11-29 "B로 세탁조 청소 쇼츠 대본 만들어줘" — B = 찍지 않는 정보형,
-#   주제 = shopping/result/next_topic/target_topic_pick.md 1위 첫 편 각도 a).
+# VERSION: v1.1 — 2026-11-29 — say.top_over = '15만 원이 넘' (통돌이 정상가 152,000원 → 만 원 아래 버림 — 반론 3회차: 값 조건이 많아 반박거리 → 대본은 '통돌이도 15만 원이 넘는다'만, 자세한 값은 설명란). 다른 값 그대로.
+# (v1.0 — 2026-11-29 — 새로 (사용자 지시 2026-11-29 "B로 세탁조 청소 쇼츠 대본 만들어줘" — B = 찍지 않는 정보형,
+#   주제 = shopping/result/next_topic/target_topic_pick.md 1위 첫 편 각도 a).)
 #   쇼츠 대본의 숫자는 이 출력만 쓴다 (CLAUDE.md '숫자는 계산 코드 출력만'). 값은 모두 제조사 공식 안내 — 검색 발췌 (이 환경에선 lge.co.kr·samsungsvc.co.kr 이 막혀 원문 직접 확인 ✗ → 업로드 전 확인).
 #   이 편은 계산이 거의 없다 (값을 그대로 말함) — 출처·날짜·대본용 말(say)을 한곳에 두고, 대본 숫자가 출처와 같은지 자체 시험으로 지킨다.
 # ※ 연구·교육용 — 구매 권유가 아니다. 값·안내는 모델마다·때마다 다르다 (설명서가 먼저).
@@ -12,7 +13,7 @@ import logging
 import sys
 from datetime import datetime, timezone
 
-VERSION = "v1.0"
+VERSION = "v1.1"
 LOG = logging.getLogger("setakjo_calc")
 SOURCES = {
     "lg_price": {"org": "LG전자 고객지원 공지 '[안내] 세탁기 가전 세척 특별 할인 이벤트!'", "date": "2026-07 (공지 번호 NTC20260706563012)",
@@ -51,7 +52,8 @@ def compute():
         "samsung_per_year": SAMSUNG_PER_MONTH * 12, "samsung_nodetergent_months": SAMSUNG_NODETERGENT_MONTHS,
     }
     out["say"] = {"top_list": won(p["top_list"]), "drum_list": won(p["drum_list"]), "drum_minus_top": won(out["drum_minus_top"]),
-                  "lg_alert": f"약 {LG_ALERT_USES}번", "samsung_cycle": "한 달에 한 번"}
+                  "lg_alert": f"약 {LG_ALERT_USES}번", "samsung_cycle": "한 달에 한 번",
+                  "top_over": f"{p['top_list'] // 10000}만 원이 넘"}
     return out
 
 
@@ -66,6 +68,7 @@ def selftest():
     assert o["drum_minus_top"] == 60000 and o["say"]["drum_minus_top"] == "6만 원"
     assert won(136000) == "13만 6천 원" and won(190000) == "19만 원" and won(152500) == "15만 2,500원"
     assert o["samsung_per_year"] == 12 and o["lg_alert_uses"] == 30
+    assert o["say"]["top_over"] == "15만 원이 넘" and LG_PRICE["top_list"] > 150000 and LG_PRICE["drum_list"] > 150000, "통돌이·드럼 모두 15만 원 넘음"
     print("[SELFTEST] ok — LG 정상가", o["say"]["top_list"], "/", o["say"]["drum_list"], "· 드럼−통돌이", o["say"]["drum_minus_top"])
 
 

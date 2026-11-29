@@ -1,5 +1,5 @@
 {
- "version": "v1.0",
+ "version": "v1.1",
  "sources": {
   "lg_price": {
    "org": "LG전자 고객지원 공지 '[안내] 세탁기 가전 세척 특별 할인 이벤트!'",
@@ -39,6 +39,7 @@
   "drum_list": "21만 2천 원",
   "drum_minus_top": "6만 원",
   "lg_alert": "약 30번",
-  "samsung_cycle": "한 달에 한 번"
+  "samsung_cycle": "한 달에 한 번",
+  "top_over": "15만 원이 넘"
  }
 }

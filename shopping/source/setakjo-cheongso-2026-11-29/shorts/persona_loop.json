@@ -72,20 +72,51 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 3,
+      "at": "2026-11-29T10:16:14Z",
+      "sha": "654ca7f0c9b53a9c",
+      "reviewers": [
+       {
+        "reviewer": "E3-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 9,
+          "why": "뻔함 — 식초가 안 된다고 해서 그럼 뭘 쓰라는 건지 기다렸는데 '설명서부터 보세요'라 김이 샘, 설명서는 버린 지 오래라 막막함"
+         }
+        ],
+        "hard_words": [],
+        "keep_watching": true,
+        "best": "5번 — 나도 식초 부어 봤는데 '식초도 산성이라 회사가 권하는 쪽은 아니다'라니 뜨끔해서 계속 보게 됨",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [9]"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "고르는 기준 = '포장에 산소계라고 적혔는지'(설명서 대신 바로 쓸 답)",
+      "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_exit_3.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "shopping/source/setakjo-cheongso-2026-11-29/shorts/setakjo-cheongso-2026-11-29-shorts.txt",
     "pending": {
-     "n": 3,
-     "sha": "654ca7f0c9b53a9c",
+     "n": 4,
+     "sha": "da96071560fc1057",
      "reviewers": [
-      "E3-P1"
+      "E4-P1"
      ],
-     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_exit_3.md",
-     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_exit_3",
+     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_exit_4.md",
+     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_exit_4",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T10:13:39Z"
+     "at": "2026-11-29T10:16:43Z"
     }
    },
    "script_rebuttal": {
@@ -246,20 +277,102 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 3,
+      "at": "2026-11-29T10:16:14Z",
+      "sha": "654ca7f0c9b53a9c",
+      "reviewers": [
+       {
+        "reviewer": "K3-반론",
+        "persona": "반론",
+        "findings": [
+         {
+          "level": "중",
+          "k": "K8",
+          "line": 3,
+          "text": "'세탁기 회사들이 피하라는 성분'이라더니, 피하라고 한 건 LG 하나뿐이고 삼성은 성분 얘기가 없네요.",
+          "fix": "'LG전자가 피하라는 성분이…'로 주어를 좁히거나, 삼성 쪽에도 피하라는 성분이 있으면 그것을 7번 줄에 같이 넣는다."
+         },
+         {
+          "level": "중",
+          "k": "K5",
+          "line": 5,
+          "text": "LG가 식초를 콕 집어 말한 게 아니라 '산성이니까'로 대본이 이어 붙인 거 아닌가요? 물에 조금 탄 식초랑 산성 클리너가 같나요?",
+          "fix": "회사가 식초를 직접 말했다면 그 말로 바꾸고, 아니면 'LG 설명대로라면 식초도 산성이라 피하는 쪽이 안전합니다'처럼 추론임이 드러나게 쓴다."
+         },
+         {
+          "level": "중",
+          "k": "K7",
+          "line": 9,
+          "text": "'회사마다 권하는 게 달라서'라는데 영상엔 LG 권장만 나오고 삼성이 어떤 세척제를 권하는지는 없어요. 뭐가 다르다는 거죠?",
+          "fix": "삼성 권장 세척제가 있으면 7번 줄에 넣어 차이를 보이거나, '모델마다 권장 세척제가 다를 수 있어서'로 바꾼다."
+         },
+         {
+          "level": "중",
+          "k": "K6",
+          "line": 11,
+          "text": "냄새 때문에 보는 건데, 클리너 없이 물만 돌려도 냄새가 빠지나요? 그 말이 없어요.",
+          "fix": "클리너 없는 코스가 냄새·곰팡이에도 되는지 설명서 기준 한 문장을 붙이거나, '이미 냄새가 나면'과 '관리용'을 나눠 말한다."
+         },
+         {
+          "level": "중",
+          "k": "K1",
+          "line": 12,
+          "text": "처음 통세척하면 원래 검은 찌꺼기가 잔뜩 나오는데, 그때 바로 서비스센터에 물어보라는 건가요?",
+          "fix": "'두세 번 돌려도 계속 나오면'처럼 서비스센터로 넘어가는 기준을 준다."
+         },
+         {
+          "level": "중",
+          "k": "K4",
+          "line": 13,
+          "text": "21만 2천 원이 출장비·부품 포함인지, 용량·모델 따라 다른지 안 나오고, '정상가'면 할인가도 있다는 건지, 삼성은 얼마인지도 없네요.",
+          "fix": "가격에 무엇이 포함되는지·어떤 기준(모델·용량)인지·기준일을 붙이고, 삼성 쓰는 사람에게는 '삼성은 서비스센터에 확인'처럼 한마디 더한다."
+         },
+         {
+          "level": "하",
+          "k": "K7",
+          "line": 10,
+          "text": "9번 줄은 설명서를 보라더니 10번 줄은 포장에 적힌 양이네요. 둘이 다르면 뭘 따르나요?",
+          "fix": "'설명서 권장량을 먼저, 없으면 포장에 적힌 양'처럼 순서를 정해 준다."
+         },
+         {
+          "level": "하",
+          "k": "K5",
+          "line": 4,
+          "text": "'안을 부식시킨다'는 게 어디요? 고무 패킹인지 통인지 모르겠어요.",
+          "fix": "부식되는 곳을 낱말 하나로(예: 고무 패킹·금속 부품) 밝힌다."
+         }
+        ],
+        "answer_clear": true,
+        "summary": "출처를 밝히고 '굳이 안 사셔도 됩니다'까지 말해 믿음은 가지만, '회사들'·'회사마다 다르다'처럼 대본이 보여 준 근거(LG 위주)보다 넓게 말한 곳과 냄새가 정말 빠지는지·서비스센터로 넘어갈 기준·분해 청소 가격 조건이 빠진 곳이 반박거리다.",
+        "pass": false,
+        "why": [
+         "중 6 > 1"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "결론 고정(persona_loop 4번 '검토가 오갈 때'): 산성·염소계 대신 산소계, 한 달에 한 번 · 성분 말은 LG 로 좁힘 · 식초 = 'LG 안내대로라면'(추론임을 밝힘) · 무세제 코스 = 삼성 일부 모델 · 서비스센터 = 몇 번 돌려도 계속 · 값 = 통돌이도 15만 원 넘음(조건은 설명란)",
+      "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_rebuttal_3.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
     "path": "shopping/source/setakjo-cheongso-2026-11-29/shorts/setakjo-cheongso-2026-11-29-shorts.txt",
     "pending": {
-     "n": 3,
-     "sha": "654ca7f0c9b53a9c",
+     "n": 4,
+     "sha": "da96071560fc1057",
      "reviewers": [
-      "K3-반론"
+      "K4-반론"
      ],
-     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_rebuttal_3.md",
-     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_rebuttal_3",
+     "prompt": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/prompt_script_rebuttal_4.md",
+     "answers": "shopping/source/setakjo-cheongso-2026-11-29/shorts/persona/answers_setakjo-cheongso-2026-11-29-shorts_script_rebuttal_4",
      "ours_idx": null,
      "text": null,
-     "at": "2026-11-29T10:13:39Z"
+     "at": "2026-11-29T10:16:43Z"
     }
    }
   }

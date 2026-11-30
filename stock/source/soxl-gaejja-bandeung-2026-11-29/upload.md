@@ -1,7 +1,8 @@
 # soxl-gaejja-bandeung-2026-11-29 업로드 시트
 
-버전: v0.1 — 2026-11-30 — 첫 초안 (사용자 지시 "이미지 올렸어 확인해 업로드 준비하고"). 제목·썸네일 문구 = `package.json` 그대로 (다른 세션이 다듬는 중 — 바뀌면 1번·7번만 고침) · 챕터 시각 = **음성 전 어림** (장면 파일 `ch03_data.js`·`ch45_data.js` 문장 시각) → 음성이 오면 3번 명령으로 다시 · 6번 언어별은 최종 렌더 뒤 (`stock/guides/quick_board.md` 규칙 46).
-기준 파일: 대본 `soxl-gaejja-bandeung-2026-11-29.txt` v42 (120문장 · 끝인사 없음 — `package.json` closing_thanks false) · 계산 `calc/gaejja_check.py` v1.18 → `calc/gaejja_check_2026-11-27.json` · `calc/avgo_earnings.py` v1.0 · 근거 `research.md` v1.9 (5번 '설명란에 꼭') · 오디오·SRT 는 아직 없음.
+버전: v0.2 — 2026-11-30 — 음성(Kaggle 609.4초) 뒤: 2번 설명란 챕터 시각 = 실제 음성 (srt_tool upload ✅) · 7번 자막 = 맞춘 SRT (사용자 지시 "음성 올렸어 확인하고 영상 완성해 업로드 준비하고").
+이전 v0.1 — 2026-11-30 — 첫 초안 (사용자 지시 "이미지 올렸어 확인해 업로드 준비하고"). 제목·썸네일 문구 = `package.json` 그대로 (다른 세션이 다듬는 중 — 바뀌면 1번·7번만 고침) · 챕터 시각 = **음성 전 어림** (장면 파일 `ch03_data.js`·`ch45_data.js` 문장 시각) → 음성이 오면 3번 명령으로 다시 · 6번 언어별은 최종 렌더 뒤 (`stock/guides/quick_board.md` 규칙 46).
+기준 파일: 대본 `soxl-gaejja-bandeung-2026-11-29.txt` v42 (120문장 · 끝인사 없음 — `package.json` closing_thanks false) · 계산 `calc/gaejja_check.py` v1.18 → `calc/gaejja_check_2026-11-27.json` · `calc/avgo_earnings.py` v1.0 · 근거 `research.md` v1.9 (5번 '설명란에 꼭') · 오디오 `narration.mp3` (tts_narration v1.19.1 · Kaggle 2026-11-30 13:13 · 609.4초) · SRT = align-audio.
 
 > 업로드 채널 = 주식 채널(STOCK LAB) — 도구는 키의 채널이 다르면 멈춤.
 > 연구·교육용 콘텐츠 — 투자 상담이나 권유가 아님.
@@ -12,7 +13,7 @@
 SOXL -90% 폭락 후 40% 반등해도 더 폭락한다? 진짜 반등과 다른 3가지
 ```
 
-## 2. 설명란 (그대로 복사 — 시각은 음성 뒤 3번 명령으로 다시)
+## 2. 설명란 (그대로 복사 — 시각 = 음성에 맞춘 SRT 기준)
 
 ```
 반도체 지수를 하루 세 배로 따라가는 SOXL이 5개월 만에 89.7% 폭락한 뒤, 11월 23일 하루에 39.9% 반등했습니다.
@@ -20,11 +21,11 @@ SOXL -90% 폭락 후 40% 반등해도 더 폭락한다? 진짜 반등과 다른 
 
 ■ 챕터
 0:00 SOXL 폭락 뒤 39.9% 반등
-0:32 가장 비슷한 2022년
-2:49 진짜 반등은 언제였나
-3:58 진짜와 가짜를 가른 것
-5:58 지금은 어느 쪽에 가까울까
-8:08 어떻게 대응할까
+0:33 가장 비슷한 2022년
+2:55 진짜 반등은 언제였나
+4:07 진짜와 가짜를 가른 것
+6:07 지금은 어느 쪽에 가까울까
+8:18 어떻게 대응할까
 
 ■ 출처
 - 주가·지수·금리·유가: Yahoo Finance 일별 종가 (달러 · 2026년 11월 27일 미국 장 마감 기준)
@@ -49,7 +50,7 @@ SOXL -90% 폭락 후 40% 반등해도 더 폭락한다? 진짜 반등과 다른 
 python tools/srt_tool.py upload stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.srt --chapters "1=SOXL 폭락 뒤 39.9% 반등;7=가장 비슷한 2022년;35=진짜 반등은 언제였나;51=진짜와 가짜를 가른 것;74=지금은 어느 쪽에 가까울까;100=어떻게 대응할까"
 ```
 - 챕터 이름 = 대본의 장 이름 (`-첫 번째, …` 줄) — 답(가짜 쪽)을 챕터에 쓰지 않음.
-- 지금 어림: 문장 7 = 0:32 · 35 = 2:49 · 51 = 3:58 · 74 = 5:58 · 100 = 8:08 · 끝 약 10:02 (H17 6.3음절/초 어림 — 음성 뒤 달라짐).
+- 음성 뒤 (2026-11-30 Kaggle 내레이션 609.4초 · align-audio SRT): 문장 7 = 0:33 · 35 = 2:55 · 51 = 4:07 · 74 = 6:07 · 100 = 8:18 · 마지막 자막 끝 10:08.99 — `srt_tool.py upload` ✅ YouTube 챕터 규칙 통과.
 
 ## 4. 태그 (25개 — 편 낱말 + `stock/tag_candidates.md` 공통 묶음)
 
@@ -74,7 +75,7 @@ SOXL, SOXL 폭락, SOXL 반등, 반도체 3배, 레버리지 ETF, 반도체 ETF,
 |---|---|
 | 공개 상태 | 비공개로 올린 뒤 예약 공개 |
 | 썸네일 | `thumbnails/thumbnail_4.jpg` (코드 차트 — `calc/thumb_chart.py` v1.11, `package.json` thumb_why) · 1~3 은 json 만 있고 그림 없음 → 실험안은 아직 없음 |
-| 자막 | `soxl-gaejja-bandeung-2026-11-29.srt` (오디오 뒤 `align-audio` 로 맞춘 것 — 아직 없음) |
+| 자막 | `soxl-gaejja-bandeung-2026-11-29.srt` (오디오 뒤 `align-audio` 로 맞춘 것 — 120문장 = 자막 120) |
 | 자막 올리기 | 언어별 — 6번이 생긴 뒤 |
 | 카테고리 | 교육 |
 | 동영상 언어 | 한국어 |

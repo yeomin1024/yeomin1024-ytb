@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920">
 <title>SOXL 도입~3장</title>
-<!-- VERSION: v0.2 — 2026-11-30 — 장면 점검 고침: 12 인상 막대(수치 없음) → 2022년 인상 달 ▲ 표시 · 26~28 저점·+30% 글자 겹침 → 2022년 6~12월 날마다 종가로 크게(w2022z) · 39~40 12월(덜 올림) 막대가 더 높던 것 → 인상 폭 비례 +0.75%p·+0.5%p (research 2번 표) · 51~53 어림 막대 → 실제 반도체 지수 하루 등락 30거래일(sox30_2022, gaejja_check v1.18 과 같음) · 61 도장이 신문 띠 밑으로 비침 → 61 에서 내림 · 62~65 10월 초 값이 그래프 칸 위로 넘침 → 10-19~10-30 + 저점선 · 25 '7월 저점' 글자를 선 아래로 · 15~16 휴대폰 날짜 잘림 → 22.08.04.
+<!-- VERSION: v0.3 — 2026-11-30 — 문장 시각 = 실제 음성 (narration.mp3 Kaggle 13:13 · ch03_data.js sent) · END_PAD 로 3장 끝 = 음성 4장 시작 앞 쉼 가운데.
+     이전 v0.2 — 2026-11-30 — 장면 점검 고침: 12 인상 막대(수치 없음) → 2022년 인상 달 ▲ 표시 · 26~28 저점·+30% 글자 겹침 → 2022년 6~12월 날마다 종가로 크게(w2022z) · 39~40 12월(덜 올림) 막대가 더 높던 것 → 인상 폭 비례 +0.75%p·+0.5%p (research 2번 표) · 51~53 어림 막대 → 실제 반도체 지수 하루 등락 30거래일(sox30_2022, gaejja_check v1.18 과 같음) · 61 도장이 신문 띠 밑으로 비침 → 61 에서 내림 · 62~65 10월 초 값이 그래프 칸 위로 넘침 → 10-19~10-30 + 저점선 · 25 '7월 저점' 글자를 선 아래로 · 15~16 휴대폰 날짜 잘림 → 22.08.04.
      이전 v0.1 — 2026-11-30 — 도입~3장(문장 1~73) 첫 판 — 4·5장(ch45.html)과 같은 꼴 (사용자 지시 "5분 후에 이미지 확인하고 나머지 영상 만들어" · "이미지 올렸어 확인해 업로드 준비하고" ·
        계획 stock/source/soxl-gaejja-bandeung-2026-11-29/video_plan_ch03.md v1.0 · 그림 images_chatgpt_ch03.md v1.0 10장 + 4·5장 16장 → tools/obj_sheet.py v1.2 → sprites/).
      · 공통 부품 = scene_kit.js v1.0 (ch45.html 의 부품을 떼어 냄) · 자료 ch03_data.js (calc/data 종가 · calc 폭락·큰 반등).
@@ -56,7 +57,7 @@ html,body{margin:0;background:#05080F}
 </head>
 <body>
 <div id="st"></div>
-<script>window.SCENE_DATA = window.C3;</script>
+<script>window.SCENE_DATA = window.C3; window.END_PAD = 0.5;   // 3장 끝 = 4장 시작(음성 시각) — ch45.html 과 이어 붙임</script>
 <script src="scene_kit.js"></script>
 <script>
 "use strict";

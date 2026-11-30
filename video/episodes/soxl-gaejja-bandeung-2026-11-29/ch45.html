@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920">
 <title>SOXL 4·5장</title>
-<!-- VERSION: v0.3 — 2026-11-30 — 문장 시각 = 실제 음성 − 4장 시작 시각 (ch45_data.js sent · 3장 ch03.html 과 이어 붙임).
+<!-- VERSION: v0.4 — 2026-11-30 — 자막을 다음 문장 시작까지 유지 (문장 사이 쉼 0.38초마다 꺼졌다 켜지던 것 — 완성 mp4 점검에서 찾음).
+     이전 v0.3 — 2026-11-30 — 문장 시각 = 실제 음성 − 4장 시작 시각 (ch45_data.js sent · 3장 ch03.html 과 이어 붙임).
      이전 v0.2 — 2026-11-30 — 문장 100 동안 화면 경고문 '투자 판단과 책임은 본인에게 있습니다' (package.json screen_only — 빠져 있던 것)
      이전 v0.1 — 2026-11-30 — 4·5장(문장 74~120) 첫 판 — 위기 영상 꼴 · 대본이 말하는 대상 그대로 (사용자 지시 "이미지 올렸어 확인하고 4,5장 영상 만들어" ·
        계획 stock/source/soxl-gaejja-bandeung-2026-11-29/video_plan_ch45.md v1.1 · 그림 images_chatgpt_ch45.md v1.1 16장 → tools/obj_sheet.py v1.1 → sprites/).
@@ -144,7 +145,8 @@ function rings(par, x, y, t, color, n) {
 }
 function chip(text, a, b) { const n = el(`<div class="chip"><i></i>${text}</div>`); slideIn(n, a, -40, 0, 0.5); hide(n, b); }
 // 자막
-C.sent.forEach(x => { const n = el(`<div class="sub">${x.text}</div>`); tl.set(n, { opacity: 1 }, x.s); tl.set(n, { opacity: 0 }, x.e); });
+// 자막은 다음 문장이 시작할 때까지 그대로 (문장 사이 쉼에 꺼졌다 켜지지 않게 — srt_tool '자막 사이 빈 시간 없음' · 마지막 문장은 영상 끝까지)
+C.sent.forEach((x, i) => { const nx = C.sent[i + 1]; const n = el(`<div class="sub">${x.text}</div>`); tl.set(n, { opacity: 1 }, x.s); tl.set(n, { opacity: 0 }, nx ? nx.s : Math.max(x.e, END)); });
 
 // ───────── 그래프
 function chart(par, data, bx, o) {                      // 선 그래프 — data [[날짜, 값]] · bx {x,y,w,h}

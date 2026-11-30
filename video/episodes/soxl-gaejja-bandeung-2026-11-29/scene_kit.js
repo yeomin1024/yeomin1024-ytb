@@ -1,4 +1,5 @@
-// VERSION: v1.0 — 2026-11-30 — SOXL 가짜 반등 편 장면 공통 부품 (ch45.html v0.1 의 부품을 그대로 떼어 냄 — 도입~3장 ch03.html 이 씀).
+// VERSION: v1.1 — 2026-11-30 — 자막을 다음 문장 시작까지 유지 (문장 사이 쉼마다 꺼졌다 켜지던 것 — 완성 mp4 점검에서 찾음 · 마지막 문장은 END 까지).
+// 이전 v1.0 — 2026-11-30 — SOXL 가짜 반등 편 장면 공통 부품 (ch45.html v0.1 의 부품을 그대로 떼어 냄 — 도입~3장 ch03.html 이 씀).
 //   쓰는 법: 장면 파일이 gsap · <자료>.js · sprites/sprites.js 뒤에 window.SCENE_DATA = {sent:[{n,s,e,text}] …} 를 정하고 이 파일을 읽음.
 //   부품: shot(배경판 장면) · focus(카메라) · filt · spr/state/cycle(물건·사람 조각과 상태 칸) · show/hide/popIn/slideIn · big/lbl/tag/stamp/bubble/box ·
 //         flash/shake/redPulse/rings · chip(장 이름표) · 자막(문장마다) · chart(선 그래프)/bars(하루 막대) · checklist(확인 목록) · S/E/W(문장·낱말 시각).
@@ -88,7 +89,8 @@ function rings(par, x, y, t, color, n) {
 }
 function chip(text, a, b) { const n = el(`<div class="chip"><i></i>${text}</div>`); slideIn(n, a, -40, 0, 0.5); hide(n, b); }
 // 자막
-C.sent.forEach(x => { const n = el(`<div class="sub">${x.text}</div>`); tl.set(n, { opacity: 1 }, x.s); tl.set(n, { opacity: 0 }, x.e); });
+// 자막은 다음 문장이 시작할 때까지 그대로 (문장 사이 쉼에 꺼졌다 켜지지 않게 — srt_tool '자막 사이 빈 시간 없음' · 마지막 문장은 영상 끝까지)
+C.sent.forEach((x, i) => { const nx = C.sent[i + 1]; const n = el(`<div class="sub">${x.text}</div>`); tl.set(n, { opacity: 1 }, x.s); tl.set(n, { opacity: 0 }, nx ? nx.s : Math.max(x.e, END)); });
 
 // ───────── 그래프
 function chart(par, data, bx, o) {                      // 선 그래프 — data [[날짜, 값]] · bx {x,y,w,h}

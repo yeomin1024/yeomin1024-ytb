@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.8 — 2026-11-30 — 사용자 지시 "2022, 2026 둘다 하락, 상승 50대50 비율로 설정하고 -91% 폭락 -> 우상향, -90% 폭락 -> +40% 반등 ->  ? 이렇게 차트 밑에 똑같이 공간 따로 만들어서 넣어봐"
+# VERSION: v1.9 — 2026-11-30 — 사용자 지시 "2022도 노란점 표시하고 2026 반등 부분 곡선 왜저래 좀 이상한데 수정하고 점선도 같은 굵기로 해" + "그리고 윗줄 문구 모두 빨간색으로 하고 진짜 반등 노란색으로 해 계속 진행해 그리고 퍼샌트 수치 노란색으로 해":
+#          2022 노란 점 = 2022-10-25 (종가 9.26 · 바닥보다 33.6% — 대본 '10월 25일에 샀다면' · 2026 지금 자리와 같은 때) · 2026 저점 뒤 하루 31 → 14px (꺾은선이 어색하던 것) ·
+#          선 굵기 모두 5px (실제·예상 점선 같게) · 윗줄 글 모두 빨강 · 아랫줄 '진짜 반등' 노랑 ('3가지' 노랑 그대로) · 띠 상자 = SVG 바탕 + 색 글 조각 (퍼센트 노랑 · 나머지 흰색).
+# 이전 v1.8 — 2026-11-30 — 사용자 지시 "2022, 2026 둘다 하락, 상승 50대50 비율로 설정하고 -91% 폭락 -> 우상향, -90% 폭락 -> +40% 반등 ->  ? 이렇게 차트 밑에 똑같이 공간 따로 만들어서 넣어봐"
 #          + "2022는 더 축소해서 상승한게 더 크게 보이도록 하고 2026은 반등한게 보이도록 확대해서 보여주고 반등지점에 빨간색 이팩트는 삭제 현재 시점에 노란 점만 넣어 계속 진행해":
 #          가로 = 구간마다 따로 (Panel segs) — 왼쪽: 하락(42주) 반 · 상승(2022-10-14 ~ 2024-07-10 종가 68.59) 반 → 상승이 가로로 줄어 가파르게 ·
 #          오른쪽: 하락(06-22 ~ 11-20, 107일) 반 · 저점 뒤 실제 4일 = 오른쪽 반의 42% (하루 약 30px — 확대) · 나머지 = 예상 점선 ·
@@ -31,7 +34,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EP = HERE.parent
 W, H = 1280, 720
-VERSION = "v1.8"
+VERSION = "v1.9"
 SEED = 20261130                                                            # 예상 점선 모양 씨앗 (고정 — 다시 그려도 같은 그림)
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = lambda st, **kv: logging.info(f"[{st}] [{dt.datetime.now().isoformat(timespec='seconds')}] " + " ".join(f"{k}={v}" for k, v in kv.items()))
@@ -110,18 +113,19 @@ def main():
     close = dict(rows)
     CY0, CY1 = 92, 360                                                     # 차트 세로 (위 = 연도 글 · 아래 = 표시 띠)
     # 왼쪽 2022 = 2021-12-27 꼭대기 72.99 → 바닥 2022-10-14 6.93 → 2024-07-10 종가 68.59 (진짜 반등 끝 — 그날 종가로 끝냄) · 주봉 종가
-    lp = [("2021-12-27", close["2021-12-27"])] + weekly(rows, "2022-01-03", "2024-07-05") + [("2024-07-10", close["2024-07-10"])]
+    lp = sorted([("2021-12-27", close["2021-12-27"])] + weekly(rows, "2022-01-03", "2024-07-05") + [("2022-10-25", close["2022-10-25"]), ("2024-07-10", close["2024-07-10"])])   # v1.9 10-25 = 노란 점 자리 (바닥보다 33.6% — 대본)
     lb = max(i for i, (d, _) in enumerate(lp) if d <= "2022-10-14"); le = len(lp) - 1
+    ln_ = [d for d, _ in lp].index("2022-10-25")                         # v1.9 2022 노란 점
     LX0, LX1 = 40, 606; LXM = (LX0 + LX1) / 2
     L = Panel(lp, [(0, lb, LX0, LXM), (lb, le, LXM, LX1)], CY0, CY1, lo_pad=0.9, hi_pad=1.05)
     # 오른쪽 2026 = 06-22 꼭대기 300.77 → 11-20 저점 30.88 (왼쪽 반) · 11-20 ~ 11-27 실제 (오른쪽 반의 42% — 확대) · 나머지 = 예상 점선
     rp_ = daily(rows, "2026-06-22", "2026-11-27")
     rb = max(i for i, (d, _) in enumerate(rp_) if d <= "2026-11-20"); rl = len(rp_) - 1
-    RX0, RX1 = 668, 1250; RXM = (RX0 + RX1) / 2; RXN = RXM + 0.42 * (RX1 - RXM)
+    RX0, RX1 = 668, 1250; RXM = (RX0 + RX1) / 2; RXN = RXM + 14 * (len(daily(rows, "2026-11-20", "2026-11-27")) - 1)   # v1.9 저점 뒤 하루 14px (v1.8 31px 는 꺾은선이 어색)
     R = Panel(rp_, [(0, rb, RX0, RXM), (rb, rl, RXM, RXN)], CY0, CY1, lo_pad=0.62, hi_pad=1.03)
     rj = R.idx("2026-11-23")
     log("PANELS", left=f"{lp[0][0]}~{lp[-1][0]} ({len(lp)}점 · 하락 {lb}주 = 칸 50% · 상승 {le-lb}점 = 50%)",
-        right=f"{rp_[0][0]}~{rp_[-1][0]} (하락 {rb}일 = 칸 50% · 저점 뒤 {rl-rb}일 = 오른쪽 반의 42% · 예상 58%)",
+        right=f"{rp_[0][0]}~{rp_[-1][0]} (하락 {rb}일 = 칸 50% · 저점 뒤 {rl-rb}일 = 하루 14px · 나머지 예상)",
         right_px_per_day_down=round((RXM - RX0) / rb, 1), right_px_per_day_after=round((RXN - RXM) / (rl - rb), 1))
 
     pts = {"L_peak": L.xy(0), "L_bottom": L.xy(lb), "L_end": L.xy(le), "R_peak": R.xy(0), "R_bottom": R.xy(rb), "R_jump": R.xy(rj), "R_now": R.xy(rl)}
@@ -162,18 +166,19 @@ def main():
     SY, SH = 370, 66                                                       # 띠 세로
     BY, BH = SY + 6, SH - 12
     tagL = [(LX0 + LXM) / 2, (LXM + LX1) / 2]
-    tagR = [(RX0 + RXM) / 2 - 20, (RXM + RXN) / 2, (RXN + RX1) / 2 + 22]   # 사이 화살표 자리
-    boxes = [  # (가운데 x, 너비, 바탕, 글색, 글, 왜)
-        (tagL[0], 206, DOWN, "W", f"{txt['L_down']} 폭락", "2022 하락 반 (꼭대기 → 바닥)"),
-        (tagL[1], 140, "R", "W", "우상향", "2022 상승 반"),
-        (tagR[0], 206, DOWN, "W", f"{txt['R_down']} 폭락", "2026 하락 반 (꼭대기 → 11-20 저점)"),
-        (tagR[1], 196, "R", "W", f"{txt['R_up']} 반등", "2026 저점 뒤 (11-20 → 11-23)"),
-        (tagR[2], 64, "Y", "K", "?", "2026 예상"),
+    tagR = [684 + 103, 684 + 206 + 36 + 98, 684 + 206 + 36 + 196 + 36 + 32]   # v1.9 오른쪽은 차례로 (저점 뒤 칸이 좁아짐)
+    boxes = [  # (가운데 x, 너비, 바탕, 글 조각 [(글, 색)], 왜) — v1.9 퍼센트 = 노랑 (사용자 지시)
+        (tagL[0], 206, DOWN, [(txt['L_down'], "Y"), (" 폭락", "W")], "2022 하락 반 (꼭대기 → 바닥)"),
+        (tagL[1], 140, "#FF2A2A", [("우상향", "W")], "2022 상승 반"),
+        (tagR[0], 206, DOWN, [(txt['R_down'], "Y"), (" 폭락", "W")], "2026 하락 반 (꼭대기 → 11-20 저점)"),
+        (tagR[1], 196, "#FF2A2A", [(txt['R_up'], "Y"), (" 반등", "W")], "2026 저점 뒤 (11-20 → 11-23)"),
+        (tagR[2], 64, YEL, [("?", "K")], "2026 예상"),
     ]
     rects = [(round(cx - w / 2), w) for cx, w, *_ in boxes]
     chev = lambda xa, xb: (lambda c: f'<path d="M{c-7:.0f},{SY+SH/2-11:.0f} L{c+5:.0f},{SY+SH/2:.0f} L{c-7:.0f},{SY+SH/2+11:.0f}" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>')((xa + xb) / 2)
     arrows = chev(rects[0][0] + rects[0][1], rects[1][0]) + chev(rects[2][0] + rects[2][1], rects[3][0]) + chev(rects[3][0] + rects[3][1], rects[4][0])
-    log("STRIP", y=f"{SY}~{SY+SH}", boxes=" | ".join(f"{b[4]}@{r[0]}~{r[0]+r[1]}" for b, r in zip(boxes, rects)))
+    log("STRIP", y=f"{SY}~{SY+SH}", boxes=" | ".join(f"{''.join(t for t, _ in b[3])}@{r[0]}~{r[0]+r[1]}" for b, r in zip(boxes, rects)))
+    box_svg = "".join(f'<rect x="{r[0]}" y="{BY}" width="{r[1]}" height="{BH}" rx="9" fill="{b[2]}"/>' for b, r in zip(boxes, rects))
 
     FU = f'filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"'
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
@@ -200,16 +205,19 @@ def main():
 <line x1="{l_tr[0]:.1f}" y1="{l_tr[1]:.1f}" x2="{l_tr[2]:.1f}" y2="{l_tr[3]:.1f}" stroke="{YEL}" stroke-width="3.5" stroke-linecap="round" filter="url(#glow1)" marker-end="url(#arrY)"/>
 <!-- 종가 선 (반등 빨간 빛 효과 없음 — v1.8) -->
 {line(L, 0, lb, DOWN)}{line(L, lb, le, UP)}
-{line(R, 0, rb, DOWN)}{line(R, rb, rl, UP, w=6)}
+{line(R, 0, rb, DOWN)}{line(R, rb, rl, UP)}
 <!-- 예상 점선 차트 (값이 아닌 그림) — 위 빨강 · 아래 파랑 · 가는 점선 · 빛 없음 -->
-<path d="{poly(up)}" fill="none" stroke="{UP}" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
-<path d="{poly(dn)}" fill="none" stroke="{DOWN}" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+<path d="{poly(up)}" fill="none" stroke="{UP}" stroke-width="5" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+<path d="{poly(dn)}" fill="none" stroke="{DOWN}" stroke-width="5" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
 <!-- 지금 = 노란 점 하나 -->
 <circle cx="{rx0:.1f}" cy="{ry0:.1f}" r="8" fill="{YEL}" stroke="#000" stroke-width="2"/>
+<!-- 2022 노란 점 = 10-25 (바닥보다 33.6% — 지금 자리와 같은 때) -->
+<circle cx="{L.X(ln_):.1f}" cy="{L.Y(lp[ln_][1]):.1f}" r="8" fill="{YEL}" stroke="#000" stroke-width="2"/>
 <!-- 표시 띠 (차트 밑 · 두 칸 같은 꼴) -->
 <rect x="{LX0-6}" y="{SY}" width="{LX1-LX0+12}" height="{SH}" rx="12" fill="#121824" stroke="#26303f" stroke-width="1.5"/>
 <rect x="{RX0-6}" y="{SY}" width="{RX1-RX0+12}" height="{SH}" rx="12" fill="#121824" stroke="#26303f" stroke-width="1.5"/>
 {arrows}
+{box_svg}
 <!-- 아래 36% = 글 2줄 자리 -->
 <rect x="0" y="440" width="{W}" height="26" fill="url(#fade)"/>
 <rect x="0" y="465" width="{W}" height="{H-465}" fill="#000" opacity="0.96"/>
@@ -221,7 +229,7 @@ def main():
     out_svg.write_text(svg, encoding="utf-8")
     log("WRITE", svg=str(out_svg.relative_to(EP)), kb=round(len(svg) / 1024, 1))
 
-    tag = lambda x, w, bg, col, text, why: {"kind": "tag", "x": x, "y": BY, "w": w, "h": BH, "bg": bg, "color": col, "text": text, "radius": 9, "fill": [0.9, 0.74], "_": why}
+    boxtxt = lambda x, w, segs, why: {"kind": "lines", "box": [x + 8, BY + 5, w - 16, BH - 10], "align": "center", "valign": "center", "stroke": 0, "lines": [[[t, c] for t, c in segs]], "_": why}
     spec = {
         "_설명": f"thumb_chart.py {VERSION} 2026-11-30 — 위 = 2022 · 2026 · 차트 = 실제 SOXL 종가 선 (가로 = 하락 반 · 저점 뒤 반 — 구간마다 날짜 폭이 다름, 날짜 눈금 없음) · 표시 띠 (2022: {txt['L_down']} 폭락 → 우상향 · 2026: {txt['R_down']} 폭락 → {txt['R_up']} 반등 → ? — 계산 v1.18 반올림) · 예상 점선 = 값이 아닌 그림 (씨앗 {s}) · 아래 2줄 = 사용자 문구 \"SOXL 폭락은 끝나지 않았다? / 진짜 반등과 다른 3가지\" (줄 2 는 오른쪽 아래 18% 비움) · 썸네일 그림 규칙(ChatGPT)의 예외 — 사용자 직접 지시 '너가 그림 그려서'",
         "out": "thumbnail_4.jpg", "size": [W, H],
@@ -229,11 +237,11 @@ def main():
         "blocks": [
             {"kind": "lines", "box": [40, 6, 260, 80], "align": "left", "valign": "center", "stroke": 4, "lines": [[["2022", "W"]]]},
             {"kind": "lines", "box": [676, 6, 260, 80], "align": "left", "valign": "center", "stroke": 4, "lines": [[["2026", "Y"]]]},
-            *[tag(r[0], r[1], b[2], b[3], b[4], b[5]) for b, r in zip(boxes, rects)],
+            *[boxtxt(r[0], r[1], b[3], b[4]) for b, r in zip(boxes, rects)],
             {"kind": "lines", "box": [28, 470, 1224, 118], "align": "left", "valign": "center", "stroke": 6,
-             "lines": [[["SOXL 폭락은 ", "W"], ["끝나지 않았다?", "R"]]], "_": "줄 1 — 사용자 문구 (2026-11-30) · 나쁜 상황 = 빨강"},
+             "lines": [[["SOXL 폭락은 끝나지 않았다?", "R"]]], "_": "줄 1 — 사용자 문구 (2026-11-30) · v1.9 모두 빨강 (사용자 지시)"},
             {"kind": "lines", "box": [28, 592, 1010, 120], "align": "left", "valign": "center", "stroke": 6,
-             "lines": [[["진짜 반등과 다른 ", "W"], ["3가지", "Y"]]], "_": "줄 2 — 오른쪽 아래 18% (x 1050~, y 590~) 비움"},
+             "lines": [[["진짜 반등", "Y"], ["과 다른 ", "W"], ["3가지", "Y"]]], "_": "줄 2 — v1.9 '진짜 반등' 노랑 (사용자 지시) · 오른쪽 아래 18% (x 1050~, y 590~) 비움"},
         ]}
     out_js = EP / "thumbnails" / "thumbnail_4.json"
     out_js.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")

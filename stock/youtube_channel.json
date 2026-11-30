@@ -1,10 +1,10 @@
 {
-  "channel_id": "UCxrG8KKatSSJSpCjEIOjxDg",
-  "name": "dgfgd qwe",
-  "note": "2026-12-01 PC 업로드 화면에서 사용자가 이 채널로 바꿈 (전: STOCK LAB UC7Rw5HWgKz5njCCciX8IVJQ) · upload_web.py v1.11 — 키의 채널 ID 가 이것과 다르면 화면이 올릴지 물음",
+  "channel_id": "UC7Rw5HWgKz5njCCciX8IVJQ",
+  "name": "STOCK LAB",
+  "note": "2026-12-01 STOCK LAB 으로 되돌림 (사용자 지시 \"잘못 올렸어 다시 업로드 준비로 해놔\" — 2026-11-30 PC 화면에서 dgfgd qwe 로 바뀐 뒤 그 채널에 올라감) · 키의 채널이 다르면 PC 화면이 물음(이 채널에 올림 · 다시 인증) · 주식(stock) 영상을 올릴 채널 (2026-10-16 채널 이름은 아직 '편안한 음악 Relaxing Music' — 사용자: 이름을 아직 안 바꿈). tools/youtube_upload.py v1.7 이 키의 채널과 비교해 다르면 올리지 않는다. 확인: 2026-10-16 주식 클라우드 환경 키 --check-auth (stock/source/upload-test-2026-10-16/upload.md 9번)",
   "previous": {
-    "channel_id": "UC7Rw5HWgKz5njCCciX8IVJQ",
-    "name": "STOCK LAB",
-    "note": "주식(stock) 영상을 올릴 채널 (2026-10-16 채널 이름은 아직 '편안한 음악 Relaxing Music' — 사용자: 이름을 아직 안 바꿈). tools/youtube_upload.py v1.7 이 키의 채널과 비교해 다르면 올리지 않는다. 확인: 2026-10-16 주식 클라우드 환경 키 --check-auth (stock/source/upload-test-2026-10-16/upload.md 9번)"
+    "channel_id": "UCxrG8KKatSSJSpCjEIOjxDg",
+    "name": "dgfgd qwe",
+    "note": "2026-12-01 PC 업로드 화면에서 사용자가 이 채널로 바꿈 (전: STOCK LAB UC7Rw5HWgKz5njCCciX8IVJQ) · upload_web.py v1.11 — 키의 채널 ID 가 이것과 다르면 화면이 올릴지 물음"
   }
 }

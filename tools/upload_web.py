@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.11 — 2026-11-27 — ① YOUTUBE_CLIENT_ID·SECRET = 모든 주제 공통 (맨 위 .env — 키 칸도 '공통'), 주제마다는 YOUTUBE_REFRESH_TOKEN 만 (<주제>/.env ·
+# VERSION: v1.12 — 2026-12-01 — fetch_settings 가 언어별 자막 subs/<영상ID>.<언어>.srt 도 받음 — 예전엔 시트·한국어 자막·썸네일만 받아 업로드 시트가 '자막 올리기 = 언어별'이어도 한국어만 올라감 (SOXL 가짜 반등 편 · 사용자 지시 "잘못 올렸어 … 썸네일 안올라가는것 같은데 확인해봐").
+# (v1.11) — 2026-11-27 — ① YOUTUBE_CLIENT_ID·SECRET = 모든 주제 공통 (맨 위 .env — 키 칸도 '공통'), 주제마다는 YOUTUBE_REFRESH_TOKEN 만 (<주제>/.env ·
 #          맨 위 .env 의 <주제>_YOUTUBE_REFRESH_TOKEN 도 읽음) ② '올릴 대본' = 제작 판에서 '업로드 준비 완료'를 체크하고 동기화한 편만 (main studio/state/gates.json —
 #          나머지는 숨김, 업로드도 거부) ③ 재업로드 = 제작 판 [재업로드] → 동기화 → 올릴 목록에 [재업로드] 줄 (요청 시각이 지금 업로드보다 나중일 때만 —
 #          다시 올린 뒤엔 저절로 빠짐 · 판 없이 아무 편이나 다시 올리던 '올린 영상' 줄 단추는 뺌) — 사용자 지시 2026-11-27 "유튜브 업로드 프로그램을 YOUTUBE_CLIENT_ID, secret 공통으로 만들어 그리고 아티팩트에서 업로드 준비 완료 체크된 것만 올릴대본에 표시하도록 해, 그리고 재업로드 버튼도 추가해".
@@ -79,7 +80,7 @@ import youtube_auth as ya  # noqa: E402
 import youtube_upload as yu  # noqa: E402
 import upload_pack as up  # noqa: E402
 
-VERSION = "v1.11"
+VERSION = "v1.12"
 COMMON_KEYS = ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET")    # v1.11 모든 주제 공통 (맨 위 .env)
 REPO, MAIN, UPL = "yeomin1024/yeomin1024-ytb", "main", "uploads"
 LAST_KEY_CHANNEL: dict[str, dict] = {}     # v1.2 주제 → 마지막으로 '다르다'고 나온 키의 채널 {channel_id, name} ('기억'은 이 값만 씀 — 화면이 보낸 ID 를 믿지 않음)
@@ -345,6 +346,7 @@ def fetch_settings(topic: str, vid: str, main_paths: set[str]) -> None:
     dst = yu.src_dir(topic, vid)
     names = list(WANT_FILES) + [f"{vid}.txt", f"{vid}.srt"]
     names += [p[len(base):] for p in main_paths if p.startswith(base + "thumbnails/") and up.THUMB_RE.match(p.rsplit("/", 1)[-1])]
+    names += [f"subs/{vid}.{lang}.srt" for lang in yu.CAPTION_LANGS if f"{base}subs/{vid}.{lang}.srt" in main_paths]   # v1.12 언어별 자막 (예전엔 안 받아 한국어만 올라감)
     for n in names:
         if base + n in main_paths:
             body = gh_raw(MAIN, base + n)

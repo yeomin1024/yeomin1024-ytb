@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.1 — 2026-11-21 — 쇼츠도: 영상ID '<영상ID>-shorts' 면 자료 폴더 = <주제>/source/<영상ID>/shorts/ (youtube_upload.src_dir 와 같음) ·
+# VERSION: v1.2 — 2026-12-01 — check 썸네일 = 업로더가 실제로 올리는 본안(titles.md [x] 짝 썸네일, 없으면 1)이 있어야 ✅ — 예전엔 아무 thumbnail_* 이나 있으면 ✅ 라서 SOXL 가짜 반등 편이 thumbnail_4 만 있는데 통과 → 썸네일 없이 올라감 (사용자 지시 "썸네일 안올라가는것 같은데 확인해봐").
+# (v1.1) — 2026-11-21 — 쇼츠도: 영상ID '<영상ID>-shorts' 면 자료 폴더 = <주제>/source/<영상ID>/shorts/ (youtube_upload.src_dir 와 같음) ·
 #          쇼츠는 챕터를 요구하지 않음 · 올린 쇼츠(shorts/youtube.json)도 uploads 브랜치에서 뺌. 사용자 지시 2026-11-21 "이 영상 일단 유튜브 업로드
 #          프로그램으로 올릴 수 있도록 music 폴더에 올려봐" (롱폼 짝 없는 쇼츠 — v1.0 은 source/<영상ID>/ 만 봐서 'upload.md 없음').
 # (v1.0 — 2026-11-12 — 사용자 지시 "업로드에 필요한 자료를 대본별로 저장소에 올리고 내 컴퓨터에서 자료가 다 생성됐는지 확인 후
@@ -105,7 +106,10 @@ def check_one(topic: str, vid: str) -> dict:
     res["대본"] = ((src / f"{vid}.txt").is_file(), f"{vid}.txt")
     th = [p.name for p in (src / "thumbnails").glob("thumbnail_*")] if (src / "thumbnails").is_dir() else []
     th = sorted(n for n in th if THUMB_RE.match(n))
-    res["썸네일"] = (bool(th), ", ".join(th) or "thumbnails/thumbnail_N.jpg 없음")
+    main_n = yu.paired_thumbnail(topic, vid)                       # v1.2 업로더가 올리는 것 = titles.md [x] 짝 썸네일 (없으면 1)
+    main_ok = yu.find_thumbnail(topic, vid, main_n) is not None
+    res["썸네일"] = (main_ok, (f"본안 thumbnail_{main_n} ✓ · " if main_ok else f"본안 thumbnail_{main_n} 없음 (titles.md '[x] … 짝 썸네일: thumbnail_N' 확인) · ")
+                    + (", ".join(th) or "thumbnails/thumbnail_N.jpg 없음"))
     res["합성 콘텐츠 표시"] = (meta["synthetic"], "예" if meta["synthetic"] else "아니요 (AI 음성이면 '예')")
     vf = ROOT / topic / "out" / vid / "final_1080p.mp4"
     vj = src / "video.json"

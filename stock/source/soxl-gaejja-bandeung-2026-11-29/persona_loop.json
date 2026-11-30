@@ -1659,21 +1659,43 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 40,
+      "at": "2026-11-30T06:03:46Z",
+      "sha": "d2b7924e3adf5a96",
+      "reviewers": [
+       {
+        "reviewer": "E40-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 73,
+          "why": "물가 발표 날과 수출 규제 발표 날이 똑같이 빠졌다는 데서 어느 게 주요 악재인지 가르는 얘기가 복잡해져, 기초만 아는 나는 머리가 아프고 잠깐 끄고 싶어짐"
+         }
+        ],
+        "hard_words": [
+         "브로드컴"
+        ],
+        "keep_watching": true,
+        "best": "23 — '여러분이라면 진짜로 보시겠습니까, 가짜로 보시겠습니까?'로 내가 직접 판단해 보게 하고 바로 68.6% 빠진 답을 주니, 누구 말을 믿을지보다 내가 볼 기준이 생겨 끝까지 듣게 됨",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [73]",
+         "모르는 말 ['브로드컴']"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "고친 것 없음 — 사용자 지시 '나누고 음성 만들 준비해' (남은 지적은 사용자에게 알림)",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_40.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
-    "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
-    "pending": {
-     "n": 40,
-     "sha": "d2b7924e3adf5a96",
-     "reviewers": [
-      "E40-P1"
-     ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/exit_40.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_40",
-     "ours_idx": null,
-     "text": null,
-     "at": "2026-11-30T06:02:30Z"
-    }
+    "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt"
    },
    "script_rebuttal": {
     "rounds": [

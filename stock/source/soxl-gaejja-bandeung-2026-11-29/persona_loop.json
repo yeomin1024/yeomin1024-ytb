@@ -2157,21 +2157,54 @@
        "rebuttal_mid_max": 1,
        "max_rounds": 5
       }
+     },
+     {
+      "n": 44,
+      "at": "2026-11-30T08:40:33Z",
+      "sha": "5ec49b349c7c7e73",
+      "reviewers": [
+       {
+        "reviewer": "E44-P1",
+        "persona": "P1",
+        "exits": [
+         {
+          "line": 73,
+          "why": "기준은 앞에서 이미 들었는데 2022년 물가 발표 날·수출 규제 발표 날 비교가 또 나와 세세하고 지루함 — 75~76 단서까지 이어져 '그래서 지금은?' 하고 넘기고 싶어짐"
+         },
+         {
+          "line": 111,
+          "why": "제조업 경기 지수·구인 건수·서비스업 경기 지수를 이름만 줄줄이 나열하고 왜 중요한지·어느 쪽이 좋은 건지 없어 지루하고 어려움"
+         },
+         {
+          "line": 117,
+          "why": "내 돈은 삼성전자·하이닉스에 묶였는데 '반도체와 AI 관련 주식을 뺀 나머지'라니 — 나머지가 무엇인지도 모호하고 내 종목은 어떻게 하라는 건지 답이 없어 김이 빠짐"
+         }
+        ],
+        "hard_words": [
+         "구인 건수",
+         "제조업 경기 지수",
+         "서비스업 경기 지수",
+         "브로드컴"
+        ],
+        "keep_watching": true,
+        "best": "31~32줄 — 큰 반등 아홉 번 중 여섯 번이 가짜, 꼭대기에서 샀으면 68.6~86.4% 빠졌다는 숫자가 '누구 말을 믿을지' 대신 과거 기록으로 보여 줘서 끝까지 듣게 됨",
+        "pass": false,
+        "why": [
+         "끄고 싶은 줄 [73, 111, 117]",
+         "모르는 말 ['구인 건수', '제조업 경기 지수', '서비스업 경기 지수', '브로드컴']"
+        ]
+       }
+      ],
+      "pass": false,
+      "fixed_after": "대본 v41 — 안 고침, 사용자 결정",
+      "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/script_exit_next.md",
+      "rule": {
+       "rebuttal_mid_max": 1,
+       "max_rounds": 5
+      }
      }
     ],
-    "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
-    "pending": {
-     "n": 44,
-     "sha": "5ec49b349c7c7e73",
-     "reviewers": [
-      "E44-P1"
-     ],
-     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/script_exit_next.md",
-     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_44",
-     "ours_idx": null,
-     "text": null,
-     "at": "2026-11-30T08:39:09Z"
-    }
+    "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt"
    },
    "script_rebuttal": {
     "rounds": [

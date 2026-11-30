@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>SOXL 5장 ① 모션</title>
+<!-- VERSION: v0.1 — 2026-11-30 — 5장 '어떻게 대응할까' ① 두 문장 모션 그래픽 시험 (사용자 지시 "위기 영상처럼 하지말고 그냥 모션 그래픽으로 만들자 1만 코드로 영상 만들어봐"
+     · "물체 표현한 이미지 요소 같은건 있다고 가정하고 만들어 계속 진행해").
+     대본 v41 5장 1~2문장: "일단은 비중을 크게 늘리지 말고, 지켜보는 게 좋습니다." / "추가 하락에 대비할 수 있게, 여유 자금도 충분히 남겨 두는 게 좋죠."
+     물건 그림 = images/OBJ-*.png (투명 바탕) 이 있다고 보고 자리만 둠 — 없으면 같은 이름의 임시 SVG (OBJ 목록은 아래 OBJ).
+     시각은 음성 전 어림 (6.3음절/초 + 쉼) — 음성이 오면 낱말 시각으로 바꿈. 그래프 = calc/data/SOXL.csv 종가 (2026-09-01~11-27).
+     색 = 뜻: 빨강 손해·위험 · 청록 지키는 돈 · 노랑 기준(노란 점선). 화면 글 = 낱말 몇 개 · SOXL 만 영어. 연구·교육용 — 투자 권유 아님. -->
+<style>
+@font-face{font-family:"NK";font-weight:500;src:url(../../public/fonts/NotoSansKR-500.ttf)}
+@font-face{font-family:"NK";font-weight:700;src:url(../../public/fonts/NotoSansKR-700.ttf)}
+@font-face{font-family:"NK";font-weight:900;src:url(../../public/fonts/NotoSansKR-900.ttf)}
+html,body{margin:0;background:#05080F}
+#st{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"NK",sans-serif;color:#F4F6FA;
+  background:radial-gradient(1300px 900px at 50% 38%,#17243D 0%,#0C1424 58%,#070C17 100%)}
+.a{position:absolute}
+.sc{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.chip{left:56px;top:44px;display:flex;align-items:center;gap:14px;padding:10px 24px;border-radius:12px;background:rgba(5,8,15,.6);border:2px solid rgba(255,255,255,.12);font-weight:700;font-size:34px}
+.chip i{width:16px;height:16px;border-radius:50%;background:#FFD400}
+.title{font-weight:900;font-size:96px;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+.lbl{font-weight:900;font-size:48px;white-space:nowrap;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.rd{color:#FF4D3D}.yl{color:#FFD400}.tl{color:#22C7B0}.mu{color:#9AA7BF}
+.obj{position:absolute}
+.obj img,.obj svg{width:100%;height:100%;display:block}
+.sub{position:absolute;left:180px;right:180px;bottom:58px;text-align:center;font-weight:700;font-size:52px;line-height:1.32;word-break:keep-all;text-wrap:balance;
+  text-shadow:0 0 6px #000,0 3px 10px rgba(0,0,0,.95),0 0 2px #000}
+.tmp{position:absolute;right:40px;top:44px;padding:6px 14px;border-radius:8px;border:2px dashed rgba(255,212,0,.6);color:#FFD400;font-weight:700;font-size:22px;background:rgba(5,8,15,.5)}
+</style>
+<script src="../../render/node_modules/gsap/dist/gsap.min.js"></script>
+<script src="intro_data.js"></script>
+</head>
+<body>
+<div id="st"></div>
+<script>
+"use strict";
+const ST = document.getElementById("st");
+const el = (html, p) => { const t = document.createElement("template"); t.innerHTML = html.trim(); const n = t.content.firstChild; (p || ST).appendChild(n); return n; };
+const tl = gsap.timeline({ paused: true });
+window.tl = tl;
+
+// ── 시각 (음성 전 어림): 장 이름표 0.2 · 문장1 1.2~4.9 · 문장2 5.35~9.5 · 끝 10.8
+const S1 = 1.2, E1 = 4.9, S2 = 5.35, E2 = 9.5, END = 10.8;
+const W = { more: S1 + 1.15, stop: S1 + 1.95, watch: S1 + 2.45, drop: S2 + 0.2, ready: S2 + 0.95, spare: S2 + 1.9, enough: S2 + 2.6 };
+
+// ── 물건 그림: images/OBJ-<이름>.png 가 있다고 보고 자리를 둠 · 없으면 임시 SVG
+const IMG = "../../../stock/source/soxl-gaejja-bandeung-2026-11-29/images/";
+const STAND = {
+  "COIN": `<svg viewBox="0 0 100 60"><ellipse cx="50" cy="38" rx="46" ry="18" fill="#9A7A28"/><rect x="4" y="22" width="92" height="16" fill="#9A7A28"/><ellipse cx="50" cy="22" rx="46" ry="18" fill="#E8C15A"/><ellipse cx="50" cy="22" rx="30" ry="11" fill="none" stroke="#B8932F" stroke-width="4"/></svg>`,
+  "COIN-TEAL": `<svg viewBox="0 0 100 60"><ellipse cx="50" cy="38" rx="46" ry="18" fill="#137A6C"/><rect x="4" y="22" width="92" height="16" fill="#137A6C"/><ellipse cx="50" cy="22" rx="46" ry="18" fill="#22C7B0"/><ellipse cx="50" cy="22" rx="30" ry="11" fill="none" stroke="#159A88" stroke-width="4"/></svg>`,
+  "JAR": `<svg viewBox="0 0 300 380"><rect x="70" y="8" width="160" height="40" rx="10" fill="#3A4A66"/><path d="M60 60 Q40 70 40 110 L40 330 Q40 372 82 372 L218 372 Q260 372 260 330 L260 110 Q260 70 240 60 Z" fill="rgba(150,190,255,.10)" stroke="rgba(190,215,255,.75)" stroke-width="8"/><path d="M70 110 L70 320" stroke="rgba(255,255,255,.25)" stroke-width="10" stroke-linecap="round"/></svg>`,
+  "SAFE": `<svg viewBox="0 0 320 300"><rect x="10" y="10" width="300" height="260" rx="24" fill="#123A3A" stroke="#22C7B0" stroke-width="8"/><rect x="34" y="34" width="252" height="212" rx="14" fill="#0B2626" stroke="rgba(34,199,176,.5)" stroke-width="4"/><circle cx="230" cy="140" r="34" fill="none" stroke="#22C7B0" stroke-width="8"/><path d="M230 112 L230 140 L250 150" stroke="#22C7B0" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="40" y="272" width="40" height="22" rx="4" fill="#0F3030"/><rect x="240" y="272" width="40" height="22" rx="4" fill="#0F3030"/></svg>`,
+  "EYE": `<svg viewBox="0 0 200 120"><path d="M8 60 Q100 -20 192 60 Q100 140 8 60 Z" fill="#E9EDF5"/><circle cx="100" cy="60" r="34" fill="#1E3A66"/><circle cx="100" cy="60" r="16" fill="#05080F"/><circle cx="88" cy="48" r="8" fill="#fff"/></svg>`,
+  "SHIELD": `<svg viewBox="0 0 200 230"><path d="M100 8 L186 40 L186 110 Q186 182 100 222 Q14 182 14 110 L14 40 Z" fill="rgba(34,199,176,.14)" stroke="#22C7B0" stroke-width="10"/><path d="M62 112 L92 142 L144 86" fill="none" stroke="#22C7B0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  "STOP": `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="rgba(255,77,61,.18)" stroke="#FF4D3D" stroke-width="16"/><path d="M38 162 L162 38" stroke="#FF4D3D" stroke-width="16" stroke-linecap="round"/></svg>`,
+};
+const HAVE = [];   // 그림이 오면 이름을 더함 (예: "JAR", "SAFE") — 그 전엔 임시 SVG
+function obj(name, x, y, w, h, p) {
+  const inner = HAVE.includes(name) ? `<img src="${IMG}OBJ-${name}.png" alt="">` : STAND[name];
+  return el(`<div class="obj" data-obj="OBJ-${name}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${inner}</div>`, p);
+}
+const pop = (n, t, d) => tl.fromTo(n, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d || 0.45, ease: "back.out(1.8)" }, t);
+const fade = (n, t, d, to) => tl.to(n, { opacity: to == null ? 0 : to, duration: d || 0.35 }, t);
+const appear = (n, t, d) => tl.fromTo(n, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d || 0.4, ease: "power2.out" }, t);
+
+// ── 공통: 장 이름표 · 자막
+const chip = el(`<div class="a chip"><i></i>다섯 번째 · 어떻게 대응할까</div>`);
+appear(chip, 0.2);
+el(`<div class="tmp">물건 그림 = 임시 (OBJ-* 자리)</div>`);
+const sub = el(`<div class="sub"></div>`);
+const SUBS = [[S1, E1, "일단은 비중을 크게 늘리지 말고, 지켜보는 게 좋습니다."], [S2, E2, "추가 하락에 대비할 수 있게, 여유 자금도 충분히 남겨 두는 게 좋죠."]];
+SUBS.forEach(([a, b, txt]) => { tl.call(() => { sub.textContent = txt; }, null, a); tl.call(() => { sub.textContent = ""; }, null, b); });
+tl.call(() => { sub.textContent = ""; }, null, 0.001);
+
+// ═══ 장면 1 — 내 돈 → SOXL 통: 더 넣으려다 멈춤 (문장 1 앞부분)
+const A = el(`<div class="sc"></div>`);
+const PX = 430, PY = 700;                      // 내 돈 동전 더미 (가운데·바닥)
+const pile = [];
+for (let c = 0; c < 3; c++) for (let r = 0; r < 4 + (c === 1 ? 2 : 0); r++)
+  pile.push(obj("COIN", PX - 170 + c * 120, PY - 36 - r * 30, 120, 72, A));
+const lblMy = el(`<div class="a lbl" style="left:${PX - 90}px;top:${PY + 50}px">내 돈</div>`, A);
+const jar = obj("JAR", 1180, 300, 300, 380, A);
+const lblJar = el(`<div class="a lbl" style="left:1268px;top:700px">SOXL</div>`, A);
+const inJar = [0, 1, 2, 3].map(r => obj("COIN", 1270, 600 - r * 30, 120, 72, A));
+const lvlY = 600 - 3 * 30 - 6;                  // 통 안 동전 맨 위 = 지금 비중
+const lvl = el(`<div class="a" style="left:1160px;top:${lvlY}px;width:340px;border-top:6px dashed #FFD400"></div>`, A);
+const lvlL = el(`<div class="a lbl yl" style="left:1520px;top:${lvlY - 34}px;font-size:40px">지금 만큼</div>`, A);
+const arrow = el(`<svg class="a" style="left:640px;top:330px;width:520px;height:220px" viewBox="0 0 520 220"><path id="ar" d="M20 190 Q260 -30 480 150" fill="none" stroke="#FFD400" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 0"/><path d="M450 112 L490 160 L430 168" fill="none" stroke="#FFD400" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`, A);
+const stop = obj("STOP", 800, 330, 200, 200, A);
+const t1 = el(`<div class="a title" style="left:0;width:1920px;text-align:center;top:140px">더 넣지 않기</div>`, A);
+
+pile.forEach((n, i) => tl.fromTo(n, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.3, ease: "bounce.out" }, 0.35 + i * 0.03));
+appear(lblMy, 0.7);
+pop(jar, 0.6); inJar.forEach((n, i) => tl.fromTo(n, { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.in" }, 0.85 + i * 0.08));
+appear(lblJar, 0.9);
+// "크게 늘리지" — 동전 넷이 통으로 날아가려 함
+const moving = pile.slice(-4);
+tl.fromTo(arrow, { opacity: 0 }, { opacity: 1, duration: 0.25 }, W.more - 0.3);
+tl.fromTo(arrow.querySelector("#ar"), { strokeDasharray: "0 900" }, { strokeDasharray: "900 0", duration: 0.5, ease: "power1.out" }, W.more - 0.3);
+moving.forEach((n, i) => tl.to(n, { x: 520 + i * 12, y: -170 - i * 12, rotation: 14, duration: 0.55, ease: "power2.out" }, W.more + i * 0.05));
+// "말고" — 멈춤 표시 · 동전이 되돌아감 · 노란 점선 = 지금 만큼
+pop(stop, W.stop, 0.35);
+tl.to(A, { x: -10, duration: 0.05, yoyo: true, repeat: 5 }, W.stop);
+moving.forEach((n, i) => tl.to(n, { x: 0, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.4)" }, W.stop + 0.15 + i * 0.04));
+fade(arrow, W.stop + 0.1, 0.3);
+tl.fromTo(lvl, { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.4 }, W.stop + 0.25);
+appear(lvlL, W.stop + 0.45);
+pop(t1, W.stop + 0.1);
+fade(stop, W.watch - 0.15, 0.25);
+
+// ═══ 장면 2 — SOXL 그래프를 지켜봄 (문장 1 뒷부분) → 추가 하락? (문장 2 앞부분)
+const B = el(`<div class="sc" style="opacity:0"></div>`);
+const D = window.SOXL.now.filter(p => p[0] >= "2026-09-01");
+const CX0 = 200, CX1 = 1320, CY0 = 230, CY1 = 780, VMAX = 180, VMIN = 0;
+const X = i => CX0 + i * (CX1 - CX0) / (D.length - 1), Y = v => CY1 - (v - VMIN) * (CY1 - CY0) / (VMAX - VMIN);
+const pts = D.map((p, i) => `${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ");
+const lx = X(D.length - 1), ly = Y(D[D.length - 1][1]);
+const chart = el(`<svg class="a" style="left:0;top:0;width:1920px;height:1080px" viewBox="0 0 1920 1080">
+  <line x1="${CX0}" x2="${CX1 + 60}" y1="${CY1}" y2="${CY1}" stroke="rgba(255,255,255,.18)" stroke-width="3"/>
+  <polyline id="ln" points="${pts}" fill="none" stroke="#E9EDF5" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle id="dot" cx="${lx}" cy="${ly}" r="14" fill="#FFD400"/>
+  <clipPath id="cp"><rect id="cpr" x="${lx - 12}" y="${ly - 60}" width="0" height="${CY1 - ly + 160}"/></clipPath>
+  <g clip-path="url(#cp)">
+  <path id="dn" d="M ${lx} ${ly} C ${lx + 120} ${ly - 10}, ${lx + 170} ${ly + 60}, ${lx + 230} ${CY1 + 40}" fill="none" stroke="#FF4D3D" stroke-width="10" stroke-dasharray="24 18" stroke-linecap="round"/>
+  <path id="dnh" d="M ${lx + 196} ${CY1 + 4} L ${lx + 232} ${CY1 + 46} L ${lx + 250} ${CY1 - 4}" fill="none" stroke="#FF4D3D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>`, B);
+const tk = el(`<div class="a lbl" style="left:${CX0}px;top:${CY0 - 90}px;font-size:54px">SOXL</div>`, B);
+const eye = obj("EYE", lx + 30, ly - 230, 200, 120, B);
+const rings = [0, 1, 2].map(k => el(`<div class="a" style="left:${lx - 40}px;top:${ly - 40}px;width:80px;height:80px;border-radius:50%;border:5px solid rgba(255,212,0,.7);opacity:0"></div>`, B));
+const t2 = el(`<div class="a title" style="left:0;width:1920px;text-align:center;top:140px">지켜보기</div>`, B);
+const qd = el(`<div class="a title rd" style="left:${lx + 140}px;top:${CY1 - 250}px;font-size:84px">추가 하락?</div>`, B);
+
+tl.to(A, { opacity: 0, x: -200, duration: 0.45, ease: "power2.in" }, W.watch - 0.2);
+tl.fromTo(B, { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, W.watch + 0.2);
+const ln = chart.querySelector("#ln"); const L = ln.getTotalLength();
+tl.fromTo(ln, { strokeDasharray: `0 ${L}` }, { strokeDasharray: `${L} 0`, duration: 1.0, ease: "power1.inOut" }, W.watch);
+appear(tk, W.watch + 0.1);
+tl.fromTo(chart.querySelector("#dot"), { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3 }, W.watch + 0.95);
+pop(eye, W.watch + 0.3);
+tl.to(eye, { x: -18, duration: 0.6, yoyo: true, repeat: 5, ease: "sine.inOut" }, W.watch + 0.8);
+rings.forEach((r, k) => tl.fromTo(r, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 2.6, duration: 1.4, repeat: 2, ease: "power1.out", immediateRender: false }, W.watch + 1.0 + k * 0.45));
+pop(t2, W.watch + 0.15);
+// 문장 2 "추가 하락에" — 빨간 점선이 아래로 · 가장자리 빨간 맥박
+tl.to(chart.querySelector("#cpr"), { attr: { width: 300 }, duration: 0.75, ease: "power2.in" }, W.drop);
+pop(qd, W.drop + 0.35);
+const red = el(`<div class="sc" style="box-shadow:inset 0 0 200px 30px rgba(255,40,30,.45);opacity:0;pointer-events:none"></div>`);
+tl.to(red, { opacity: 1, duration: 0.3, yoyo: true, repeat: 3 }, W.drop + 0.3);
+fade(t2, W.drop, 0.3);
+
+// ═══ 장면 3 — 여유 자금을 금고에 남김 (문장 2 뒷부분)
+tl.to(B, { scale: 0.55, x: -430, y: -40, transformOrigin: "50% 50%", duration: 0.6, ease: "power2.inOut" }, W.spare - 0.35);
+fade(qd, W.spare - 0.35, 0.3, 0.55);
+const C = el(`<div class="sc"></div>`);
+const safe = obj("SAFE", 1180, 330, 380, 356, C);
+const shield = obj("SHIELD", 1560, 250, 180, 207, C);
+const lblS = el(`<div class="a title tl" style="left:1200px;top:180px;font-size:84px">여유 자금</div>`, C);
+const drops = [0, 1, 2, 3, 4].map(k => obj("COIN-TEAL", 1250, 360, 130, 78, C));
+pop(safe, W.spare + 0.2); appear(lblS, W.spare + 0.3);
+drops.forEach((n, k) => {
+  tl.fromTo(n, { opacity: 0, y: -260 }, { opacity: 1, y: 170 - k * 32, duration: 0.35, ease: "power2.in" }, W.spare + 0.45 + k * 0.14);
+});
+pop(shield, W.enough);
+tl.to(shield, { scale: 1.08, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, W.enough + 0.45);
+const sum = el(`<div class="a" style="left:0;width:1920px;top:820px;display:flex;justify-content:center;gap:28px;opacity:0">
+  <div class="lbl" style="padding:12px 30px;border-radius:999px;background:rgba(10,16,28,.8);border:3px solid rgba(255,255,255,.3)">더 넣지 않기</div>
+  <div class="lbl tl" style="padding:12px 30px;border-radius:999px;background:rgba(10,16,28,.8);border:3px solid #22C7B0">여유 자금 남기기</div></div>`);
+tl.to(sum, { opacity: 1, duration: 0.4 }, E2 + 0.05);
+
+tl.to({}, { duration: 0 }, END);
+window.__dur = END;
+document.fonts.ready.then(() => { tl.seek(0); document.body.setAttribute("data-ready", "1"); });
+</script>
+</body>
+</html>

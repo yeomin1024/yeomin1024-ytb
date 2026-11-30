@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920">
 <title>SOXL 4·5장</title>
-<!-- VERSION: v0.1 — 2026-11-30 — 4·5장(문장 74~120) 첫 판 — 위기 영상 꼴 · 대본이 말하는 대상 그대로 (사용자 지시 "이미지 올렸어 확인하고 4,5장 영상 만들어" ·
+<!-- VERSION: v0.2 — 2026-11-30 — 문장 100 동안 화면 경고문 '투자 판단과 책임은 본인에게 있습니다' (package.json screen_only — 빠져 있던 것)
+     이전 v0.1 — 2026-11-30 — 4·5장(문장 74~120) 첫 판 — 위기 영상 꼴 · 대본이 말하는 대상 그대로 (사용자 지시 "이미지 올렸어 확인하고 4,5장 영상 만들어" ·
        계획 stock/source/soxl-gaejja-bandeung-2026-11-29/video_plan_ch45.md v1.1 · 그림 images_chatgpt_ch45.md v1.1 16장 → tools/obj_sheet.py v1.1 → sprites/).
      · 배경판 사진 위에 물건 조각(상태 칸 바꿔 끼움)·실제 자료 그래프(ch45_data.js — calc/data 종가)·카메라(다가가기·흐림)·효과(번쩍·흔들림·빨간 맥박·고리).
      · 사람·말풍선 = 대사에 나오는 곳만 (77 최고경영자 · 95~96 전문가 · 109~110 발표자) · 상자 = 114~115 하나 · 비유 물건 없음.
@@ -441,6 +442,8 @@ function phone(par, cx, bottom, h) {                    // 세운 휴대폰 + �
   g.draw(g.seg(0, D.length - 1, "#E9EDF5", 5), W(100, "지켜보는"), 0.9);
   show(gwrap, W(100, "지켜보는"));
   lbl(P.top, "지켜보기", 1420, 360, W(100, "지켜보는"), null, "yl", 64);
+  // 경고문 — 읽지 않고 화면 글로만, 문장 100 동안 (package.json screen_only · 사용자 지시 2026-11-30 "투자는 본인 책임 경고문 화면으로만")
+  tag(P.top, "투자 판단과 책임은 본인에게 있습니다", 960, 190, S(100), E(100) + 0.3);
   // 101 현금
   const cash = spr(P.wld, ["OBJ-01-CASH_1", "OBJ-01-CASH_2", "OBJ-01-CASH_3"], 1450, 880, 220);
   popIn(cash, W(101, "여유 자금")); state(cash, W(101, "충분히"), 1);

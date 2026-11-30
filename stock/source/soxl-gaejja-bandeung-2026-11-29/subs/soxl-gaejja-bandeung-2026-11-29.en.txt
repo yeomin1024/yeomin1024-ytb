@@ -1,0 +1,126 @@
+-도입
+SOXL, which tracks the semiconductor index at 3x daily, crashed 89.7% in 5 months.
+But on November 23, it rebounded as much as 39.9% in a single day.
+Waiting to buy, or already stuck in a loss, you may be wondering whether to buy now.
+But this rebound may be a fake rebound that lures in retail investors.
+Let's check whether it's really fake, using what separated real from fake in the past period most like today.
+Then we'll sum up which side today is closer to, and how to respond.
+-첫 번째, 가장 비슷한 2022년
+The period most similar to today is 2022.
+Over the past 10 years, apart from this one, SOXL has crashed more than 70% three times.
+In 2020, in 2022, and in a crash that began in the summer of 2024 and bottomed out in April 2025.
+Of those, only 2022 collapsed as rates and oil prices rose together, like this time.
+In 2022, because of the war between Russia and Ukraine, oil was at one point 92.1% more expensive than a year earlier.
+The US Federal Reserve raised rates all year long to bring inflation under control.
+This time too, the Iran war made oil at one point 86.5% more expensive, and the Fed raised rates in September.
+When rates rise, tech stocks like chips, bought for their future earnings, are the first to wobble.
+So imagine you're looking at SOXL on August 4, 2022.
+SOXL was up 90.3% from its low a month earlier.
+In the meantime, the Fed chair had said the pace of rate hikes could slow.
+The 10-year Treasury yield is what the US government pays to borrow for 10 years, set daily by the market.
+That 10-year Treasury yield and oil prices had also both been falling for a month.
+It looked like the bottom was already behind us.
+If it were you, would you see this rebound as real, or as fake?
+Had you called it real and bought that day, you'd have had to endure a big loss.
+This rebound was fake, and from that day's price to the October bottom, it fell 68.6%.
+At the end of August, the Fed chair said inflation came first, and spoke of pain for households and businesses.
+Then on September 21, the day rates were hiked sharply again, the July low was broken.
+This kind of fake rebound didn't happen just once.
+A big rebound means a point when the price is more than 30% above its lowest value up to then.
+If that low is broken again later, it's fake; if it's never broken, it's a real rebound.
+Across these three crashes there were nine big rebounds, and six of them were fake.
+If you had bought at the peak of a fake rebound, it fell to the bottom by at least 68.6% and as much as 86.4%.
+In all six cases, the bad news that drove the crash was still there.
+In 2022's four, inflation and rate hikes went on; in 2024's two, doubts about whether AI chips would sell well went on.
+And on the day that bad news grew again, the low was broken.
+So when was the real rebound?
+-두 번째, 진짜 반등은 언제였나
+In 2022, the real bottom was October 14.
+Right before the bottom, inflation came in higher than expected, and restrictions on chip exports were announced.
+But a week later, a report said the Fed would discuss smaller hikes starting in December.
+On October 25, SOXL was up 33.6% from the bottom, making it a big rebound.
+On November 2, the Fed raised rates sharply once more, but said it could now slow the pace.
+And in December, it actually raised rates by less than before.
+After that, SOXL never broke the October bottom again.
+And in May 2023, it even passed the peak price of the August 4 fake rebound.
+So it took 9.7 months to get back to that price.
+The same was true in 2020 and 2025.
+In 2020, the market collapsed on fear of COVID.
+And the day after the Fed decided to supply as much money as needed, a big rebound was confirmed.
+In November that year, it even topped its pre-crash high.
+In 2025, it collapsed on the tariff shock, and a big rebound was confirmed the day a 90-day tariff delay was announced.
+That October, it topped the peak of the fake rebound right before.
+So what was different from the fake rebounds?
+-세 번째, 진짜와 가짜를 가른 것
+It's whether the main bad news that dragged the market down right before the bottom was actually resolved.
+We take the main bad news to be the news on the days the index fell sharply right before the bottom.
+That bad news was COVID fear in 2020, inflation and rate hikes in 2022, and tariffs in 2025.
+All three real rebounds were confirmed by decisions that eased that bad news.
+The big rebound came the day after the announcement in 2020, and on the very day in 2025.
+In 2022, a report came first, and it was confirmed when that decision was actually made in December.
+In the six fake rebounds, there was never a decision that actually eased the main bad news.
+Rebounds with the bad news still in place collapsed at the very next piece of bad news.
+Easing some other bad news, not the main one, didn't help either.
+In September 2024, it rebounded the day after a rate cut, but the bad news right before the bottom wasn't rates, it was AI doubt.
+In the end, in January 2025, the low was broken on the day the shock from Chinese AI company DeepSeek deepened that doubt.
+In this crash too, rebounds with the bad news still in place didn't last.
+On October 28, the day the Fed held rates, SOXL was up 30.7% from its low six days earlier.
+But in the vote that sets rates, two members dissented, wanting a hike.
+And within two days, the low was broken.
+Real rebounds, on the other hand, came even when the bad news didn't fully go away.
+Both COVID and tariffs remained afterward.
+Still, once the bad news that had dragged the market down right before the bottom eased, the market got back on its feet.
+In 2022, just before the bottom, the semiconductor index fell about equally hard on the inflation report day and the export curbs day.
+But the export restrictions stayed, and the market recovered as the year-long pressure from inflation and rates eased.
+That said, there are only nine cases, and deciding which bad news was the main one, as in 2022, takes judgment.
+So it's better to see this not as the answer, but as a standard to check against.
+So which is today closer to, real or fake?
+-네 번째, 지금은 어느 쪽에 가까울까
+This time, what dragged the market down right before the November 20 low was doubt about whether AI investment would pay off.
+Just before that, the semiconductor index's biggest drops were 12.2% on November 5 and 10.7% on November 20, its lowest point so far.
+On both days, the 10-year Treasury yield actually fell, and AI chip stocks like Micron fell more than the index.
+In between, on November 12, Nvidia's CEO also stepped down.
+Underneath, there are also rate hikes and oil prices pushed up by the Iran war.
+So the backdrop matches 2022, while the bad news right before the bottom matches 2024, when AI doubt caused the collapse.
+Back then, both big rebounds were fake.
+So let's look at three ways today's rebound differs from a real rebound.
+First, rate hikes haven't stopped yet.
+Rates were held in October, but the market sees more than a 95% chance of another hike in December.
+The 10-year Treasury yield is also at 4.94%, higher than a year ago.
+In 2022, a week after the bottom, a report said the Fed would discuss smaller hikes starting in December.
+Now a week has passed since the low, but the view that rates will rise in December is overwhelming.
+Second, oil prices are still high.
+Oil is down 19.4% from its peak over the past year, but still 52.8% more expensive than a year ago.
+Since November 23, it has risen another 6.8%, and talks with Iran still haven't reached a conclusion.
+Third, AI doubt hasn't been resolved yet either.
+On November 17, Nvidia reported revenue and profit above Wall Street's expectations.
+But the low came on November 20, three days after that report, so one set of good numbers didn't resolve the doubt.
+Then on November 23, Nvidia rose 31.5% in a single day, leading this rebound.
+But reports differ on why it rose, and rates are unchanged, so it's hard to see this as a sign the bad news has eased.
+Expert opinions are split, too.
+Some say chips have fallen too far, while others say the low needs to be tested once more.
+So on all three, unlike in real rebounds, nothing has been resolved yet.
+That's why, right now, it's closer to fake than real.
+So how should you respond in this situation?
+-다섯 번째, 어떻게 대응할까
+For now, it's better not to increase your position much, and to watch.
+It's also wise to keep enough spare cash so you're ready for further declines.
+If you're already stuck in a losing position, selling part of it on short rallies to build a cash cushion is one option.
+And whenever an important announcement comes out, watch which way rates, oil, and economic indicators move.
+From December 1 to 4, US time, a string of key economic indicators comes out.
+On December 1, the manufacturing index and job openings come out, and on the 3rd, the services index.
+And on the 4th, the November jobs report comes out.
+Depending on the results, prices could rise or fall briefly, and swings could get bigger.
+So don't get swept up in short-term moves; it's better to watch the mood until the next event.
+On December 9, there's a rate decision.
+Even if they hike, the key is whether they signal they'll now stop raising rates.
+If things turn out reasonably well up to this point, stocks other than semiconductor and AI-related ones may be worth buying in installments.
+On the same day, after the market closes, Broadcom reports earnings, and Micron reports on December 17.
+For both companies, the key is whether AI chip revenue beats expectations, and their outlook for next quarter.
+But last December, Broadcom's results also beat expectations.
+Yet when it said margins shrink as AI revenue grows, the stock fell 11.4% the next day, so be careful.
+Rate decisions are made eight times a year, and the next one is on January 27 next year.
+Only if the hikes actually stop there can we say the rate bad news has eased.
+SOXL can be seen as being in a real uptrend only when the two companies' earnings resolve the AI doubt and rate hikes stop on January 27.
+In the end, if you wait until then, it may already be rising, and you could miss some of the gains.
+Even so, buying after a real uptrend is confirmed is the safer way.

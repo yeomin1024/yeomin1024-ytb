@@ -1,0 +1,126 @@
+-도입
+O SOXL, que replica três vezes a variação diária do índice de semicondutores, despencou 89,7% em 5 meses.
+Mas, em 23 de novembro, subiu nada menos que 39,9% em um único dia.
+Quem esperava para comprar ou já está preso no prejuízo deve estar pensando: compro agora?
+Mas pode ser uma falsa recuperação, que atrai os pequenos investidores.
+Vamos ver se é mesmo falsa, usando o que separou a verdadeira da falsa no período passado mais parecido com o de agora.
+Depois, vamos resumir de qual lado estamos mais perto hoje e como reagir.
+-첫 번째, 가장 비슷한 2022년
+O período mais parecido com o de agora é 2022.
+Nos últimos 10 anos, fora esta, o SOXL despencou mais de 70% três vezes.
+Em 2020, em 2022 e na queda que começou no verão de 2024 e chegou ao fundo em abril de 2025.
+Dessas, só em 2022 o mercado desabou com juros e petróleo subindo juntos, como agora.
+Em 2022, com a guerra entre Rússia e Ucrânia, o petróleo chegou a ficar 92,1% mais caro que um ano antes.
+O Fed, o banco central dos EUA, subiu os juros o ano inteiro para segurar a inflação.
+Desta vez também, com a guerra do Irã, o petróleo chegou a ficar 86,5% mais caro, e o Fed subiu os juros em setembro.
+Quando os juros sobem, ações de tecnologia como as de chips, compradas pelo lucro futuro, são as primeiras a balançar.
+Então imagine que você está olhando o SOXL em 4 de agosto de 2022.
+O SOXL estava 90,3% acima da mínima de um mês antes.
+Nesse meio-tempo, o presidente do Fed tinha dito que o ritmo de alta dos juros podia diminuir.
+O rendimento do Tesouro dos EUA de 10 anos é o juro que o governo paga por 10 anos de empréstimo, definido pelo mercado todo dia.
+Esse rendimento de 10 anos e o petróleo também vinham caindo juntos havia um mês.
+Parecia que o fundo já tinha ficado para trás.
+E você, veria essa recuperação como verdadeira ou falsa?
+Se achasse que era verdadeira e comprasse nesse dia, teria que aguentar uma grande perda.
+Essa recuperação era falsa: do preço desse dia até o fundo de outubro, a queda foi de 68,6%.
+No fim de agosto, o presidente do Fed disse que primeiro ia controlar a inflação e falou da dor para famílias e empresas.
+E em 21 de setembro, dia em que os juros subiram forte de novo, a mínima de julho foi rompida.
+Essa falsa recuperação não aconteceu só uma vez.
+Uma grande recuperação é quando o preço fica mais de 30% acima do menor valor até então.
+Se depois essa mínima for rompida de novo, é falsa; se nunca for rompida, é verdadeira.
+Nessas três quedas houve nove grandes recuperações, e seis delas foram falsas.
+Quem comprou no topo de uma falsa recuperação viu uma queda até o fundo de no mínimo 68,6% e de até 86,4%.
+Nos seis casos, o fator negativo que puxou a queda continuava lá.
+Nas quatro de 2022, seguiram a inflação e a alta dos juros; nas duas de 2024, a dúvida se os chips de IA iam vender bem.
+E, no dia em que esse fator negativo voltou a crescer, a mínima foi rompida.
+Então, quando foi a recuperação verdadeira?
+-두 번째, 진짜 반등은 언제였나
+Em 2022, o fundo verdadeiro foi em 14 de outubro.
+Logo antes do fundo, a inflação veio acima do esperado, e saíram restrições à exportação de chips.
+Mas, uma semana depois, saiu uma notícia de que o Fed discutiria altas menores a partir de dezembro.
+Em 25 de outubro, o SOXL estava 33,6% acima do fundo, o que fez dela uma grande recuperação.
+Em 2 de novembro, o Fed subiu os juros forte mais uma vez, mas disse que agora podia reduzir o ritmo.
+E, em dezembro, de fato subiu os juros menos que antes.
+Depois disso, o SOXL não voltou a romper o fundo de outubro.
+E, em maio de 2023, superou até o topo da falsa recuperação de 4 de agosto.
+Ou seja, levou 9,7 meses para recuperar aquele preço.
+Em 2020 e 2025 foi a mesma coisa.
+Em 2020, o mercado desabou com o medo da covid.
+E, no dia seguinte à decisão do Fed de injetar todo o dinheiro necessário, a grande recuperação se confirmou.
+Em novembro daquele ano, superou até a máxima de antes da queda.
+Em 2025, desabou com o choque das tarifas, e a grande recuperação se confirmou no dia em que anunciaram o adiamento das tarifas por 90 dias.
+Em outubro daquele ano, superou o topo da falsa recuperação logo anterior.
+Então, o que foi diferente das falsas recuperações?
+-세 번째, 진짜와 가짜를 가른 것
+É se o principal fator negativo que derrubou o mercado logo antes do fundo foi de fato resolvido.
+Consideramos principal fator negativo as notícias dos dias em que o índice caiu forte logo antes do fundo.
+Esse fator foi o medo da covid em 2020, a inflação e a alta dos juros em 2022, e as tarifas em 2025.
+As três recuperações verdadeiras foram confirmadas por decisões que aliviaram esse fator negativo.
+Em 2020, a grande recuperação veio no dia seguinte ao anúncio da decisão; em 2025, no próprio dia do anúncio.
+Em 2022, primeiro saiu a notícia, e a confirmação veio quando essa decisão foi de fato tomada em dezembro.
+Nas seis falsas recuperações, nunca saiu uma decisão que de fato aliviasse o principal fator negativo.
+Com o fator negativo ainda presente, as recuperações desabaram na notícia ruim seguinte.
+Resolver outro fator negativo, que não o principal, também não adiantou.
+Em setembro de 2024, houve alta no dia seguinte a um corte de juros, mas o fator negativo antes do fundo não eram os juros, e sim a dúvida sobre a IA.
+No fim, em janeiro de 2025, a mínima foi rompida no dia em que o choque da chinesa de IA DeepSeek aumentou essa dúvida.
+Nesta queda também, as recuperações com o fator negativo ainda presente não duraram.
+Em 28 de outubro, dia em que o Fed manteve os juros, o SOXL estava 30,7% acima da mínima de seis dias antes.
+Mas, na votação dos juros, dois membros votaram contra, querendo subir mais.
+E, em dois dias, a mínima foi rompida.
+Já as recuperações verdadeiras vieram mesmo sem o fator negativo sumir de vez.
+Tanto a covid quanto as tarifas continuaram depois.
+Mesmo assim, quando o fator que derrubou o mercado logo antes do fundo aliviou, o mercado se levantou.
+Em 2022, logo antes do fundo, o índice de semicondutores caiu quase o mesmo no dia do dado de inflação e no dia das restrições à exportação.
+Mas as restrições continuaram depois, e o mercado se levantou quando a inflação e os juros, que pesaram o ano todo, aliviaram.
+Mas são só nove casos, e decidir qual é o principal fator negativo, como em 2022, exige julgamento.
+Por isso, é melhor ver isso não como a resposta certa, mas como um critério para conferir.
+Então, hoje estamos mais perto da verdadeira ou da falsa?
+-네 번째, 지금은 어느 쪽에 가까울까
+Desta vez, o que derrubou o mercado antes da mínima de 20 de novembro foi a dúvida se o investimento em IA vai dar lucro.
+Logo antes, as maiores quedas do índice de semicondutores foram de 12,2% em 5 de novembro e de 10,7% em 20 de novembro, o ponto mais baixo até agora.
+Nos dois dias, o rendimento de 10 anos até caiu, e ações de chips de IA, como a Micron, caíram mais que o índice.
+Nesse meio-tempo, em 12 de novembro, o CEO da Nvidia também deixou o cargo.
+Por baixo, ainda pesam a alta dos juros e o petróleo mais caro por causa da guerra do Irã.
+O pano de fundo é igual ao de 2022, e o fator negativo antes do fundo é igual ao de 2024, quando a dúvida sobre a IA derrubou o mercado.
+Na época, as duas grandes recuperações foram falsas.
+Então vamos ver três diferenças entre a recuperação de agora e uma recuperação verdadeira.
+Primeira: a alta dos juros ainda não parou.
+Em outubro os juros foram mantidos, mas o mercado vê mais de 95% de chance de nova alta em dezembro.
+O rendimento de 10 anos também está em 4,94%, acima de um ano atrás.
+Em 2022, uma semana depois do fundo, saiu a notícia de que o Fed discutiria altas menores a partir de dezembro.
+Agora já passou uma semana desde a mínima, mas a aposta numa alta em dezembro é esmagadora.
+Segunda: o petróleo continua caro.
+O petróleo caiu 19,4% desde o topo de um ano, mas ainda está 52,8% mais caro que um ano atrás.
+Desde 23 de novembro, voltou a subir 6,8%, e a negociação com o Irã ainda não tem conclusão.
+Terceira: a dúvida sobre a IA também ainda não foi resolvida.
+Em 17 de novembro, a Nvidia divulgou receita e lucro acima do que os analistas esperavam.
+Mas a mínima veio em 20 de novembro, três dias depois, então um número bom não bastou para acabar com a dúvida.
+E, em 23 de novembro, a Nvidia subiu 31,5% em um dia e puxou esta recuperação.
+Mas as notícias divergem sobre o motivo, e os juros seguem iguais, então é difícil ver isso como sinal de alívio do fator negativo.
+Especialistas também divergem.
+Uns dizem que os semicondutores caíram demais; outros, que é preciso testar a mínima mais uma vez.
+Nos três pontos, diferente das recuperações verdadeiras, nada foi resolvido ainda.
+Por isso, agora estamos mais perto da falsa do que da verdadeira.
+Então, como agir numa situação dessas?
+-다섯 번째, 어떻게 대응할까
+Por enquanto, é melhor não aumentar muito a posição e ficar observando.
+Também é bom deixar dinheiro de reserva suficiente para enfrentar novas quedas.
+Se você já está preso no prejuízo, vender uma parte nas altas curtas para montar uma reserva também é uma opção.
+E, a cada anúncio importante, observe para que lado vão os juros, o petróleo e os indicadores.
+De 1 a 4 de dezembro, no horário dos EUA, saem indicadores econômicos importantes em sequência.
+Em 1º de dezembro saem o índice da indústria e as vagas de emprego abertas; no dia 3, o índice de serviços.
+E, no dia 4, sai o relatório de emprego de novembro.
+Dependendo dos resultados, o preço pode subir ou cair no curto prazo, e a oscilação pode aumentar.
+Por isso, não se deixe levar pelos movimentos curtos e acompanhe o clima até o próximo evento.
+Em 9 de dezembro, tem a decisão de juros.
+Mesmo que subam, o principal é se vão dizer que agora vão parar as altas.
+Se até aqui as coisas se definirem razoavelmente bem, vale a pena comprar aos poucos, exceto ações de semicondutores e de IA.
+No mesmo dia, após o fechamento, sai o balanço da Broadcom, e em 17 de dezembro, o da Micron.
+Nos balanços das duas, o principal é se a receita com chips de IA vem acima do esperado e qual é a projeção para o próximo trimestre.
+Mas, em dezembro do ano passado, o balanço da Broadcom também veio melhor que o esperado.
+Porém, quando a empresa disse que a margem cai conforme a receita de IA cresce, a ação caiu 11,4% no dia seguinte, então é preciso cautela.
+Há oito decisões de juros por ano, e a próxima é em 27 de janeiro do ano que vem.
+Só se as altas pararem de fato ali, dá para dizer que o fator negativo dos juros foi resolvido.
+O SOXL só pode ser visto em tendência de alta verdadeira quando o balanço das duas empresas acabar com a dúvida sobre a IA e a alta dos juros parar em 27 de janeiro.
+No fim, se esperar até lá, o preço já vai estar subindo, e você pode perder parte do lucro.
+Mesmo assim, comprar depois que a tendência de alta verdadeira se confirmar é o caminho mais seguro.

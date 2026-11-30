@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.9 — 2026-11-30 — 사용자 지시 "2022도 노란점 표시하고 2026 반등 부분 곡선 왜저래 좀 이상한데 수정하고 점선도 같은 굵기로 해" + "그리고 윗줄 문구 모두 빨간색으로 하고 진짜 반등 노란색으로 해 계속 진행해 그리고 퍼샌트 수치 노란색으로 해":
+# VERSION: v1.10 — 2026-11-30 — 사용자 지시 "2022 그냥 노란점 없애고 2026은 왜저래 반등했는데 왜 최저점이랑 같아? 그냥 데이터대로 하면 되잖아 다시 수정해 그리고 2026 분기점 위에 물음표 넣고 수치 다시 하얀색 글씨로 하고 폭락 단어 빼 그리고 차트 밑에 글씨 크기 다 키워 잘보이게":
+#          2022 노란 점 지움 · 2026 저점 뒤 = 실제 종가 그대로 (11-20 30.88 → 11-23 43.21 → 11-24 32.60 → 11-25 32.02 → 11-27 36.57 — 이틀 만에 반등을 거의 되돌려 저점 가까이 갔다가 다시 오름; 그린 값 = 데이터, 고치지 않음) ·
+#          분기점(지금 노란 점) 위 노란 '?' · 띠 글 = 흰색 · '폭락' 뺌 (-91% · -90%) · 띠 높이 66 → 86, 글 약 39 → 50px+.
+# 이전 v1.9 — 2026-11-30 — 사용자 지시 "2022도 노란점 표시하고 2026 반등 부분 곡선 왜저래 좀 이상한데 수정하고 점선도 같은 굵기로 해" + "그리고 윗줄 문구 모두 빨간색으로 하고 진짜 반등 노란색으로 해 계속 진행해 그리고 퍼샌트 수치 노란색으로 해":
 #          2022 노란 점 = 2022-10-25 (종가 9.26 · 바닥보다 33.6% — 대본 '10월 25일에 샀다면' · 2026 지금 자리와 같은 때) · 2026 저점 뒤 하루 31 → 14px (꺾은선이 어색하던 것) ·
 #          선 굵기 모두 5px (실제·예상 점선 같게) · 윗줄 글 모두 빨강 · 아랫줄 '진짜 반등' 노랑 ('3가지' 노랑 그대로) · 띠 상자 = SVG 바탕 + 색 글 조각 (퍼센트 노랑 · 나머지 흰색).
 # 이전 v1.8 — 2026-11-30 — 사용자 지시 "2022, 2026 둘다 하락, 상승 50대50 비율로 설정하고 -91% 폭락 -> 우상향, -90% 폭락 -> +40% 반등 ->  ? 이렇게 차트 밑에 똑같이 공간 따로 만들어서 넣어봐"
@@ -34,7 +37,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EP = HERE.parent
 W, H = 1280, 720
-VERSION = "v1.9"
+VERSION = "v1.10"
 SEED = 20261130                                                            # 예상 점선 모양 씨앗 (고정 — 다시 그려도 같은 그림)
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = lambda st, **kv: logging.info(f"[{st}] [{dt.datetime.now().isoformat(timespec='seconds')}] " + " ".join(f"{k}={v}" for k, v in kv.items()))
@@ -111,7 +114,7 @@ def bridge(x0, y0, x1, y1, n, sd, rng):
 def main():
     rows = load()
     close = dict(rows)
-    CY0, CY1 = 92, 360                                                     # 차트 세로 (위 = 연도 글 · 아래 = 표시 띠)
+    CY0, CY1 = 92, 348                                                     # 차트 세로 (위 = 연도 글 · 아래 = 표시 띠)
     # 왼쪽 2022 = 2021-12-27 꼭대기 72.99 → 바닥 2022-10-14 6.93 → 2024-07-10 종가 68.59 (진짜 반등 끝 — 그날 종가로 끝냄) · 주봉 종가
     lp = sorted([("2021-12-27", close["2021-12-27"])] + weekly(rows, "2022-01-03", "2024-07-05") + [("2022-10-25", close["2022-10-25"]), ("2024-07-10", close["2024-07-10"])])   # v1.9 10-25 = 노란 점 자리 (바닥보다 33.6% — 대본)
     lb = max(i for i, (d, _) in enumerate(lp) if d <= "2022-10-14"); le = len(lp) - 1
@@ -163,16 +166,16 @@ def main():
         return f'<path d="{P.path(a, b)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow1)"/>'
 
     # 표시 띠 (차트 밑 따로 — 두 칸 같은 꼴) · 상자 = 반 칸 가운데
-    SY, SH = 370, 66                                                       # 띠 세로
-    BY, BH = SY + 6, SH - 12
+    SY, SH = 358, 86                                                       # 띠 세로 (v1.10 글 키움)
+    BY, BH = SY + 7, SH - 14
     tagL = [(LX0 + LXM) / 2, (LXM + LX1) / 2]
-    tagR = [684 + 103, 684 + 206 + 36 + 98, 684 + 206 + 36 + 196 + 36 + 32]   # v1.9 오른쪽은 차례로 (저점 뒤 칸이 좁아짐)
-    boxes = [  # (가운데 x, 너비, 바탕, 글 조각 [(글, 색)], 왜) — v1.9 퍼센트 = 노랑 (사용자 지시)
-        (tagL[0], 206, DOWN, [(txt['L_down'], "Y"), (" 폭락", "W")], "2022 하락 반 (꼭대기 → 바닥)"),
-        (tagL[1], 140, "#FF2A2A", [("우상향", "W")], "2022 상승 반"),
-        (tagR[0], 206, DOWN, [(txt['R_down'], "Y"), (" 폭락", "W")], "2026 하락 반 (꼭대기 → 11-20 저점)"),
-        (tagR[1], 196, "#FF2A2A", [(txt['R_up'], "Y"), (" 반등", "W")], "2026 저점 뒤 (11-20 → 11-23)"),
-        (tagR[2], 64, YEL, [("?", "K")], "2026 예상"),
+    tagR = [674 + 75, 674 + 150 + 36 + 137, 674 + 150 + 36 + 274 + 36 + 35]   # 오른쪽은 차례로 (v1.10 상자 크게)
+    boxes = [  # (가운데 x, 너비, 바탕, 글 조각 [(글, 색)], 왜) — v1.10 글 흰색 · '폭락' 뺌 · 크게 (사용자 지시)
+        (tagL[0], 150, DOWN, [(txt['L_down'], "W")], "2022 하락 반 (꼭대기 → 바닥)"),
+        (tagL[1], 180, "#FF2A2A", [("우상향", "W")], "2022 상승 반"),
+        (tagR[0], 150, DOWN, [(txt['R_down'], "W")], "2026 하락 반 (꼭대기 → 11-20 저점)"),
+        (tagR[1], 274, "#FF2A2A", [(txt['R_up'], "W"), (" 반등", "W")], "2026 저점 뒤 (11-20 → 11-23)"),
+        (tagR[2], 70, YEL, [("?", "K")], "2026 예상"),
     ]
     rects = [(round(cx - w / 2), w) for cx, w, *_ in boxes]
     chev = lambda xa, xb: (lambda c: f'<path d="M{c-7:.0f},{SY+SH/2-11:.0f} L{c+5:.0f},{SY+SH/2:.0f} L{c-7:.0f},{SY+SH/2+11:.0f}" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>')((xa + xb) / 2)
@@ -193,8 +196,8 @@ def main():
 </defs>
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
 <rect x="640" width="640" height="{H}" fill="#1a0006" opacity="0.35"/>
-{''.join(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#1d2432" stroke-width="1"/>' for y in range(95, 365, 45))}
-{''.join(f'<line x1="{x}" y1="88" x2="{x}" y2="362" stroke="#141a24" stroke-width="1"/>' for x in range(40, 1280, 80))}
+{''.join(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#1d2432" stroke-width="1"/>' for y in range(95, 352, 45))}
+{''.join(f'<line x1="{x}" y1="88" x2="{x}" y2="350" stroke="#141a24" stroke-width="1"/>' for x in range(40, 1280, 80))}
 <!-- 선 아래 옅은 면 (하락 파랑 · 저점 뒤 빨강) -->
 <path d="{L.area(0, lb)}" fill="url(#areaB)"/><path d="{L.area(lb, le)}" fill="url(#areaR)"/>
 <path d="{R.area(0, rb)}" fill="url(#areaB)"/>   <!-- 2026 저점 뒤 빨간 면 없음 (v1.8 — 반등 빨간 효과 삭제) -->
@@ -211,8 +214,6 @@ def main():
 <path d="{poly(dn)}" fill="none" stroke="{DOWN}" stroke-width="5" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
 <!-- 지금 = 노란 점 하나 -->
 <circle cx="{rx0:.1f}" cy="{ry0:.1f}" r="8" fill="{YEL}" stroke="#000" stroke-width="2"/>
-<!-- 2022 노란 점 = 10-25 (바닥보다 33.6% — 지금 자리와 같은 때) -->
-<circle cx="{L.X(ln_):.1f}" cy="{L.Y(lp[ln_][1]):.1f}" r="8" fill="{YEL}" stroke="#000" stroke-width="2"/>
 <!-- 표시 띠 (차트 밑 · 두 칸 같은 꼴) -->
 <rect x="{LX0-6}" y="{SY}" width="{LX1-LX0+12}" height="{SH}" rx="12" fill="#121824" stroke="#26303f" stroke-width="1.5"/>
 <rect x="{RX0-6}" y="{SY}" width="{RX1-RX0+12}" height="{SH}" rx="12" fill="#121824" stroke="#26303f" stroke-width="1.5"/>
@@ -238,6 +239,7 @@ def main():
             {"kind": "lines", "box": [40, 6, 260, 80], "align": "left", "valign": "center", "stroke": 4, "lines": [[["2022", "W"]]]},
             {"kind": "lines", "box": [676, 6, 260, 80], "align": "left", "valign": "center", "stroke": 4, "lines": [[["2026", "Y"]]]},
             *[boxtxt(r[0], r[1], b[3], b[4]) for b, r in zip(boxes, rects)],
+            {"kind": "lines", "box": [round(rx0) - 32, round(ry0) - 104, 64, 88], "align": "center", "valign": "center", "stroke": 5, "lines": [[["?", "Y"]]], "_": "v1.10 2026 분기점(지금 노란 점) 위 물음표 (사용자 지시)"},
             {"kind": "lines", "box": [28, 470, 1224, 118], "align": "left", "valign": "center", "stroke": 6,
              "lines": [[["SOXL 폭락은 끝나지 않았다?", "R"]]], "_": "줄 1 — 사용자 문구 (2026-11-30) · v1.9 모두 빨강 (사용자 지시)"},
             {"kind": "lines", "box": [28, 592, 1010, 120], "align": "left", "valign": "center", "stroke": 6,

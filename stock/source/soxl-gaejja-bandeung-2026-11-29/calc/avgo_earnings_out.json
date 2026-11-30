@@ -1,0 +1,23 @@
+{
+ "tool": "avgo_earnings.py v1.0",
+ "events": [
+  {
+   "report": "2025-12-11",
+   "why": "AI 매출 비중 ↑ → 다음 분기 총이익률 약 1%p ↓ (CFO 발언)",
+   "next_day": "2025-12-12",
+   "next_open_pct": -6.5,
+   "next_close_pct": -11.4,
+   "to_day4": "2025-12-17",
+   "day4_close_pct": -19.8
+  },
+  {
+   "report": "2026-09-02",
+   "why": "다음 분기 매출 전망이 예상보다 낮음",
+   "next_day": "2026-09-03",
+   "next_open_pct": -4.2,
+   "next_close_pct": -2.7,
+   "to_day4": "2026-09-09",
+   "day4_close_pct": -0.8
+  }
+ ]
+}

@@ -116,6 +116,18 @@ VERSION: v1.9 — 2026-11-29 — 사용자 지시 "3장을 2장보다 먼저 …
 - 전문가 (대본 v25 '의견이 갈림' 두 쪽): 골드만삭스 '반도체 과매도'(2차 요약) · 모건스탠리 윌슨 '저점을 한 번 더 시험하면 연말 반등'(CNBC 11-09) — 앞 편 research 2번 표.
 - 판단(요약본 v2): 주요 악재 셋 모두 '누그러뜨리는 결정'이 아직 없음 → 진짜 반등 조건 못 채움 · 첫 확인은 12-09~12-17 에 몰림 · 금리 쪽은 시장 예상대로면 2027-01-27 이 더 현실적인 첫 기회.
 
+### 3-3. 5장 일정 · 브로드컴 실적 뒤 주가 (웹 2026-11-30 · 계산 `calc/avgo_earnings.py` v1.0 — 대본 v39)
+
+| 날짜 (미국) | 발표 | 출처 |
+|---|---|---|
+| 12-01 (화) | ISM 제조업 경기 지수 (11월) · JOLTS 구인 건수 (10월) | [Rio Times](https://www.riotimesonline.com/key-market-events-for-the-week-of-november-30-december-4-2026/) · [Finviz](https://finviz.com/calendar/economic?dateFrom=2026-11-30) |
+| 12-02 (수) | ADP 민간 고용 (11월) | 같은 곳 |
+| 12-03 (목) | ISM 서비스업 경기 지수 (11월 — Finviz 는 수요일로 적음) | [NY Fed 일정](https://www.newyorkfed.org/research/calendars/i-dec26.html) · [Univest](https://univest.in/blogs/us-markets-week-ahead-30-november-4-december-2026-ism-adp-jobs-report-fed-8-9-december-hike-odds-ist-timings-india-impact) |
+| 12-04 (금) | 11월 고용 보고서 (BLS) | [FedRateCalc](https://fedratecalc.com/us-economic-calendar/) |
+| 12-08~09 · 2027-01-26~27 | 금리 결정 (연준 정례 회의 = 1년 8번) | [연준 일정](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) |
+
+- 브로드컴 실적 뒤 (종가 Yahoo · 계산 v1.0): **2025-12-11** 장 뒤 발표 — 실적 예상 웃돎, 그러나 CFO '다음 분기 총이익률 약 1%p ↓ (AI 매출 비중 ↑)' → 다음 날 시가 −6.5% · **종가 −11.4%** (대본) · 4거래일 뒤 −19.8% ([Yahoo/Reuters](https://finance.yahoo.com/news/broadcom-forecasts-upbeat-quarterly-revenue-211921598.html) · [Nasdaq](https://www.nasdaq.com/articles/broadcoms-margin-warning-spooked-wall-street-cash-flow-could-still-win)) · **2026-09-02** (바로 앞 실적) — 실적 웃돎, 다음 분기 매출 전망 예상보다 낮음 → 다음 날 시가 −4.2% · 종가 −2.7% ([FX Leaders](https://www.fxleaders.com/news/2026/09/03/broadcom-stock-q3-2026-earnings-avgo-guidance/) · [Morningstar](https://www.morningstar.com/stocks/broadcom-stock-fell-3-after-earnings-despite-immense-ai-chip-demand)) → '크게 하락' 은 2025-12 쪽이라 대본은 '작년 12월'.
+
 ## 4. 한계 (대본에 '몇 번뿐'으로 말함)
 
 - 과거 폭락 3번 · 큰 반등 9번 (진짜 3 · 가짜 6) — 표본이 아주 작음. '공포 지수 28' 경계는 이 9번에서 본 것이지 검증된 신호가 아님.

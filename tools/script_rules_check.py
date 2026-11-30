@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.6 — 2026-11-28 — '#' 줄 ❌ (guides/script_rules.md 11번 — 음성 tts_narration.read_script·자막 srt_tool.parse_txt 는 '#' 줄도 문장으로 읽음 · SOXL 편 버전 줄 11개가 판에 문장으로 보였음) — 사용자 지시 2026-11-28 "일단 지금까지 한 것 중에 공통 규칙에 추가할 거 … 정리해서 반영해". 함수 comment_lines · main.
+# VERSION: v1.7 — 2026-11-30 — 마지막 문장 예외: 편 package.json "closing_thanks": false (+ closing_thanks_why) 면 끝인사가 없어도 ⚠ (❌ 아님) — 사용자 지시 2026-11-30 "시청 감사는 이편에서 빼봐 일단" (주식 SOXL 가짜 반등 편). 그 밖의 편은 그대로 ❌
+# 이전 v1.6 — 2026-11-28 — '#' 줄 ❌ (guides/script_rules.md 11번 — 음성 tts_narration.read_script·자막 srt_tool.parse_txt 는 '#' 줄도 문장으로 읽음 · SOXL 편 버전 줄 11개가 판에 문장으로 보였음) — 사용자 지시 2026-11-28 "일단 지금까지 한 것 중에 공통 규칙에 추가할 거 … 정리해서 반영해". 함수 comment_lines · main.
 # 이전 v1.5 — 2026-11-27 — 말투·음성 점검(guides/script_rules.md 9번): '~죠' 비율 · '당신'으로 시작 · '…'·'!' · 인용 밖 해라체 (사용자 지시 "~니다, ~하죠 섞어서 쓰고, 음성이 잘 만들어 질 수 있도록 어색한 표현 쓰지 않도록")
 # 이전 v1.4 — 2026-11-26 — 도입 예고 말끝 '~봅니다' ⚠ ('~보겠습니다'로 — guides/script_rules.md 1번, 사용자 지시 "따라가 봅니다, 짚어봅니다 이렇게 하기말고 ~보겠습니다")
 # 이전 v1.3 — 2026-11-26 — 진행 멘트 점검: '오늘의 ~' ❌ (guides/script_rules.md v1.3 8번 — 사용자 지시 "오늘의 ~ 이런 멘트 넣지마 이건 공통 규칙에 넣고")
@@ -34,7 +35,7 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "v1.6"
+VERSION = "v1.7"
 INTRO_MAX_S = 30.0
 # 직관적이지 않은 표현 (guides/script_rules.md 3번 표 — 새로 찾으면 여기와 그 표에 같이 더함)
 VAGUE = [
@@ -222,7 +223,11 @@ def main(argv=None) -> int:
         if re.search(r"(?<!니)다\.$", s) and not re.search(r"(습니다|입니다|됩니다|합니다)\.$", s):
             report("⚠", "말투 — 해라체 끝맺음", sentence=k, text=s[:40], fix="합니다체나 '~죠'로")
     last = parts[-1]["sents"][-1][1] if parts[-1]["sents"] else ""
-    report("✅" if last == "시청해주셔서 감사합니다." else "❌", "마지막 문장", last=last)
+    pkg_all = json.loads(Path(a.package).read_text("utf-8")) if a.package and Path(a.package).is_file() else {}
+    if pkg_all.get("closing_thanks") is False and last != "시청해주셔서 감사합니다.":       # v1.7 편 하나만 끝인사 뺌 (사용자 지시 — package.json 에 까닭)
+        report("⚠", "마지막 문장 — 이 편은 끝인사 뺌", last=last, why=str(pkg_all.get("closing_thanks_why", ""))[:80])
+    else:
+        report("✅" if last == "시청해주셔서 감사합니다." else "❌", "마지막 문장", last=last)
     log("DONE", bad=bad, warn=warn, next="❌ 고친 뒤 다시 · 그다음 guides/persona_loop.md" if bad else "규칙 점검 통과 → 페르소나 반복 검증")
     return 1 if bad else 0
 

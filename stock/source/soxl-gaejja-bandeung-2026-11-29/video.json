@@ -1,23 +1,23 @@
 {
  "tool": "upload_pack.py v1.1",
- "made": "2026-11-30T14:17:13+00:00",
+ "made": "2026-11-30T16:22:02+00:00",
  "file": "final_1080p.mp4",
- "size": 146284376,
- "sha256": "e14d9dca137610b2a07e02904234b76b6fb008a5b6f1c10763d72601bf2241a5",
- "md5": "d93d4355db8a08a2da2b21bdf7370a6f",
+ "size": 141793709,
+ "sha256": "ca6f192a31418837fae9a5c384668c7195f3ea536497e82199155b0426e5dee8",
+ "md5": "875e746f3095973790c7cf093537b2d8",
  "branch": "uploads",
  "dir": "stock/soxl-gaejja-bandeung-2026-11-29",
  "parts": [
   {
    "name": "final_1080p.mp4.part01",
    "size": 94371840,
-   "sha256": "7f3a539ccff358e1f45cdcc544a0e254884841cb906c6fbb38cb219aa536f4c2"
+   "sha256": "fb47c6b91b281640ee3bd5565e7337d1a20faea03c3c1bc75dd6056ac27fac27"
   },
   {
    "name": "final_1080p.mp4.part02",
-   "size": 51912536,
-   "sha256": "58cb8cb4f085768f58d4ab85f5666afb0c044cc3f7b82b0aa0cd932be64d644c"
+   "size": 47421869,
+   "sha256": "e64219e21211846d1870b13926b154757f955b5afffb4bdd72ee540a947ee477"
   }
  ],
- "duration_s": 610.6
+ "duration_s": 614.23
 }

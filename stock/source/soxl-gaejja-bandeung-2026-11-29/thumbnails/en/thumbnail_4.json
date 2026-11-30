@@ -1,0 +1,238 @@
+{
+ "_설명": "롱폼 썸네일 4 — en (외국어 썸네일 — stock/guides/quick_board.md 규칙 46, 사용자 지시 2026-11-30 \"음성 올렸어 확인하고 영상 완성해 업로드 준비하고\") — 한국어 ../thumbnail_4.json 과 같은 그림(TH7-CODE.svg)·자리·색·숫자, 문구 3개(윗줄·아랫줄·'우상향')만 그 언어로 · 글꼴 thumb.mjs v1.2 lang",
+ "out": "thumbnail_4.jpg",
+ "size": [
+  1280,
+  720
+ ],
+ "images": [
+  {
+   "src": "../../images/TH7-CODE.svg",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "lines",
+   "box": [
+    40,
+    6,
+    260,
+    80
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 4,
+   "lines": [
+    [
+     [
+      "2022",
+      "W"
+     ]
+    ]
+   ]
+  },
+  {
+   "kind": "lines",
+   "box": [
+    676,
+    6,
+    260,
+    80
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 4,
+   "lines": [
+    [
+     [
+      "2026",
+      "Y"
+     ]
+    ]
+   ]
+  },
+  {
+   "kind": "lines",
+   "box": [
+    114,
+    370,
+    134,
+    62
+   ],
+   "align": "center",
+   "valign": "center",
+   "stroke": 0,
+   "lines": [
+    [
+     [
+      "-91%",
+      "W"
+     ]
+    ]
+   ],
+   "_": "2022 하락 반 (꼭대기 → 바닥)"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    382,
+    370,
+    164,
+    62
+   ],
+   "align": "center",
+   "valign": "center",
+   "stroke": 0,
+   "lines": [
+    [
+     [
+      "Uptrend",
+      "W"
+     ]
+    ]
+   ],
+   "_": "2022 상승 반"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    712,
+    370,
+    134,
+    62
+   ],
+   "align": "center",
+   "valign": "center",
+   "stroke": 0,
+   "lines": [
+    [
+     [
+      "-90%",
+      "W"
+     ]
+    ]
+   ],
+   "_": "2026 하락 반 (꼭대기 → 11-20 저점)"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    932,
+    370,
+    134,
+    62
+   ],
+   "align": "center",
+   "valign": "center",
+   "stroke": 0,
+   "lines": [
+    [
+     [
+      "+40%",
+      "W"
+     ]
+    ]
+   ],
+   "_": "2026 저점 뒤 (11-20 → 11-23) — v1.11 '반등' 뺌"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    1152,
+    370,
+    54,
+    62
+   ],
+   "align": "center",
+   "valign": "center",
+   "stroke": 0,
+   "lines": [
+    [
+     [
+      "?",
+      "K"
+     ]
+    ]
+   ],
+   "_": "2026 예상"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    983,
+    184,
+    64,
+    88
+   ],
+   "align": "center",
+   "valign": "center",
+   "stroke": 5,
+   "lines": [
+    [
+     [
+      "?",
+      "Y"
+     ]
+    ]
+   ],
+   "_": "v1.10 2026 분기점(지금 노란 점) 위 물음표 (사용자 지시)"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    28,
+    470,
+    1224,
+    118
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 6,
+   "lines": [
+    [
+     [
+      "SOXL crash not over yet?",
+      "R"
+     ]
+    ]
+   ],
+   "_": "줄 1 — 사용자 문구 (2026-11-30) · v1.9 모두 빨강 (사용자 지시)"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    28,
+    592,
+    1010,
+    120
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 6,
+   "lines": [
+    [
+     [
+      "3 differences",
+      "Y"
+     ],
+     [
+      " vs. ",
+      "W"
+     ],
+     [
+      "real rebound",
+      "Y"
+     ]
+    ]
+   ],
+   "_": "줄 2 — v1.9 '진짜 반등' 노랑 (사용자 지시) · 오른쪽 아래 18% (x 1050~, y 590~) 비움"
+  }
+ ],
+ "lang": "en"
+}

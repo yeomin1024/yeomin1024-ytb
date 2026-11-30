@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.6 — 2026-11-30 — 사용자 지시 "2026 노란 화살표는 지우고 노란 동그라미도 지워 그리고 2022 파란색 곡선에 -~%, 빨간 곡선에는 우상향 2026 파란곡선에 -~% 반등한 빨간 곡선에 +~% 표시하고
+# VERSION: v1.7 — 2026-11-30 — 사용자 지시 "2022 하락 차트가 더 보여야 그 밑에 텍스트를 넣지 좀 보이도록 하고 90% 아니였어? 왜 68%야 수정하고 우상향도 -90%로 랑 같은 선상에서 아래에 있어야지 그리고 그런건 색 배경 박스에 하안 글씨로 넣고 2026는 예상 차트는 점선으로 하라고 구분되게 그리고 수치는 반올림 하자 반등 40%는 최저점에서 표시해서 달아놓자":
+#          왼쪽 시작 = 2021-12-27 꼭대기 (종가 72.99) → 바닥 10-14 6.93 = −90.5% (계산 dd_pct) — 하락 구간이 칸의 약 3분의 1 · 끝 2024-07 은 꼭대기보다 낮음 (실제 값) ·
+#          표시 = 색 상자 + 흰 글 (파랑 = 내림 · 빨강 = 오름) · 2022 '-91%'·'우상향'·2026 '-90%' 같은 줄 · '+40%' = 11-20 최저점에 줄로 매달기 · 반올림 (0.5 는 올림 — −90.5 → −91) ·
+#          예상 = 가는 점선(7-7) · 빛 없음 · 이틀마다 한 점 · 지금 자리 흐린 세로 점선 (실제와 구분).
+# 이전 v1.6 — 2026-11-30 — 사용자 지시 "2026 노란 화살표는 지우고 노란 동그라미도 지워 그리고 2022 파란색 곡선에 -~%, 빨간 곡선에는 우상향 2026 파란곡선에 -~% 반등한 빨간 곡선에 +~% 표시하고
 #          2026 반등한게 좀 더 보이도록 하고 예상을 점선 화살표로 하지말고 실제 차트처럼 점선 차트로 그려봐 빨강, 파랑으로":
 #          오른쪽 노란 저항선 · 노란 동그라미(양쪽 저점 · 지금 점) · '?' 뒤 노란 빛 지움 · 글 표시 -68.6% (2022 파랑) · 우상향 (2022 빨강) · -89.7% (2026 파랑) · +39.9% (2026 빨강) — 숫자 = 계산 출력 ·
 #          2026 반등 = 빨간 선 굵게(10px)·빛 · 오른쪽 기간 2026-06-01 부터 (하루 폭 넓힘) · 예상 = 점선 '가짜 차트' 두 줄 (빨강 위 · 파랑 아래 — 저점 점선을 뚫음) —
@@ -22,7 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EP = HERE.parent
 W, H = 1280, 720
-VERSION = "v1.6"
+VERSION = "v1.7"
 SEED = 20261130                                                            # 예상 점선 모양 씨앗 (고정 — 다시 그려도 같은 그림)
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = lambda st, **kv: logging.info(f"[{st}] [{dt.datetime.now().isoformat(timespec='seconds')}] " + " ".join(f"{k}={v}" for k, v in kv.items()))
@@ -95,25 +99,27 @@ def bridge(x0, y0, x1, y1, n, sd, rng):
 
 def main():
     rows = load()
-    # 왼쪽 = 2022-08-04 (가짜 반등 꼭대기 — 대본 1장) + 그 뒤 주봉 종가 ~ 2024-07 · 오른쪽 = 2026-06-01 ~ 11-27 일봉 종가
-    c0804 = dict(rows)["2022-08-04"]
-    L = Panel([("2022-08-04", c0804)] + weekly(rows, "2022-08-08", "2024-07-31"), 40, 606, 128, 432, lo_pad=0.6)   # 바닥 아래 = -68.6% 글 자리
+    # v1.7 왼쪽 = 2021-12-27 꼭대기 (종가 72.99) + 그 뒤 주봉 종가 ~ 2024-07 (사용자 '90% 아니였어?' — 꼭대기 → 바닥 −90.5%) · 오른쪽 = 2026-06-01 ~ 11-27 일봉 종가
+    cpk = dict(rows)["2021-12-27"]
+    L = Panel([("2021-12-27", cpk)] + weekly(rows, "2022-01-03", "2024-07-31"), 40, 606, 128, 432)
     R = Panel(daily(rows, "2026-06-01", "2026-11-27"), 668, 1250, 124, 436, xpad_right=0.30, lo_pad=0.56, hi_pad=1.03)
     log("PANELS", left=f"{L.p[0][0]}~{L.p[-1][0]} ({len(L.p)}점)", right=f"{R.p[0][0]}~{R.p[-1][0]} ({len(R.p)}일)",
         left_cw=round(L.cw, 2), right_cw=round(R.cw, 2))
 
     lb, lt = L.idx("2022-10-14"), L.idx("2024-07-12")                     # 바닥 주 (10-14 종가 6.93) · 진짜 반등 끝 (2024-07 둘째 주)
     rp, rb, rj, rl = R.idx("2026-06-22"), R.idx("2026-11-20"), R.idx("2026-11-23"), len(R.p) - 1
-    pts = {"L_start": L.xy(0), "L_bottom": L.xy(lb), "L_top": L.xy(lt),
+    pts = {"L_peak": L.xy(0), "L_bottom": L.xy(lb), "L_top": L.xy(lt),
            "R_peak": R.xy(rp), "R_bottom": R.xy(rb), "R_jump": R.xy(rj), "R_last": R.xy(rl)}
     log("POINTS", **{k: f"{x:.0f},{y:.0f}" for k, (x, y) in pts.items()})
     pct = lambda a, b: round((b / a - 1) * 100, 1)
     lab = {"L_down": pct(L.p[0][1], L.p[lb][1]), "R_down": pct(R.p[rp][1], R.p[rb][1]), "R_up": pct(R.p[rb][1], R.p[rj][1])}
-    log("LABELS", L_down=f"{lab['L_down']}% ({L.p[0][0]} {L.p[0][1]} → {L.p[lb][0]} {L.p[lb][1]})",
-        R_down=f"{lab['R_down']}% ({R.p[rp][0]} {R.p[rp][1]} → {R.p[rb][0]} {R.p[rb][1]})",
-        R_up=f"+{lab['R_up']}% ({R.p[rb][0]} → {R.p[rj][0]} {R.p[rj][1]})",
-        L_end_vs_start_x=round(L.p[lt][1] / L.p[0][1], 2), check="계산 v1.18 = −68.6 · −89.7 · +39.9")
-    assert (lab["L_down"], lab["R_down"], lab["R_up"]) == (-68.6, -89.7, 39.9), f"글 숫자가 계산과 다름 {lab}"
+    assert (lab["L_down"], lab["R_down"], lab["R_up"]) == (-90.5, -89.7, 39.9), f"글 숫자가 계산과 다름 {lab}"
+    rnd = lambda v: int(math.floor(abs(v) + 0.5)) * (1 if v > 0 else -1)   # v1.7 반올림 (사용자 지시 '수치는 반올림') — 0.5 는 올림
+    txt = {k: f"{'+' if v > 0 else ''}{rnd(v)}%" for k, v in lab.items()}
+    log("LABELS", L_down=f"{lab['L_down']}% → {txt['L_down']} ({L.p[0][0]} {L.p[0][1]} → {L.p[lb][0]} {L.p[lb][1]})",
+        R_down=f"{lab['R_down']}% → {txt['R_down']} ({R.p[rp][0]} {R.p[rp][1]} → {R.p[rb][0]} {R.p[rb][1]})",
+        R_up=f"+{lab['R_up']}% → {txt['R_up']} ({R.p[rb][0]} → {R.p[rj][0]} {R.p[rj][1]})",
+        L_end_vs_peak_pct=pct(L.p[0][1], L.p[lt][1]), check="계산 v1.18 dd_pct −90.5 · −89.7 · +39.9")
 
     # 왼쪽 노란 직선 추세선 (받침선 — 선에서 GAP px 띄움)
     GAP = 12
@@ -122,25 +128,29 @@ def main():
     l_tr = (lx0 + 10, ly0 + GAP - su * 10, lx1, ly0 + GAP - su * (lx1 - lx0))
     log("TREND", left_slope=round(su, 3), left_touch=su_touch, left_line=",".join(f"{v:.0f}" for v in l_tr))
 
-    # 예상 점선 두 줄 — 지금(11-27 종가)에서 하루 폭 그대로 · 위 = 빨강 · 아래 = 파랑 (저점 점선을 뚫음)
+    # 예상 점선 두 줄 — 지금(11-27 종가)에서 이틀 폭마다 한 점 · 위 = 빨강 · 아래 = 파랑 (저점 점선을 뚫음) · 실제 선과 구분 (가는 점선 · 빛 없음 · 지금 세로 줄)
     rx0, ry0 = pts["R_last"]; low_y = pts["R_bottom"][1]
-    fx = 1242; n = int((fx - rx0) / R.cw)
-    up_end, dn_end = ry0 - 125, 430
-    for s in range(SEED, SEED + 200):                                     # 두 줄이 4번째 점 뒤로 겹치지 않는 첫 씨앗
+    fx = 1242; n = int((fx - rx0) / (R.cw * 2))
+    up_end, dn_end = ry0 - 125, 428
+    for s in range(SEED, SEED + 200):                                     # 두 줄이 3번째 점 뒤로 겹치지 않는 첫 씨앗
         rng = random.Random(s)
-        up = bridge(rx0, ry0, fx, up_end, n, 3.2, rng)
-        dn = bridge(rx0, ry0, fx, dn_end, n, 3.2, rng)
-        if all(up[k][1] < dn[k][1] - 6 for k in range(4, n + 1)) and max(y for _, y in dn) < 434 and min(y for _, y in up) > R.y0:
+        up = bridge(rx0, ry0, fx, up_end, n, 3.0, rng)
+        dn = bridge(rx0, ry0, fx, dn_end, n, 3.0, rng)
+        if all(up[k][1] < dn[k][1] - 8 for k in range(3, n + 1)) and max(y for _, y in dn) < 434 and min(y for _, y in up) > R.y0:
             break
-    log("FORECAST", seed=s, points=n, up_end=f"{fx},{up[-1][1]:.0f}", down_end=f"{fx},{dn[-1][1]:.0f}", low_line_y=round(low_y),
+    log("FORECAST", seed=s, points=n, step_days=2, up_end=f"{fx},{up[-1][1]:.0f}", down_end=f"{fx},{dn[-1][1]:.0f}", low_line_y=round(low_y),
         down_below_low=dn[-1][1] > low_y, note="값이 아닌 그림 (브라운 다리)")
     poly = lambda P_: "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in P_)
-    k_mid = int(n * 0.75)
+    k_mid = int(n * 0.72)
     qx, qy = round(up[k_mid][0]), round((up[k_mid][1] + dn[k_mid][1]) / 2)   # 물음표 = 두 줄 사이
 
     def line(P, a, b, col, w=5, flt="glow1"):
         return f'<path d="{P.path(a, b)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round" filter="url(#{flt})"/>'
 
+    # 표시 상자 자리 — 2022 두 개 + 2026 '-90%' 는 같은 줄 (사용자 '우상향도 -90%랑 같은 선상에서 아래에') · '+40%' 는 최저점에 매달기
+    TAG_Y, TAG_H = 362, 52
+    jx_low, jy_low = pts["R_bottom"]
+    tag_up = (round(jx_low) - 128, round(jy_low) + 18, 112, 46)            # 최저점 왼쪽 아래 (예상 파랑 점선을 피함)
     FU = f'filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"'
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs>
@@ -168,12 +178,17 @@ def main():
 <line x1="{l_tr[0]:.1f}" y1="{l_tr[1]:.1f}" x2="{l_tr[2]:.1f}" y2="{l_tr[3]:.1f}" stroke="{YEL}" stroke-width="3.5" stroke-linecap="round" filter="url(#glow1)" marker-end="url(#arrY)"/>
 <!-- 11-23 반등 빛 -->
 <ellipse cx="{pts['R_jump'][0]:.0f}" cy="{(pts['R_jump'][1]+low_y)/2:.0f}" rx="56" ry="76" fill="url(#redglow)"/>
+<!-- 지금 = 실제 | 예상 나눔 (흐린 세로 점선) -->
+<line x1="{rx0+3:.1f}" y1="128" x2="{rx0+3:.1f}" y2="436" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.35"/>
 <!-- 종가 선 -->
 {line(L, 0, lb, DOWN)}{line(L, lb, len(L.p)-1, UP)}
 {line(R, 0, rb, DOWN)}{line(R, rb, rl, UP, w=10, flt="glow")}
-<!-- 예상 점선 차트 (값이 아닌 그림) — 위 빨강 · 아래 파랑 -->
-<path d="{poly(up)}" fill="none" stroke="{UP}" stroke-width="5" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow1)"/>
-<path d="{poly(dn)}" fill="none" stroke="{DOWN}" stroke-width="5" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow1)"/>
+<!-- 예상 점선 차트 (값이 아닌 그림) — 위 빨강 · 아래 파랑 · 실제 선과 구분 (가는 점선 · 빛 없음) -->
+<path d="{poly(up)}" fill="none" stroke="{UP}" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+<path d="{poly(dn)}" fill="none" stroke="{DOWN}" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+<!-- +40% 를 최저점에 매달기 (빨간 점 + 줄) -->
+<line x1="{jx_low:.1f}" y1="{jy_low:.1f}" x2="{tag_up[0]+tag_up[2]-14}" y2="{tag_up[1]+4}" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="{jx_low:.1f}" cy="{jy_low:.1f}" r="6.5" fill="{UP}" stroke="#ffffff" stroke-width="2.5"/>
 <!-- 아래 36% = 글 2줄 자리 -->
 <rect x="0" y="438" width="{W}" height="28" fill="url(#fade)"/>
 <rect x="0" y="465" width="{W}" height="{H-465}" fill="#000" opacity="0.96"/>
@@ -185,23 +200,19 @@ def main():
     out_svg.write_text(svg, encoding="utf-8")
     log("WRITE", svg=str(out_svg.relative_to(EP)), kb=round(len(svg) / 1024, 1))
 
-    # 글자 (thumb.mjs) — 차트 표시 4개 (숫자 = 계산 출력) · 아래 2줄 = 사용자 문구 그대로
-    bx, by = pts["L_bottom"]; tx, ty = pts["L_top"]; px_, py_ = pts["R_peak"]; jx, jy = pts["R_jump"]
+    # 글자 (thumb.mjs) — 차트 표시 = 색 상자 + 흰 글 (사용자 지시) · 숫자 = 계산 출력 반올림 · 아래 2줄 = 사용자 문구 그대로
+    tag = lambda x, y, w, h, bg, text, why: {"kind": "tag", "x": x, "y": y, "w": w, "h": h, "bg": bg, "color": "W", "text": text, "radius": 10, "fill": [0.86, 0.7], "_": why}
     spec = {
-        "_설명": f"thumb_chart.py {VERSION} 2026-11-30 — 위 = 2022 · 2026 · 차트 표시 (-68.6% 2022-08-04→10-14 · 우상향 · -89.7% 2026-06-22→11-20 · +39.9% 11-20→11-23 — 계산 v1.18) · '?' · 아래 2줄 = 사용자 문구 \"SOXL 폭락은 끝나지 않았다? / 진짜 반등과 다른 3가지\" (줄 2 는 오른쪽 아래 18% 비움 — 영상 길이 표시) · 차트 = 실제 SOXL 종가 선 · 예상 점선 = 값이 아닌 그림 (씨앗 {s}) · 썸네일 그림 규칙(ChatGPT)의 예외 — 사용자 직접 지시 '너가 그림 그려서'",
+        "_설명": f"thumb_chart.py {VERSION} 2026-11-30 — 위 = 2022 · 2026 · 차트 표시 색 상자 ({txt['L_down']} = 2021-12-27→2022-10-14 {lab['L_down']}% · 우상향 · {txt['R_down']} = 2026-06-22→11-20 {lab['R_down']}% · {txt['R_up']} = 11-20→11-23 +{lab['R_up']}% — 계산 v1.18 반올림) · '?' · 아래 2줄 = 사용자 문구 \"SOXL 폭락은 끝나지 않았다? / 진짜 반등과 다른 3가지\" (줄 2 는 오른쪽 아래 18% 비움 — 영상 길이 표시) · 차트 = 실제 SOXL 종가 선 · 예상 점선 = 값이 아닌 그림 (씨앗 {s}) · 썸네일 그림 규칙(ChatGPT)의 예외 — 사용자 직접 지시 '너가 그림 그려서'",
         "out": "thumbnail_4.jpg", "size": [W, H],
         "images": [{"src": "../images/TH7-CODE.svg", "box": [0, 0, W, H]}],
         "blocks": [
             {"kind": "lines", "box": [40, 10, 300, 104], "align": "left", "valign": "center", "stroke": 4, "lines": [[["2022", "W"]]]},
             {"kind": "lines", "box": [676, 10, 300, 104], "align": "left", "valign": "center", "stroke": 4, "lines": [[["2026", "Y"]]]},
-            {"kind": "lines", "box": [round(bx) + 20, round(by) + 10, 214, 54], "align": "left", "valign": "center", "stroke": 5,
-             "lines": [[[f"{lab['L_down']}%", DOWN_TXT]]], "_": "2022 파랑 (8-4 가짜 반등 꼭대기 → 10-14 바닥)"},
-            {"kind": "lines", "box": [round(bx) + 70, 150, 230, 76], "align": "left", "valign": "center", "stroke": 5,
-             "lines": [[["우상향", "R"]]], "_": "2022 빨강"},
-            {"kind": "lines", "box": [round(px_) - 30, round(py_) + 150, 230, 64], "align": "left", "valign": "center", "stroke": 5,
-             "lines": [[[f"{lab['R_down']}%", DOWN_TXT]]], "_": "2026 파랑 (06-22 꼭대기 → 11-20 저점)"},
-            {"kind": "lines", "box": [round(jx) - 214, round(low_y) + 4, 204, 60], "align": "right", "valign": "center", "stroke": 5,
-             "lines": [[[f"+{lab['R_up']}%", "R"]]], "_": "2026 빨강 반등 (11-20 → 11-23)"},
+            tag(48, TAG_Y, 124, TAG_H, DOWN, txt["L_down"], "2022 파랑 아래 (꼭대기 → 바닥)"),
+            tag(450, TAG_Y, 140, TAG_H, "R", "우상향", "2022 빨강 아래 — '-91%' 와 같은 줄"),
+            tag(684, TAG_Y, 124, TAG_H, DOWN, txt["R_down"], "2026 파랑 아래 — 같은 줄"),
+            tag(*tag_up, "R", txt["R_up"], "2026 반등 — 최저점(11-20)에 매달기"),
             {"kind": "lines", "box": [qx - 38, qy - 56, 76, 112], "align": "center", "valign": "center", "stroke": 5, "lines": [[["?", "Y"]]], "_": "예상 두 줄 사이 (사용자 지시 '현재 시점에서 물음표')"},
             {"kind": "lines", "box": [28, 470, 1224, 118], "align": "left", "valign": "center", "stroke": 6,
              "lines": [[["SOXL 폭락은 ", "W"], ["끝나지 않았다?", "R"]]], "_": "줄 1 — 사용자 문구 (2026-11-30) · 나쁜 상황 = 빨강"},

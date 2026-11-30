@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.4 — 2026-11-12 — 인증 때 계정 고르기 창을 늘 띄움(prompt=select_account consent) — 채널(브랜드 계정)을 잘못 골랐을 때 다시 고를 수 있게
+# VERSION: v1.5 — 2026-12-01 — issue(scopes=…) · UPLOAD_SCOPES = youtube.upload·force-ssl 만 — 드라이브(drive)·애널리틱스 권한을 함께 달라고 하면 브랜드 계정(채널 계정 — STOCK LAB 등)을
+#          고를 때 구글이 "내 계정으로 사용할 수 없는 서비스에 액세스하려고 시도했습니다"로 막음 (브랜드 계정엔 드라이브가 없음) → PC 업로드 화면(upload_web v1.14)은 이것만 요청
+#          (사용자 지시 "내 계정으로 사용할 수 없는 서비스에 액세스하려고 시도했습니다 … 이건 왜이래"). 명령줄·Drive 를 쓰는 옛 PC 업로더(pc_upload.py)는 그대로 SCOPES.
+# (v1.4) — 2026-11-12 — 인증 때 계정 고르기 창을 늘 띄움(prompt=select_account consent) — 채널(브랜드 계정)을 잘못 골랐을 때 다시 고를 수 있게
 #          (사용자 지시 "주식 채널명이 다르다고 업로드 실패했는데 … 달라도 업로드 할껀지 물어보고 하도록 하고").
 # (v1.3) — 2026-11-12 — 발급 과정을 함수 issue() 로 뗌 (사용자 지시 "토큰 만료되면 알아서 인증 코드 돌려서 설정 넣어주도록 하고" — tools/upload_web.py 가
 #          키가 만료되면 이 함수를 불러 브라우저 허용 → 주제의 .env 에 새 YOUTUBE_REFRESH_TOKEN 저장). 명령줄 동작은 그대로.
@@ -48,6 +51,7 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 # 업로드(videos.insert), 썸네일(thumbnails.set), 자막(captions.insert)에 필요한 권한 + 통계 읽기(youtube_feedback.py: YouTube Analytics API)
 # 동의 화면에 권한 체크 칸이 나오면 모두 체크한다 (하나라도 빼면 그 기능만 403 — 예: 자막 업로드, 상세 분석)
 # + 영상 원본 주고받기(tools/drive_videos.py — 내 드라이브/youtube/<주제>/, 사용자가 만든 폴더도 써야 해서 drive) — v1.2
+UPLOAD_SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]   # v1.5 PC 업로드 화면 — 브랜드 계정(채널 계정)에도 되는 것만
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl",
           "https://www.googleapis.com/auth/yt-analytics.readonly", "https://www.googleapis.com/auth/drive"]
 
@@ -87,7 +91,7 @@ class AuthError(Exception):
     """issue() 가 실패한 까닭 (사람이 읽는 한국어 문장)."""
 
 
-def issue(client_id, client_secret, say=print, timeout=600, open_browser=True):
+def issue(client_id, client_secret, say=print, timeout=600, open_browser=True, scopes=None):
     """v1.3: 브라우저로 로그인·허용 → (refresh_token, 빠진 권한 목록). 실패하면 AuthError.
     say = 진행 문장을 받는 함수 (웹 화면 로그 · 터미널 print). 토큰 값은 say 로 내보내지 않는다."""
     if not client_id or not client_secret:
@@ -99,7 +103,7 @@ def issue(client_id, client_secret, say=print, timeout=600, open_browser=True):
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
     state = secrets.token_urlsafe(16)
     url = AUTH_URL + "?" + urllib.parse.urlencode({
-        "client_id": client_id, "redirect_uri": redirect, "response_type": "code", "scope": " ".join(SCOPES),
+        "client_id": client_id, "redirect_uri": redirect, "response_type": "code", "scope": " ".join(scopes or SCOPES),
         "access_type": "offline", "prompt": "select_account consent", "code_challenge": challenge, "code_challenge_method": "S256",
         "state": state})
     say("[AUTH] 브라우저에서 유튜브 채널의 구글 계정으로 로그인하고 허용하세요 (권한 체크 칸은 모두 체크).")
@@ -129,7 +133,7 @@ def issue(client_id, client_secret, say=print, timeout=600, open_browser=True):
     if "refresh_token" not in tok:
         raise AuthError("리프레시 토큰이 오지 않았습니다 → https://myaccount.google.com/permissions 에서 이 앱 권한을 지우고 다시 시도")
     granted = set((tok.get("scope") or "").split())
-    missing = [s.rsplit("/", 1)[-1] for s in SCOPES if s not in granted]
+    missing = [s.rsplit("/", 1)[-1] for s in (scopes or SCOPES) if s not in granted]
     return tok["refresh_token"], missing
 
 

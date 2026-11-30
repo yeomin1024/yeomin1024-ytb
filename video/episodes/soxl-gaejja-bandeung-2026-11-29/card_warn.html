@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<!-- VERSION: v0.1 — 2026-11-30 — 5장 앞 3초 투자 경고 화면 시안 (사용자 지시 "2번으로 하고 5장으로 넘어가지전 3초간 화면 따로 만들어서 띄워 한번 만들어봐 3초 영상").
+     문구 = 앞서 알려 드린 경고 문구 2번 첫 줄 꼴 두 문장. 소리 없음 (내레이션은 읽지 않음) — 영상에 넣을 때는 4장 마지막 문장과 5장 첫 문장 사이에 3초 무음을 끼움.
+     배경 = 5장 첫 장면과 같은 책상 그림(PLT-07) 흐림 · 노란 세로 줄 = 알림(색 = 뜻: 노랑 기준·알림). 연구·교육용 — 투자 권유 아님. -->
+<title>투자 경고 화면</title>
+<style>
+@font-face{font-family:"NK";font-weight:700;src:url(../../public/fonts/NotoSansKR-700.ttf)}
+@font-face{font-family:"NK";font-weight:900;src:url(../../public/fonts/NotoSansKR-900.ttf)}
+html,body{margin:0;background:#05080F}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"NK",sans-serif;color:#F4F6FA}
+.bg{position:absolute;inset:-40px;background:url(../../../stock/source/soxl-gaejja-bandeung-2026-11-29/images/PLT-07-DESK.jpg) center/cover;filter:blur(12px) brightness(.32)}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1560px;box-sizing:border-box;padding:56px 72px 60px 80px;
+  background:rgba(5,8,15,.82);border-radius:20px;border-left:10px solid #FFD400;box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0}
+.card .lab{font-weight:900;font-size:40px;color:#FFD400;letter-spacing:.02em;margin-bottom:26px}
+.card p{margin:0;font-weight:700;font-size:48px;line-height:1.5;word-break:keep-all;text-wrap:balance}
+.card p + p{margin-top:14px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bg"></div>
+  <div class="card" id="card">
+    <div class="lab">알려 드립니다</div>
+    <p>이 영상은 정보 제공을 위한 것이며 투자 권유가 아닙니다.</p>
+    <p>투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다.</p>
+  </div>
+</div>
+<script src="../../render/node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+// 3초: 0~0.35 들어옴 · 2.65 까지 그대로 · 3.0 까지 나감 (배경은 천천히 당김)
+const DUR = 3.0;
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.04, duration: DUR, ease: "none" }, 0);
+tl.fromTo("#card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 0);
+tl.to("#card", { opacity: 0, duration: 0.35, ease: "power2.in" }, DUR - 0.35);
+tl.to({}, { duration: 0 }, DUR);
+window.tl = tl; window.__dur = DUR;
+document.fonts.ready.then(() => { tl.seek(0); document.body.setAttribute("data-ready", "1"); });
+</script>
+</body>
+</html>

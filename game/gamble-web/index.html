@@ -1,6 +1,6 @@
 <title>Gamble Mind</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- VERSION: v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
+<!-- VERSION: v0.15.0-web.1 — 2026-11-30 — 결과 창 '속임수를 밝힐까요?' 예·아니오 줄 · 결과 창 높이 = 내용만큼 · 이전 v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -94,13 +94,18 @@
   .toast.warn { background: rgba(154, 104, 10, 0.94); }
   .toast.info { background: rgba(26, 52, 104, 0.94); }
   .overlay { position: absolute; background: rgba(8, 8, 12, 0.97); border: 2px solid rgba(255, 255, 255, 0.22); border-radius: 16px; box-sizing: border-box; }
-  #result { left: 340px; top: 128px; width: 600px; height: 310px; padding: 14px 28px; text-align: center; }
+  #result { left: 340px; top: 128px; width: 600px; min-height: 310px; max-height: 640px; padding: 14px 28px; text-align: center; }
   #result h2 { font-family: var(--font-display); font-size: 38px; margin: 0; font-weight: 400; }
   #result .cards { font-size: 22px; margin-top: 6px; }
   #result .line { font-size: 16px; color: #d6d1c8; margin-top: 4px; }
   #result .bad { color: #ff7b6b; }
   #result .good { color: #7dff8a; }
-  #result-lines { height: 150px; overflow: hidden; }
+  #result-lines { min-height: 150px; max-height: 380px; overflow-y: auto; margin-bottom: 12px; }
+  #result .ask { margin: 12px 0 0; padding: 10px 14px; border: 2px solid #ffd060; border-radius: 12px; background: rgba(255, 208, 96, 0.08); font-size: 18px; color: #fff; }
+  #result .ask .muted { font-size: 14px; color: var(--muted); }
+  #result .ask-sub { font-size: 14px; color: #d6d1c8; margin-top: 4px; }
+  #ask-row { display: flex; gap: 12px; justify-content: center; }
+  #ask-row[hidden] { display: none; }
   .big-btn { font: 700 21px var(--font-body); color: #1a1205; background: var(--brass); border: 0; border-radius: 12px; height: 54px; padding: 0 30px; cursor: pointer; }
   .big-btn:hover { background: #f0b94c; }
   .big-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
@@ -170,6 +175,7 @@
     <div class="overlay ui" id="result" hidden>
       <h2 id="result-title"></h2>
       <div id="result-lines"></div>
+      <div id="ask-row" hidden><button class="big-btn" id="btn-ask-yes" type="button">예 — 밝히기 (Q)</button><button class="big-btn sub-btn" id="btn-ask-no" type="button">아니오 — 결과 그대로 (Enter)</button></div>
       <button class="big-btn" id="btn-result" type="button">다음 ▶</button>
     </div>
     <div class="overlay ui" id="setup">

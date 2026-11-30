@@ -2034,7 +2034,19 @@
       }
      }
     ],
-    "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt"
+    "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
+    "pending": {
+     "n": 41,
+     "sha": "847c966343d7296c",
+     "reviewers": [
+      "E41-P1"
+     ],
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/script_exit_next.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_exit_41",
+     "ours_idx": null,
+     "text": null,
+     "at": "2026-11-30T07:48:21Z"
+    }
    },
    "script_rebuttal": {
     "rounds": [
@@ -5340,7 +5352,19 @@
       }
      }
     ],
-    "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt"
+    "path": "stock/source/soxl-gaejja-bandeung-2026-11-29/soxl-gaejja-bandeung-2026-11-29.txt",
+    "pending": {
+     "n": 41,
+     "sha": "847c966343d7296c",
+     "reviewers": [
+      "K41-반론"
+     ],
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/script_rebuttal_next.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_script_rebuttal_41",
+     "ours_idx": null,
+     "text": null,
+     "at": "2026-11-30T07:48:22Z"
+    }
    }
   }
  }

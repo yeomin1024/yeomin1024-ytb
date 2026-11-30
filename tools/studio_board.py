@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.13.4 — 2026-11-29 — 성공 사례 점수(vs — 판 ① 순서·success_reasons 순서) = orr.success_metric (7일 안은 조회수 ÷ 7 ÷ 구독자 바닥 값, orr v2.11) · selftest 7일 조건에 조기 확정 · 자료 받은 성공 사례의 점수 = 받은 때 하루 조회수(분석 판정과 같게 — y_mvodyrXhQ 가 오늘 날수로 0.091 이 돼 selftest 가 깨졌음).
+# VERSION: v1.13.5 — 2026-11-30 — sync: 새 피드백 로그가 log() 첫 인자 stage 와 이름이 겹쳐 TypeError 로 멈춤 → 칸 이름 step (sync 가 상태 파일을 다 쓴 뒤 멈춰 끝 로그·TTS_QUEUE·NEXT 줄이 안 나왔음)
+# (v1.13.4) — 2026-11-29 — 성공 사례 점수(vs — 판 ① 순서·success_reasons 순서) = orr.success_metric (7일 안은 조회수 ÷ 7 ÷ 구독자 바닥 값, orr v2.11) · selftest 7일 조건에 조기 확정 · 자료 받은 성공 사례의 점수 = 받은 때 하루 조회수(분석 판정과 같게 — y_mvodyrXhQ 가 오늘 날수로 0.091 이 돼 selftest 가 깨졌음).
 # (v1.13.3) — 2026-11-29 — 판의 성공 사례 목록도 outlier_research.success_core 로 (조기 확정 EARLY_CONFIRM — 7일 안 영상) — 사용자 지시 2026-11-29 "그냥 다 넣어야지 다시 추가된것들에 대해 다른 사례 처럼 똑같이 분석해서 아티팩트에 업데이트해".
 # (v1.13.2) — 2026-11-29 — 주제 탐색 ① 결과에 실패 사례 문서 (STEP_DOCS t0 += result/next_topic/fail_why/*.md — tools/fail_reasons.py) — 사용자 지시 2026-11-29 "실패 사례 목록도 정리해서 하지말아야 될 것도 분석해".
 # (v1.13.1) — 2026-11-29 — success_rows: ① 구독자 수를 숨긴 채널(compare.csv 구독자 0·빈칸)은 판정하지 않음 ② 자료 받은 성공 사례(analysis.json)가 compare.csv 옛 숫자로 빠지면 받은 때 숫자로 더함 (판 ① = 분석 성공 사례와 같게) — 0 이 100명으로 셈돼 점수가 부풀어 성공으로
@@ -101,7 +102,7 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 
-VERSION = "v1.13.4"
+VERSION = "v1.13.5"
 import topic_state  # noqa: E402  v1.1 꺼 둔 주제
 import outlier_research as orr  # noqa: E402  v1.7.2 성공 판정 (조회수 구간 min_views_for)
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -1209,7 +1210,8 @@ def sync(dump: Path) -> int:
     for m in msgs:
         log("RULES", note=m)
     for f in fb_new:
-        log("FEEDBACK", id=f.get("id"), topic=f.get("topic"), ep=f.get("ep"), stage=f.get("stage"), line=f.get("line") or "-",
+        log("FEEDBACK", id=f.get("id"), topic=f.get("topic"), ep=f.get("ep"), step=f.get("stage"),   # v1.13.5 stage= 는 log 첫 인자와 겹침
+            line=f.get("line") or "-",
             text=str(f.get("text", ""))[:80].replace(" ", "_"))
     for x in q:
         log("TTS_QUEUE", topic=x["topic"], video=x["id"], full=x["full"], redo=",".join(map(str, x["redo"])) or "-", stamp=x["stamp"])

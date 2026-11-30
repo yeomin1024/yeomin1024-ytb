@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T22:59:50+09:00",
+ "updated": "2026-11-30T14:05:42+09:00",
  "stages": [
   "topic",
   "script",
@@ -519,6 +519,56 @@
     "at": ""
    },
    "script": {
+    "pass": true,
+    "own": true,
+    "by": "board",
+    "at": "2026-11-30T05:10:00.000Z"
+   },
+   "title": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "thumb": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "voice": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "codetest": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "video": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   },
+   "upload": {
+    "pass": false,
+    "own": false,
+    "by": "repo",
+    "at": ""
+   }
+  },
+  "stock/soxl-bandeung-2026-11-28": {
+   "topic": {
+    "pass": true,
+    "own": true,
+    "by": "repo",
+    "at": ""
+   },
+   "script": {
     "pass": false,
     "own": false,
     "by": "repo",
@@ -561,7 +611,7 @@
     "at": ""
    }
   },
-  "stock/soxl-bandeung-2026-11-28": {
+  "shopping/closing-shift-2026-11-29-shorts": {
    "topic": {
     "pass": true,
     "own": true,

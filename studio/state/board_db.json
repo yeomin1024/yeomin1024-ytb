@@ -1,6 +1,6 @@
 {
- "synced_at": "2026-11-29T22:59:50+09:00",
- "tool": "studio_board.py v1.13.4",
+ "synced_at": "2026-11-30T14:05:42+09:00",
+ "tool": "studio_board.py v1.13.5",
  "collections": {
   "channels": [
    {
@@ -8,8 +8,8 @@
     "createdAt": "2026-11-29T02:50:13.071Z",
     "input": "https://www.youtube.com/@infomoat/videos",
     "memo": "",
-    "reply": "",
-    "status": "new",
+    "reply": "2026-11-29 23:15 Claude — 주식 고정 채널로 더함 (stock/targets.json · 인포모트 주식경제이야기 · 구독자 779 · 영상 8편). 탐색 → 5편 승인(댓글 받음) → 성공 사례 3편 들어감 (모두 7일 안 조기 확정): 「'공포에 사라' 정말 벌었을까? 실제로 산 사람들의 성적표」 9.07만 (전체 6위 · 채널 평소의 559.7배) · 「미국 증시 바닥 논쟁, 채권시장이 보내는 신호」 2.24만 · 「메모리 정점론이 놓친 AI의 진짜 수요」 1.54만. 판단은 next_topic.md A-J — '공포에 사면 벌었나'·'지금이 진짜 바닥인가'가 지금 SOXL 대본 주제와 같은 질문. 자막은 이 환경에서 못 받아 PC '대본만 받기' 목록에 넣음.",
+    "status": "done",
     "topic": "economic",
     "id": "4i01hoq6b40d3oh05fom"
    },
@@ -151,6 +151,283 @@
     "title": "[실험] 해외 레버리지 ETF 규제 — 사전교육·예탁금",
     "topic": "economic",
     "id": "us-c5-leverage-2026-11-28"
+   }
+  ],
+  "feedback": [
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:58:30.833Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 130,
+    "reply": "v32: 지움",
+    "stage": "script",
+    "status": "done",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "13t8k8q653iit4t3sgty"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:59:00.581Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 128,
+    "reply": "v32: 지움",
+    "stage": "script",
+    "status": "done",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "1w04c41oosvpw6c32ydm"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:55:02.128Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 117,
+    "reply": "v32: '12월에 올리면서, 이제 금리 인상을 멈추겠다는 말이 나오면 첫 신호입니다.'",
+    "stage": "script",
+    "status": "done",
+    "text": "뭘 멈추겠다는거야 좀 문장요소 빼먹지마",
+    "topic": "stock",
+    "id": "2gsa7j8raf8oziwgbpy5"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T04:05:35.632Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 5,
+    "reply": "v32: '정말로 가짜 반등인지, 지금과 가장 비슷한 과거에서 진짜와 가짜를 가른 것으로 확인해 보겠습니다.'",
+    "stage": "script",
+    "status": "done",
+    "text": "정말로 가짜 반등인지 ~ 앞에 이 문구 추가해",
+    "topic": "stock",
+    "id": "2rf1uvs9h3euia0gklyd"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:58:38.037Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 131,
+    "reply": "v32: 아직 남김 — 모든 대본 마지막 문장 = '시청해주셔서 감사합니다.' (공통 규칙). 빼려면 다시 말씀해 주세요.",
+    "stage": "script",
+    "status": "new",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "2rmc37th77b898e509o8"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:49:02.759Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 102,
+    "reply": "v32: 지움 (뒤 '지금만큼 오른 값' 줄도 숫자 없이 '지금처럼 저점보다 오른 값'으로)",
+    "stage": "script",
+    "status": "done",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "63rlt0w6vaxpmniqaijf"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T04:04:40.964Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 4,
+    "reply": "v32: '하지만 이 반등, 개미를 꼬시는 가짜 반등일 수 있습니다.' 그대로",
+    "stage": "script",
+    "status": "done",
+    "text": "하지만 이 반등 개미를 꼬시는 가짜 반등일 수 있습니다. 이렇게 고쳐",
+    "topic": "stock",
+    "id": "80w2kt38abkletypjivk"
+   },
+   {
+    "at": "2026-11-30T05:10:00.000Z",
+    "createdAt": "2026-11-30T04:56:43.350Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 61,
+    "reply": "v33: 지움 (앞서 본 2022년 여름이 그랬죠.)",
+    "stage": "script",
+    "status": "done",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "a5ry2qhkybahh1do0efr"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:56:57.645Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 126,
+    "reply": "v32: 지움",
+    "stage": "script",
+    "status": "done",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "a6g11bagq7f3lyne5l70"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:56:41.282Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 124,
+    "reply": "v32: '들어가더라도 SOXL 같은 레버리지 상품은, 변동성이 너무 커서 추천하지 않습니다.' + 까닭 한 줄 (하루 10% 빠지고 다음 날 제자리 → 6.7% 아래)",
+    "stage": "script",
+    "status": "done",
+    "text": "속슬 같은 레버리지 같은 경우는 변동성이 너무 커서 추천하지 않는다는식으로 해",
+    "topic": "stock",
+    "id": "biu9ukxdpwbgygqoq03q"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:50:31.697Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 82,
+    "reply": "v32: '그럼 이 악재들이 지금 풀리고 있는지, 바탕에 깔린 금리부터 보겠습니다.'",
+    "stage": "script",
+    "status": "done",
+    "text": "갑자기 금리 얘기 나오니까 부자연스러워 이전 문장이랑 이어지도록 해",
+    "topic": "stock",
+    "id": "dulo6orv4kyjgq0nldhk"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:52:08.052Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 111,
+    "reply": "v32: 마이크론 설명 줄 지움 · 다음 줄 '두 회사 실적에서 AI 반도체가 계속 잘 팔린다는 숫자가…'",
+    "stage": "script",
+    "status": "done",
+    "text": "다 아는 정보니까 무슨 회사인지 설명은 생략해",
+    "topic": "stock",
+    "id": "le0k18nh8i270fdfy2qj"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T04:00:11.957Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 116,
+    "reply": "v32: '시장은 10월 물가가 예상보다 높게 나온 만큼, 12월에도 금리를 올릴 거라고 봅니다.' (근거 research 3-1 · 확률 95%는 4장)",
+    "stage": "script",
+    "status": "done",
+    "text": "왜 그렇게 생각하는지 근거가 없어 추가 설명해",
+    "topic": "stock",
+    "id": "mt9vulernoxzhpgs1ybf"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:48:45.172Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 101,
+    "reply": "v32: 지움",
+    "stage": "script",
+    "status": "done",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "njnelq0xvf5adqde0scq"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T04:03:29.300Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 3,
+    "reply": "v32: '매수를 기다리던 분도, 이미 물린 분도, 지금 사야 할지 고민되시죠?' (도입에 질문이 꼭 있어야 하는 규칙 때문에 물음꼴)",
+    "stage": "script",
+    "status": "done",
+    "text": "매수를 기다리던 ~ 이렇게 변경해",
+    "topic": "stock",
+    "id": "pfrkg5hono4mgbxek77a"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:57:03.376Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 127,
+    "reply": "v32: 지움",
+    "stage": "script",
+    "status": "done",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "sqm9820ztzdh5js0a4eg"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:51:43.449Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 105,
+    "reply": "v32: '물론 확인을 기다리면, 그 전에 오르는 일부 상승은 놓칩니다.'",
+    "stage": "script",
+    "status": "done",
+    "text": "앞부분이라고 모호하게 말하지말고 일부 상승 등 명확하게 말해",
+    "topic": "stock",
+    "id": "v1ritwcnmfgtmrbribu4"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:54:31.497Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 115,
+    "reply": "v32: '하지만 실적만으로는 의심을 풀기 어렵습니다.' + 까닭(2024년 AI 의심이 남은 반등은 두 번 다 가짜) + '그래서 그 밑에 깔린 금리 인상도, 함께 풀리는지 봐야 합니다.'",
+    "stage": "script",
+    "status": "done",
+    "text": "이렇게 말하지 말고 하지만 실적만으로는 힘들다, 그 이후 금리랑도 맥락 이어지게 해",
+    "topic": "stock",
+    "id": "w1mf4gyvm9ixvgrpjqrc"
+   },
+   {
+    "at": "2026-11-30T05:10:00.000Z",
+    "createdAt": "2026-11-30T04:56:32.484Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 60,
+    "reply": "v33: 지움 (말이 나와도, 그다음 결정이 반대면 소용없었습니다.)",
+    "stage": "script",
+    "status": "done",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "w64r92j25jop58af2hoe"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T04:02:38.365Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 120,
+    "reply": "v32: 일정에 12-09 브로드컴 실적 더함 · '예상보다 좋은 숫자가 나와도, 의심을 확 바꿀 만큼이 아니면 잠깐 오르다 다시 빠질 수 있습니다' + 11월 17일 엔비디아 예 — 확인: 장 뒤 +4% → 다음 날 −2.89% · 2024-08-28 도 같음 (두 번 맞음 · '크게 넘으면 이어 오른다'는 반대 사례가 없어 확인 못 해 '수 있다'로만) · 전쟁 줄 '남은 악재인 전쟁은…'",
+    "stage": "script",
+    "status": "done",
+    "text": "이전이랑 맥락 이어지도록 그리고 실적 일정에 대해서도 언급하고 큰 어닝 서프가 아니면 잠깐 반등하고 하락할 수 있다고(맞는지 확인 필요) 간단하게 언급해",
+    "topic": "stock",
+    "id": "xqlba8ykkc2recua718z"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:58:24.577Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 129,
+    "reply": "v32: 지움",
+    "stage": "script",
+    "status": "done",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "yt04322v378zs86les5p"
+   },
+   {
+    "at": "2026-11-30T04:40:00.000Z",
+    "createdAt": "2026-11-30T03:55:46.448Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "line": 123,
+    "reply": "v32: 지움 (앞 줄 '적어도 절반 가까이 빠졌습니다'로)",
+    "stage": "script",
+    "status": "done",
+    "text": "삭제해",
+    "topic": "stock",
+    "id": "zsixj7jioaq4zzzp7n4v"
+   }
+  ],
+  "gates": [
+   {
+    "at": "2026-11-30T05:10:00.000Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "note": "사용자 채팅 지시 2026-11-30 '음성 만들 준비해' — Claude 가 대신 체크 (되돌리기 = 판 [← 이전 단계])",
+    "pass": true,
+    "stage": "script",
+    "topic": "stock",
+    "id": "stock__soxl-gaejja-bandeung-2026-11-29__script"
    }
   ],
   "topics": [
@@ -383,6 +660,18 @@
      "해외주식양도소득세"
     ],
     "id": "economic.r5"
+   }
+  ],
+  "tts": [
+   {
+    "at": "2026-11-30T05:10:00.000Z",
+    "ep": "soxl-gaejja-bandeung-2026-11-29",
+    "full": false,
+    "make": true,
+    "note": "사용자 채팅 지시 2026-11-30 '음성 만들 준비해' — Claude 가 대신 체크",
+    "redo": [],
+    "topic": "stock",
+    "id": "stock__soxl-gaejja-bandeung-2026-11-29"
    }
   ]
  }

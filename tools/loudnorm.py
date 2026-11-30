@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.3 — 2026-10-23 — 주식 이야기형 1화 롱폼에서 8번 모두 기준 밖(I -15.80 → -14.41, TP -2.2 근처)으로 실패한 것 고침: 첫 시도에서 트루 피크가
+# VERSION: v1.4 — 2026-11-30 — 사용자 지시 "음성이 전체적으로 왤케 저음질 같아 막 살짝 깨지고 그러는데? 수정 못해?": 빠른 리미터(미리 보기 5ms · 풀림 50ms)가
+#          TTS 내레이션(봉우리 −1.4 dBFS · 평균 −21.6 dB → +9.6 dB 이득)에서 10ms 구간의 26% 를 최대 10.9 dB 눌러 찌그러짐 → ① 48kHz 로 먼저 soxr 리샘플
+#          (24kHz TTS 를 리미터 앞에서 올림 · 기본 swr 보다 고음질) ② 리미터 미리 보기 20ms · 풀림 250ms (LIM_ATTACK_MS·LIM_RELEASE_MS). 측정 (SOXL 가짜 반등 편 609초,
+#          50ms 구간마다 원본×이득 대비 남는 소리 = 찌그러짐 SDR, 클수록 깨끗): 지금 21.4 dB → 25.4 dB · 기준(−14 LUFS · −1.5 dBTP)은 그대로.
+# (v1.3) — 2026-10-23 — 주식 이야기형 1화 롱폼에서 8번 모두 기준 밖(I -15.80 → -14.41, TP -2.2 근처)으로 실패한 것 고침: 첫 시도에서 트루 피크가
 #          크게 넘어(+1.39) 리미터를 -5 dBFS 까지 낮춘 뒤, 피크에 여유(0.7~1.7 dB)가 생겨도 리미터를 다시 올리지 않아 이득을 올려도 리미터가 눌러
 #          음량이 조금씩만 올랐음 → 음량이 모자라고 트루 피크에 여유가 있으면 리미터를 '여유 − 0.15 dB' 만큼 올림 (한도 − 0.5 dB 까지) +
 #          그만큼 오를 음량을 이득에서 미리 뺌. (사용자 지시 2026-10-23 "그냥 정리 부분은 빼자 …" 뒤 1화 영상 렌더 때 찾음)
@@ -26,7 +30,7 @@ r"""
   1. 측정: ffmpeg loudnorm 측정 모드 → 통합 음량 I(LUFS), 트루 피크 TP(dBTP), 음량 범위 LRA
   2. 이미 |I - 목표| ≤ 0.5 이고 TP ≤ 한도면 건너뜀 (--force 아니면). 같은 영상에 두 번 돌려도 안전
   3. 이득 = 목표 - I. 이득을 더한 피크가 한도 안이면 단순 증폭만 (음색·다이내믹 그대로)
-     넘으면 증폭 + 피크 리미터(alimiter, 미리 보기 5ms, 지연 보정 → 자막·화면 싱크 그대로). 말소리의 짧은 피크만 누름
+     넘으면 증폭 + 피크 리미터(alimiter, 미리 보기 20ms · 풀림 250ms — v1.4, 지연 보정 → 자막·화면 싱크 그대로). 24kHz 소리는 먼저 soxr 로 48kHz
   4. 결과 파일을 다시 측정 → 목표에서 0.3 LU 넘게 벗어나거나 TP가 한도를 넘으면 이득·리미터를 고쳐 한 번 더 (최대 8번 —
      v1.3 음량이 모자라고 트루 피크에 여유가 있으면 리미터도 다시 올림)
   5. 통과한 파일로 원본을 바꿈 (임시 파일 → 이름 바꾸기). 실패하면 원본은 그대로 두고 종료 코드 1
@@ -48,6 +52,8 @@ TOL_SKIP = 0.5      # 이미 맞은 것으로 보는 범위 (LU)
 TOL_DONE = 0.3      # 처리 뒤 목표와의 허용 차이 (LU)
 TP_MARGIN = 0.5     # 리미터는 표본 피크 기준이라 트루 피크(표본 사이 피크)를 위해 한도보다 이만큼 낮게 (dB)
 MAX_TRIES = 8       # v1.2 (예전 5)
+LIM_ATTACK_MS = 20       # v1.4 리미터 미리 보기 (예전 5 — 짧으면 봉우리마다 이득이 급히 바뀌어 찌그러짐)
+LIM_RELEASE_MS = 250     # v1.4 리미터 풀림 (예전 50)
 LIMITED_GAIN_STEP = 1.5   # v1.2 리미터가 켜져 있으면 음량 부족분의 이 배수만큼 이득을 올림 (리미터가 일부를 눌러 먹음)
 TP_EXTRA_DROP = 0.1       # v1.2 트루 피크가 넘으면 리미터를 '넘은 양 + 이것' 만큼 낮춤 (예전 0.2)
 LIMIT_RAISE_KEEP = 0.15  # v1.3 트루 피크 여유가 있으면 리미터를 '여유 − 이것' 만큼 다시 올림 (dB)
@@ -95,12 +101,15 @@ def audio_info(path):
     return s
 
 
-def build_filter(gain_db, limit_dbfs):
-    f = [f"volume={gain_db:.2f}dB"]
+def build_filter(gain_db, limit_dbfs, src_sr=None):
+    f = []
+    if src_sr and int(src_sr) < 44100:   # v1.4 24kHz TTS → 48kHz 를 리미터 앞에서 soxr 로 (리미터가 48kHz 로 봉우리를 봄)
+        f.append("aresample=48000:resampler=soxr")
+    f.append(f"volume={gain_db:.2f}dB")
     if limit_dbfs is not None:
         lim = 10 ** (limit_dbfs / 20)
         # level=false: 자동 보정 끔(이득은 위에서 정함) · latency=true: 미리 보기 지연 보정(A/V 싱크 유지)
-        f.append(f"alimiter=limit={lim:.4f}:attack=5:release=50:level=false:latency=true")
+        f.append(f"alimiter=limit={lim:.4f}:attack={LIM_ATTACK_MS}:release={LIM_RELEASE_MS}:level=false:latency=true")
     return ",".join(f)
 
 
@@ -147,7 +156,7 @@ def normalize(path, target, tp, dry_run=False, force=False):
     after = None
     try:
         for attempt in range(1, MAX_TRIES + 1):
-            afilter = build_filter(gain, limit)
+            afilter = build_filter(gain, limit, info.get("sample_rate"))
             encode(path, tmp, afilter, info)
             after = measure(tmp, target, tp)
             ok_i = round(abs(after["I"] - target), 2) <= TOL_DONE     # v1.2 소수 오차(-14.3 → 0.30000000000000071)로 떨어지지 않게

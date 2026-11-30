@@ -1,13 +1,13 @@
 {
-  "videoId": "Gz5vIlYM93c",
-  "url": "https://youtu.be/Gz5vIlYM93c",
-  "studio": "https://studio.youtube.com/video/Gz5vIlYM93c/edit",
-  "channel": "dgfgd qwe",
-  "channelId": "UCxrG8KKatSSJSpCjEIOjxDg",
+  "videoId": "lbHG43FXE5c",
+  "url": "https://youtu.be/lbHG43FXE5c",
+  "studio": "https://studio.youtube.com/video/lbHG43FXE5c/edit",
+  "channel": "부자백서",
+  "channelId": "UCJ1gjiL7VuAhMQSfAhxAefg",
   "privacy": "private",
   "publishAt": "2026-12-08T08:00:00Z",
   "containsSyntheticMedia": true,
-  "uploadedAt": "2026-11-30T16:37:52+00:00",
+  "uploadedAt": "2026-11-30T16:50:34+00:00",
   "title": "SOXL -90% 폭락 후 40% 반등해도 더 폭락한다? 진짜 반등과 다른 3가지",
   "localizations": [
     "de",
@@ -30,15 +30,24 @@
     "6:07 지금은 어느 쪽에 가까울까",
     "8:22 어떻게 대응할까"
   ],
-  "captions": "AUieDaZjhMpY2t6i4fqHs7q6-x2YmOBWjCHTQSdvZBAhyS21HQFBuVar0_E",
-  "thumbnail": null,
+  "captions": "AUieDabCcxakE5b2bYw089_oFLoBIUYVUMPelzKzLqtFOmj2Jp8q45CpXUU",
+  "thumbnail": "thumbnail_4_upload.jpg",
   "warnings": [],
   "studioTodo": [
     "공개 전(예약 시각 전) 스튜디오에서 확인: 영상·자막·썸네일, 자동 더빙(언어), 최종 화면",
     "공개된 뒤 '테스트 및 비교'에 썸네일 3개 등록 — 비공개 영상은 테스트 불가"
   ],
   "captionTracks": {
-    "ko": "AUieDaZjhMpY2t6i4fqHs7q6-x2YmOBWjCHTQSdvZBAhyS21HQFBuVar0_E"
+    "ko": "AUieDabCcxakE5b2bYw089_oFLoBIUYVUMPelzKzLqtFOmj2Jp8q45CpXUU",
+    "en": "AUieDabrl_fxHxZF6hqcFFLCJuUXrVb1bkdCky7LpNEE4ZHZrJOeJjGY",
+    "hi": "AUieDaaOW_lUC_VRrMVPSmzB1nmdO2dRoxX3x0BJ1PFta0NCr62DmolbZOeSe1e5SiFqo6I",
+    "id": "AUieDab1NklW8F5sa7AFs3ObFAY1JC1MTsQ90OgTI1QeAHYM0sMuIwhIlFu0aI8Ia6IO",
+    "pt": "AUieDabWOLzEiR0huEnvKj5c4rPKeuB7Qc08ViemMmSuuZXc1byelt55p8IH",
+    "es-419": "AUieDaY941fTokpBZkTSPna0CUXDjbZXb_SiVy2BKiZNogVTJBCbJ_6th-A6nDZoxsZuatHe8WbpVP3uaf_yCA",
+    "ja": "AUieDaavxUi8OjRmWqUabw8IJ3GMu_ePjpBnbp80QubMyCroZx3pvH3gCFA",
+    "de": "AUieDaaVzPZCe50HceSOKdk4JgHCHHku4nRiFl_PPVBLQrN6AF-aMhJQ",
+    "vi": "AUieDaYbJXXGzhwZ4WnhADMe6Ag7kYZZcSK6_Mpr-Wtrt5XXbsED14FKLdyiL9Rl9g",
+    "tr": "AUieDaby1aJfypTqZB5WuJG0MaghRu6zGY-6zX4CYFRQJCV_iTcBDPbz6A"
   },
   "captionsPending": []
 }

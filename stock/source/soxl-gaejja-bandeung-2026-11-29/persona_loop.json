@@ -197,7 +197,20 @@
       },
       "text": "제목: SOXL 5개월 만에 -89.7% 폭락 후 반등은 개미 꼬시기? 4번은 가짜였다\n썸네일 문구: 2022년엔 반등 5번 중 4번 가짜 / 지금은 진짜일까?\n보조 문구: 반도체 3배 SOXL · 진짜? 가짜?"
      }
-    ]
+    ],
+    "pending": {
+     "n": 5,
+     "sha": "ad9dbcc6f8fb462b",
+     "reviewers": [
+      "T5-P1",
+      "T5-반론"
+     ],
+     "prompt": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/title_5.md",
+     "answers": "stock/source/soxl-gaejja-bandeung-2026-11-29/persona/answers_soxl-gaejja-bandeung-2026-11-29_title_5",
+     "ours_idx": 8,
+     "text": "제목: SOXL -90% 폭락 후 40% 반등해도 더 폭락한다? 진짜 반등과 다른 3가지\n썸네일 문구: -90% 폭락 후 40% 반등해도 / 더 폭락한다?\n보조 문구: 반도체 3배 SOXL · 진짜와 다른 3가지",
+     "at": "2026-11-30T05:23:44Z"
+    }
    },
    "script_exit": {
     "rounds": [

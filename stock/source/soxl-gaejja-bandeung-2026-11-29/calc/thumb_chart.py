@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.2 — 2026-11-30 — 11-23 은 시가가 위로 뛰어 열린 날이라 일봉 몸통은 작음 (+39.9% = 11-20 종가 30.88 → 11-23 종가 43.21) → 봉을 키우지 않고 종가 → 종가 빨간 빛 화살표로 (실제 그대로).
+# VERSION: v1.3 — 2026-11-30 — 사용자 지시 "일단 문구는 2022, 2026만 쓰고 차트 이미지만 그려 그리고 하단에 2줄 문구 넣을 거니까 자리는 남겨놓고": 글 = 2022 · 2026 만 (꼬리표·아래 글 뺌 · 물음표는 지금 자리 표시로 남김) · 차트를 위 64% 로 (y 128~432) · 아래 36% (y 461~720) 비움.
+# 이전 v1.2 — 2026-11-30 — 11-23 은 시가가 위로 뛰어 열린 날이라 일봉 몸통은 작음 (+39.9% = 11-20 종가 30.88 → 11-23 종가 43.21) → 봉을 키우지 않고 종가 → 종가 빨간 빛 화살표로 (실제 그대로).
 # 이전 v1.1 — 2026-11-30 — 첫 그림 점검: 11-23 큰 봉을 굵고 빛나게(일봉 3px 라 안 보임) · 꼬리표 자리 — +39.9% 는 봉 오른쪽 · -90.5%/-89.7% 는 점선 아래 · 진짜 반등은 화살표 끝 위 · 아래 글자 칸 596부터.
 # 이전 v1.0 — 2026-11-30 — 최초. 사용자 지시 2026-11-30 "썸네일 이미지를 반 나눠서 왼쪽에는 2022, 오른쪽에는 2026으로 현재를 나타내고
 #          진짜 반등 차트, 현재 최고점에서 현재 반등한 차트에서 현재 시점에서 물음표 나오도록 너가 그림 그려서 보여줘봐".
@@ -16,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EP = HERE.parent
 W, H = 1280, 720
-VERSION = "v1.2"
+VERSION = "v1.3"
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = lambda st, **kv: logging.info(f"[{st}] [{dt.datetime.now().isoformat(timespec='seconds')}] " + " ".join(f"{k}={v}" for k, v in kv.items()))
 
@@ -81,8 +82,8 @@ class Panel:
 
 def main():
     rows = load()
-    L = Panel(weekly(rows, "2021-11-15", "2023-06-30"), 34, 612, 150, 548)
-    R = Panel(daily(rows, "2026-05-18", "2026-11-27"), 668, 1250, 150, 548, xpad_right=0.30)
+    L = Panel(weekly(rows, "2021-11-15", "2023-06-30"), 34, 612, 128, 432)
+    R = Panel(daily(rows, "2026-05-18", "2026-11-27"), 668, 1250, 128, 432, xpad_right=0.30)
     log("PANELS", left_weeks=len(L.b), right_days=len(R.b), left_cw=round(L.cw, 1), right_cw=round(R.cw, 1))
 
     # 왼쪽 표시점: 꼭대기(2021-12-27 주) · 바닥(2022-10-14 주) · 진짜 반등 새 꼭대기(2023-06-12 주)
@@ -95,7 +96,7 @@ def main():
            "R_last": (R.X(rl), R.Y(R.b[rl][4]))}
     log("POINTS", **{k: f"{x:.0f},{y:.0f}" for k, (x, y) in pts.items()})
 
-    qx, qy = 1185, 300                                                     # 물음표 자리 (글자는 thumb.mjs)
+    qx, qy = 1180, 250                                                     # 물음표 자리 (글자는 thumb.mjs)
     lx0, ly0 = pts["L_bottom"]; lx1, ly1 = pts["L_top"]
     rx0, ry0 = pts["R_last"]
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
@@ -109,13 +110,13 @@ def main():
 </defs>
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
 <rect x="640" width="640" height="{H}" fill="#1a0006" opacity="0.35"/>
-{''.join(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#1d2432" stroke-width="1"/>' for y in range(150, 560, 50))}
-{''.join(f'<line x1="{x}" y1="140" x2="{x}" y2="560" stroke="#141a24" stroke-width="1"/>' for x in range(40, 1280, 80))}
+{''.join(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#1d2432" stroke-width="1"/>' for y in range(130, 440, 50))}
+{''.join(f'<line x1="{x}" y1="120" x2="{x}" y2="440" stroke="#141a24" stroke-width="1"/>' for x in range(40, 1280, 80))}
 <!-- 기준 = 노란 점선 (각 폭락의 저점) -->
 <line x1="34" y1="{ly0:.1f}" x2="612" y2="{ly0:.1f}" stroke="{YEL}" stroke-width="2" stroke-dasharray="8 7" opacity="0.8"/>
 <line x1="668" y1="{pts['R_bottom'][1]:.1f}" x2="1250" y2="{pts['R_bottom'][1]:.1f}" stroke="{YEL}" stroke-width="2" stroke-dasharray="8 7" opacity="0.8"/>
 <!-- 왼쪽: 진짜 반등 빛 -->
-<ellipse cx="{(lx0+lx1)/2:.0f}" cy="{(ly0+ly1)/2:.0f}" rx="150" ry="190" fill="url(#yelglow)"/>
+<ellipse cx="{(lx0+lx1)/2:.0f}" cy="{(ly0+ly1)/2:.0f}" rx="140" ry="150" fill="url(#yelglow)"/>
 <!-- 오른쪽: 11-23 큰 봉 빛 · 지금 자리 -->
 <ellipse cx="{pts['R_jump'][0]:.0f}" cy="{pts['R_jump'][1]+30:.0f}" rx="70" ry="90" fill="url(#redglow)"/>
 <g>{L.candles()}</g>
@@ -130,9 +131,13 @@ def main():
 <!-- 오른쪽: 지금 → 물음표 점선 -->
 <line x1="{rx0+6:.1f}" y1="{ry0:.1f}" x2="{qx-46}" y2="{qy+40}" stroke="{YEL}" stroke-width="3" stroke-dasharray="6 6" filter="url(#glow)"/>
 <circle cx="{rx0:.1f}" cy="{ry0:.1f}" r="7" fill="{YEL}" filter="url(#glow2)"/>
-<circle cx="{qx}" cy="{qy}" r="92" fill="url(#yelglow)"/>
+<circle cx="{qx}" cy="{qy}" r="80" fill="url(#yelglow)"/>
+<!-- 아래 36% = 글 2줄 자리 (비움) -->
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.96"/></linearGradient>
+<rect x="0" y="436" width="{W}" height="30" fill="url(#fade)"/>
+<rect x="0" y="465" width="{W}" height="{H-465}" fill="#000" opacity="0.96"/>
 <!-- 가운데 나눔 줄 -->
-<line x1="640" y1="0" x2="640" y2="{H}" stroke="#ffffff" stroke-width="3" opacity="0.85" filter="url(#glow2)"/>
+<line x1="640" y1="0" x2="640" y2="452" stroke="#ffffff" stroke-width="3" opacity="0.85" filter="url(#glow2)"/>
 </svg>'''
     out_svg = EP / "images" / "TH7-CODE.svg"
     out_svg.parent.mkdir(exist_ok=True)
@@ -142,19 +147,13 @@ def main():
     # 글자 자리 (thumb.mjs) — 숫자 = 계산 v1.18 (2022 −90.5% · 진짜 반등 +255% · 2026 −89.7% · 11-23 +39.9%)
     ltx, lty = pts["L_top"]; rjx, rjy = pts["R_jump"]
     spec = {
-        "_설명": f"thumb_chart.py {VERSION} 2026-11-30 — 사용자 지시 \"썸네일 이미지를 반 나눠서 왼쪽에는 2022, 오른쪽에는 2026 … 현재 시점에서 물음표 … 너가 그림 그려서\" · 차트 = 실제 SOXL 시가·고가·저가·종가 (왼쪽 주봉 2021-11~2023-06 · 오른쪽 일봉 2026-05~11-27) · 썸네일 그림 규칙(ChatGPT)의 예외 — 사용자 직접 지시 · 숫자 = 계산 v1.18",
+        "_설명": f"thumb_chart.py {VERSION} 2026-11-30 — 글은 2022·2026 만 · 아래 36% (y 461~720) = 사용자가 넣을 글 2줄 자리 (비움) · 사용자 지시 \"썸네일 이미지를 반 나눠서 왼쪽에는 2022, 오른쪽에는 2026 … 현재 시점에서 물음표 … 너가 그림 그려서\" · 차트 = 실제 SOXL 시가·고가·저가·종가 (왼쪽 주봉 2021-11~2023-06 · 오른쪽 일봉 2026-05~11-27) · 썸네일 그림 규칙(ChatGPT)의 예외 — 사용자 직접 지시 · 숫자 = 계산 v1.18",
         "out": "thumbnail_4.jpg", "size": [W, H],
         "images": [{"src": "../images/TH7-CODE.svg", "box": [0, 0, W, H]}],
         "blocks": [
-            {"kind": "lines", "box": [40, 14, 300, 112], "align": "left", "valign": "center", "stroke": 4, "lines": [[["2022", "W"]]]},
-            {"kind": "lines", "box": [676, 14, 420, 112], "align": "left", "valign": "center", "stroke": 4, "lines": [[["2026 ", "Y"], ["지금", "W"]]]},
-            {"kind": "tag", "x": int(ltx) - 245, "y": int(lty) - 150, "w": 230, "h": 76, "bg": "Y", "color": "K", "text": "진짜 반등", "radius": 16, "fill": [0.86, 0.66], "_": "화살표 끝 위 (v1.1)"},
-            {"kind": "tag", "x": int(pts["L_bottom"][0]) + 22, "y": int(pts["L_bottom"][1]) + 8, "w": 140, "h": 50, "bg": "#2F7DFF", "color": "W", "text": "-90.5%", "radius": 12, "fill": [0.86, 0.64], "_": "2022 바닥 오른쪽 · 점선 아래 (계산 episodes 2022 dd)"},
-            {"kind": "tag", "x": int(pts["R_bottom"][0]) - 175, "y": int(pts["R_bottom"][1]) + 8, "w": 140, "h": 50, "bg": "#2F7DFF", "color": "W", "text": "-89.7%", "radius": 12, "fill": [0.86, 0.64], "_": "2026 저점 11-20 왼쪽 · 점선 아래"},
-            {"kind": "tag", "x": int(rjx) - 200, "y": int(R.Y(R.b[rj][4])) - 40, "w": 150, "h": 54, "bg": "R", "color": "W", "text": "+39.9%", "radius": 12, "fill": [0.86, 0.64], "_": "11-23 하루 (종가→종가) — 빨간 화살표 왼쪽 (물음표·봉 안 가림)"},
-            {"kind": "lines", "box": [qx - 85, qy - 150, 170, 300], "align": "center", "valign": "center", "stroke": 5, "lines": [[["?", "Y"]]], "_": "지금 자리 → 물음표"},
-            {"kind": "lines", "box": [36, 598, 1000, 112], "align": "left", "valign": "center", "stroke": 6,
-             "lines": [[["40% 반등해도 ", "W"], ["더 폭락?", "R"]]], "_": "제목 줄임 · 오른쪽 아래 18% 비움"},
+            {"kind": "lines", "box": [40, 10, 300, 104], "align": "left", "valign": "center", "stroke": 4, "lines": [[["2022", "W"]]]},
+            {"kind": "lines", "box": [676, 10, 300, 104], "align": "left", "valign": "center", "stroke": 4, "lines": [[["2026", "Y"]]]},
+            {"kind": "lines", "box": [qx - 70, qy - 120, 140, 240], "align": "center", "valign": "center", "stroke": 5, "lines": [[["?", "Y"]]], "_": "지금 자리 표시 (사용자 지시 '현재 시점에서 물음표')"},
         ]}
     out_js = EP / "thumbnails" / "thumbnail_4.json"
     out_js.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")

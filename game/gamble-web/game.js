@@ -1,4 +1,5 @@
-// VERSION: v0.13.0-web.1 — 2026-11-29 — 시선 끌기 버튼 '세 판마다 1번' · 쓴 묶음엔 'n~m판엔 썼음 — k판부터 다시'
+// VERSION: v0.14.0-web.1 — 2026-11-30 — 반사경 = 손에 든 물건 하나: 상대는 오른손(화면 오른쪽)·나는 오른손(화면 오른쪽 아래)에 들고 있음 · 놓기 버튼(키 1·3)·책상 물건 자리 없앰 · 준비 화면 물건 하나 고르기 · 물건 확인 '매치에 1번' 표시 · 압수·확인됨 표시
+// 이전 VERSION: v0.13.0-web.1 — 2026-11-29 — 시선 끌기 버튼 '세 판마다 1번' · 쓴 묶음엔 'n~m판엔 썼음 — k판부터 다시'
 // 이전 VERSION: v0.12.1-web.1 — 2026-11-29 — 시선 끌기 동안 왕의 [상대 보기]·[뒤돌아보기] 못 씀 (켜져 있던 상대 보기는 꺼짐 · 알림·안내)
 // 이전 VERSION: v0.12.0-web.1 — 2026-11-29 — 점수판 '먼저 5점' · 판 이름 'n판' · 교섭은 매치 동안(알림·상태 글) · 교섭 횟수 표시 없앰 · 매치 결과에 마지막 판 카드
 // 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤 화면: 교섭했으면 협력자, 아니면 아무도 없음 · 시선 끌기 중 붙잡음 안내 · 왕이 고르는 중 내 물건 숨김(카드만) · 노예 턴 교섭 버튼(시선 끌기 중) · 경고 ●○·봉인 표시 없앰
@@ -10,7 +11,8 @@
 // 화면: 내가 고르는 중 = 내 테이블(mine — 왕은 [상대 보기]로 상대 테이블을 지켜볼 수 있음), 그 밖 = 상대 테이블(theirs)
 //       상대 시선 = 불빛 · 머묾 게이지 → '!' · 협력자는 왕 뒤에 서 있음 (노예 화면에만 보임 — 왕 눈엔 노예가 협력자를 봐도 왕을 보는 것과 같음)
 //       왕이 뒤를 보면(back) 뒤 화면만 보임 — 테이블·상대 시선은 안 보이고, 상대(노예) 화면엔 왕의 뒤통수가 보임
-// 조작: 마우스(터치) = 내 시선 · 카드 클릭 = 내기 · 상대 테이블에서 물건 클릭 = 물건 확인, 상대 클릭 = 뒤돌아보기 (뒤 화면 클릭 = 앞 보기)
+// 조작: 마우스(터치) = 내 시선 · 카드 클릭 = 내기 · 상대 화면에서 상대가 든 물건 클릭 = 물건 확인(매치에 1번), 상대 클릭 = 뒤돌아보기 (뒤 화면 클릭 = 앞 보기)
+//       든 물건: 둘 다 손에 하나 (반사경이 든 것·빈 것 — 겉모양 같음). 노예가 자기 물건을 1.5초 보면 엿보기(반사경)·'!'(빈 것 = 미끼)
 //       협력자 교섭(상대가 고르는 중)·협력자 보기(내가 고르는 중) = 버튼이나 키 2 누르고 있기 · 버튼·설정 위에선 시선이 마지막 자리 그대로
 // 규칙은 core.js(GambleCore) 에만. 시험용으로 window.__gm 에 지금 매치를 보여 줌.
 // 연구·교육용 데모 — 실제 돈과 관계없음.
@@ -26,10 +28,11 @@
   const OBJ_ZONE = [46, 62], SLOT_SIZE = [70, 100];
   const HEAD = [640, 196], HEAD_R = 62, EYE_L = [615, 190], EYE_R = [665, 190], FACE_ZONE_R = 92;
   const BODY_ZONE = [410, 290, 460, 190];
-  const T_OBJ = [[850, 600], [960, 610], [1070, 600]];
+  const T_OBJ = [[800, 440]]; // 상대가 오른손(화면 오른쪽)에 든 물건 — 하나뿐 (v0.14.0)
   const T_SLOT = [640, 525], T_MY_CARD = [640, 705];
   const T_LOOK = { own_card: [640, 445], face: [640, 790], hands: [640, 790], away: [1180, 330], table: [640, 570] };
-  const M_TOP_Y = 300, M_OBJ = [[430, 440], [640, 420], [850, 440]], M_SLOT = [640, 595], M_OPP_CARD = [640, 220];
+  const M_TOP_Y = 300, M_OBJ = [[1040, 560]], M_SLOT = [640, 595], M_OPP_CARD = [640, 220]; // M_OBJ = 내가 오른손에 든 물건 (화면 오른쪽 아래)
+  const M_HELD_SC = 1.3;
   const ACC_T = [880, 250], ACC_M = [470, 200]; // 협력자 자리 (상대 테이블 화면 · 내 테이블 화면 위쪽) — 둘 다 왕 뒤
   const C_SKIN = [0.86, 0.72, 0.60], C_HAIR = [0.16, 0.12, 0.10], C_SUIT = [0.13, 0.14, 0.20], C_SHIRT = [0.85, 0.84, 0.80];
   const C_FELT = [0.11, 0.33, 0.22], C_WOOD = [0.36, 0.22, 0.12], C_LIGHT = [1.0, 0.86, 0.45], C_MARK = [1.0, 0.78, 0.12];
@@ -42,29 +45,29 @@
     ["random", "king", "무작위로 내기", "R", "안 보고 한 장 — 엿보기·협력자 차단", [KT]],
     ["cover", "king", "가리기", "C", "낼 카드에 칩 — 반사경 막기", [KT]],
     ["fake", "king", "바꿔치기", "X", "엿보면 가짜가 보임", [KT]],
-    ["inspect", "king", "물건 확인", "Q", "물건을 클릭 — 반사경이면 적중", [ST, JG]],
+    ["inspect", "king", "물건 확인", "Q", "상대가 든 물건 클릭 — 반사경이면 적중", [ST, JG]],
     ["judge_done", "king", "판단 끝 · 공개", "Enter", "바로 카드 공개", [JG]],
-    ["lighter", "slave", "반사경 라이터 놓기", "1", "1.5초 보면 상대 카드", [KT, ST]],
-    ["lighter_plain", "slave", "빈 라이터 놓기", "3", "미끼 — '!' 만 뜸", [KT, ST]],
     ["negotiate", "slave", "협력자 교섭 (누르고 있기)", "2", "2.5초 — 상대가 보면 의심 불", [KT, ST]],
     ["acc_look", "slave", "협력자 보기 (누르고 있기)", "2", "1.8초 — 상대가 뒤돌아보면 간파", [ST]],
     ["attention", "slave", "시선 끌기", "F", "3초간 상대가 내 행동을 못 봄", [KT, ST]],
   ];
   const HOLD_IDS = ["negotiate", "acc_look"];
   const OPP_NAMES = { cheater: "손버릇 나쁜 딜러", watcher: "눈이 매서운 노인", gambler: "대담한 도박꾼" };
-  const SETUP_KINDS = ["", "lighter", "lighter_plain", "cigcase", "cigcase_plain", "glass", "phone"];
-  const SETUP_NAMES = ["없음", "라이터 (반사경)", "라이터 (빈 것)", "담뱃갑 (반사경)", "담뱃갑 (빈 것)", "술잔", "휴대폰"];
-  const SETUP_DEFAULT = [1, 4, 0];
+  // 손에 들 물건 하나 (v0.14.0 — 사용자 지시 "팔에 들고 있는 물건 하나만으로 … 빈거 일수도 있고 반사경일 수도 있어")
+  const SETUP_KINDS = ["lighter", "lighter_plain", "cigcase", "cigcase_plain"];
+  const SETUP_NAMES = ["라이터 (반사경)", "라이터 (빈 것 — 미끼)", "담뱃갑 (반사경)", "담뱃갑 (빈 것 — 미끼)"];
+  const SETUP_DEFAULT = 0;
   const RULES_HTML =
     '<h3>한 턴의 흐름</h3>' +
     '<span class="k">왕</span>이 카드를 고름 → <span class="s">노예</span>가 엿보고 고름 → 왕이 판단 → 공개 · 차례마다 <b>30초</b>(설정에서 끄기)<br>' +
     '<b>협력자</b>는 노예가 교섭해야 왕 뒤에 서요. 노예가 협력자를 봐도 왕 눈엔 <b>자기를 보는 것과 똑같아</b> 보여요.<br><br>' +
-    '<span class="s">노예 (공격)</span> 반사경 물건을 <b>1.5초</b> 계속 보면 상대 카드 — 게이지가 차면 상대에게 <span class="lamp">\'!\'</span><br>' +
+    '<span class="s">노예 (공격)</span> <b>손에 든 물건</b>(반사경이 들었거나 빈 것 — 상대 눈엔 같음)을 <b>1.5초</b> 보면 반사경은 상대 카드, 빈 것은 미끼 · 게이지가 차면 상대에게 <span class="lamp">\'!\'</span><br>' +
     '&nbsp;&nbsp;\'협력자 교섭\' <b>2.5초</b> 누르고 있기 — <b>왕이 고르는 동안</b>, 또는 <b>내 차례엔 시선 끌기 중에</b>. 왕이 0.5초 넘게 보면 <span class="red">\'협력자 의심\' 불</span><br>' +
     '&nbsp;&nbsp;교섭이 한 번 되면 <b>매치 동안</b>(간파될 때까지) 내가 고를 때 \'협력자 보기\' <b>1.8초</b> → 왕 카드 · 교섭은 횟수 제한 없음 · <b>시선 끌기</b>(3초 · 세 판마다 1번) 중엔 왕이 내도 끝날 때까지 내가 계속 행동 · 그동안 왕은 상대 보기·뒤돌아보기 못 함<br>' +
     '<span class="k">왕 (방어)</span> <b>고르는 중</b>: 상대 보기 · 뒤돌아보기 · <b>속임수 경고(\'!\'·의심 불·뒤의 협력자)가 한 번이라도 뜨면</b> 무작위로 내기 · 가리기 · 바꿔치기(가리기·바꿔치기는 매치당 1번)<br>' +
     '&nbsp;&nbsp;<b>뒤돌아보기</b>(W, 켜고 끄기, 언제나) — 뒤를 보는 동안 테이블이 안 보이고 상대도 그걸 봐요. 교섭한 노예면 협력자가 서 있고, 그때 협력자가 <b>카드를 알려 주는 손짓</b>을 하면 <span class="red">간파</span><br>' +
-    '밝혀내기 성공(물건 확인 · 간파): <b>그 턴 무효 → 다시 고름</b> · 들킨 반사경 물건은 압수 · 간파된 협력자는 떠남(다시 교섭 가능) / 물건 확인 헛짚음: 내 다음 차례 −10초<br><br>' +
+    '&nbsp;&nbsp;<b>물건 확인</b>(상대가 든 물건 클릭) <b>매치에 1번</b> — 반사경이면 적중·압수, 빈 것이면 헛짚음(내 다음 차례 −10초)<br>' +
+    '밝혀내기 성공(물건 확인 · 간파): <b>그 턴 무효 → 다시 고름</b> · 간파된 협력자는 떠남(다시 교섭 가능)<br><br>' +
     `카드: 왕 &gt; 시민 &gt; 암살자 &gt; 왕 · 점수: 왕 측 승 +${RankCards.WIN_POINTS[0]}, 노예 측 승 +${RankCards.WIN_POINTS[1]} · <b>먼저 ${CheatRules.TARGET_SCORE}점</b> (왕·노예를 한 번씩 한 두 판이 끝날 때 판정 · 최대 ${CheatRules.MAX_ROUNDS}판)<br>` +
     '<span class="muted">마우스(터치) = 내 시선 · 버튼 위에선 시선이 그대로 · 설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 실제 돈과 무관</span>';
   const TOAST_SECONDS = 2.8, TOAST_MAX = 3;
@@ -116,19 +119,19 @@
     if (view.mode === "back") return "back";
     if (view.mode === "theirs" && game.phase === Phase.KING_TURN && game.king === 0) return "face"; // [상대 보기] = 상대를 지켜봄
     if (view.mode === "mine") {
-      if (!kingChoosingMine()) for (let i = 0; i < Math.min(game.objects[0].length, 3); i++) if (inObj(p, M_OBJ[i])) return "obj" + i;
+      if (!kingChoosingMine()) for (let i = 0; i < Math.min(game.objects[0].length, M_OBJ.length); i++) if (inObj(p, M_OBJ[i])) return "obj" + i;
       if (p[1] < M_TOP_Y) return game.slave === 0 ? "face" : "table"; // 노예: 위쪽 = 왕을 봄 (미끼) · 왕은 [상대 보기]로
       if (p[1] >= HAND_ZONE_Y) return "own_card";
       return "table";
     }
     if (dist(p, HEAD) <= FACE_ZONE_R) return "face";
-    for (let i = 0; i < Math.min(game.objects[1].length, 3); i++) if (inObj(p, T_OBJ[i])) return "obj" + i;
+    for (let i = 0; i < Math.min(game.objects[1].length, T_OBJ.length); i++) if (inObj(p, T_OBJ[i])) return "obj" + i;
     if (inRect(p, BODY_ZONE)) return "hands";
     return "table";
   }
   function pickTarget(p) {
     if (!game || view.mode !== "theirs") return "";
-    for (let i = 0; i < Math.min(game.objects[1].length, 3); i++) if (inObj(p, T_OBJ[i])) return "obj" + i;
+    for (let i = 0; i < Math.min(game.objects[1].length, T_OBJ.length); i++) if (inObj(p, T_OBJ[i])) return "obj" + i;
     if (dist(p, HEAD) <= FACE_ZONE_R || inRect(p, BODY_ZONE)) return "turn";
     return "";
   }
@@ -171,10 +174,10 @@
     line(190, 440, 1090, 440, rgba(C_WOOD), 10);
     drawOpponentHands();
     const dwellIdx = aiSlave && !blind ? dwellIndex(1) : -1;
-    for (let i = 0; i < Math.min(game.objects[1].length, 3); i++) {
+    for (let i = 0; i < Math.min(game.objects[1].length, T_OBJ.length); i++) {
       const c = T_OBJ[i];
-      drawObject(c, game.objects[1][i], false, view.hover_pick === "obj" + i, 1.0);
-      if (game.checked[1][i]) text(c[0], c[1] + 58, "빈 것 (확인됨)", 13, "rgb(178,230,178)");
+      drawHeld(c, game.objects[1][i], false, view.hover_pick === "obj" + i, 1.0);
+      if (game.checked[1][i]) text(c[0], c[1] + 72, "빈 것 (확인됨)", 14, "rgb(178,230,178)");
       if (i === dwellIdx) gauge(c[0], c[1] - 8, game.dwell_progress());
       if (aiSlave && i < game.marks.length && game.marks[i]) mark(c);
     }
@@ -191,13 +194,13 @@
       text(830, 215, "클릭: 뒤돌아보기 (협력자 확인)", 18, "rgb(255,178,128)");
     } else if (view.hover_pick.startsWith("obj")) {
       const idx = parseInt(view.hover_pick.slice(3), 10);
-      if (idx >= 0 && idx < 3) text(T_OBJ[idx][0], T_OBJ[idx][1] - 112, "클릭: 물건 확인", 17, "rgb(255,178,128)");
+      if (idx >= 0 && idx < T_OBJ.length) text(T_OBJ[idx][0], T_OBJ[idx][1] - 112, "클릭: 물건 확인 (매치에 1번)", 17, "rgb(255,178,128)");
     }
   }
   function lookVec(target) {
     if (!target || target === "face" || target === "hands" || target === "accomplice") return [0, 1.5]; // 협력자를 봐도 왕 눈엔 같음
     let to = T_LOOK[target] || [640, 900];
-    if (target.startsWith("obj")) { const i = parseInt(target.slice(3), 10); if (i >= 0 && i < 3) to = T_OBJ[i]; }
+    if (target.startsWith("obj")) { const i = parseInt(target.slice(3), 10); if (i >= 0 && i < T_OBJ.length) to = T_OBJ[i]; }
     const dx = to[0] - HEAD[0], dy = to[1] - HEAD[1], l = Math.hypot(dx, dy) || 1;
     return [dx / l * 7, dy / l * 5.5];
   }
@@ -243,8 +246,11 @@
       text(h[0], h[1] + 92, "당신 뒤쪽에 손짓·눈짓을 한다…", 16, "rgb(255,153,102)");
     }
   }
+  // 상대 손: 왼손(화면 왼쪽) = 카드 · 오른손 = 든 물건 (물건이 없으면 빈손 + '든 물건 없음')
   function drawOpponentHands() {
-    for (const hc of [[505, 462], [775, 462]]) { rect(hc[0] - 26, hc[1] - 34, 52, 18, rgba(C_SUIT)); circle(hc[0], hc[1], 22, rgba(C_SKIN)); }
+    const hands = game.objects[1].length > 0 ? [[505, 462]] : [[505, 462], [775, 462]];
+    for (const hc of hands) { rect(hc[0] - 26, hc[1] - 34, 52, 18, rgba(C_SUIT)); circle(hc[0], hc[1], 22, rgba(C_SKIN)); }
+    if (game.objects[1].length === 0) text(775, 515, "든 물건 없음 (압수)", 13, "rgba(255,255,255,0.5)", 500);
     let n = game.hands[1].length;
     if (game.committed[1] !== -1 && !game.revealed) n -= 1;
     for (let i = 0; i < n; i++) drawCard([452 + i * 14, 400 - i * 2, 34, 50], -1, false, false);
@@ -253,7 +259,7 @@
     const g = game.gaze[1];
     if (g === "back") return; // 뒤를 봄 — 테이블에 시선 없음
     let target = T_LOOK[g] || [640, 570];
-    if (g.startsWith("obj")) { const i = parseInt(g.slice(3), 10); if (i >= 0 && i < 3) target = T_OBJ[i]; }
+    if (g.startsWith("obj")) { const i = parseInt(g.slice(3), 10); if (i >= 0 && i < T_OBJ.length) target = T_OBJ[i]; }
     view.light = [view.light[0] + (target[0] - view.light[0]) * 0.22, view.light[1] + (target[1] - view.light[1]) * 0.22];
     if (CheatRules.is_toward(g) || g === "hands") {
       // 노예가 왕을 보든 왕 뒤 협력자를 보든 왕 눈엔 똑같음
@@ -287,9 +293,11 @@
     }
     const meSlave = game.slave === 0;
     const dwellIdx = meSlave ? dwellIndex(0) : -1;
-    for (let i = 0; i < (kingChoosingMine() ? 0 : Math.min(game.objects[0].length, 3)); i++) { // 왕이 고르는 중엔 카드만
+    if (!kingChoosingMine() && game.objects[0].length === 0) text(M_OBJ[0][0], M_OBJ[0][1], "든 물건 없음 (반사경 압수됨)", 15, "rgba(255,255,255,0.5)", 500);
+    for (let i = 0; i < (kingChoosingMine() ? 0 : Math.min(game.objects[0].length, M_OBJ.length)); i++) { // 왕이 고르는 중엔 카드만
       const c = M_OBJ[i];
-      drawObject(c, game.objects[0][i], true, view.my_gaze === "obj" + i, 1.25);
+      drawHeld(c, game.objects[0][i], true, view.my_gaze === "obj" + i, M_HELD_SC);
+      if (game.checked[0][i]) text(c[0] - 150, c[1] + 40, "상대가 확인함 — 이제 확인 못 함", 13, "rgb(178,230,178)");
       if (i === dwellIdx) {
         const k = game.dwell_progress();
         gauge(c[0], c[1] - 8, k);
@@ -385,8 +393,9 @@
     const hasMirror = game.objects[0].some((k) => CheatRules.is_mirror(k));
     if (game.randomized) { msg = "상대가 무작위로 냄 — 엿보기·협력자 안 통함"; col = "rgb(255,115,102)"; }
     else if (game.covered) { msg = "상대가 칩으로 가림 — 반사경 안 통함"; col = "rgb(255,115,102)"; }
-    else if (hasMirror) msg = "반사경 물건을 1.5초 계속 보면 상대 카드 (게이지가 차면 상대에게 '!')";
-    else msg = "반사경 물건이 없음 — 왼쪽 버튼으로 놓기";
+    else if (hasMirror) msg = "든 물건(반사경)을 1.5초 계속 보면 상대 카드 (게이지가 차면 상대에게 '!')";
+    else if (game.objects[0].length > 0) msg = game.inspect_left[game.king] > 0 ? "든 물건은 빈 것 — 1.5초 보면 '!' 만 뜸 (상대가 물건 확인 1번을 헛쓰게 하는 미끼)" : "든 물건은 빈 것 — 상대는 물건 확인을 이미 씀";
+    else msg = "든 물건이 없음 (반사경 압수) — 협력자만 남음";
     text(640, 530, msg, 15, col);
     if (game.looking_back[1]) text(640, 554, "상대가 뒤를 보는 중 — 반사경은 들키지 않지만, 협력자를 보면 바로 간파", 15, "rgb(255,178,128)");
     else if (!game.acc_deal[0] && !game.negotiating[0] && game.t < game.blind_until && game.why_not(0, "negotiate") === "")
@@ -423,25 +432,29 @@
     }
     if (game.randomized) text(cx, r[1] - 8, "무작위", 13, "rgb(255,230,128)");
   }
-  function drawObject(c, kind, mine, looking, sc) {
-    const look = CheatRules.OBJECTS[kind].look;
+  // 손에 든 물건: 팔(소매) → 손바닥 → 물건 → 손가락(앞에서 감쌈). mine = 내 오른손(화면 오른쪽 아래) · 아니면 상대 오른손
+  function drawHeld(c, kind, mine, looking, sc) {
+    if (mine) line(1150, 840, c[0] + 22 * sc, c[1] + 34 * sc, rgba(C_SUIT), 44);
+    else line(846, 380, c[0] + 10, c[1] + 26, rgba(C_SUIT), 26);
     ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(sc, sc);
+    circle(10, 24, 17, rgba(dk(C_SKIN, 0.12))); // 손바닥 (물건 뒤)
+    drawObjectBody(CheatRules.OBJECTS[kind].look);
+    for (let i = 0; i < 4; i++) ellipse(-14 + i * 9.5, 22 + Math.abs(i - 1.5) * 2.5, 6, 9, rgba(C_SKIN)); // 손가락
+    ellipse(-22, 6, 6, 11, rgba(dk(C_SKIN, 0.06))); // 엄지
+    ctx.restore();
+    if (mine) text(c[0] - 150, c[1] + 16, `내 ${CheatRules.OBJECTS[kind].name} — ${CheatRules.is_mirror(kind) ? "반사경" : "빈 것 (미끼)"}`, 14, "rgba(255,255,255,0.62)", 500); // 손 왼쪽 (팔·게이지와 안 겹치게)
+    if (looking) ring(c[0], c[1] - 5, 58 * sc, 0, Math.PI * 2, "rgba(255,230,77,0.6)", 3);
+  }
+  // 물건 겉모양 (반사경이 있든 없든 같음) — 이미 옮기고 줄인 좌표계에서
+  function drawObjectBody(look) {
     if (look === "lighter") {
       rect(-17, -10, 34, 48, "rgb(184,184,191)"); srect(-17, -10, 34, 48, "rgb(77,77,82)", 2);
       poly([[-17, -10], [17, -10], [13, -40], [-21, -40]], "rgb(204,204,214)");
       rect(-13, -36, 22, 22, "rgba(191,224,255,0.6)");
-    } else if (look === "cigcase") {
-      rect(-26, -6, 52, 40, "rgb(191,173,102)"); srect(-26, -6, 52, 40, "rgb(89,77,38)", 2);
-      rect(-22, -2, 44, 10, "rgba(230,217,153,0.7)");
-    } else if (look === "glass") {
-      poly([[-22, -30], [22, -30], [17, 34], [-17, 34]], "rgba(191,217,242,0.25)");
-      rect(-17, 6, 34, 26, "rgba(153,89,26,0.6)");
     } else {
-      rect(-18, -30, 36, 64, "rgb(20,20,26)"); rect(-15, -26, 30, 54, "rgb(38,51,77)");
+      rect(-26, -14, 52, 40, "rgb(191,173,102)"); srect(-26, -14, 52, 40, "rgb(89,77,38)", 2);
+      rect(-22, -10, 44, 10, "rgba(230,217,153,0.7)");
     }
-    ctx.restore();
-    if (mine) text(c[0], c[1] + 54 * sc, CheatRules.is_mirror(kind) ? "반사경" : "빈 것", 13, "rgba(255,255,255,0.55)", 500);
-    if (looking) ring(c[0], c[1] - 5, 58 * sc, 0, Math.PI * 2, "rgba(255,230,77,0.6)", 3);
   }
   function gauge(x, y, k) {
     if (k < 0) return;
@@ -485,8 +498,7 @@
   }
   function setupStart() {
     if (!game || game.phase !== Phase.IDLE) return;
-    const kinds = [0, 1, 2].map((i) => SETUP_KINDS[$("obj" + i).selectedIndex]).filter((k) => k !== "");
-    game.set_objects(0, kinds);
+    game.set_objects(0, [SETUP_KINDS[Math.max(0, $("obj0").selectedIndex)]]);
     $("setup").hidden = true;
     game.start();
     drain();
@@ -583,7 +595,7 @@
       e.preventDefault();
       return;
     }
-    const map = { Digit1: "lighter", Digit3: "lighter_plain", KeyF: "attention", KeyV: "view_opp", KeyC: "cover", KeyR: "random", KeyX: "fake", KeyQ: "inspect", KeyW: "turnaround" };
+    const map = { KeyF: "attention", KeyV: "view_opp", KeyC: "cover", KeyR: "random", KeyX: "fake", KeyQ: "inspect", KeyW: "turnaround" };
     if (map[k]) act(map[k]);
   });
   window.addEventListener("keyup", (e) => { if (e.code === "Digit2" || e.code === "Numpad2") holdUp(); });
@@ -616,8 +628,6 @@
     let r = {};
     switch (id) {
       case "view_opp": r = toggleViewOpp(); break;
-      case "lighter": r = game.place_object("lighter"); break;
-      case "lighter_plain": r = game.place_object("lighter_plain"); break;
       case "attention": r = game.attention(); break;
       case "cover": r = game.cover(); break;
       case "random": r = game.play_random(); break;
@@ -636,12 +646,12 @@
     if (r && r.ok === false) toast("지금은 못 해요 — " + shortWhy(id, r.why || ""), "info");
     drain();
   }
-  const ruleOf = (id) => (id === "lighter" || id === "lighter_plain" ? ["object", id] : [id, ""]);
+  const ruleOf = (id) => [id, ""];
   function shortWhy(id, code) {
     const m = {
-      not_active: "턴 진행 중에만", full: "물건 자리가 꽉 참", no_uses: "남은 횟수 없음", not_slave: "노예일 때만", not_king: "왕일 때만",
+      not_active: "턴 진행 중에만", no_uses: "남은 횟수 없음", not_slave: "노예일 때만", not_king: "왕일 때만",
       after_commit: "카드를 낸 뒤에만", done: "이번 턴에 이미 함", already_seen: "상대가 이미 봄", already_this_turn: "이번 턴에 이미 함",
-      no_target: "확인할 물건이 없음", checked: "이미 확인한 물건", not_judge: "판단 시간에만", choosing_only: "고르는 중에만",
+      no_target: "상대가 든 물건이 없음", checked: "이미 확인한 물건", not_judge: "판단 시간에만", choosing_only: "고르는 중에만",
       king_choosing_only: "상대가 고르는 중에만", my_choosing_only: "내가 고르는 중에만", slave_choosing_only: "상대가 고르는 중에만",
       no_deal: "교섭이 안 됨 — 상대가 고를 때 교섭", deal: "이미 교섭됨 (매치 동안)", negotiating: "교섭 중", looking: "보는 중",
       not_negotiating: "교섭 중이 아님", no_alert: "속임수 경고('!'·의심 불) 뒤에", looking_back: "뒤를 보는 중엔 못 함",
@@ -651,6 +661,7 @@
     };
     if (code === "attention_used") { const b = game.attention_block_now() * CheatRules.ATTENTION_EVERY_ROUNDS; return `${b + 1}~${b + CheatRules.ATTENTION_EVERY_ROUNDS}판엔 썼음 — ${game.attention_next_round()}판부터 다시`; }
     if (code === "choosing_only" && (id === "cover" || id === "fake" || id === "random")) return "카드를 고르는 중에만";
+    if (code === "no_uses" && id === "inspect") return "물건 확인은 매치에 1번 — 이미 씀";
     return m[code] || code;
   }
 
@@ -701,13 +712,6 @@
           toast(`${mine ? "내" : "상대"} 이번 차례 시간 ${Math.round(ev.limit)}초 (깎임)`, mine ? "bad" : "good");
         }
         break;
-      case "object": {
-        const n = CheatRules.OBJECTS[ev.kind].name;
-        if (!me) toast(`상대가 ${n}${eul(n)} 책상에 놓았다`, "warn");
-        else if (ev.seen) toast(`${n}${eul(n)} 놓았다 — 상대가 봤다, 의심 ↑`, "warn");
-        else toast(`${n}${eul(n)} 놓았다 (${CheatRules.is_mirror(ev.kind) ? "반사경" : "빈 것"})`, "info");
-        break;
-      }
       case "negotiate_start": if (me) toast("협력자에게 몰래 신호 중… (2.5초 누르고 있기)", "info"); break;
       case "negotiate_cancel":
         if (me && ev.why === "king_committed") toast("상대가 카드를 냈다 — 교섭이 끊김", "warn");
@@ -771,10 +775,10 @@
       else if (ev.hit) { msg = "들켰다! 협력자가 카드를 알려 주는 손짓을 상대가 봄 — 협력자 떠남 · 그 턴 무효"; tone = "bad"; }
       else { msg = "상대가 뒤돌아봤다 — 아무것도 못 찾음"; tone = "good"; }
     } else {
-      if (ev.by === 0 && ev.hit) { msg = "물건 확인 적중! 반사경 발견 — 그 물건 압수 · 그 턴 무효"; tone = "good"; }
-      else if (ev.by === 0) { msg = `물건 확인 헛짚음 — 빈 것${cut ? " · 내 다음 차례" + cut : ""}`; tone = "bad"; }
-      else if (ev.hit) { msg = "들켰다! 상대가 물건 확인 — 반사경 압수 · 그 턴 무효"; tone = "bad"; }
-      else { msg = `상대 물건 확인 헛짚음${cut ? " · 상대 다음 차례" + cut : ""}`; tone = "good"; }
+      if (ev.by === 0 && ev.hit) { msg = "물건 확인 적중! 반사경 발견 — 압수 (상대는 이제 엿보기 못 함) · 그 턴 무효"; tone = "good"; }
+      else if (ev.by === 0) { msg = `물건 확인 헛짚음 — 빈 것 (확인은 매치에 1번 — 다 씀)${cut ? " · 내 다음 차례" + cut : ""}`; tone = "bad"; }
+      else if (ev.hit) { msg = "들켰다! 상대가 물건 확인 — 반사경 압수 (이제 엿보기 못 함) · 그 턴 무효"; tone = "bad"; }
+      else { msg = `미끼 성공! 상대가 빈 물건을 확인 — 상대 물건 확인은 이제 없음${cut ? " · 상대 다음 차례" + cut : ""}`; tone = "good"; }
     }
     toast(msg, tone);
     turnNotes.push(msg);
@@ -783,7 +787,8 @@
     if (ev.slave === 0) return;
     const nMarks = ev.marks.filter(Boolean).length, parts = [];
     if (ev.peeked) parts.push("상대는 반사경으로 진짜 엿봤다");
-    else if (nMarks > 0) parts.push("'!' 는 미끼였다");
+    else if (nMarks > 0 && ev.objects.length > 0 && !CheatRules.is_mirror(ev.objects[0])) parts.push("'!' 는 미끼였다 — 상대 물건은 빈 것");
+    else if (nMarks > 0) parts.push("'!' 는 떴지만 이번엔 엿보지 못했다");
     if (ev.info === "acc") parts.push("상대는 협력자 신호로 카드를 알았다");
     if (parts.length === 0) parts.push("상대는 이번 턴 속임수를 안 썼다");
     turnNotes.push(parts.join(" · "));
@@ -839,18 +844,18 @@
       `<div class="big">나 ${game.scores[0]} : ${game.scores[1]} 상대</div><div>당신: ${role}${pend}</div>`);
     // 지금 할 일
     let title = "", sub = "", myMove = false;
-    if (ph === Phase.IDLE) title = "책상 위 물건을 고르고 시작하세요";
-    else if (game._holding() && game.slave === 0) { title = "왕이 냈다 — 시선 끌기가 끝날 때까지 내가 행동"; sub = `${Math.max(0, game.hold_until - game.t).toFixed(1)}초 남음 · 협력자 교섭(키 2)·라이터 놓기`; myMove = true; }
+    if (ph === Phase.IDLE) title = "손에 들 물건을 고르고 시작하세요";
+    else if (game._holding() && game.slave === 0) { title = "왕이 냈다 — 시선 끌기가 끝날 때까지 내가 행동"; sub = `${Math.max(0, game.hold_until - game.t).toFixed(1)}초 남음 · 협력자 교섭(키 2)`; myMove = true; }
     else if (game._holding() && !game.looking_back[0]) { title = "상대가 시선을 끌었다 — 끝날 때까지 기다림"; sub = `${Math.max(0, game.hold_until - game.t).toFixed(1)}초 남음 · 그동안 상대 보기·뒤돌아보기 안 됨`; }
     else if (meKing && game.looking_back[0]) { title = "뒤를 보는 중 — 뒤에 선 사람을 확인하세요"; sub = "테이블이 안 보여요 · W(또는 화면 클릭)로 앞 보기"; myMove = true; }
     else if (ph === Phase.KING_TURN && meKing && view.peek_opp) { title = "상대를 지켜보는 중 — 수상한 손짓을 잡으세요"; sub = "0.5초 넘게 보면 '협력자 의심' 불 · 카드를 고르려면 '상대 보기'(V)를 다시"; myMove = true; }
     else if (ph === Phase.KING_TURN && meKing) { title = "내 차례 — 카드를 골라 엎으세요"; sub = game.alerted[0] ? "고르는 중: 가리기·바꿔치기·무작위 · 상대 보기(V) · 뒤돌아보기(W)" : "상대 보기(V)·뒤돌아보기(W) · 속임수 경고가 뜨면 가리기·바꿔치기·무작위"; myMove = true; }
     else if (ph === Phase.KING_TURN && game.looking_back[1]) { title = "상대(왕)가 뒤를 본다 — 교섭이 멈춤"; sub = "교섭했다면 협력자를 들켰어요 · 앞을 볼 때까지 기다리세요"; }
     else if (ph === Phase.KING_TURN) { title = "상대(왕)가 고르는 중 — 상대 시선을 보세요"; sub = "상대가 안 볼 때 '협력자 교섭'을 2.5초 누르고 있기 (키 2)"; }
-    else if (ph === Phase.SLAVE_TURN && meKing) { title = "상대가 고르는 중 — 불빛과 '!' 를 보세요"; sub = "물건 클릭 = 물건 확인 · 상대 클릭(W) = 뒤돌아보기 — 그동안 테이블은 안 보임"; }
+    else if (ph === Phase.SLAVE_TURN && meKing) { title = "상대가 고르는 중 — 불빛과 '!' 를 보세요"; sub = `상대가 든 물건 클릭 = 물건 확인 (${game.inspect_left[0]}번 남음 · 매치에 1번) · 상대 클릭(W) = 뒤돌아보기`; }
     else if (ph === Phase.SLAVE_TURN && game.looking_back[1]) { title = "내 차례 — 상대가 뒤를 보는 중!"; sub = "반사경은 안 들킴 · 협력자를 보면 바로 간파"; myMove = true; }
-    else if (ph === Phase.SLAVE_TURN) { title = "내 차례 — 엿보고 카드를 내세요"; sub = game.acc_deal[0] ? "반사경 1.5초 보기 · '협력자 보기' 1.8초 누르기 (키 2)" : "반사경 물건 1.5초 보기 · 시선 끌기 뒤엔 협력자 교섭도 됨"; myMove = true; }
-    else if (ph === Phase.JUDGE && meKing) { title = "판단하세요 — 상대가 속임수를 썼을까?"; sub = "'!' 물건을 클릭해 확인 · 아니면 '판단 끝' · 뒤돌아보기(W)도 됨"; myMove = true; }
+    else if (ph === Phase.SLAVE_TURN) { title = "내 차례 — 엿보고 카드를 내세요"; sub = game.acc_deal[0] ? "든 물건 1.5초 보기 · '협력자 보기' 1.8초 누르기 (키 2)" : "든 물건 1.5초 보기 · 시선 끌기 뒤엔 협력자 교섭도 됨"; myMove = true; }
+    else if (ph === Phase.JUDGE && meKing) { title = "판단하세요 — 상대가 속임수를 썼을까?"; sub = game.inspect_left[0] > 0 ? "'!' 가 뜬 물건을 클릭해 확인(매치에 1번 — 빈 것이면 헛씀) · 아니면 '판단 끝'" : "물건 확인은 다 씀 · '판단 끝' · 뒤돌아보기(W)는 됨"; myMove = true; }
     else if (ph === Phase.JUDGE) title = "상대가 판단 중…";
     else if (ph === Phase.REVEALED) title = "공개!";
     else if (ph === Phase.MATCH_OVER) title = "매치 끝";
@@ -883,7 +888,8 @@
     if (meKing) {
       setText("sus-title", "상대 의심 표시"); $("sus-title").style.color = "var(--king)";
       setText("lamp-label", lamp ? "협력자 의심 — 켜짐!" : "협력자 의심 — 꺼짐");
-      let lines = `엿보기 '!' : 물건 ${marksN}개 · 물건 확인 ${game.inspect_left[0]}번 남음\n` +
+      const held = game.objects[game.slave], hs = held.length === 0 ? "상대 물건 압수됨 (반사경 없음)" : game.checked[game.slave][0] ? "상대 물건 = 빈 것 (확인됨)" : `상대 물건 '!' : 이번 턴 ${marksN ? "뜸" : "없음"} · 매치 ${game.mark_hist[game.slave]}번`;
+      let lines = `${hs}\n물건 확인 ${game.inspect_left[0]}번 남음 (매치에 1번)\n` +
         (game.alerted[0] ? "방어 열림 — 고를 때 가리기·바꿔치기·무작위" : "방어 잠김 — 속임수 경고가 뜨면 열림");
       if (game.acc_seen[0]) lines += "\n뒤에서 상대의 협력자를 봤음";
       setText("sus-lines", lines);
@@ -896,7 +902,8 @@
       else if (game.negotiating[0]) acc = "협력자: 교섭 중… 손 떼지 마세요";
       else if (game.acc_looking[0]) acc = "협력자: 신호 보는 중…";
       else if (game.acc_deal[0]) acc = "협력자: 교섭됨 (매치 동안 — 간파되면 떠남)";
-      setText("sus-lines", `상대에게 보인 '!' : 물건 ${marksN}개\n${acc}`);
+      const ik = game.inspect_left[game.king];
+      setText("sus-lines", `상대에게 보인 '!' : ${marksN ? "이번 턴 뜸" : "없음"} · 상대 물건 확인 ${ik > 0 ? ik + "번 남음" : "다 씀"}\n${acc}`);
       const k = game.negotiating[0] ? game.negotiate_progress[0] / CheatRules.NEGOTIATE_SECONDS : game.acc_look_progress();
       $("call-bar").hidden = !(game.negotiating[0] || (game.acc_looking[0] && k >= 0));
       $("call-fill").style.width = Math.max(0, Math.min(100, k * 100)) + "%";
@@ -905,7 +912,6 @@
   function subText(id, desc) {
     switch (id) {
       case "view_opp": return view.peek_opp ? "지켜보는 중 — 다시 누르면 내 카드" : desc;
-      case "lighter": case "lighter_plain": return `${desc} · ${game.place_left[0]}번 남음`;
       case "negotiate":
         if (game.negotiating[0]) return `교섭 중 ${Math.round(Math.min(1, game.negotiate_progress[0] / CheatRules.NEGOTIATE_SECONDS) * 100)}% — 손 떼지 마세요`;
         return `${desc} · 횟수 제한 없음`;
@@ -916,7 +922,7 @@
       case "cover": return `${desc} · ${game.cover_left[0]}번 남음`;
       case "random": return `${desc} · ${game.random_left[0]}번 남음`;
       case "fake": return `${desc} · ${game.fake_left[0]}번 남음`;
-      case "inspect": return `${desc} · ${game.inspect_left[0]}번 남음`;
+      case "inspect": return `${desc} · ${game.inspect_left[0]}번 남음 (매치)`;
       case "turnaround": return game.looking_back[0] ? "뒤를 보는 중 — 다시 누르면 앞 보기" : `${desc} · 제한 없음`;
       case "judge_done": return game.time_limit ? `${desc} · ${Math.max(game.judge_left, 0).toFixed(1)}초 남음` : `${desc} · 누를 때까지 기다림`;
     }
@@ -956,12 +962,10 @@
   function build() {
     $("rules-setup").innerHTML = RULES_HTML;
     $("rules-help").innerHTML = RULES_HTML;
-    $("setup-note").textContent = `게임 중에도 왼쪽 버튼으로 라이터를 ${CheatRules.PLACES_PER_MATCH}번 더 놓을 수 있어요 · PC 마우스 권장 (터치하면 그 자리를 보는 것으로 칩니다)`;
-    for (let i = 0; i < 3; i++) {
-      const sel = $("obj" + i);
-      SETUP_NAMES.forEach((n, j) => { const o = document.createElement("option"); o.textContent = n; sel.appendChild(o); });
-      sel.selectedIndex = SETUP_DEFAULT[i];
-    }
+    $("setup-note").textContent = `게임 중엔 물건을 바꾸거나 놓을 수 없어요 · 상대의 물건 확인은 매치에 ${CheatRules.INSPECTS_PER_MATCH}번 (반사경이면 압수) · PC 마우스 권장 (터치하면 그 자리를 보는 것으로 칩니다)`;
+    const sel = $("obj0");
+    SETUP_NAMES.forEach((n) => { const o = document.createElement("option"); o.textContent = n; sel.appendChild(o); });
+    sel.selectedIndex = SETUP_DEFAULT;
     const list = $("act-list");
     for (const [id, role, name, key] of ACTIONS) {
       const b = document.createElement("button");
@@ -1032,6 +1036,6 @@
     setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
   build();
   newMatch();
-  GameLog.info("WEB", { event: "ready", version: "v0.10.0-web.1" });
+  GameLog.info("WEB", { event: "ready", version: "v0.14.0-web.1", held_choices: SETUP_KINDS.join(","), inspects: CheatRules.INSPECTS_PER_MATCH });
   requestAnimationFrame(frame);
 })();

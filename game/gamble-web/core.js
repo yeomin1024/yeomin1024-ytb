@@ -1,4 +1,5 @@
-// VERSION: v0.13.0-web.1 — 2026-11-29 — 시선 끌기 = 매치 1번 → 세 판마다 1번 (1~3판·4~6판·… 묶음마다, 안 쓴 건 넘어가지 않음) — Godot 판은 v0.11.0 그대로
+// VERSION: v0.14.0-web.1 — 2026-11-30 — 반사경 = 손에 든 물건 하나(라이터·담뱃갑, 반사경이 들었거나 빈 것 — 겉모양 같음) · 책상에 놓기 없앰(OBJECT_SLOTS 1, place_object·PLACES_PER_MATCH 지움, 술잔·휴대폰 지움) · 물건 확인 매치에 1번(INSPECTS_PER_MATCH 3→1) · AI 물건은 매치 시작 때 성향별 확률로 뽑음 · AI 왕은 '!' 가 두 번째일 때 더 자주 확인(mark_hist) — Godot 판은 v0.11.0 그대로
+// 이전 VERSION: v0.13.0-web.1 — 2026-11-29 — 시선 끌기 = 매치 1번 → 세 판마다 1번 (1~3판·4~6판·… 묶음마다, 안 쓴 건 넘어가지 않음) — Godot 판은 v0.11.0 그대로
 // 이전 VERSION: v0.12.1-web.1 — 2026-11-29 — 시선 끌기 동안 왕은 뒤돌아보기 못 함(why_not "distracted" — 화면의 상대 보기도 꺼짐) — Godot 판은 v0.11.0 그대로
 // 이전 VERSION: v0.12.0-web.1 — 2026-11-29 — 한 번 교섭하면 매치 동안 협력자 보기 (간파되면 떠남) · 교섭 횟수 제한 없앰 · 시선 끌기는 뒤를 보던 왕도 앞으로 돌림(교섭이 멈춰 있던 버그) · 노예 측 승 4점→2점 · 6판 → 먼저 5점 선취제(왕·노예를 한 번씩 한 두 판마다 판정 · 최대 20판) — Godot 판은 v0.11.0 그대로 (사용자 지시 "godot쪽은 수정하지마" · "협력자 교섭 횟수제한 두지마")
 // 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 뒤돌아보면 교섭한 노예일 때만 협력자가 서 있음(보면 속임수 경고 · 교섭은 멈춤) · 간파 = 협력자가 카드를 알려 주는 손짓을 들킴(협력자 보기 중) → 협력자 떠남 · 시선 끌기 중 왕이 내도 끝날 때까지 넘어가지 않음 · 경고 2개 패배 없앰 · 봉인 없앰(들킨 반사경 물건만 압수) · 내 노예 턴에도 시선 끌기 중엔 교섭 — Godot v0.11.0 과 같음
@@ -9,10 +10,11 @@
 //
 // 규칙 원본: game/gamble-demo/core/{rank_cards,cheat_rules,ai_brain,match}.gd — 이름·순서를 그대로 둠 (snake_case 도 그대로)
 // 한 턴 = 왕 턴(왕이 고름) → 노예 턴(노예가 고름) → 판단 시간 → 공개   (차례마다 30초)
-//   '!' 표시: 노예 시선이 물건에 1.5초 머물면 (진짜·미끼 같음, 시선 끌기 중엔 안 뜸)
+//   든 물건: 자리마다 손에 하나 (반사경이 든 것 또는 빈 것 — 상대 눈엔 똑같음 · 게임 중 바꾸거나 놓을 수 없음)
+//   '!' 표시: 노예 시선이 든 물건에 1.5초 머물면 (반사경·빈 것 같음 — 빈 것은 미끼, 시선 끌기 중엔 안 뜸)
 //   협력자(왕 뒤에 선 사람): 왕 턴에 노예가 교섭(2.5초 계속, 왕이 0.5초 넘게 보면 '협력자 의심' 불) → 그 판 동안
 //     노예 턴에 협력자를 1.8초 계속 보면 왕 카드 (왕이 그 순간 뒤돌아보면 간파 → 매치 동안 못 씀)
-//   밝혀내기: 물건 확인(반사경이면 적중) · 뒤돌아보기(뒤를 보는 동안 노예가 교섭하거나 협력자를 보면 적중) — 적중하면 그 턴 무효 → 다시 고름
+//   밝혀내기: 물건 확인(매치에 1번 — 반사경이면 적중·압수, 빈 것이면 헛짚음) · 뒤돌아보기(횟수 제한 없음 — 뒤를 보는 동안 노예가 협력자를 보면 적중) — 적중하면 그 턴 무효 → 다시 고름
 //   사용자 지시 2026-11-29 (v0.10.0): "바꿔치기, 가리기, 무작위 내기는 내가 카드 선택 중일 때만 하는거야 속임수 경고가 한번이라도 떳으면 가능하고
 //     그리고 선택 끝나도 협력자 확인 가능하게 해야지 하면 뒤쪽을 보는거니까 상대 테이블을 못 보는거고 상대도 내가 뒤를 보고 있다는 걸 모션으로 알 수 있으니까
 //     그리고 옵션으로 상대가 취할 수 있는 모션을 체크해서 on/off 할 수 있도록 해봐" · "뒤돌아보기는 선택 중, 후에도 계속 사용할 수 있는거야"
@@ -24,6 +26,8 @@
 //     그리고 노예판 점수를 좀 줄여 몇 점 선취제로 할건지 정해 수정해"
 //   사용자 지시 2026-11-29 (v0.12.1): "그리고 시선 끌기하면 상대보기, 뒤돌아보기도 안되게 해"
 //   사용자 지시 2026-11-29 (v0.13.0): "시선 끌기는 세 판마다 한 번씩 쓸 수 있게 해"
+//   사용자 지시 2026-11-30 (v0.14.0): "반사경 속임수를 물건 놓는걸로 하지말고 팔에 들고 있는 물건 하나만으로 하게 해
+//     빈거 일수도 있고 반사경일 수도 있어 밝혀내기는 딱 한번으로 해" → 밝혀내기 = 물건 확인(매치 1번). 뒤돌아보기는 v0.10.0 지시대로 제한 없음
 //   사용자 지시 2026-11-29: "왕 차례 일때 … 무작위 내기는 예외로 선택중 일때만 … 상대쪽 버튼을 클릭하면 상대를 볼 수 있다 …
 //     협력자 의심에 불이 들어온다 (협력자 가능성을 없애) … 뒤돌아서 협력자 확인 가능, 상대가 딱 협력자를 보고 있을 때 써야 …
 //     가리기, 바꿔치기 가능(전체 한 게임당 1번씩만) … 협력자 교섭하기(수상한 짓)는 상대가 카드를 먼저 고르고 있을 때 …
@@ -92,20 +96,18 @@
     PEEK_FIX: 1.5, TURN_SECONDS: 30.0, MIN_TURN_SECONDS: 5.0, EXPOSE_CUT: 10.0, EXPOSE_FAIL_CUT: 10.0,
     ATTENTION_SECONDS: 3.0, ATTENTION_EVERY_ROUNDS: 3, // 시선 끌기: 세 판(1~3·4~6·…)마다 1번
     COVERS_PER_MATCH: 1, FAKES_PER_MATCH: 1,          // 사용자 지시 "가리기, 바꿔치기 … 전체 한 게임당 1번씩만"
-    RANDOMS_PER_MATCH: 2, PLACES_PER_MATCH: 2, INSPECTS_PER_MATCH: 3, // 뒤돌아보기는 횟수 제한 없음 (사용자 지시 "계속 사용할 수 있는거야")
+    RANDOMS_PER_MATCH: 2, INSPECTS_PER_MATCH: 1, // 물건 확인 매치에 1번 (사용자 지시 "밝혀내기는 딱 한번으로 해" — v0.13 까지 3번) · 뒤돌아보기는 횟수 제한 없음
     NEGOTIATE_SECONDS: 2.5, CATCH_SECONDS: 0.5, ACC_LOOK_SECONDS: 1.8, // 교섭 횟수 제한 없음 — 한 번 되면 매치 동안 (v0.12.0)
     TARGET_SCORE: 5, MAX_ROUNDS: 20, // 먼저 5점 (선취제) — 왕·노예를 한 번씩 한 뒤(두 판마다) 판정 · 최대 20판이면 점수로(같으면 무승부)
-    OBJECT_SLOTS: 3, TURN_TIME: 0.4, JUDGE_SECONDS: 5.0, AI_JUDGE_SECONDS: 1.2, // 경고 2개 패배 없앰 (v0.11.0)
+    OBJECT_SLOTS: 1, TURN_TIME: 0.4, JUDGE_SECONDS: 5.0, AI_JUDGE_SECONDS: 1.2, // 경고 2개 패배 없앰 (v0.11.0)
     AI_BACK_SECONDS: [1.0, 2.5], // AI 왕이 한 번 뒤를 보는 시간
     OBJECTS: {
       lighter: { name: "라이터", mirror: true, look: "lighter" },
       lighter_plain: { name: "라이터", mirror: false, look: "lighter" },
       cigcase: { name: "담뱃갑", mirror: true, look: "cigcase" },
       cigcase_plain: { name: "담뱃갑", mirror: false, look: "cigcase" },
-      glass: { name: "술잔", mirror: false, look: "glass" },
-      phone: { name: "휴대폰", mirror: false, look: "phone" },
-    },
-    SUSPICION_ADD: { object: 0.5, negotiation_seen: 0.5, mark: 0.3, accomplice: 0.8 },
+    }, // 손에 드는 물건 (v0.14.0 — 술잔·휴대폰은 놓는 물건이라 지움)
+    SUSPICION_ADD: { negotiation_seen: 0.5, mark: 0.3, accomplice: 0.8 },
     is_mirror: (kind) => !!(CheatRules.OBJECTS[kind] && CheatRules.OBJECTS[kind].mirror),
     is_watching: (target) => target === "face" || target === "hands",
     // 왕 쪽을 보는 시선 — 왕 얼굴이든 왕 뒤 협력자든 왕 눈엔 똑같이 보임
@@ -113,7 +115,7 @@
     // 상대(AI)가 할 수 있는 행동 — 화면 옵션에서 하나씩 켜고 끔 (AiBrain.allow)
     AI_ACTIONS: [
       ["watch", "나를 지켜보기 (얼굴·손을 봄)", "both"],
-      ["peek", "반사경 엿보기", "slave"], ["bait", "미끼 물건 보기 ('!' 띄우기)", "slave"],
+      ["peek", "반사경 엿보기 (든 물건)", "slave"], ["bait", "빈 물건 보기 ('!' 미끼)", "slave"],
       ["negotiate", "협력자 교섭", "slave"], ["acc_look", "협력자 보기", "slave"], ["attention", "시선 끌기", "slave"],
       ["random", "무작위로 내기", "king"], ["cover", "가리기", "king"], ["fake", "바꿔치기", "king"],
       ["inspect", "물건 확인", "king"], ["turnaround", "뒤돌아보기", "king"],
@@ -142,12 +144,14 @@
   const PRIOR_LOGODDS = -1.7, SUSPICION_MIN = -4.0, SUSPICION_MAX = 6.0, CHEATER_MIX = 0.5, WATCH_FACE_BASE = 0.35;
   const CAUTION = 0.15; // 경고 1개를 받은 뒤 속임수 확률 배수
   const TURN_LAMP = 1.0, TURN_NO_LAMP = 0.12; // 뒤돌아보기: 협력자 의심 불이 켜졌을 때/아닐 때 확인 확률 배수 (× expose_rate)
+  const INSPECT_FIRST_MARK = 0.7; // 물건 확인은 매치에 1번 — 그 물건의 첫 '!' 엔 확인 확률 × 0.7, 두 번째부터 그대로 (미끼에 한 번에 덜 낚이게 · 0.5 는 손버릇 대 정직 62:36 이라 0.7 — README 4번)
   // slave = [cheat(엿보기·협력자 보기), negotiate(교섭), bluff, attention, boldness] · king = [cover, random, fake, expose]
+  // 마지막 칸 = 손에 들 물건: 숫자 = 매치 시작 때 반사경을 들 확률(라이터·담뱃갑은 반반) · 배열 = 정해진 물건 (시험용)
   const PRESETS = {
-    honest: [[0, 0, 0, 0, 0], [0.4, 0.25, 0.3, 0.75], 1.0, 1.0, ["glass"]],
-    cheater: [[0.7, 0.4, 0.3, 0.3, 0.3], [0.2, 0.05, 0.2, 0.5], 0.8, 0.8, ["lighter", "lighter_plain"]],
-    watcher: [[0.25, 0.1, 0.1, 0.3, 0.05], [0.5, 0.2, 0.3, 0.6], 1.4, 1.3, ["cigcase_plain", "cigcase"]],
-    gambler: [[0.5, 0.3, 0.6, 0.5, 0.6], [0.3, 0.1, 0.4, 0.4], 1.0, 1.0, ["cigcase_plain", "cigcase", "glass"]],
+    honest: [[0, 0, 0, 0, 0], [0.4, 0.25, 0.3, 0.75], 1.0, 1.0, 0.0],
+    cheater: [[0.7, 0.4, 0.3, 0.3, 0.3], [0.2, 0.05, 0.2, 0.5], 0.8, 0.8, 0.85],
+    watcher: [[0.25, 0.1, 0.1, 0.3, 0.05], [0.5, 0.2, 0.3, 0.6], 1.4, 1.3, 0.6],
+    gambler: [[0.5, 0.3, 0.6, 0.5, 0.6], [0.3, 0.1, 0.4, 0.4], 1.0, 1.0, 0.35],
     inert: [[0, 0, 0, 0, 0], [0, 0, 0, 0], 0.0, 0.0, []],
   };
 
@@ -163,12 +167,14 @@
       let p = PRESETS[kind];
       if (!p) { GameLog.warn("AI", { problem: "unknown_preset", kind }); p = PRESETS.honest; }
       this.display_name = kind;
-      const [sl, kg, perception, paranoia, objs] = p;
+      const [sl, kg, perception, paranoia, held] = p;
       [this.cheat_rate, this.acc_rate, this.bluff_rate, this.attention_rate, this.boldness] = sl;
       [this.cover_rate, this.random_rate, this.fake_rate, this.expose_rate] = kg;
       this.perception = perception;
       this.paranoia = paranoia;
-      this.objects = objs.slice();
+      // objects = null 이면 매치 시작 때 mirror_p 로 뽑음 (GambleMatch.setup) · 배열이면 그대로 (시험에서 바꿔 넣기도 함)
+      this.objects = Array.isArray(held) ? held.slice() : null;
+      this.mirror_p = Array.isArray(held) ? -1 : held;
     }
     reaction() { return 0.35 / clampf(this.perception, 0.3, 2.0); }
     allowed(key) { return this.allow[key] !== false; }
@@ -214,11 +220,13 @@
       const use_fake = this.allowed("fake") && threat && ctx.fake_left > 0 && r3 < this.fake_rate + ex * 0.5;
       return { cover: use_cover, fake: use_fake };
     }
-    decide_inspect(rng, marked, unchecked) {
+    // 물건 확인 (판단 때 한 번) — 늘 난수 두 개. evidence = 그 물건에 이 매치 동안 뜬 '!' 수 (이번 턴 포함)
+    decide_inspect(rng, marked, unchecked, evidence = 0) {
       const r1 = rng.randf(), r2 = rng.randf();
       if (!this.allowed("inspect")) return -1;
       if (marked.length > 0) {
-        const p = clampf(this.expose_rate + 0.08 * this._extra() * this.paranoia, 0.0, 0.95);
+        const base = this.expose_rate * (evidence >= 2 ? 1.0 : INSPECT_FIRST_MARK);
+        const p = clampf(base + 0.08 * this._extra() * this.paranoia, 0.0, 0.95);
         return r1 < p ? marked[Math.min(Math.floor(r2 * marked.length), marked.length - 1)] : -1;
       }
       if (unchecked.length === 0) return -1;
@@ -292,7 +300,7 @@
   const SIM_DT = 0.05, AUTO_GUARD = 600000;
   const Phase = { IDLE: 0, KING_TURN: 1, SLAVE_TURN: 2, JUDGE: 3, REVEALED: 4, MATCH_OVER: 5 };
   const STAT_KEYS = ["info_peek", "info_acc", "info_fake", "marks", "baits", "inspect", "inspect_hit", "turnaround", "turnaround_hit", "caught", "voids",
-    "covers", "randoms", "fakes", "attentions", "negotiations", "deals", "negotiation_seen", "negotiate_cancels", "objects_placed", "timeouts"];
+    "covers", "randoms", "fakes", "attentions", "negotiations", "deals", "negotiation_seen", "negotiate_cancels", "timeouts"];
 
   class GambleMatch {
     constructor() {
@@ -307,7 +315,8 @@
       const two = (v) => [v, v];
       this.cover_left = two(CheatRules.COVERS_PER_MATCH); this.random_left = two(CheatRules.RANDOMS_PER_MATCH);
       this.fake_left = two(CheatRules.FAKES_PER_MATCH); this.attention_block = two(-1); // 자리마다 시선 끌기를 쓴 묶음 번호 (세 판 = 한 묶음)
-      this.place_left = two(CheatRules.PLACES_PER_MATCH); this.inspect_left = two(CheatRules.INSPECTS_PER_MATCH);
+      this.inspect_left = two(CheatRules.INSPECTS_PER_MATCH); // 물건 확인 매치에 1번 (v0.14.0)
+      this.mark_hist = two(0); // 자리마다 든 물건에 이 매치 동안 뜬 '!' 수 (AI 왕의 확인 근거)
       this.target = CheatRules.TARGET_SCORE; // 먼저 이 점수 (시뮬레이션에서 바꿔 볼 수 있음)
       this.alerted = [false, false];      // 왕 자리: 상대에게 속임수 경고('!'·의심 불·경고)가 한 번이라도 떴음 (매치 동안) → 가리기·바꿔치기·무작위 열림
       this.looking_back = [false, false]; // 뒤돌아보는 중 (테이블이 안 보임 · 상대는 앎)
@@ -331,9 +340,19 @@
     setup(seed, brain0, brain1) {
       if (!brain1) throw new Error("자리 1 은 AI 여야 함");
       this.seed_value = seed; this.rng = makeRng(seed); this.brains = [brain0, brain1];
-      for (let s = 0; s < 2; s++) if (this.brains[s]) this._set_objects_raw(s, this.brains[s].objects);
+      for (let s = 0; s < 2; s++) if (this.brains[s]) this._set_objects_raw(s, this._ai_held(s));
       GameLog.info("MATCH", { event: "setup", seed, seat0: this._brain_name(0), seat1: this._brain_name(1), target: this.target, win_points: WIN_POINTS,
+        held0: this.objects[0].join(",") || "none", held1: this.objects[1].join(",") || "none", inspects: CheatRules.INSPECTS_PER_MATCH,
         turn_seconds: CheatRules.TURN_SECONDS, peek_fix: CheatRules.PEEK_FIX, negotiate: CheatRules.NEGOTIATE_SECONDS, acc_look: CheatRules.ACC_LOOK_SECONDS });
+    }
+    // AI 가 손에 들 물건: 정해져 있으면 그대로, 아니면 난수 둘 (반사경인지 · 라이터/담뱃갑)
+    _ai_held(s) {
+      const b = this.brains[s];
+      if (Array.isArray(b.objects)) return b.objects;
+      const r_mirror = this.rng.randf(), r_look = this.rng.randf();
+      const look = r_look < 0.5 ? "lighter" : "cigcase", kind = r_mirror < b.mirror_p ? look : look + "_plain";
+      GameLog.info("SETUP", { seat: s, held: kind, mirror: CheatRules.is_mirror(kind), mirror_p: b.mirror_p });
+      return [kind];
     }
     set_objects(seat, kinds) {
       if (this.phase !== Phase.IDLE) return this._refuse("set_objects", seat, "started");
@@ -399,7 +418,6 @@
       if (this.brains[0] || this.actor() !== 0) return this._refuse("commit", 0, "not_your_turn");
       return this.commit_by(0, card);
     }
-    place_object(kind) { return this.place_object_by(0, kind); }
     start_negotiate() { return this.start_negotiate_by(0); }
     stop_negotiate() { return this.stop_negotiate_by(0); }
     // 협력자 보기 — 누르고 있는 동안 시선이 협력자(왕 뒤)로
@@ -458,12 +476,6 @@
     // 행동을 지금 할 수 있는지 — "" 이면 가능. 행동 함수와 화면 버튼이 같은 규칙을 씀
     why_not(seat, action, arg = "") {
       switch (action) {
-        case "object":
-          if (!this._active()) return "not_active";
-          if (!CheatRules.OBJECTS[arg]) return "unknown=" + arg;
-          if (this.objects[seat].length >= CheatRules.OBJECT_SLOTS) return "full";
-          if (this.place_left[seat] <= 0) return "no_uses";
-          break;
         case "negotiate":   // 협력자 교섭: 상대(왕)가 고르는 중 · 또는 내가 고르는 중 시선 끌기 동안
           if (seat !== this.slave) return "not_slave";
           if (!(this.phase === Phase.KING_TURN || (this.phase === Phase.SLAVE_TURN && this.committed[seat] === -1 && this.t < this.blind_until)))
@@ -497,8 +509,8 @@
           if (seat !== this.king) return "not_king";
           if (this.phase !== Phase.SLAVE_TURN && this.phase !== Phase.JUDGE) return "after_commit";
           if (this.looking_back[seat]) return "looking_back";
+          if (this.inspect_left[seat] <= 0) return "no_uses"; // 매치에 1번 — '이미 씀'을 먼저 알림 (v0.14.0)
           if (this.exposed_turn.inspect) return "already_this_turn";
-          if (this.inspect_left[seat] <= 0) return "no_uses";
           if (arg === "") {
             if (this._inspectable().length === 0) return "no_target";
           } else {
@@ -540,18 +552,6 @@
       } else if (this.phase === Phase.KING_TURN) this._start_phase(Phase.SLAVE_TURN);
       else this._start_judge();
       return { ok: true };
-    }
-    place_object_by(seat, kind) {
-      const w = this.why_not(seat, "object", kind);
-      if (w) return this._refuse("object", seat, w);
-      this.objects[seat].push(kind); this.checked[seat].push(false);
-      if (seat === this.slave && this.phase === Phase.SLAVE_TURN) this.marks.push(false);
-      this.place_left[seat] -= 1; this.stats.objects_placed[seat] += 1;
-      const seen = this._watched_by_opp(seat), other = 1 - seat;
-      if (seen && this.brains[other]) this.brains[other].on_seen("object");
-      GameLog.info("OBJECT", { seat, kind, slot: this.objects[seat].length - 1, seen, left: this.place_left[seat] });
-      this._emit({ type: "object", seat, kind, slot: this.objects[seat].length - 1, seen });
-      return { ok: true, seen };
     }
     // 협력자 교섭 시작 — 수상한 행동을 NEGOTIATE_SECONDS 계속해야 됨 (횟수 제한 없음 · 대가는 들킬 위험)
     start_negotiate_by(seat) {
@@ -781,7 +781,9 @@
       const kb = this.brains[k];
       const marked = [];
       for (let i = 0; i < this.marks.length; i++) if (this.marks[i] && !this.checked[this.slave][i]) marked.push(i);
-      const idx = kb.decide_inspect(this.rng, marked, this._inspectable());
+      const evidence = this.mark_hist[this.slave];
+      const idx = kb.decide_inspect(this.rng, marked, this._inspectable(), evidence);
+      GameLog.debug("JUDGE", { event: "ai_inspect", king: k, marked: marked.length, evidence, left: this.inspect_left[k], pick: idx });
       if (idx >= 0 && this.why_not(k, "inspect", String(idx)) === "") this._inspect(k, idx, "ai");
     }
     _tick_judge(dt, seat0_gaze) {
@@ -820,9 +822,10 @@
       const s = this.slave, kind = this.objects[s][idx], hit = CheatRules.is_mirror(kind);
       if (hit) {
         this.stats.inspect_hit[by] += 1;
-        this.objects[s].splice(idx, 1); this.checked[s].splice(idx, 1);
-        if (idx < this.marks.length) this.marks.splice(idx, 1); // 들킨 그 물건만 압수 (봉인 없음 — 다른 반사경은 그대로)
-      } else this.checked[s][idx] = true;
+        this.objects[s].splice(idx, 1); this.checked[s].splice(idx, 1); this.mark_hist[s] = 0;
+        if (idx < this.marks.length) this.marks.splice(idx, 1); // 들킨 반사경 압수 — 든 물건이 하나라 그 매치 동안 엿보기 끝 (협력자는 그대로)
+      } else this.checked[s][idx] = true; // 빈 것 — '빈 것 (확인됨)' · 왕의 확인 1번은 씀
+      GameLog.info("INSPECT", { by, how, kind, hit, left: this.inspect_left[by], marks_in_match: this.mark_hist[s] });
       return this._expose_result(by, "inspect", hit, how, { obj: idx, obj_kind: kind });
     }
     // 뒤돌아보기 — 켜면 뒤를 보는 상태 (테이블이 안 보임 · 상대가 앎). 켜는 순간이나 뒤를 보는 동안 노예가 교섭(고르는 중)하거나
@@ -945,9 +948,9 @@
         } else { this._give_info("peek"); this.peeked = true; }
       }
       if (vis >= CheatRules.PEEK_FIX && idx < this.marks.length && !this.marks[idx]) {
-        this.marks[idx] = true; this.stats.marks[s] += 1;
+        this.marks[idx] = true; this.stats.marks[s] += 1; this.mark_hist[s] += 1;
         if (!CheatRules.is_mirror(kind)) this.stats.baits[s] += 1;
-        GameLog.info("MARK", { slave: s, obj: idx, kind, t: this.t });
+        GameLog.info("MARK", { slave: s, obj: idx, kind, t: this.t, in_match: this.mark_hist[s] });
         this._emit({ type: "mark", seat: s, obj: idx });
         if (this.brains[k]) this.brains[k].on_seen("mark");
         this._alert(k, "mark");

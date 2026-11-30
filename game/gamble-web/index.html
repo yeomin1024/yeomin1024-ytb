@@ -1,6 +1,6 @@
 <title>Gamble Mind</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- VERSION: v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
+<!-- VERSION: v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -104,11 +104,10 @@
   .big-btn { font: 700 21px var(--font-body); color: #1a1205; background: var(--brass); border: 0; border-radius: 12px; height: 54px; padding: 0 30px; cursor: pointer; }
   .big-btn:hover { background: #f0b94c; }
   .big-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  #setup, #help { left: 200px; top: 110px; width: 880px; padding: 16px 26px; }
-  #setup { height: 580px; }
-  #help { height: 440px; }
+  #setup, #help { left: 200px; top: 24px; width: 880px; padding: 14px 26px; } /* v0.14.0: 규칙이 길어져 위로 (무대 800 안에 시작 버튼) */
+  #setup, #help { height: auto; max-height: 760px; overflow-y: auto; } /* 내용만큼 (고정 580·440 은 규칙이 길어져 넘쳤음) · 무대 800 안 */
   #setup h2, #help h2 { font-family: var(--font-display); font-size: 30px; margin: 0 0 8px; font-weight: 400; }
-  .rules { font-size: 15px; line-height: 1.65; }
+  .rules { font-size: 15px; line-height: 1.6; }
   .rules b { color: #fff; }
   .rules .k { color: var(--king); font-weight: 700; }
   .rules .s { color: var(--slave); font-weight: 700; }
@@ -117,8 +116,8 @@
   .rules .muted { color: var(--muted); }
   .rules h3 { font-size: 17px; margin: 0 0 2px; }
   #setup .objs-title { color: #ffe080; font-size: 16px; font-weight: 700; margin-top: 10px; }
-  #setup .objs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; }
-  #setup .objs label { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+  #setup .objs { display: flex; justify-content: center; margin-top: 6px; }
+  #setup .objs label { font-size: 13px; color: var(--muted); display: grid; gap: 4px; width: 340px; }
   #setup select { font: 500 16px var(--font-body); color: var(--text); background: #1d1b24; border: 1px solid var(--line); border-radius: 8px; height: 40px; padding: 0 8px; }
   #setup .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
   #setup .row { display: flex; justify-content: center; margin-top: 12px; }
@@ -176,11 +175,9 @@
     <div class="overlay ui" id="setup">
       <h2>게임 준비</h2>
       <div class="rules" id="rules-setup"></div>
-      <div class="objs-title">책상 위에 둘 물건 — 반사경이 든 것과 빈 것은 상대 눈엔 똑같아 보여요 (확인당하면 반사경은 들킴)</div>
+      <div class="objs-title">손에 들 물건 하나 — 반사경이 든 것과 빈 것은 상대 눈엔 똑같아 보여요 (상대의 물건 확인은 매치에 1번 · 반사경이면 압수)</div>
       <div class="objs">
-        <label>자리 1<select id="obj0"></select></label>
-        <label>자리 2<select id="obj1"></select></label>
-        <label>자리 3<select id="obj2"></select></label>
+        <label>든 물건<select id="obj0"></select></label>
       </div>
       <div class="note" id="setup-note"></div>
       <div class="row"><button class="big-btn" id="btn-start" type="button">시작 ▶</button></div>

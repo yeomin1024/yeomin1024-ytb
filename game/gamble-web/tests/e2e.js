@@ -1,4 +1,5 @@
-// VERSION: v0.12.0-web.1 — 2026-11-29 — 먼저 5점(선취제)이라 매치 길이가 달라짐 — 확인 내용은 그대로
+// VERSION: v0.14.0-web.1 — 2026-11-30 — 든 물건 하나: 노예 버튼에서 놓기(lighter·lighter_plain) 빠짐 · 물건 자리 좌표(상대 손 800,440 · 내 손 1040,560) · 준비 화면 고르기 하나 · 물건 확인 매치 1번 확인
+// 이전 VERSION: v0.12.0-web.1 — 2026-11-29 — 먼저 5점(선취제)이라 매치 길이가 달라짐 — 확인 내용은 그대로
 // 이전 VERSION: v0.11.0-web.1 — 2026-11-29 — 노예 턴 버튼에 교섭 더함 (시선 끌기 중에만 켜짐)
 // 이전 VERSION: v0.10.0-web.1 — 2026-11-29 — 확인 바꿈: 고르는 중 버튼 5개(방어는 경고 전 잠김) · 뒤돌아보기 켜고 끄기(뒤 화면) · 상대 행동 창(O) 체크·모두 켜기 · AI 왕이 뒤를 볼 때 화면
 // 이전 VERSION: v0.9.0-web.1 — 2026-11-29 — 확인 바꿈: [상대 보기] 켜고 끄기 · 단계마다 보이는 버튼 · 뒤돌아보기 · 협력자 교섭·협력자 보기 누르고 있기 (부르기 확인은 지움)
@@ -41,11 +42,11 @@ const fs = require("fs");
   const clickStage = async (x, y) => { const [px, py] = await toPage(x, y); await page.mouse.move(px, py); await page.mouse.click(px, py); };
   const moveStage = async (x, y) => { const [px, py] = await toPage(x, y); await page.mouse.move(px, py, { steps: 4 }); };
   const cardX = (i, n) => 640 + (i - (n - 1) / 2) * 106;
-  const M_OBJ = [[430, 440], [640, 420], [850, 440]], T_OBJ = [[850, 600], [960, 610], [1070, 600]];
+  const M_OBJ = [[1040, 560]], T_OBJ = [[800, 440]]; // 내가 든 물건 · 상대가 든 물건 (game.js 와 같게)
   const P = { IDLE: 0, KT: 1, ST: 2, JUDGE: 3, REVEALED: 4, OVER: 5 };
   const btnCheck = {}; // 단계마다 보이는 버튼 = 기대값
   const WANT = { "king,1": "view_opp,turnaround,random,cover,fake", "king,2": "turnaround,inspect", "king,3": "turnaround,inspect,judge_done",
-    "slave,1": "lighter,lighter_plain,negotiate,attention", "slave,2": "lighter,lighter_plain,negotiate,acc_look,attention" };
+    "slave,1": "negotiate,attention", "slave,2": "negotiate,acc_look,attention" };
   const noteButtons = (s) => {
     const key = `${s.king === 0 ? "king" : "slave"},${s.phase}`;
     if (!WANT[key] || btnCheck[key] !== undefined) return;
@@ -54,10 +55,14 @@ const fs = require("fs");
   };
 
   await shot("01_setup");
+  const setupOpts = await page.evaluate(() => Array.from(document.querySelectorAll("#setup select")).map((x) => x.options.length));
+  const setupOk = setupOpts.length === 1 && setupOpts[0] === 4;
+  console.log(`[E2E] setup selects=${setupOpts.length} options=${setupOpts} ok=${setupOk}`);
   await page.click("#btn-start");
   await page.waitForTimeout(400);
   let s = await st();
-  console.log(`[E2E] start phase=${s.phase} king=${s.king} view=${s.view} objects0=${s.objects0}`);
+  const heldOk = s.objects0.length === 1 && s.objects0[0] === "lighter" && s.objects1.length === 1;
+  console.log(`[E2E] start phase=${s.phase} king=${s.king} view=${s.view} objects0=${s.objects0} objects1=${s.objects1} held_ok=${heldOk}`);
   // 1판: 내가 왕 — 내 테이블에서 카드 고르기
   await moveStage(640, 200); await page.waitForTimeout(300);
   await moveStage(cardX(0, s.hand.length), 728); await page.waitForTimeout(300);
@@ -132,6 +137,8 @@ const fs = require("fs");
       await shot("06_mark_hover_inspect");
       await clickStage(T_OBJ[mi][0], T_OBJ[mi][1] - 10); inspected = true; await page.waitForTimeout(400);
       await shot("07_after_inspect");
+      const left = await page.evaluate(() => [window.__gm.game.inspect_left[0], document.querySelector("#act-inspect .sub").textContent]);
+      console.log(`[E2E] inspect_used left=${left[0]} sub="${left[1]}"`);
     }
     if (s.phase === P.JUDGE && !judgeWaitChecked) {
       noteButtons(s);
@@ -215,7 +222,8 @@ const fs = require("fs");
   await shot("15_phone_width");
   console.log(`[E2E] phone_horizontal_overflow=${overflow}`);
   const buttonsOk = Object.values(btnCheck).every(Boolean) && Object.keys(btnCheck).length >= 4;
-  console.log(`[E2E] summary locked=${lockedOk} opts=${optsOk} back_choosing=${backChoosingOk} ai_king_back_seen=${aiBackShot} view_opp=${viewOk} turnaround=${turned} buttons=${buttonsOk} (${Object.keys(btnCheck).length} phases) negotiate=${negShot}(${negLog}) acc_look=${accShot}(${accLog})`);
+  const inspectOnce = await page.evaluate(() => window.__gm.game.stats.inspect[0] <= 1 && window.__gm.game.stats.inspect[1] <= 1);
+  console.log(`[E2E] summary setup=${setupOk} held=${heldOk} inspect_once=${inspectOnce} locked=${lockedOk} opts=${optsOk} back_choosing=${backChoosingOk} ai_king_back_seen=${aiBackShot} view_opp=${viewOk} turnaround=${turned} buttons=${buttonsOk} (${Object.keys(btnCheck).length} phases) negotiate=${negShot}(${negLog}) acc_look=${accShot}(${accLog})`);
   await browser.close();
-  process.exit(errors.length === 0 && s.over && !overflow && untimedOk && judgeWaitOk && viewOk && turned && buttonsOk && negShot && lockedOk && optsOk && backChoosingOk ? 0 : 1);
+  process.exit(errors.length === 0 && s.over && !overflow && setupOk && heldOk && inspectOnce && untimedOk && judgeWaitOk && viewOk && turned && buttonsOk && negShot && lockedOk && optsOk && backChoosingOk ? 0 : 1);
 })();

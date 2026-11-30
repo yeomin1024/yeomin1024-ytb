@@ -52,6 +52,7 @@ python3 tools/tag_keywords.py shopping --write-keywords          # 검색어를 
 | `next_topic.toml` | 다음 주제 탐색 네 단계 설정 (`guides/topic_guide.md` 1-0) — 생활 문제 18묶음 · 겹침 후보 3 → `result/next_topic/` |
 | `source/nanbang-mulgeon-2026-11-27/` | **첫 편 '난방비 아끼려고 산 물건, 한 달에 얼마 남나'** — 대본 v1.4 · `calc/heating_calc.py` v1.6 · `대본_근거.md` · 페르소나 기록 `persona_loop.json` (5회차 — 사용자 판단 대기) |
 | `source/setakjo-cheongso-2026-11-29/` | **세탁조 청소 쇼츠 (B 정보형)** — 대본 v1.4 (약 56초 · 페르소나 이탈 ✅·반론 ✅ 5회차) · `calc/setakjo_calc.py` v1.1 · `대본_근거.md` · 제목·썸네일 전 |
+| `source/viewer_wants.py` | 시청자 원함 vs 공급 — 갈래별 제목 각도 몫 vs 댓글 질문 몫 (한국만) → `result/next_topic/viewer_wants.md` |
 | `source/naengjanggo-meonjeo-2026-11-30/` | **냉장고 '먼저 먹을 칸' 쇼츠 (B 정보형)** — 대본 v1.4 (약 57초 · 이탈 ✅ · 반론 ❌ 5회차 멈춤 — 사용자 결정) · `calc/fridge_facts.py` v1.4 · `대본_근거.md` · 제목·썸네일 전 |
 | `source/closing-shift-2026-11-29/` | **클로징 시프트 쇼츠 (B 정보형)** — 대본 v1.4 (약 53초 · 반론 ✅ · 이탈 ❌ 5회차 멈춤 — 사용자 결정) · `calc/closing_facts.py` · `대본_근거.md` · 제목·썸네일 전 |
 | `excluded_videos.md` | 주제 밖이라 뺀 승인 영상 3개 (연예 소식·골프 여행·반찬 레시피) |
@@ -63,6 +64,7 @@ python3 tools/tag_keywords.py shopping --write-keywords          # 검색어를 
 
 | 때 | 한 일 | 할당량 | 결과 |
 |---|---|---|---|
+| 2026-11-30 시청자 원함 vs 공급 (한국만) | 3갈래 검색 20회 + 댓글 66편 4,550개 + 김장김치 2검색 | 2,287 | 1 김장김치 비닐(공기) · 2 수건 과탄산·구연산 칸 · 3 냉장고 바구니 전에 — `result/next_topic/viewer_wants_pick.md` |
 | 2026-11-30 냉장고 먼저 먹을 칸 쇼츠 | 대본 B 정보형 · 페르소나 10회 (이탈 5 · 반론 5) · 웹 검색 | 0 | 대본 v1.4 — 이탈 ✅ · 반론 5회차 멈춤 (중 2) |
 | 2026-11-30 아하 생활꿀팁 | 아하 질문 갈래 7개(웹 검색 — 페이지 직접 읽기 막힘) × 한국 쇼츠 검색 | 714 | 1 냉장고 '먼저 먹을 칸' · 2 수건 쉰내 · 3 보일러 켜 두기 vs 끄기 — `result/next_topic/aha_topic_pick.md` |
 | 2026-11-29 클로징 시프트 쇼츠 | 대본 B 정보형 · 페르소나 10회 (이탈 5 · 반론 5) | 0 | 대본 v1.4 — 반론 ✅ · 이탈 5회차 멈춤 (남은 줄 1) |

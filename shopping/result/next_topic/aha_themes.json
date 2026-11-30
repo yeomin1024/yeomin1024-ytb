@@ -1,0 +1,193 @@
+{
+ "asof": "2026-11-30T10:06:22+00:00",
+ "note": "아하 생활꿀팁 질문 갈래 7개 — 한국 쇼츠 (최근 180일·조회수 순 50·작은 채널 성공 = analysis_rules [shorts])",
+ "results": {
+  "결로·창문 곰팡이": {
+   "q": "결로 곰팡이 없애는 법",
+   "n": 50,
+   "median": 1766,
+   "over_1m": 0,
+   "small_wins": 2,
+   "usable_wins": 2,
+   "win_channels": 2,
+   "recent_n": 17,
+   "top": [
+    {
+     "id": "HRCD1TX9g4I",
+     "title": "결로 곰팡이를 없애주는 식물이 있대요",
+     "views": 372051,
+     "subs": 13500
+    },
+    {
+     "id": "LJy8AtR7XCY",
+     "title": "화장실 곰팡이 제거엔 락스+ 붓 조합이 최고지만...",
+     "views": 962413,
+     "subs": 38300
+    }
+   ]
+  },
+  "보일러 사용법 (외출모드·끄기·온도)": {
+   "q": "보일러 외출모드",
+   "n": 45,
+   "median": 3605,
+   "over_1m": 1,
+   "small_wins": 0,
+   "usable_wins": 0,
+   "win_channels": 0,
+   "recent_n": 33,
+   "top": [
+    {
+     "id": "lWP0d6qjX48",
+     "title": "대부분의 한국인이 속고있다는 \"보일러의 진실\"",
+     "views": 2023555,
+     "subs": 74300
+    },
+    {
+     "id": "MbxBI6tBmgw",
+     "title": "보일러 틀때 이렇게 틀어야 난방비 50% 아낍니다 #생활꿀팁",
+     "views": 357117,
+     "subs": 111000
+    },
+    {
+     "id": "W9XMdtjGJOs",
+     "title": "외출할 때 보일러 끄면 가스비 폭탄 맞습니다! 난방비 아끼는 올바른 보일러 사용법 9가지 #보일러가스비절약 #난방비절약 #겨울철꿀팁",
+     "views": 268890,
+     "subs": 76100
+    }
+   ]
+  },
+  "수건·빨래 냄새": {
+   "q": "수건 냄새 없애는 법",
+   "n": 49,
+   "median": 38650,
+   "over_1m": 0,
+   "small_wins": 3,
+   "usable_wins": 1,
+   "win_channels": 3,
+   "recent_n": 2,
+   "top": [
+    {
+     "id": "yMHI0bjnJYs",
+     "title": "수건 빨때 섬유유연제 넣으면 무조건 망한거에요",
+     "views": 328699,
+     "subs": 28000
+    }
+   ]
+  },
+  "욕실 실리콘 곰팡이·물때": {
+   "q": "화장실 실리콘 곰팡이",
+   "n": 47,
+   "median": 43332,
+   "over_1m": 5,
+   "small_wins": 3,
+   "usable_wins": 2,
+   "win_channels": 3,
+   "recent_n": 5,
+   "top": [
+    {
+     "id": "drhrWk09CVQ",
+     "title": "화장실 실리콘 곰팡이 문지르지 않고 없애는 법",
+     "views": 1243656,
+     "subs": 20000
+    },
+    {
+     "id": "LJy8AtR7XCY",
+     "title": "화장실 곰팡이 제거엔 락스+ 붓 조합이 최고지만...",
+     "views": 962413,
+     "subs": 38300
+    }
+   ]
+  },
+  "초파리·하수구 냄새": {
+   "q": "하수구 냄새 초파리",
+   "n": 36,
+   "median": 1510,
+   "over_1m": 0,
+   "small_wins": 0,
+   "usable_wins": 0,
+   "win_channels": 0,
+   "recent_n": 0,
+   "top": [
+    {
+     "id": "GYoUc401jyU",
+     "title": "화장실 하수구 냄새 초파리 심하면 이거 쓰세요 #쿠팡추천템 #생활꿀템",
+     "views": 13682,
+     "subs": 1450
+    },
+    {
+     "id": "Jdbpp1CrfmA",
+     "title": "[광고] 업체 사장님이 과탄산 쓰지 말랬어요 #하수구냄새 #배수구청소 #다이소꿀템 #꿀템 #쿠팡추천템",
+     "views": 9486,
+     "subs": 58
+    },
+    {
+     "id": "lXvO0KlTNAk",
+     "title": "초파리 모기 차단에 하수구 냄새까지 싹 막는 꿀템! 틈새 구멍 여기를 막았더니!!#꿀템추천 #물구멍패치 #초파리차단 #살림꿀팁 #여름필수템 #쿠팡추천템 #쇼핑",
+     "views": 5205,
+     "subs": 1870
+    }
+   ]
+  },
+  "냉장고 정리·보관": {
+   "q": "냉장고 정리 꿀팁",
+   "n": 46,
+   "median": 91597,
+   "over_1m": 3,
+   "small_wins": 7,
+   "usable_wins": 6,
+   "win_channels": 7,
+   "recent_n": 5,
+   "top": [
+    {
+     "id": "V_0pr3EGcjg",
+     "title": "냉장고 후면 청소 쉽고 빠르게 끝내는 꿀팁",
+     "views": 1048006,
+     "subs": 1580
+    },
+    {
+     "id": "LnBxLsjmpWY",
+     "title": "❣️프로필링크 [10번] 클릭하세요!#냉장고정리 #냉장고정리매트",
+     "views": 815513,
+     "subs": 2830
+    },
+    {
+     "id": "TuvgUrDJUmE",
+     "title": "냉장고장 열었더니 나만의 편의점이 생겼어요😳 #홈바 #주방인테리어 #냉장고장 #주방수납 #신혼집",
+     "views": 855942,
+     "subs": 9900
+    }
+   ]
+  },
+  "이불·옷장 냄새·보관": {
+   "q": "이불 보관 방법",
+   "n": 31,
+   "median": 1265,
+   "over_1m": 0,
+   "small_wins": 0,
+   "usable_wins": 0,
+   "win_channels": 0,
+   "recent_n": 7,
+   "top": [
+    {
+     "id": "F8reAbY-jKM",
+     "title": "밭에 남은배추 보온 #배추이불씌우기#배추보관#주말농장#배추저장",
+     "views": 23184,
+     "subs": 252000
+    },
+    {
+     "id": "VgKB22pNN18",
+     "title": "좁은 집 이불 수납, 옷장 대신 이게 답￼",
+     "views": 21249,
+     "subs": 7920
+    },
+    {
+     "id": "u1hKP9K03Pw",
+     "title": "압축팩없이도 가능한 이불 보관하는법",
+     "views": 8224,
+     "subs": 54800
+    }
+   ]
+  }
+ },
+ "units": 714
+}

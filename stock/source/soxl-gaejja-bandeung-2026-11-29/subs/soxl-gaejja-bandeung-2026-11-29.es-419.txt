@@ -1,0 +1,126 @@
+-도입
+SOXL, que sigue al índice de semiconductores al triple cada día, se desplomó un 89.7% en 5 meses.
+Pero el 23 de noviembre rebotó nada menos que un 39.9% en un solo día.
+Esperando para comprar o ya atrapado en pérdidas, seguro dudas si comprar ahora.
+Pero podría ser un rebote falso para atraer a los pequeños inversionistas.
+Vamos a comprobar si de verdad es falso, con lo que separó lo real de lo falso en el pasado más parecido a hoy.
+Y también veremos a cuál se parece más el de ahora y cómo responder.
+-첫 번째, 가장 비슷한 2022년
+El momento más parecido al actual es 2022.
+En los últimos 10 años, sin contar este, SOXL tuvo tres desplomes de más del 70%.
+En 2020, en 2022, y el que empezó en el verano de 2024 y tocó fondo en abril de 2025.
+De ellos, solo en 2022 se derrumbó como ahora, con las tasas de interés y el petróleo subiendo a la vez.
+En 2022, por la guerra entre Rusia y Ucrania, el petróleo llegó a estar un 92.1% más caro que un año antes.
+La Reserva Federal (la Fed) subió las tasas todo ese año para frenar la inflación.
+Esta vez también, por la guerra con Irán, el petróleo llegó a estar un 86.5% más caro, y la Fed subió las tasas en septiembre.
+Al subir las tasas, tecnológicas como las de chips, que se compran por sus ganancias futuras, se tambalean primero.
+Ahora imagina que estás mirando SOXL el 4 de agosto de 2022.
+SOXL estaba un 90.3% por encima de su mínimo de un mes antes.
+Mientras tanto, el presidente de la Fed dijo que podría bajar el ritmo de las subidas de tasas.
+El rendimiento del Tesoro a 10 años es el interés que paga EE. UU. por préstamos a 10 años; lo fija el mercado a diario.
+Ese rendimiento a 10 años y el petróleo también llevaban un mes bajando juntos.
+Parecía que el fondo ya había quedado atrás.
+¿Tú verías este rebote como real o como falso?
+Si lo creías real y comprabas ese día, habrías tenido que aguantar una gran pérdida.
+Este rebote era falso, y desde el precio de ese día cayó un 68.6% hasta el fondo de octubre.
+A fines de agosto, el presidente de la Fed priorizó frenar la inflación y habló del dolor para hogares y empresas.
+Y el 21 de septiembre, el día en que volvió a subir mucho las tasas, se rompió el mínimo de julio.
+Y este no fue el único rebote falso.
+Llamamos rebote grande a una subida de más del 30% sobre el precio más bajo hasta ese momento.
+Si después vuelve a romper ese mínimo, es falso; si nunca lo rompe, es un rebote real.
+En esos tres desplomes hubo nueve rebotes grandes, y seis de ellos fueron falsos.
+Si comprabas en la cima de un rebote falso, caías hasta el fondo entre un 68.6% y un 86.4%.
+En los seis casos, el factor negativo del desplome seguía ahí.
+En las cuatro de 2022 seguían la inflación y las subidas de tasas, y en las dos de 2024, la duda sobre si los chips de IA se venderían bien.
+Y el día en que ese factor negativo volvió a crecer, se rompió el mínimo.
+Entonces, ¿cuándo hubo un rebote real?
+-두 번째, 진짜 반등은 언제였나
+El verdadero fondo de 2022 fue el 14 de octubre.
+Justo antes del fondo, la inflación salió más alta de lo esperado y también llegaron restricciones a la exportación de chips.
+Pero una semana después, se informó que la Fed discutiría reducir el tamaño de las subidas a partir de diciembre.
+El 25 de octubre, SOXL ya estaba un 33.6% por encima del fondo: un rebote grande.
+El 2 de noviembre, la Fed volvió a subir mucho las tasas, pero dijo que ya podría bajar el ritmo.
+Y en diciembre, de hecho, subió las tasas menos que antes.
+Después de eso, SOXL no volvió a romper el fondo de octubre.
+Y en mayo de 2023 superó incluso el precio de la cima del rebote falso del 4 de agosto.
+Recuperar ese precio tomó 9.7 meses.
+Lo mismo pasó en 2020 y en 2025.
+En 2020 se derrumbó por el miedo al COVID.
+Y al día siguiente de que la Fed decidiera inyectar todo el dinero que hiciera falta, se confirmó un rebote grande.
+En noviembre de ese año superó su máximo previo al desplome.
+En 2025 se derrumbó por el golpe de los aranceles, y el día en que se anunció una pausa de 90 días se confirmó un rebote grande.
+En octubre de ese año superó incluso la cima del rebote falso anterior.
+Entonces, ¿qué fue distinto respecto a los rebotes falsos?
+-세 번째, 진짜와 가짜를 가른 것
+Es esto: si el principal factor negativo que hundió al mercado justo antes del fondo se resolvió de verdad.
+El factor principal es la noticia de los días de fuerte caída del índice justo antes del fondo.
+En 2020 fue el miedo al COVID; en 2022, la inflación y las subidas de tasas; y en 2025, los aranceles.
+Los tres rebotes reales se confirmaron con una decisión que suavizó ese factor negativo.
+En 2020 el rebote grande llegó al día siguiente del anuncio, y en 2025, el mismo día.
+En 2022 primero salió la noticia, y se confirmó cuando se decidió así en diciembre.
+En los seis rebotes falsos, nunca hubo una decisión que de verdad suavizara el factor negativo principal.
+Los rebotes con el factor negativo intacto se derrumbaron con la siguiente mala noticia.
+Tampoco sirvió que se resolviera otro factor negativo que no era el principal.
+En septiembre de 2024 rebotó al día siguiente de un recorte de tasas, pero lo que pesaba antes del fondo no eran las tasas, sino la duda sobre la IA.
+Al final, en enero de 2025, el mínimo se rompió el día en que esa duda creció por el impacto de DeepSeek, una empresa china de IA.
+En este desplome también, los rebotes con el factor negativo intacto no duraron.
+El 28 de octubre, el día en que la Fed mantuvo las tasas, SOXL estaba un 30.7% por encima de su mínimo de seis días antes.
+Pero fue una pausa con dos votos en contra de quienes querían subirlas más.
+Y en dos días se rompió el mínimo.
+En cambio, los rebotes reales llegaron aunque el factor negativo no desapareciera del todo.
+El COVID y los aranceles siguieron ahí.
+Aun así, cuando se suavizó lo que hundió al mercado justo antes del fondo, el mercado volvió a levantarse.
+En 2022, justo antes del fondo, el índice de semiconductores cayó casi lo mismo el día del dato de inflación y el día de las restricciones a la exportación.
+Pero las restricciones siguieron después, y el mercado se levantó cuando se suavizó lo de la inflación y las tasas, que había durado todo el año.
+Eso sí, son solo nueve casos, y decidir cuál es el factor principal, como en 2022, requiere criterio.
+Por eso, más que una respuesta definitiva, tómalo como un criterio para verificar.
+Entonces, ¿a cuál se parece más el de ahora: al real o al falso?
+-네 번째, 지금은 어느 쪽에 가까울까
+Esta vez, lo que hundió al mercado justo antes del mínimo del 20 de noviembre fue la duda sobre si la inversión en IA dará ganancias.
+Antes de eso, las mayores caídas del índice de semiconductores fueron el 5 de noviembre, con un 12.2%, y el 20 de noviembre, el punto más bajo hasta ahora, con un 10.7%.
+Ambos días, el rendimiento a 10 años incluso bajó, y acciones de chips de IA como Micron cayeron más que el índice.
+Entre medio, el 12 de noviembre, también renunció el director ejecutivo de Nvidia.
+Y de fondo siguen las subidas de tasas y el petróleo encarecido por la guerra con Irán.
+O sea, el contexto es como en 2022, y el factor negativo antes del fondo es como en 2024, cuando cayó por la duda sobre la IA.
+Entonces, ambos rebotes grandes fueron falsos.
+Veamos entonces tres diferencias entre el rebote actual y un rebote real.
+Primero: las subidas de tasas todavía no se han detenido.
+En octubre las mantuvo, pero el mercado ve más de un 95% de probabilidad de que vuelva a subirlas en diciembre.
+El rendimiento a 10 años también está en 4.94%, más alto que hace un año.
+En 2022, una semana después del fondo, se informó que discutirían reducir las subidas a partir de diciembre.
+Ahora ya pasó una semana desde el mínimo, pero predomina por mucho la idea de que subirán en diciembre.
+Segundo: el petróleo sigue caro.
+Ha bajado un 19.4% desde su máximo del año, pero sigue un 52.8% más caro que hace un año.
+Desde el 23 de noviembre volvió a subir un 6.8%, y las negociaciones con Irán aún no tienen resultado.
+Tercero: la duda sobre la IA tampoco se ha despejado.
+El 17 de noviembre, Nvidia reportó ventas y ganancias superiores a lo que esperaban los analistas.
+Pero el mínimo llegó tres días después, el 20 de noviembre, así que unas buenas cifras no bastaron para despejar la duda.
+Y el 23 de noviembre, Nvidia subió un 31.5% en un día y encabezó este rebote.
+Pero los reportes difieren sobre la causa y las tasas siguen igual, así que es difícil verlo como señal de que el factor negativo se resolvió.
+Los expertos también se dividen.
+Unos dicen que los semiconductores cayeron demasiado, y otros, que hay que confirmar el mínimo una vez más.
+A diferencia de los rebotes reales, ninguno de los tres se ha resuelto aún.
+Por eso, hoy se parece más a uno falso que a uno real.
+Entonces, ¿cómo conviene actuar en esta situación?
+-다섯 번째, 어떻게 대응할까
+Por ahora, es mejor no aumentar mucho tu posición y observar.
+También conviene dejar suficiente dinero de reserva para estar preparado ante más caídas.
+Si ya estás atrapado en pérdidas, otra opción es vender una parte en los repuntes cortos para juntar ese dinero de reserva.
+Y con cada anuncio importante, revisa hacia dónde se mueven las tasas, el petróleo y los indicadores.
+Del 1 al 4 de diciembre, hora de EE. UU., salen varios indicadores económicos importantes.
+El 1 de diciembre salen el índice manufacturero y las vacantes de empleo, y el 3, el índice de servicios.
+Y el 4 sale el informe de empleo de noviembre.
+Según los resultados, puede subir o bajar por un rato, y la volatilidad puede aumentar.
+Así que no te dejes llevar por los movimientos cortos y observa el ambiente hasta el siguiente evento.
+El 9 de diciembre hay decisión de tasas.
+Aunque las suban, lo clave es si dicen que ya dejarán de subirlas.
+Si hasta aquí todo se inclina bastante a lo positivo, vale la pena comprar por partes lo demás, excepto semiconductores y acciones ligadas a la IA.
+Ese mismo día, tras el cierre, salen los resultados de Broadcom, y el 17 de diciembre, los de Micron.
+En ambos resultados, lo clave es si las ventas de chips de IA superan lo esperado y qué prevén para el próximo trimestre.
+Ojo: en diciembre del año pasado, Broadcom también superó lo esperado.
+Pero cuando dijo que su margen baja a medida que crecen las ventas de IA, la acción cayó un 11.4% al día siguiente, así que hay que tener cuidado.
+La decisión de tasas se toma ocho veces al año, y la siguiente es el 27 de enero del próximo año.
+Solo si ahí detienen de verdad las subidas, se podrá decir que se resolvió el problema de las tasas.
+Para SOXL, solo cuando los resultados de ambas empresas despejen la duda sobre la IA y las subidas se detengan el 27 de enero, se podrá hablar de una tendencia alcista real.
+Claro, si esperas hasta entonces, ya habrá subido y podrías perderte parte de la ganancia.
+Aun así, comprar después de confirmar una tendencia alcista real es el camino más seguro.

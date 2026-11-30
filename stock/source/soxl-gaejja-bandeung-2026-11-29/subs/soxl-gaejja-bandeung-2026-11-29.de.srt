@@ -69,864 +69,864 @@ der im Sommer 2024 begann und
 im April 2025 seinen Boden fand.
 
 16
-00:00:49,069 --> 00:00:50,991
+00:00:49,069 --> 00:00:50,968
 Davon brach nur 2022, wie diesmal,
 
 17
-00:00:50,991 --> 00:00:53,988
+00:00:50,968 --> 00:00:53,929
 bei gleichzeitig steigenden
 Zinsen und Ölpreisen ein.
 
 18
-00:00:54,368 --> 00:00:57,911
+00:00:54,309 --> 00:00:57,633
 2022 war Öl wegen des Kriegs
 zwischen Russland und der
 
 19
-00:00:57,911 --> 00:01:01,258
+00:00:57,633 --> 00:01:00,772
 Ukraine zeitweise 92,1 %
 teurer als ein Jahr zuvor.
 
 20
-00:01:01,638 --> 00:01:04,371
+00:01:01,152 --> 00:01:03,885
 Die US-Notenbank Fed erhöhte
 das ganze Jahr über die Zinsen,
 
 21
-00:01:04,371 --> 00:01:05,647
+00:01:03,885 --> 00:01:05,161
 um die Inflation zu bremsen.
 
 22
-00:01:06,027 --> 00:01:10,227
+00:01:05,541 --> 00:01:09,902
 Auch diesmal war Öl wegen des
 Iran-Kriegs zeitweise 86,5 % teurer,
 
 23
-00:01:10,227 --> 00:01:13,027
+00:01:09,902 --> 00:01:12,810
 und die Fed erhöhte im
 September die Zinsen.
 
 24
-00:01:13,407 --> 00:01:16,754
+00:01:13,190 --> 00:01:16,537
 Steigen die Zinsen, wackeln
 zuerst Tech-Aktien wie Halbleiter,
 
 25
-00:01:16,754 --> 00:01:18,644
+00:01:16,537 --> 00:01:18,427
 die man für künftige Gewinne kauft.
 
 26
-00:01:19,024 --> 00:01:23,498
+00:01:18,807 --> 00:01:23,282
 Stellen Sie sich also vor, Sie
 schauen am 4. August 2022 auf SOXL.
 
 27
-00:01:23,878 --> 00:01:27,770
+00:01:23,662 --> 00:01:27,387
 SOXL lag 90,3 % über seinem
 Tief von vor einem Monat.
 
 28
-00:01:28,150 --> 00:01:30,537
+00:01:27,767 --> 00:01:30,155
 In der Zwischenzeit hatte
 der Fed-Chef gesagt,
 
 29
-00:01:30,537 --> 00:01:32,717
+00:01:30,155 --> 00:01:32,335
 das Tempo der Zinserhöhungen könne sinken.
 
 30
-00:01:33,097 --> 00:01:35,569
+00:01:32,715 --> 00:01:35,187
 Die Rendite 10-jähriger
 US-Staatsanleihen ist der Zins,
 
 31
-00:01:35,569 --> 00:01:38,941
+00:01:35,187 --> 00:01:38,559
 den die US-Regierung für 10 Jahre Kredit
 zahlt, täglich vom Markt bestimmt.
 
 32
-00:01:39,321 --> 00:01:41,359
+00:01:38,939 --> 00:01:41,008
 Auch diese 10-jährige
 Rendite und der Ölpreis
 
 33
-00:01:41,359 --> 00:01:43,261
+00:01:41,008 --> 00:01:42,940
 waren einen Monat lang gemeinsam gefallen.
 
 34
-00:01:43,641 --> 00:01:45,550
+00:01:43,320 --> 00:01:45,230
 Der Boden schien bereits
 hinter uns zu liegen.
 
 35
-00:01:45,930 --> 00:01:50,413
+00:01:45,610 --> 00:01:50,092
 Würden Sie diese Erholung für
 echt halten oder für falsch?
 
 36
-00:01:50,793 --> 00:01:54,633
+00:01:50,472 --> 00:01:54,312
 Wer sie für echt hielt und an dem Tag
 kaufte, musste große Verluste aushalten.
 
 37
-00:01:55,013 --> 00:01:56,319
+00:01:54,692 --> 00:01:55,998
 Die Erholung war falsch:
 
 38
-00:01:56,319 --> 00:02:00,020
+00:01:55,998 --> 00:01:59,700
 Vom Kurs an diesem Tag bis zum Boden
 im Oktober fiel SOXL um 68,6 %.
 
 39
-00:02:00,400 --> 00:02:03,112
+00:02:00,080 --> 00:02:02,888
 Ende August sagte der Fed-Chef,
 zuerst komme die Inflation,
 
 40
-00:02:03,112 --> 00:02:05,640
+00:02:02,888 --> 00:02:05,506
 und sprach von Schmerzen für
 Haushalte und Unternehmen.
 
 41
-00:02:06,020 --> 00:02:08,729
+00:02:05,886 --> 00:02:08,659
 Und am 21. September, als die
 Zinsen erneut kräftig stiegen,
 
 42
-00:02:08,729 --> 00:02:10,445
+00:02:08,659 --> 00:02:10,416
 fiel der Kurs unter das Tief vom Juli.
 
 43
-00:02:10,825 --> 00:02:13,831
+00:02:10,796 --> 00:02:13,803
 Solche falschen Erholungen
 gab es nicht nur einmal.
 
 44
-00:02:14,211 --> 00:02:15,733
+00:02:14,183 --> 00:02:15,705
 Eine große Erholung heißt:
 
 45
-00:02:15,733 --> 00:02:19,362
+00:02:15,705 --> 00:02:19,333
 Der Kurs liegt mehr als 30 %
 über dem bis dahin tiefsten Wert.
 
 46
-00:02:19,742 --> 00:02:21,651
+00:02:19,713 --> 00:02:21,634
 Fällt er danach wieder unter dieses Tief,
 
 47
-00:02:21,651 --> 00:02:24,072
+00:02:21,634 --> 00:02:24,071
 ist sie falsch, fällt er
 nie darunter, ist sie echt.
 
 48
-00:02:24,452 --> 00:02:28,958
+00:02:24,451 --> 00:02:28,956
 In diesen drei Abstürzen gab es neun große
 Erholungen, sechs davon waren falsch.
 
 49
-00:02:29,338 --> 00:02:32,650
+00:02:29,336 --> 00:02:32,649
 Wer am Gipfel einer
 falschen Erholung kaufte,
 
 50
-00:02:32,650 --> 00:02:36,846
+00:02:32,649 --> 00:02:36,845
 verlor bis zum Boden mindestens
 68,6 % und bis zu 86,4 %.
 
 51
-00:02:37,226 --> 00:02:40,329
+00:02:37,225 --> 00:02:40,328
 In allen sechs Fällen blieb die
 Belastung hinter dem Absturz bestehen.
 
 52
-00:02:40,709 --> 00:02:44,572
+00:02:40,708 --> 00:02:44,469
 Bei den vier von 2022 hielten
 Inflation und Zinserhöhungen an,
 
 53
-00:02:44,572 --> 00:02:48,436
+00:02:44,469 --> 00:02:48,230
 bei den zwei von 2024 Zweifel,
 ob KI-Chips sich gut verkaufen.
 
 54
-00:02:48,816 --> 00:02:52,154
+00:02:48,610 --> 00:02:51,957
 Und als sie wieder wuchs, wurde am
 selben Tag das Tief unterschritten.
 
 55
-00:02:52,534 --> 00:02:54,773
+00:02:52,337 --> 00:02:54,577
 Wann kam dann die echte Erholung?
 
 56
-00:02:55,773 --> 00:02:58,901
+00:02:55,577 --> 00:02:58,704
 2022 lag der echte Boden am 14. Oktober.
 
 57
-00:02:59,281 --> 00:03:02,173
+00:02:59,084 --> 00:03:01,928
 Kurz davor fiel die Inflation
 höher aus als erwartet,
 
 58
-00:03:02,173 --> 00:03:04,574
+00:03:01,928 --> 00:03:04,289
 und es kamen Beschränkungen
 für Chipexporte.
 
 59
-00:03:04,954 --> 00:03:07,628
+00:03:04,669 --> 00:03:07,390
 Doch eine Woche später
 hieß es in einem Bericht,
 
 60
-00:03:07,628 --> 00:03:11,027
+00:03:07,390 --> 00:03:10,849
 die Fed wolle über kleinere
 Zinsschritte ab Dezember beraten.
 
 61
-00:03:11,407 --> 00:03:16,644
+00:03:11,229 --> 00:03:16,466
 Am 25. Oktober lag SOXL 33,6 % über dem
 Boden, damit war es eine große Erholung.
 
 62
-00:03:17,024 --> 00:03:20,374
+00:03:16,846 --> 00:03:20,196
 Am 2. November erhöhte die Fed
 die Zinsen noch einmal kräftig,
 
 63
-00:03:20,374 --> 00:03:22,806
+00:03:20,196 --> 00:03:22,628
 sagte aber, sie könne
 das Tempo nun drosseln.
 
 64
-00:03:23,186 --> 00:03:26,162
+00:03:23,008 --> 00:03:26,243
 Und im Dezember erhöhte sie die Zinsen
 tatsächlich weniger stark als zuvor.
 
 65
-00:03:26,542 --> 00:03:29,502
+00:03:26,623 --> 00:03:29,583
 Danach fiel SOXL nie wieder
 unter den Boden vom Oktober.
 
 66
-00:03:29,882 --> 00:03:32,116
+00:03:29,963 --> 00:03:32,197
 Und im Mai 2023 übertraf es sogar den
 
 67
-00:03:32,116 --> 00:03:34,712
+00:03:32,197 --> 00:03:34,793
 Gipfel der falschen
 Erholung vom 4. August.
 
 68
-00:03:35,092 --> 00:03:38,320
+00:03:35,173 --> 00:03:38,401
 Es dauerte also 9,7 Monate,
 diesen Kurs zurückzugewinnen.
 
 69
-00:03:38,700 --> 00:03:41,660
+00:03:38,781 --> 00:03:41,741
 2020 und 2025 war es genauso.
 
 70
-00:03:42,040 --> 00:03:44,445
+00:03:42,121 --> 00:03:44,527
 2020 brach der Markt aus
 Angst vor Corona ein.
 
 71
-00:03:44,825 --> 00:03:46,605
+00:03:44,907 --> 00:03:46,687
 Am Tag, nachdem die Fed beschlossen hatte,
 
 72
-00:03:46,605 --> 00:03:49,825
+00:03:46,687 --> 00:03:49,907
 so viel Geld wie nötig bereitzustellen,
 bestätigte sich eine große Erholung.
 
 73
-00:03:50,205 --> 00:03:53,068
+00:03:50,287 --> 00:03:53,025
 Im November übertraf es sogar
 das Hoch vor dem Absturz.
 
 74
-00:03:53,448 --> 00:03:55,037
+00:03:53,405 --> 00:03:54,994
 2025 brach es im Zollschock ein,
 
 75
-00:03:55,037 --> 00:03:57,620
+00:03:54,994 --> 00:03:57,577
 und als ein Zollaufschub
 um 90 Tage verkündet wurde,
 
 76
-00:03:57,620 --> 00:04:00,103
+00:03:57,577 --> 00:04:00,060
 bestätigte sich am selben
 Tag eine große Erholung.
 
 77
-00:04:00,483 --> 00:04:03,751
+00:04:00,440 --> 00:04:03,708
 Im Oktober übertraf es den Gipfel
 der falschen Erholung davor.
 
 78
-00:04:04,131 --> 00:04:06,767
+00:04:04,088 --> 00:04:06,724
 Was war also anders als bei
 den falschen Erholungen?
 
 79
-00:04:07,767 --> 00:04:09,648
+00:04:07,724 --> 00:04:09,571
 Entscheidend ist, ob
 sich die Hauptbelastung,
 
 80
-00:04:09,648 --> 00:04:12,533
+00:04:09,571 --> 00:04:12,404
 die den Markt kurz vor dem Boden
 nach unten zog, wirklich gelöst hat.
 
 81
-00:04:12,913 --> 00:04:15,811
+00:04:12,784 --> 00:04:15,682
 Als Hauptbelastung gelten die
 Nachrichten der Tage kurz vor dem Boden,
 
 82
-00:04:15,811 --> 00:04:17,053
+00:04:15,682 --> 00:04:16,924
 an denen der Index stark fiel.
 
 83
-00:04:17,433 --> 00:04:20,137
+00:04:17,304 --> 00:04:20,004
 2020 war das die Angst vor Corona,
 
 84
-00:04:20,137 --> 00:04:24,113
+00:04:20,004 --> 00:04:23,974
 2022 Inflation und
 Zinserhöhungen, 2025 die Zölle.
 
 85
-00:04:24,493 --> 00:04:27,604
+00:04:24,354 --> 00:04:27,337
 Alle drei echten Erholungen wurden
 durch Entscheidungen bestätigt,
 
 86
-00:04:27,604 --> 00:04:29,112
+00:04:27,337 --> 00:04:28,784
 die diese Belastung abmilderten.
 
 87
-00:04:29,492 --> 00:04:32,755
+00:04:29,164 --> 00:04:32,456
 2020 kam die große Erholung
 am Tag nach der Verkündung,
 
 88
-00:04:32,755 --> 00:04:34,772
+00:04:32,456 --> 00:04:34,491
 2025 direkt am Tag der Verkündung.
 
 89
-00:04:35,152 --> 00:04:37,959
+00:04:34,871 --> 00:04:37,799
 2022 kam zuerst ein Bericht, und
 bestätigt wurde die Erholung,
 
 90
-00:04:37,959 --> 00:04:39,905
+00:04:37,799 --> 00:04:39,830
 als im Dezember genau
 so entschieden wurde.
 
 91
-00:04:40,285 --> 00:04:43,295
+00:04:40,210 --> 00:04:43,657
 Bei den sechs falschen Erholungen
 gab es nie eine Entscheidung,
 
 92
-00:04:43,295 --> 00:04:45,349
+00:04:43,657 --> 00:04:46,010
 die die Hauptbelastung
 wirklich abmilderte.
 
 93
-00:04:45,729 --> 00:04:49,689
+00:04:46,390 --> 00:04:50,350
 Blieb die Belastung, brach die Erholung
 bei der nächsten schlechten Nachricht ein.
 
 94
-00:04:50,069 --> 00:04:53,919
+00:04:50,730 --> 00:04:54,580
 Auch wenn sich eine andere Belastung als
 die Hauptbelastung löste, half das nichts.
 
 95
-00:04:54,299 --> 00:04:57,504
+00:04:54,960 --> 00:04:58,165
 Im September 2024 erholte sich der
 Kurs am Tag nach einer Zinssenkung,
 
 96
-00:04:57,504 --> 00:05:00,983
+00:04:58,165 --> 00:05:01,645
 doch die Belastung vor dem Boden waren
 nicht die Zinsen, sondern KI-Zweifel.
 
 97
-00:05:01,363 --> 00:05:03,909
+00:05:02,025 --> 00:05:04,629
 Im Januar 2025 fiel der Kurs
 schließlich unter das Tief,
 
 98
-00:05:03,909 --> 00:05:06,091
+00:05:04,629 --> 00:05:06,862
 als der Schock um das
 chinesische KI-Unternehmen
 
 99
-00:05:06,091 --> 00:05:07,637
+00:05:06,862 --> 00:05:08,443
 DeepSeek diese Zweifel verstärkte.
 
 100
-00:05:08,017 --> 00:05:09,879
+00:05:08,823 --> 00:05:10,685
 Auch in diesem Absturz hielten Erholungen,
 
 101
-00:05:09,879 --> 00:05:11,786
+00:05:10,685 --> 00:05:12,591
 bei denen die Belastung
 blieb, nicht lange.
 
 102
-00:05:12,166 --> 00:05:15,804
+00:05:12,971 --> 00:05:16,532
 Am 28. Oktober, als die Fed
 die Zinsen unverändert ließ,
 
 103
-00:05:15,804 --> 00:05:19,182
+00:05:16,532 --> 00:05:19,838
 lag SOXL 30,7 % über dem
 Tief von sechs Tagen zuvor.
 
 104
-00:05:19,562 --> 00:05:22,415
+00:05:20,218 --> 00:05:23,071
 Doch bei der Zinsabstimmung
 stimmten zwei Mitglieder dagegen,
 
 105
-00:05:22,415 --> 00:05:23,912
+00:05:23,071 --> 00:05:24,568
 weil sie weiter erhöhen wollten.
 
 106
-00:05:24,292 --> 00:05:26,412
+00:05:24,948 --> 00:05:26,758
 Zwei Tage später war das Tief gebrochen.
 
 107
-00:05:26,792 --> 00:05:30,372
+00:05:27,138 --> 00:05:30,718
 Echte Erholungen kamen dagegen auch,
 wenn die Belastung nicht ganz verschwand.
 
 108
-00:05:30,752 --> 00:05:33,112
+00:05:31,098 --> 00:05:33,458
 Corona und Zölle blieben danach bestehen.
 
 109
-00:05:33,492 --> 00:05:36,834
+00:05:33,838 --> 00:05:37,180
 Doch als die Belastung, die den Markt
 kurz vor dem Boden nach unten zog,
 
 110
-00:05:36,834 --> 00:05:38,552
+00:05:37,180 --> 00:05:38,898
 nachließ, stand der Markt wieder auf.
 
 111
-00:05:38,932 --> 00:05:42,098
+00:05:39,278 --> 00:05:42,460
 2022 fiel der Halbleiterindex
 kurz vor dem Boden am Tag der
 
 112
-00:05:42,098 --> 00:05:45,854
+00:05:42,460 --> 00:05:46,236
 Inflationsdaten und am Tag der
 Exportbeschränkungen fast gleich stark.
 
 113
-00:05:46,234 --> 00:05:49,406
+00:05:46,616 --> 00:05:49,839
 Die Exportbeschränkungen blieben
 danach, doch der Markt erholte sich,
 
 114
-00:05:49,406 --> 00:05:52,164
+00:05:49,839 --> 00:05:52,642
 als der ganzjährige Druck von
 Inflation und Zinsen nachließ.
 
 115
-00:05:52,544 --> 00:05:54,399
+00:05:53,022 --> 00:05:54,877
 Allerdings sind es nur neun Fälle,
 
 116
-00:05:54,399 --> 00:05:58,491
+00:05:54,877 --> 00:05:58,969
 und welche Belastung die Hauptbelastung
 ist, erfordert wie 2022 ein Urteil.
 
 117
-00:05:58,871 --> 00:06:02,455
+00:05:59,349 --> 00:06:02,933
 Sehen Sie es daher nicht als feste
 Antwort, sondern als Maßstab zum Prüfen.
 
 118
-00:06:02,835 --> 00:06:06,169
+00:06:03,313 --> 00:06:06,647
 Welcher Seite ist die heutige
 Lage also näher, echt oder falsch?
 
 119
-00:06:07,169 --> 00:06:11,513
+00:06:07,647 --> 00:06:12,187
 Diesmal zogen vor dem Tief am 20.
 November Zweifel den Markt nach unten,
 
 120
-00:06:11,513 --> 00:06:13,624
+00:06:12,187 --> 00:06:14,394
 ob sich KI-Investitionen auszahlen.
 
 121
-00:06:14,004 --> 00:06:16,989
+00:06:14,774 --> 00:06:17,759
 Davor fiel der
 Halbleiterindex am stärksten
 
 122
-00:06:16,989 --> 00:06:20,112
+00:06:17,759 --> 00:06:20,882
 am 5. November um 12,2
 % und am 20. November,
 
 123
-00:06:20,112 --> 00:06:22,680
+00:06:20,882 --> 00:06:23,450
 dem bisher tiefsten Stand, um 10,7 %.
 
 124
-00:06:23,060 --> 00:06:26,214
+00:06:23,830 --> 00:06:26,929
 An beiden Tagen fiel die
 10-jährige Rendite sogar,
 
 125
-00:06:26,214 --> 00:06:29,810
+00:06:26,929 --> 00:06:30,462
 und KI-Chipwerte wie Micron
 fielen stärker als der Index.
 
 126
-00:06:30,190 --> 00:06:34,063
+00:06:30,842 --> 00:06:34,715
 Dazwischen, am 12. November, trat
 auch der CEO von Nvidia zurück.
 
 127
-00:06:34,443 --> 00:06:36,543
+00:06:35,095 --> 00:06:37,193
 Darunter liegen zudem
 Zinserhöhungen und der
 
 128
-00:06:36,543 --> 00:06:38,453
+00:06:37,193 --> 00:06:39,100
 durch den Iran-Krieg gestiegene Ölpreis.
 
 129
-00:06:38,833 --> 00:06:42,918
+00:06:39,480 --> 00:06:43,565
 Der Hintergrund gleicht also 2022,
 die Belastung vor dem Boden aber 2024,
 
 130
-00:06:42,918 --> 00:06:45,045
+00:06:43,565 --> 00:06:45,692
 als KI-Zweifel den Einbruch auslösten.
 
 131
-00:06:45,425 --> 00:06:47,628
+00:06:46,072 --> 00:06:48,275
 Damals waren beide
 großen Erholungen falsch.
 
 132
-00:06:48,008 --> 00:06:52,181
+00:06:48,655 --> 00:06:52,828
 Sehen wir uns drei Unterschiede zwischen
 der heutigen und einer echten Erholung an.
 
 133
-00:06:52,561 --> 00:06:55,561
+00:06:53,208 --> 00:06:56,208
 Erstens: Die Zinserhöhungen
 haben noch nicht aufgehört.
 
 134
-00:06:55,941 --> 00:06:57,852
+00:06:56,588 --> 00:06:58,372
 Im Oktober blieben die Zinsen gleich,
 
 135
-00:06:57,852 --> 00:07:01,363
+00:06:58,372 --> 00:07:01,650
 doch der Markt sieht eine erneute
 Erhöhung im Dezember zu über 95 %.
 
 136
-00:07:01,743 --> 00:07:05,485
+00:07:02,030 --> 00:07:05,772
 Auch die 10-jährige Rendite liegt
 mit 4,94 % höher als vor einem Jahr.
 
 137
-00:07:05,865 --> 00:07:08,177
+00:07:06,152 --> 00:07:08,549
 2022 hieß es eine Woche nach dem Boden,
 
 138
-00:07:08,177 --> 00:07:11,792
+00:07:08,549 --> 00:07:12,298
 die Fed wolle über kleinere
 Zinsschritte ab Dezember beraten.
 
 139
-00:07:12,172 --> 00:07:14,155
+00:07:12,678 --> 00:07:14,771
 Jetzt ist seit dem Tief
 eine Woche vergangen,
 
 140
-00:07:14,155 --> 00:07:16,842
+00:07:14,771 --> 00:07:17,608
 doch die Erwartung einer Erhöhung
 im Dezember überwiegt klar.
 
 141
-00:07:17,222 --> 00:07:19,495
+00:07:17,988 --> 00:07:20,564
 Zweitens: Der Ölpreis ist weiterhin hoch.
 
 142
-00:07:19,875 --> 00:07:22,636
+00:07:20,944 --> 00:07:23,808
 Öl liegt 19,4 % unter seinem Jahreshoch,
 
 143
-00:07:22,636 --> 00:07:26,294
+00:07:23,808 --> 00:07:27,602
 ist aber immer noch 52,8 %
 teurer als vor einem Jahr.
 
 144
-00:07:26,674 --> 00:07:29,370
+00:07:27,982 --> 00:07:30,678
 Seit dem 23. November ist es
 wieder um 6,8 % gestiegen,
 
 145
-00:07:29,370 --> 00:07:32,312
+00:07:30,678 --> 00:07:33,620
 und die Verhandlungen mit dem
 Iran haben noch kein Ergebnis.
 
 146
-00:07:32,692 --> 00:07:36,029
+00:07:34,000 --> 00:07:37,337
 Drittens: Auch die KI-Zweifel
 sind noch nicht ausgeräumt.
 
 147
-00:07:36,409 --> 00:07:41,265
+00:07:37,717 --> 00:07:42,584
 Am 17. November meldete Nvidia Umsatz und
 Gewinn über den Erwartungen der Analysten.
 
 148
-00:07:41,645 --> 00:07:44,463
+00:07:42,964 --> 00:07:45,909
 Doch das Tief kam am 20.
 November, drei Tage danach –
 
 149
-00:07:44,463 --> 00:07:47,335
+00:07:45,909 --> 00:07:48,910
 gute Zahlen allein haben die
 Zweifel nicht ausgeräumt.
 
 150
-00:07:47,715 --> 00:07:50,442
+00:07:49,290 --> 00:07:52,017
 Und am 23. November stieg Nvidia an einem
 
 151
-00:07:50,442 --> 00:07:53,302
+00:07:52,017 --> 00:07:54,877
 Tag um 31,5 % und führte
 diese Erholung an.
 
 152
-00:07:53,682 --> 00:07:57,171
+00:07:55,257 --> 00:07:58,746
 Doch die Berichte zum Grund gehen
 auseinander, und die Zinsen sind gleich –
 
 153
-00:07:57,171 --> 00:07:59,404
+00:07:58,746 --> 00:08:00,979
 kaum ein Zeichen, dass
 die Belastung gelöst ist.
 
 154
-00:07:59,784 --> 00:08:01,284
+00:08:01,359 --> 00:08:02,859
 Auch Experten sind uneins.
 
 155
-00:08:01,664 --> 00:08:04,264
+00:08:03,239 --> 00:08:05,618
 Die einen sagen, Halbleiter
 seien zu stark gefallen,
 
 156
-00:08:04,264 --> 00:08:07,064
+00:08:05,618 --> 00:08:08,179
 die anderen, das Tief müsse
 noch einmal getestet werden.
 
 157
-00:08:07,444 --> 00:08:11,283
+00:08:08,559 --> 00:08:12,399
 Anders als bei echten Erholungen ist
 bei allen drei noch nichts gelöst.
 
 158
-00:08:11,663 --> 00:08:14,484
+00:08:12,779 --> 00:08:15,599
 Deshalb ist die Erholung
 derzeit eher falsch als echt.
 
 159
-00:08:14,864 --> 00:08:17,583
+00:08:15,979 --> 00:08:18,699
 Wie sollte man in dieser
 Lage also reagieren?
 
 160
-00:08:18,583 --> 00:08:21,950
+00:08:22,699 --> 00:08:26,299
 Vorerst sollte man den Anteil nicht
 stark erhöhen, sondern abwarten.
 
 161
-00:08:22,330 --> 00:08:26,660
+00:08:26,679 --> 00:08:31,009
 Halten Sie auch genug freies Geld bereit,
 um für weitere Verluste gewappnet zu sein.
 
 162
-00:08:27,040 --> 00:08:28,599
+00:08:31,389 --> 00:08:32,948
 Wer schon im Minus feststeckt,
 
 163
-00:08:28,599 --> 00:08:32,340
+00:08:32,948 --> 00:08:36,689
 kann bei kurzen Anstiegen einen Teil
 verkaufen, um Reserven zu schaffen.
 
 164
-00:08:32,720 --> 00:08:35,286
+00:08:37,069 --> 00:08:39,874
 Und achten Sie bei jeder
 wichtigen Meldung darauf,
 
 165
-00:08:35,286 --> 00:08:38,109
+00:08:39,874 --> 00:08:42,960
 wohin sich Zinsen, Ölpreis
 und Konjunkturdaten bewegen.
 
 166
-00:08:38,489 --> 00:08:43,331
+00:08:43,340 --> 00:08:48,182
 Vom 1. bis 4. Dezember, US-Zeit,
 folgen wichtige Wirtschaftsdaten.
 
 167
-00:08:43,711 --> 00:08:44,881
+00:08:48,562 --> 00:08:49,729
 Am 1. Dezember kommen der
 
 168
-00:08:44,881 --> 00:08:47,453
+00:08:49,729 --> 00:08:52,295
 Industrie-Einkaufsmanagerindex
 und die offenen Stellen,
 
 169
-00:08:47,453 --> 00:08:49,044
+00:08:52,295 --> 00:08:53,882
 am 3. der Index für Dienstleister.
 
 170
-00:08:49,424 --> 00:08:52,191
+00:08:54,262 --> 00:08:57,030
 Und am 4. kommen die
 Arbeitsmarktdaten für November.
 
 171
-00:08:52,571 --> 00:08:54,831
+00:08:57,410 --> 00:08:59,670
 Je nach Ergebnis kann es
 kurz steigen oder fallen,
 
 172
-00:08:54,831 --> 00:08:56,504
+00:08:59,670 --> 00:09:01,343
 und die Schwankungen können zunehmen.
 
 173
-00:08:56,884 --> 00:08:59,346
+00:09:01,723 --> 00:09:04,138
 Lassen Sie sich also nicht von
 kurzen Bewegungen mitreißen
 
 174
-00:08:59,346 --> 00:09:01,724
+00:09:04,138 --> 00:09:06,469
 und beobachten Sie die Stimmung
 bis zum nächsten Termin.
 
 175
-00:09:02,104 --> 00:09:04,323
+00:09:06,849 --> 00:09:09,139
 Am 9. Dezember steht der Zinsentscheid an.
 
 176
-00:09:04,703 --> 00:09:06,566
+00:09:09,519 --> 00:09:11,382
 Selbst bei einer Erhöhung
 ist entscheidend,
 
 177
-00:09:06,566 --> 00:09:08,733
+00:09:11,382 --> 00:09:13,549
 ob es heißt, man werde die
 Erhöhungen nun beenden.
 
 178
-00:09:09,113 --> 00:09:11,554
+00:09:13,929 --> 00:09:16,370
 Fällt das bis hierhin
 einigermaßen gut aus,
 
 179
-00:09:11,554 --> 00:09:15,983
+00:09:16,370 --> 00:09:20,799
 kann sich ein schrittweiser Kauf lohnen
 – außer bei Halbleiter- und KI-Aktien.
 
 180
-00:09:16,363 --> 00:09:20,325
+00:09:21,179 --> 00:09:24,938
 Am selben Tag legt Broadcom
 nach Börsenschluss Zahlen vor,
 
 181
-00:09:20,325 --> 00:09:22,237
+00:09:24,938 --> 00:09:26,753
 Micron dann am 17. Dezember.
 
 182
-00:09:22,617 --> 00:09:26,543
+00:09:27,133 --> 00:09:30,723
 Bei beiden zählt, ob der Umsatz mit
 KI-Chips die Erwartungen übertrifft,
 
 183
-00:09:26,543 --> 00:09:28,615
+00:09:30,723 --> 00:09:32,617
 und der Ausblick aufs nächste Quartal.
 
 184
-00:09:28,995 --> 00:09:31,087
+00:09:32,997 --> 00:09:34,944
 Allerdings lagen die Zahlen von Broadcom
 
 185
-00:09:31,087 --> 00:09:33,335
+00:09:34,944 --> 00:09:37,037
 auch letzten Dezember
 über den Erwartungen.
 
 186
-00:09:33,715 --> 00:09:38,034
+00:09:37,417 --> 00:09:41,536
 Doch als Broadcom sagte, die Marge
 sinke, je mehr der KI-Umsatz wachse,
 
 187
-00:09:38,034 --> 00:09:41,501
+00:09:41,536 --> 00:09:44,843
 fiel die Aktie am nächsten
 Tag um 11,4 % – also Vorsicht.
 
 188
-00:09:41,881 --> 00:09:43,927
+00:09:45,223 --> 00:09:47,266
 Zinsentscheide gibt es achtmal im Jahr,
 
 189
-00:09:43,927 --> 00:09:46,341
+00:09:47,266 --> 00:09:49,676
 der nächste ist am 27.
 Januar nächsten Jahres.
 
 190
-00:09:46,721 --> 00:09:50,971
+00:09:50,056 --> 00:09:54,406
 Erst wenn die Erhöhungen dort wirklich
 enden, ist die Zinsbelastung gelöst.
 
 191
-00:09:51,351 --> 00:09:54,233
+00:09:54,786 --> 00:09:57,761
 Von einem echten Aufwärtstrend
 bei SOXL kann man erst sprechen,
 
 192
-00:09:54,233 --> 00:09:56,246
+00:09:57,761 --> 00:09:59,838
 wenn die Zahlen beider
 Firmen die KI-Zweifel
 
 193
-00:09:56,246 --> 00:09:58,671
+00:09:59,838 --> 00:10:02,341
 ausräumen und die Zinserhöhungen
 am 27. Januar enden.
 
 194
-00:09:59,051 --> 00:10:02,024
+00:10:02,721 --> 00:10:05,694
 Wer bis dahin wartet, verpasst
 womöglich einen Teil der Gewinne,
 
 195
-00:10:02,024 --> 00:10:03,511
+00:10:05,694 --> 00:10:07,181
 weil der Kurs dann schon steigt.
 
 196
-00:10:03,891 --> 00:10:06,159
+00:10:07,561 --> 00:10:09,829
 Trotzdem ist es sicherer, erst zu kaufen,
 
 197
-00:10:06,159 --> 00:10:08,592
+00:10:09,829 --> 00:10:12,262
 wenn ein echter
 Aufwärtstrend bestätigt ist.

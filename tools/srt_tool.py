@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.11 — 2026-11-11 — 숫자로 시작하는 파트 라벨('-2020년 폭락' · '-20번의 반등')을 라벨로 (사용자 지시 2026-11-11 "이거 2개 대본 가장 최근에 수정한게 맞아? 확인해봐 마이너스로 읽는 이상한 부분도 있는데"):
+# VERSION: v1.12 — 2026-11-30 — check: 대본 폴더 package.json "gap_cards"(음성 없는 화면을 문장 사이에 끼움 — tools/gap_cards.py) 자리의 빈 시간은 화면 길이 이상이면 허용 (사용자 지시 "5장으로 넘어가지전 3초간 화면").
+# (v1.11) — 2026-11-11 — 숫자로 시작하는 파트 라벨('-2020년 폭락' · '-20번의 반등')을 라벨로 (사용자 지시 2026-11-11 "이거 2개 대본 가장 최근에 수정한게 맞아? 확인해봐 마이너스로 읽는 이상한 부분도 있는데"):
 #          v1.4 의 '-숫자 = 음수 금액 문장' 규칙 때문에 반등 편 라벨 4개가 문장이 되어 TTS 가 '마이너스 …'로 읽고 뒤 파트 이름도 '판별법'으로 남음.
 #          이제 '-숫자…' 줄은 문장 끝 부호(. ? ! … 닫는 따옴표·괄호)가 있을 때만 문장, 없으면 라벨 (is_label · SENT_END). tts_narration·board_check 도 이 함수를 씀.
 # (v1.10 — 2026-10-25 — 주식(stock/) 대본도 자막을 화면에 굽는다 — 경로로 'line' 을 고르던 규칙을 뺌 (사용자 지시 2026-10-25 "한글 문구는 사용하지 말고 자막만 달도록 해" — 종이인형극 주식 영상, 일본 축제 편처럼).
@@ -542,6 +543,18 @@ def check(txt, srt, expect=None, layout=None):
         if gap < CARD_GAP_MIN:
             problems.append(f"고지 공백: 문장 {n} 뒤 {gap:.2f}초 (최소 {CARD_GAP_MIN}초를 SRT 안에)")
     card_ks = {sent_end_idx.get(n) for n in card_after}
+    # v1.12 음성 없는 화면을 문장 사이에 끼운 편 (대본 폴더 package.json "gap_cards" — tools/gap_cards.py): 그 자리 빈 시간은 화면 길이 이상이면 허용
+    try:
+        _pj = Path(txt).parent / "package.json"
+        _gc = json.loads(_pj.read_text("utf-8")).get("gap_cards") or [] if _pj.exists() else []
+    except (OSError, ValueError):
+        _gc = []
+    for c in _gc:
+        k = sent_end_idx.get(int(c["before_sentence"]) - 1)
+        gap = next((gp_ for kk, gp_ in gaps if kk == k), 0.0) if k else 0.0
+        if gap + EPS < float(c["seconds"]):
+            problems.append(f"끼운 화면: 문장 {int(c['before_sentence']) - 1} 뒤 {gap:.2f}초 < 화면 {c['seconds']}초 (gap_cards.py srt 를 다시)")
+        card_ks.add(k)
     for k, gap in gaps:
         if k not in card_ks:
             problems.append(f"자막 {k}–{k + 1}: 빈 시간 {gap:.3f}초 (고지 카드 자리 말고는 이어 붙임)")

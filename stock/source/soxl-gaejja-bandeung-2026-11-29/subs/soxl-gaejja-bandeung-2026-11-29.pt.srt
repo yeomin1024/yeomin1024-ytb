@@ -63,868 +63,868 @@ de 2024 e chegou ao
 fundo em abril de 2025.
 
 14
-00:00:49,069 --> 00:00:51,411
+00:00:49,069 --> 00:00:51,383
 Dessas, só em 2022 o mercado desabou com
 
 15
-00:00:51,411 --> 00:00:53,988
+00:00:51,383 --> 00:00:53,929
 juros e petróleo subindo
 juntos, como agora.
 
 16
-00:00:54,368 --> 00:00:57,349
+00:00:54,309 --> 00:00:57,105
 Em 2022, com a guerra
 entre Rússia e Ucrânia,
 
 17
-00:00:57,349 --> 00:01:01,258
+00:00:57,105 --> 00:01:00,772
 o petróleo chegou a ficar 92,1%
 mais caro que um ano antes.
 
 18
-00:01:01,638 --> 00:01:03,118
+00:01:01,152 --> 00:01:02,632
 O Fed, o banco central dos EUA,
 
 19
-00:01:03,118 --> 00:01:05,647
+00:01:02,632 --> 00:01:05,161
 subiu os juros o ano inteiro
 para segurar a inflação.
 
 20
-00:01:06,027 --> 00:01:08,320
+00:01:05,541 --> 00:01:07,922
 Desta vez também, com a guerra do Irã,
 
 21
-00:01:08,320 --> 00:01:13,027
+00:01:07,922 --> 00:01:12,810
 o petróleo chegou a ficar 86,5% mais
 caro, e o Fed subiu os juros em setembro.
 
 22
-00:01:13,407 --> 00:01:16,093
+00:01:13,190 --> 00:01:15,876
 Quando os juros sobem, ações
 de tecnologia como as de chips,
 
 23
-00:01:16,093 --> 00:01:18,644
+00:01:15,876 --> 00:01:18,427
 compradas pelo lucro futuro,
 são as primeiras a balançar.
 
 24
-00:01:19,024 --> 00:01:23,498
+00:01:18,807 --> 00:01:23,282
 Então imagine que você está olhando
 o SOXL em 4 de agosto de 2022.
 
 25
-00:01:23,878 --> 00:01:27,770
+00:01:23,662 --> 00:01:27,387
 O SOXL estava 90,3% acima
 da mínima de um mês antes.
 
 26
-00:01:28,150 --> 00:01:30,507
+00:01:27,767 --> 00:01:30,125
 Nesse meio-tempo, o
 presidente do Fed tinha dito
 
 27
-00:01:30,507 --> 00:01:32,717
+00:01:30,125 --> 00:01:32,335
 que o ritmo de alta dos
 juros podia diminuir.
 
 28
-00:01:33,097 --> 00:01:36,065
+00:01:32,715 --> 00:01:35,683
 O rendimento do Tesouro dos EUA
 de 10 anos é o juro que o governo
 
 29
-00:01:36,065 --> 00:01:38,941
+00:01:35,683 --> 00:01:38,559
 paga por 10 anos de empréstimo,
 definido pelo mercado todo dia.
 
 30
-00:01:39,321 --> 00:01:43,261
+00:01:38,939 --> 00:01:42,940
 Esse rendimento de 10 anos e o petróleo
 também vinham caindo juntos havia um mês.
 
 31
-00:01:43,641 --> 00:01:45,550
+00:01:43,320 --> 00:01:45,230
 Parecia que o fundo já
 tinha ficado para trás.
 
 32
-00:01:45,930 --> 00:01:50,413
+00:01:45,610 --> 00:01:50,092
 E você, veria essa recuperação
 como verdadeira ou falsa?
 
 33
-00:01:50,793 --> 00:01:53,062
+00:01:50,472 --> 00:01:52,741
 Se achasse que era verdadeira
 e comprasse nesse dia,
 
 34
-00:01:53,062 --> 00:01:54,633
+00:01:52,741 --> 00:01:54,312
 teria que aguentar uma grande perda.
 
 35
-00:01:55,013 --> 00:01:56,499
+00:01:54,692 --> 00:01:56,178
 Essa recuperação era falsa:
 
 36
-00:01:56,499 --> 00:02:00,020
+00:01:56,178 --> 00:01:59,700
 do preço desse dia até o fundo
 de outubro, a queda foi de 68,6%.
 
 37
-00:02:00,400 --> 00:02:02,976
+00:02:00,080 --> 00:02:02,748
 No fim de agosto, o presidente
 do Fed disse que primeiro ia
 
 38
-00:02:02,976 --> 00:02:05,640
+00:02:02,748 --> 00:02:05,506
 controlar a inflação e falou da
 dor para famílias e empresas.
 
 39
-00:02:06,020 --> 00:02:09,018
+00:02:05,886 --> 00:02:08,955
 E em 21 de setembro, dia em que
 os juros subiram forte de novo,
 
 40
-00:02:09,018 --> 00:02:10,445
+00:02:08,955 --> 00:02:10,416
 a mínima de julho foi rompida.
 
 41
-00:02:10,825 --> 00:02:13,831
+00:02:10,796 --> 00:02:13,803
 Essa falsa recuperação
 não aconteceu só uma vez.
 
 42
-00:02:14,211 --> 00:02:16,816
+00:02:14,183 --> 00:02:16,788
 Uma grande recuperação
 é quando o preço fica
 
 43
-00:02:16,816 --> 00:02:19,362
+00:02:16,788 --> 00:02:19,333
 mais de 30% acima do
 menor valor até então.
 
 44
-00:02:19,742 --> 00:02:21,857
+00:02:19,713 --> 00:02:21,841
 Se depois essa mínima for rompida de novo,
 
 45
-00:02:21,857 --> 00:02:24,072
+00:02:21,841 --> 00:02:24,071
 é falsa; se nunca for
 rompida, é verdadeira.
 
 46
-00:02:24,452 --> 00:02:28,958
+00:02:24,451 --> 00:02:28,956
 Nessas três quedas houve nove grandes
 recuperações, e seis delas foram falsas.
 
 47
-00:02:29,338 --> 00:02:33,128
+00:02:29,336 --> 00:02:33,126
 Quem comprou no topo de uma
 falsa recuperação viu uma
 
 48
-00:02:33,128 --> 00:02:36,846
+00:02:33,126 --> 00:02:36,845
 queda até o fundo de no
 mínimo 68,6% e de até 86,4%.
 
 49
-00:02:37,226 --> 00:02:40,329
+00:02:37,225 --> 00:02:40,328
 Nos seis casos, o fator negativo
 que puxou a queda continuava lá.
 
 50
-00:02:40,709 --> 00:02:44,540
+00:02:40,708 --> 00:02:44,437
 Nas quatro de 2022, seguiram
 a inflação e a alta dos juros;
 
 51
-00:02:44,540 --> 00:02:48,436
+00:02:44,437 --> 00:02:48,230
 nas duas de 2024, a dúvida se
 os chips de IA iam vender bem.
 
 52
-00:02:48,816 --> 00:02:52,154
+00:02:48,610 --> 00:02:51,957
 E, no dia em que esse fator negativo
 voltou a crescer, a mínima foi rompida.
 
 53
-00:02:52,534 --> 00:02:54,773
+00:02:52,337 --> 00:02:54,577
 Então, quando foi a
 recuperação verdadeira?
 
 54
-00:02:55,773 --> 00:02:58,901
+00:02:55,577 --> 00:02:58,704
 Em 2022, o fundo verdadeiro
 foi em 14 de outubro.
 
 55
-00:02:59,281 --> 00:03:02,282
+00:02:59,084 --> 00:03:02,035
 Logo antes do fundo, a inflação
 veio acima do esperado,
 
 56
-00:03:02,282 --> 00:03:04,574
+00:03:02,035 --> 00:03:04,289
 e saíram restrições à exportação de chips.
 
 57
-00:03:04,954 --> 00:03:07,960
+00:03:04,669 --> 00:03:07,728
 Mas, uma semana depois,
 saiu uma notícia de que o
 
 58
-00:03:07,960 --> 00:03:11,027
+00:03:07,728 --> 00:03:10,849
 Fed discutiria altas menores
 a partir de dezembro.
 
 59
-00:03:11,407 --> 00:03:14,457
+00:03:11,229 --> 00:03:14,279
 Em 25 de outubro, o SOXL
 estava 33,6% acima do fundo,
 
 60
-00:03:14,457 --> 00:03:16,644
+00:03:14,279 --> 00:03:16,466
 o que fez dela uma grande recuperação.
 
 61
-00:03:17,024 --> 00:03:20,378
+00:03:16,846 --> 00:03:20,200
 Em 2 de novembro, o Fed subiu
 os juros forte mais uma vez,
 
 62
-00:03:20,378 --> 00:03:22,806
+00:03:20,200 --> 00:03:22,628
 mas disse que agora podia reduzir o ritmo.
 
 63
-00:03:23,186 --> 00:03:26,162
+00:03:23,008 --> 00:03:26,243
 E, em dezembro, de fato subiu
 os juros menos que antes.
 
 64
-00:03:26,542 --> 00:03:29,502
+00:03:26,623 --> 00:03:29,583
 Depois disso, o SOXL não voltou
 a romper o fundo de outubro.
 
 65
-00:03:29,882 --> 00:03:34,712
+00:03:29,963 --> 00:03:34,793
 E, em maio de 2023, superou até o topo
 da falsa recuperação de 4 de agosto.
 
 66
-00:03:35,092 --> 00:03:38,320
+00:03:35,173 --> 00:03:38,401
 Ou seja, levou 9,7 meses
 para recuperar aquele preço.
 
 67
-00:03:38,700 --> 00:03:41,660
+00:03:38,781 --> 00:03:41,741
 Em 2020 e 2025 foi a mesma coisa.
 
 68
-00:03:42,040 --> 00:03:44,445
+00:03:42,121 --> 00:03:44,527
 Em 2020, o mercado desabou
 com o medo da covid.
 
 69
-00:03:44,825 --> 00:03:48,251
+00:03:44,907 --> 00:03:48,333
 E, no dia seguinte à decisão do Fed
 de injetar todo o dinheiro necessário,
 
 70
-00:03:48,251 --> 00:03:49,825
+00:03:48,333 --> 00:03:49,907
 a grande recuperação se confirmou.
 
 71
-00:03:50,205 --> 00:03:53,068
+00:03:50,287 --> 00:03:53,025
 Em novembro daquele ano, superou
 até a máxima de antes da queda.
 
 72
-00:03:53,448 --> 00:03:55,473
+00:03:53,405 --> 00:03:55,430
 Em 2025, desabou com o choque das tarifas,
 
 73
-00:03:55,473 --> 00:03:57,836
+00:03:55,430 --> 00:03:57,793
 e a grande recuperação se
 confirmou no dia em que
 
 74
-00:03:57,836 --> 00:04:00,103
+00:03:57,793 --> 00:04:00,060
 anunciaram o adiamento
 das tarifas por 90 dias.
 
 75
-00:04:00,483 --> 00:04:03,751
+00:04:00,440 --> 00:04:03,708
 Em outubro daquele ano, superou o topo
 da falsa recuperação logo anterior.
 
 76
-00:04:04,131 --> 00:04:06,767
+00:04:04,088 --> 00:04:06,724
 Então, o que foi diferente
 das falsas recuperações?
 
 77
-00:04:07,767 --> 00:04:10,051
+00:04:07,724 --> 00:04:09,966
 É se o principal fator
 negativo que derrubou o
 
 78
-00:04:10,051 --> 00:04:12,533
+00:04:09,966 --> 00:04:12,404
 mercado logo antes do fundo
 foi de fato resolvido.
 
 79
-00:04:12,913 --> 00:04:15,003
+00:04:12,784 --> 00:04:14,874
 Consideramos principal fator
 negativo as notícias dos
 
 80
-00:04:15,003 --> 00:04:17,053
+00:04:14,874 --> 00:04:16,924
 dias em que o índice caiu
 forte logo antes do fundo.
 
 81
-00:04:17,433 --> 00:04:20,065
+00:04:17,304 --> 00:04:19,932
 Esse fator foi o medo da covid em 2020,
 
 82
-00:04:20,065 --> 00:04:24,113
+00:04:19,932 --> 00:04:23,974
 a inflação e a alta dos juros
 em 2022, e as tarifas em 2025.
 
 83
-00:04:24,493 --> 00:04:26,874
+00:04:24,354 --> 00:04:26,638
 As três recuperações
 verdadeiras foram confirmadas
 
 84
-00:04:26,874 --> 00:04:29,112
+00:04:26,638 --> 00:04:28,784
 por decisões que aliviaram
 esse fator negativo.
 
 85
-00:04:29,492 --> 00:04:33,061
+00:04:29,164 --> 00:04:32,765
 Em 2020, a grande recuperação veio no
 dia seguinte ao anúncio da decisão;
 
 86
-00:04:33,061 --> 00:04:34,772
+00:04:32,765 --> 00:04:34,491
 em 2025, no próprio dia do anúncio.
 
 87
-00:04:35,152 --> 00:04:36,646
+00:04:34,871 --> 00:04:36,430
 Em 2022, primeiro saiu a notícia,
 
 88
-00:04:36,646 --> 00:04:39,905
+00:04:36,430 --> 00:04:39,830
 e a confirmação veio quando essa
 decisão foi de fato tomada em dezembro.
 
 89
-00:04:40,285 --> 00:04:41,739
+00:04:40,210 --> 00:04:41,875
 Nas seis falsas recuperações,
 
 90
-00:04:41,739 --> 00:04:45,349
+00:04:41,875 --> 00:04:46,010
 nunca saiu uma decisão que de fato
 aliviasse o principal fator negativo.
 
 91
-00:04:45,729 --> 00:04:47,368
+00:04:46,390 --> 00:04:48,029
 Com o fator negativo ainda presente,
 
 92
-00:04:47,368 --> 00:04:49,689
+00:04:48,029 --> 00:04:50,350
 as recuperações desabaram
 na notícia ruim seguinte.
 
 93
-00:04:50,069 --> 00:04:53,919
+00:04:50,730 --> 00:04:54,580
 Resolver outro fator negativo, que
 não o principal, também não adiantou.
 
 94
-00:04:54,299 --> 00:04:57,349
+00:04:54,960 --> 00:04:58,011
 Em setembro de 2024, houve alta no
 dia seguinte a um corte de juros,
 
 95
-00:04:57,349 --> 00:05:00,983
+00:04:58,011 --> 00:05:01,645
 mas o fator negativo antes do fundo não
 eram os juros, e sim a dúvida sobre a IA.
 
 96
-00:05:01,363 --> 00:05:04,447
+00:05:02,025 --> 00:05:05,180
 No fim, em janeiro de 2025, a
 mínima foi rompida no dia em
 
 97
-00:05:04,447 --> 00:05:07,637
+00:05:05,180 --> 00:05:08,443
 que o choque da chinesa de IA
 DeepSeek aumentou essa dúvida.
 
 98
-00:05:08,017 --> 00:05:11,786
+00:05:08,823 --> 00:05:12,591
 Nesta queda também, as recuperações com o
 fator negativo ainda presente não duraram.
 
 99
-00:05:12,166 --> 00:05:15,576
+00:05:12,971 --> 00:05:16,308
 Em 28 de outubro, dia em
 que o Fed manteve os juros,
 
 100
-00:05:15,576 --> 00:05:19,182
+00:05:16,308 --> 00:05:19,838
 o SOXL estava 30,7% acima da
 mínima de seis dias antes.
 
 101
-00:05:19,562 --> 00:05:23,912
+00:05:20,218 --> 00:05:24,568
 Mas, na votação dos juros, dois membros
 votaram contra, querendo subir mais.
 
 102
-00:05:24,292 --> 00:05:26,412
+00:05:24,948 --> 00:05:26,758
 E, em dois dias, a mínima foi rompida.
 
 103
-00:05:26,792 --> 00:05:30,372
+00:05:27,138 --> 00:05:30,718
 Já as recuperações verdadeiras vieram
 mesmo sem o fator negativo sumir de vez.
 
 104
-00:05:30,752 --> 00:05:33,112
+00:05:31,098 --> 00:05:33,458
 Tanto a covid quanto as
 tarifas continuaram depois.
 
 105
-00:05:33,492 --> 00:05:35,997
+00:05:33,838 --> 00:05:36,343
 Mesmo assim, quando o fator
 que derrubou o mercado
 
 106
-00:05:35,997 --> 00:05:38,552
+00:05:36,343 --> 00:05:38,898
 logo antes do fundo aliviou,
 o mercado se levantou.
 
 107
-00:05:38,932 --> 00:05:42,368
+00:05:39,278 --> 00:05:42,732
 Em 2022, logo antes do fundo, o
 índice de semicondutores caiu quase o
 
 108
-00:05:42,368 --> 00:05:45,854
+00:05:42,732 --> 00:05:46,236
 mesmo no dia do dado de inflação e
 no dia das restrições à exportação.
 
 109
-00:05:46,234 --> 00:05:48,003
+00:05:46,616 --> 00:05:48,414
 Mas as restrições continuaram depois,
 
 110
-00:05:48,003 --> 00:05:50,538
+00:05:48,414 --> 00:05:50,990
 e o mercado se levantou
 quando a inflação e os juros,
 
 111
-00:05:50,538 --> 00:05:52,164
+00:05:50,990 --> 00:05:52,642
 que pesaram o ano todo, aliviaram.
 
 112
-00:05:52,544 --> 00:05:56,610
+00:05:53,022 --> 00:05:57,088
 Mas são só nove casos, e decidir
 qual é o principal fator negativo,
 
 113
-00:05:56,610 --> 00:05:58,491
+00:05:57,088 --> 00:05:58,969
 como em 2022, exige julgamento.
 
 114
-00:05:58,871 --> 00:06:01,046
+00:05:59,349 --> 00:06:01,524
 Por isso, é melhor ver isso
 não como a resposta certa,
 
 115
-00:06:01,046 --> 00:06:02,455
+00:06:01,524 --> 00:06:02,933
 mas como um critério para conferir.
 
 116
-00:06:02,835 --> 00:06:06,169
+00:06:03,313 --> 00:06:06,647
 Então, hoje estamos mais perto
 da verdadeira ou da falsa?
 
 117
-00:06:07,169 --> 00:06:10,396
+00:06:07,647 --> 00:06:11,020
 Desta vez, o que derrubou o
 mercado antes da mínima de 20 de
 
 118
-00:06:10,396 --> 00:06:13,624
+00:06:11,020 --> 00:06:14,394
 novembro foi a dúvida se o
 investimento em IA vai dar lucro.
 
 119
-00:06:14,004 --> 00:06:18,401
+00:06:14,774 --> 00:06:19,171
 Logo antes, as maiores quedas do índice
 de semicondutores foram de 12,2% em
 
 120
-00:06:18,401 --> 00:06:22,680
+00:06:19,171 --> 00:06:23,450
 5 de novembro e de 10,7% em 20 de
 novembro, o ponto mais baixo até agora.
 
 121
-00:06:23,060 --> 00:06:25,953
+00:06:23,830 --> 00:06:26,672
 Nos dois dias, o rendimento
 de 10 anos até caiu,
 
 122
-00:06:25,953 --> 00:06:29,810
+00:06:26,672 --> 00:06:30,462
 e ações de chips de IA, como a
 Micron, caíram mais que o índice.
 
 123
-00:06:30,190 --> 00:06:34,063
+00:06:30,842 --> 00:06:34,715
 Nesse meio-tempo, em 12 de novembro,
 o CEO da Nvidia também deixou o cargo.
 
 124
-00:06:34,443 --> 00:06:36,380
+00:06:35,095 --> 00:06:37,030
 Por baixo, ainda pesam
 a alta dos juros e o
 
 125
-00:06:36,380 --> 00:06:38,453
+00:06:37,030 --> 00:06:39,100
 petróleo mais caro por
 causa da guerra do Irã.
 
 126
-00:06:38,833 --> 00:06:40,456
+00:06:39,480 --> 00:06:41,103
 O pano de fundo é igual ao de 2022,
 
 127
-00:06:40,456 --> 00:06:42,913
+00:06:41,103 --> 00:06:43,560
 e o fator negativo antes do
 fundo é igual ao de 2024,
 
 128
-00:06:42,913 --> 00:06:45,045
+00:06:43,560 --> 00:06:45,692
 quando a dúvida sobre a
 IA derrubou o mercado.
 
 129
-00:06:45,425 --> 00:06:47,628
+00:06:46,072 --> 00:06:48,275
 Na época, as duas grandes
 recuperações foram falsas.
 
 130
-00:06:48,008 --> 00:06:49,837
+00:06:48,655 --> 00:06:50,484
 Então vamos ver três diferenças entre a
 
 131
-00:06:49,837 --> 00:06:52,181
+00:06:50,484 --> 00:06:52,828
 recuperação de agora e uma
 recuperação verdadeira.
 
 132
-00:06:52,561 --> 00:06:55,561
+00:06:53,208 --> 00:06:56,208
 Primeira: a alta dos
 juros ainda não parou.
 
 133
-00:06:55,941 --> 00:06:57,858
+00:06:56,588 --> 00:06:58,378
 Em outubro os juros foram mantidos,
 
 134
-00:06:57,858 --> 00:07:01,363
+00:06:58,378 --> 00:07:01,650
 mas o mercado vê mais de 95% de
 chance de nova alta em dezembro.
 
 135
-00:07:01,743 --> 00:07:05,485
+00:07:02,030 --> 00:07:05,772
 O rendimento de 10 anos também está
 em 4,94%, acima de um ano atrás.
 
 136
-00:07:05,865 --> 00:07:07,805
+00:07:06,152 --> 00:07:08,163
 Em 2022, uma semana depois do fundo,
 
 137
-00:07:07,805 --> 00:07:11,792
+00:07:08,163 --> 00:07:12,298
 saiu a notícia de que o Fed discutiria
 altas menores a partir de dezembro.
 
 138
-00:07:12,172 --> 00:07:14,351
+00:07:12,678 --> 00:07:14,979
 Agora já passou uma semana desde a mínima,
 
 139
-00:07:14,351 --> 00:07:16,842
+00:07:14,979 --> 00:07:17,608
 mas a aposta numa alta
 em dezembro é esmagadora.
 
 140
-00:07:17,222 --> 00:07:19,495
+00:07:17,988 --> 00:07:20,564
 Segunda: o petróleo continua caro.
 
 141
-00:07:19,875 --> 00:07:22,981
+00:07:20,944 --> 00:07:24,166
 O petróleo caiu 19,4%
 desde o topo de um ano,
 
 142
-00:07:22,981 --> 00:07:26,294
+00:07:24,166 --> 00:07:27,602
 mas ainda está 52,8% mais
 caro que um ano atrás.
 
 143
-00:07:26,674 --> 00:07:29,276
+00:07:27,982 --> 00:07:30,584
 Desde 23 de novembro, voltou a subir 6,8%,
 
 144
-00:07:29,276 --> 00:07:32,312
+00:07:30,584 --> 00:07:33,620
 e a negociação com o Irã
 ainda não tem conclusão.
 
 145
-00:07:32,692 --> 00:07:36,029
+00:07:34,000 --> 00:07:37,337
 Terceira: a dúvida sobre a IA
 também ainda não foi resolvida.
 
 146
-00:07:36,409 --> 00:07:38,837
+00:07:37,717 --> 00:07:40,150
 Em 17 de novembro, a
 Nvidia divulgou receita
 
 147
-00:07:38,837 --> 00:07:41,265
+00:07:40,150 --> 00:07:42,584
 e lucro acima do que
 os analistas esperavam.
 
 148
-00:07:41,645 --> 00:07:44,438
+00:07:42,964 --> 00:07:45,883
 Mas a mínima veio em 20 de
 novembro, três dias depois,
 
 149
-00:07:44,438 --> 00:07:47,335
+00:07:45,883 --> 00:07:48,910
 então um número bom não bastou
 para acabar com a dúvida.
 
 150
-00:07:47,715 --> 00:07:53,302
+00:07:49,290 --> 00:07:54,877
 E, em 23 de novembro, a Nvidia subiu
 31,5% em um dia e puxou esta recuperação.
 
 151
-00:07:53,682 --> 00:07:56,587
+00:07:55,257 --> 00:07:58,162
 Mas as notícias divergem sobre o
 motivo, e os juros seguem iguais,
 
 152
-00:07:56,587 --> 00:07:59,404
+00:07:58,162 --> 00:08:00,979
 então é difícil ver isso como
 sinal de alívio do fator negativo.
 
 153
-00:07:59,784 --> 00:08:01,284
+00:08:01,359 --> 00:08:02,859
 Especialistas também divergem.
 
 154
-00:08:01,664 --> 00:08:04,225
+00:08:03,239 --> 00:08:05,582
 Uns dizem que os
 semicondutores caíram demais;
 
 155
-00:08:04,225 --> 00:08:07,064
+00:08:05,582 --> 00:08:08,179
 outros, que é preciso testar
 a mínima mais uma vez.
 
 156
-00:08:07,444 --> 00:08:10,098
+00:08:08,559 --> 00:08:11,214
 Nos três pontos, diferente
 das recuperações verdadeiras,
 
 157
-00:08:10,098 --> 00:08:11,283
+00:08:11,214 --> 00:08:12,399
 nada foi resolvido ainda.
 
 158
-00:08:11,663 --> 00:08:14,484
+00:08:12,779 --> 00:08:15,599
 Por isso, agora estamos mais perto
 da falsa do que da verdadeira.
 
 159
-00:08:14,864 --> 00:08:17,583
+00:08:15,979 --> 00:08:18,699
 Então, como agir numa situação dessas?
 
 160
-00:08:18,583 --> 00:08:21,950
+00:08:22,699 --> 00:08:26,299
 Por enquanto, é melhor não aumentar
 muito a posição e ficar observando.
 
 161
-00:08:22,330 --> 00:08:26,660
+00:08:26,679 --> 00:08:31,009
 Também é bom deixar dinheiro de reserva
 suficiente para enfrentar novas quedas.
 
 162
-00:08:27,040 --> 00:08:28,663
+00:08:31,389 --> 00:08:33,012
 Se você já está preso no prejuízo,
 
 163
-00:08:28,663 --> 00:08:32,340
+00:08:33,012 --> 00:08:36,689
 vender uma parte nas altas curtas para
 montar uma reserva também é uma opção.
 
 164
-00:08:32,720 --> 00:08:34,400
+00:08:37,069 --> 00:08:38,906
 E, a cada anúncio importante,
 
 165
-00:08:34,400 --> 00:08:38,109
+00:08:38,906 --> 00:08:42,960
 observe para que lado vão os
 juros, o petróleo e os indicadores.
 
 166
-00:08:38,489 --> 00:08:40,601
+00:08:43,340 --> 00:08:45,452
 De 1 a 4 de dezembro, no horário dos EUA,
 
 167
-00:08:40,601 --> 00:08:43,331
+00:08:45,452 --> 00:08:48,182
 saem indicadores econômicos
 importantes em sequência.
 
 168
-00:08:43,711 --> 00:08:47,484
+00:08:48,562 --> 00:08:52,326
 Em 1º de dezembro saem o índice da
 indústria e as vagas de emprego abertas;
 
 169
-00:08:47,484 --> 00:08:49,044
+00:08:52,326 --> 00:08:53,882
 no dia 3, o índice de serviços.
 
 170
-00:08:49,424 --> 00:08:52,191
+00:08:54,262 --> 00:08:57,030
 E, no dia 4, sai o relatório
 de emprego de novembro.
 
 171
-00:08:52,571 --> 00:08:55,369
+00:08:57,410 --> 00:09:00,208
 Dependendo dos resultados, o preço
 pode subir ou cair no curto prazo,
 
 172
-00:08:55,369 --> 00:08:56,504
+00:09:00,208 --> 00:09:01,343
 e a oscilação pode aumentar.
 
 173
-00:08:56,884 --> 00:08:59,226
+00:09:01,723 --> 00:09:04,019
 Por isso, não se deixe
 levar pelos movimentos
 
 174
-00:08:59,226 --> 00:09:01,724
+00:09:04,019 --> 00:09:06,469
 curtos e acompanhe o clima
 até o próximo evento.
 
 175
-00:09:02,104 --> 00:09:04,323
+00:09:06,849 --> 00:09:09,139
 Em 9 de dezembro, tem a decisão de juros.
 
 176
-00:09:04,703 --> 00:09:08,733
+00:09:09,519 --> 00:09:13,549
 Mesmo que subam, o principal é se vão
 dizer que agora vão parar as altas.
 
 177
-00:09:09,113 --> 00:09:12,049
+00:09:13,929 --> 00:09:16,865
 Se até aqui as coisas se
 definirem razoavelmente bem,
 
 178
-00:09:12,049 --> 00:09:15,983
+00:09:16,865 --> 00:09:20,799
 vale a pena comprar aos poucos, exceto
 ações de semicondutores e de IA.
 
 179
-00:09:16,363 --> 00:09:18,406
+00:09:21,179 --> 00:09:23,118
 No mesmo dia, após o fechamento,
 
 180
-00:09:18,406 --> 00:09:22,237
+00:09:23,118 --> 00:09:26,753
 sai o balanço da Broadcom, e
 em 17 de dezembro, o da Micron.
 
 181
-00:09:22,617 --> 00:09:25,571
+00:09:27,133 --> 00:09:29,833
 Nos balanços das duas, o principal
 é se a receita com chips de IA
 
 182
-00:09:25,571 --> 00:09:28,615
+00:09:29,833 --> 00:09:32,617
 vem acima do esperado e qual é a
 projeção para o próximo trimestre.
 
 183
-00:09:28,995 --> 00:09:30,573
+00:09:32,997 --> 00:09:34,466
 Mas, em dezembro do ano passado,
 
 184
-00:09:30,573 --> 00:09:33,335
+00:09:34,466 --> 00:09:37,037
 o balanço da Broadcom também
 veio melhor que o esperado.
 
 185
-00:09:33,715 --> 00:09:38,172
+00:09:37,417 --> 00:09:41,668
 Porém, quando a empresa disse que a margem
 cai conforme a receita de IA cresce,
 
 186
-00:09:38,172 --> 00:09:41,501
+00:09:41,668 --> 00:09:44,843
 a ação caiu 11,4% no dia
 seguinte, então é preciso cautela.
 
 187
-00:09:41,881 --> 00:09:46,341
+00:09:45,223 --> 00:09:49,676
 Há oito decisões de juros por ano, e a
 próxima é em 27 de janeiro do ano que vem.
 
 188
-00:09:46,721 --> 00:09:48,303
+00:09:50,056 --> 00:09:51,676
 Só se as altas pararem de fato ali,
 
 189
-00:09:48,303 --> 00:09:50,971
+00:09:51,676 --> 00:09:54,406
 dá para dizer que o fator
 negativo dos juros foi resolvido.
 
 190
-00:09:51,351 --> 00:09:55,011
+00:09:54,786 --> 00:09:58,564
 O SOXL só pode ser visto em tendência de
 alta verdadeira quando o balanço das duas
 
 191
-00:09:55,011 --> 00:09:58,671
+00:09:58,564 --> 00:10:02,341
 empresas acabar com a dúvida sobre a IA e
 a alta dos juros parar em 27 de janeiro.
 
 192
-00:09:59,051 --> 00:10:01,826
+00:10:02,721 --> 00:10:05,496
 No fim, se esperar até lá, o
 preço já vai estar subindo,
 
 193
-00:10:01,826 --> 00:10:03,511
+00:10:05,496 --> 00:10:07,181
 e você pode perder parte do lucro.
 
 194
-00:10:03,891 --> 00:10:06,313
+00:10:07,561 --> 00:10:09,983
 Mesmo assim, comprar depois
 que a tendência de alta
 
 195
-00:10:06,313 --> 00:10:08,592
+00:10:09,983 --> 00:10:12,262
 verdadeira se confirmar
 é o caminho mais seguro.

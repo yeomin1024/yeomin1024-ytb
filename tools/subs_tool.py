@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.3.0 — 2026-11-30 — build: index.html 이 없는 편(장면 파일 여럿 — 주식 SOXL 가짜 반등 편 ch03.html·ch45.html)은 대본 폴더 tts_narration.json 의 실제 음성 문장 시각으로 (사용자 지시 2026-11-30 "음성 올렸어 확인하고 영상 완성해 업로드 준비하고") — ep_data(vid, topic).
+# VERSION: v1.3.1 — 2026-11-30 — index.html 없는 편에서 package.json gap_cards(음성 없는 화면을 문장 사이에 끼움 — tools/gap_cards.py)를 반영: 끼운 자리 뒤 문장 시각 + 그 길이 (사용자 지시 "5장으로 넘어가지전 3초간 화면").
+# (v1.3.0) — 2026-11-30 — build: index.html 이 없는 편(장면 파일 여럿 — 주식 SOXL 가짜 반등 편 ch03.html·ch45.html)은 대본 폴더 tts_narration.json 의 실제 음성 문장 시각으로 (사용자 지시 2026-11-30 "음성 올렸어 확인하고 영상 완성해 업로드 준비하고") — ep_data(vid, topic).
 # (v1.2.1) — 2026-11-05 — 한국어 숫자 '천·백·십' 묶음 ('2천6백만' = 26,000,000 · '6백만' = 600만) — 예전엔 '백'이 없어 2000·6 으로 읽음 (주식 1편 외국어 자막 점검, 사용자 지시 2026-11-05 "외국어 자막, 제목, 썸네일 등 …").
 # (v1.2.0) — 2026-10-23 — ① 대본의 [장면] 카드와 그 줄은 문장으로 세지 않음 (srt_tool.parse_txt 와 같음 — 개미 재기 일지 정리 카드 · 103줄 vs 97문장)
 #          ② 한국어 '조'·'천억' 단위 · '2억 5천'(만 없이) = 2억 5천만 ③ 번역 단위 낱말(trillion·Milliarden·triliun·nghìn tỷ·करोड़ …)과 일본어 붙은 단위
@@ -326,7 +327,11 @@ def ep_data(vid, topic=None):
             raise SystemExit(f"[SUBS] ❌ {vid}: index.html 도 {meta_p.relative_to(ROOT)} 도 없음 → 음성(Kaggle) 먼저")
         meta = json.loads(meta_p.read_text("utf-8"))
         lg("SUBS", video=vid, source=str(meta_p.relative_to(ROOT)), tool=meta.get("tool"), created=meta.get("created"), note="index.html 없음 → 음성 문장 시각")
-        return {"sent": [{"n": x["n"], "start": x["start"], "end": x["end"]} for x in meta["items"]], "estimated": False}
+        import gap_cards                                   # v1.3.1 음성 없는 화면을 끼운 편 → 그 뒤 문장은 영상 시각으로 (package.json gap_cards)
+        gaps = gap_cards.load(topic, vid)
+        if gaps:
+            lg("SUBS", video=vid, gap_cards=json.dumps(gaps, ensure_ascii=False), note="끼운 화면 뒤 문장 = 영상 시각")
+        return {"sent": [{"n": x["n"], "start": gap_cards.shift(x["start"], gaps), "end": gap_cards.shift(x["end"], gaps)} for x in meta["items"]], "estimated": False}
     html = idx.read_text("utf-8")
     m = re.search(r"/\*EP-DATA:BEGIN\*/window\.EP=(.*?);/\*EP-DATA:END\*/", html, re.S)
     if not m:

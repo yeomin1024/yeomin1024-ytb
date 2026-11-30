@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920">
 <title>SOXL 4·5장</title>
-<!-- VERSION: v0.6 — 2026-11-30 — 문장 100 화면 경고문 뺌 (사용자 지시 "영상 중간에 투자 경고 넣지말고" — 넣을 자리·문구는 사용자가 정함).
+<!-- VERSION: v0.7 — 2026-11-30 — 5장 앞 3초 투자 경고 화면 (.wcard · ch45_data.js gap_card — 문장 99·100 사이 3초 끼움, 소리 없음) · 문장 시각 = 새 음성(Kaggle 15:29) (사용자 지시 "2번으로 하고 5장으로 넘어가지전 3초간 화면" · "음성 올렸어 확인하고 영상 완성해").
+     이전 v0.6 — 2026-11-30 — 문장 100 화면 경고문 뺌 (사용자 지시 "영상 중간에 투자 경고 넣지말고" — 넣을 자리·문구는 사용자가 정함).
      이전 v0.5 — 2026-11-30 — 자막 배경 = 검은 상자 (.sub span — 사용자 지시 "자막 배경은 검은색으로 하고").
      이전 v0.4 — 2026-11-30 — 자막을 다음 문장 시작까지 유지 (문장 사이 쉼 0.38초마다 꺼졌다 켜지던 것 — 완성 mp4 점검에서 찾음).
      이전 v0.3 — 2026-11-30 — 문장 시각 = 실제 음성 − 4장 시작 시각 (ch45_data.js sent · 3장 ch03.html 과 이어 붙임).
@@ -51,6 +52,13 @@ html,body{margin:0;background:#05080F}
 .sub{z-index:60;position:absolute;left:180px;right:180px;bottom:52px;text-align:center;font-weight:700;font-size:52px;line-height:1.42;word-break:keep-all;text-wrap:balance;opacity:0}
 .sub span{background:#000;color:#fff;padding:.04em .4em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}   /* 자막 배경 = 검은 상자 (사용자 지시 2026-11-30 "자막 배경은 검은색으로 하고") */
 .fx{pointer-events:none;opacity:0;z-index:40}
+/* 5장 앞 투자 경고 3초 (package.json gap_cards · card_warn.html v0.1 과 같은 꼴) — 자막(60)·장 이름표(50) 위 */
+.wcard{position:absolute;inset:0;z-index:90;opacity:0;overflow:hidden;background:#05080F}
+.wcard .wbg{position:absolute;inset:-40px;background:url(../../../stock/source/soxl-gaejja-bandeung-2026-11-29/images/PLT-07-DESK.jpg) center/cover;filter:blur(12px) brightness(.32)}
+.wcard .wbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1560px;box-sizing:border-box;padding:56px 72px 60px 80px;background:rgba(5,8,15,.82);border-radius:20px;border-left:10px solid #FFD400;box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0}
+.wcard .lab{font-weight:900;font-size:40px;color:#FFD400;letter-spacing:.02em;margin-bottom:26px}
+.wcard p{margin:0;font-weight:700;font-size:48px;line-height:1.5;word-break:keep-all;text-wrap:balance;color:#F4F6FA}
+.wcard p + p{margin-top:14px}
 .ui{position:absolute;overflow:hidden;background:#0B1220;border-radius:28px;font-weight:900;color:#F4F6FA}
 .ui .row{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:34px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:14px;font-weight:900}
@@ -604,6 +612,18 @@ function phone(par, cx, bottom, h) {                    // 세운 휴대폰 + �
   big(P.top, `<span class="tl">✓ 더 안전</span>`, 1500, 820, W(120, "안전한"), null, 90);
 }
 
+// 5장 앞 투자 경고 3초 — 소리 없음 · 문장 99 와 100 사이에 끼운 3초 (ch45_data.js gap_card · tools/gap_cards.py · 사용자 지시 "2번으로 하고 5장으로 넘어가지전 3초간 화면 따로 만들어서 띄워")
+{
+  const g = C.gap_card;
+  if (g) {
+    const w = el(`<div class="wcard"><div class="wbg"></div><div class="wbox"><div class="lab">알려 드립니다</div><p>이 영상은 정보 제공을 위한 것이며 투자 권유가 아닙니다.</p><p>투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다.</p></div></div>`);
+    const bg = w.querySelector(".wbg"), bx = w.querySelector(".wbox");
+    tl.set(w, { opacity: 1 }, g.t); tl.set(w, { opacity: 0 }, g.t + g.dur);
+    tl.fromTo(bg, { scale: 1.0 }, { scale: 1.04, duration: g.dur, ease: "none", immediateRender: false }, g.t);
+    tl.fromTo(bx, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, g.t);
+    tl.to(bx, { opacity: 0, duration: 0.35, ease: "power2.in" }, g.t + g.dur - 0.35);
+  }
+}
 tl.to({}, { duration: 0 }, END);
 window.__dur = END;
 document.fonts.ready.then(() => { tl.seek(0); document.body.setAttribute("data-ready", "1"); });

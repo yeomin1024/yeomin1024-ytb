@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.10 — 2026-11-30 — 사용자 지시 "2022 그냥 노란점 없애고 2026은 왜저래 반등했는데 왜 최저점이랑 같아? 그냥 데이터대로 하면 되잖아 다시 수정해 그리고 2026 분기점 위에 물음표 넣고 수치 다시 하얀색 글씨로 하고 폭락 단어 빼 그리고 차트 밑에 글씨 크기 다 키워 잘보이게":
+# VERSION: v1.11 — 2026-11-30 — 사용자 지시 "반등 글씨도 빼고 > 이렇게만 하지말고 진짜 화살표 모양처럼해": 띠 '+40% 반등' → '+40%' · 사이 '>' → 줄기 + 세모 머리 흰 화살표 (길이 62px).
+# 이전 v1.10 — 2026-11-30 — 사용자 지시 "2022 그냥 노란점 없애고 2026은 왜저래 반등했는데 왜 최저점이랑 같아? 그냥 데이터대로 하면 되잖아 다시 수정해 그리고 2026 분기점 위에 물음표 넣고 수치 다시 하얀색 글씨로 하고 폭락 단어 빼 그리고 차트 밑에 글씨 크기 다 키워 잘보이게":
 #          2022 노란 점 지움 · 2026 저점 뒤 = 실제 종가 그대로 (11-20 30.88 → 11-23 43.21 → 11-24 32.60 → 11-25 32.02 → 11-27 36.57 — 이틀 만에 반등을 거의 되돌려 저점 가까이 갔다가 다시 오름; 그린 값 = 데이터, 고치지 않음) ·
 #          분기점(지금 노란 점) 위 노란 '?' · 띠 글 = 흰색 · '폭락' 뺌 (-91% · -90%) · 띠 높이 66 → 86, 글 약 39 → 50px+.
 # 이전 v1.9 — 2026-11-30 — 사용자 지시 "2022도 노란점 표시하고 2026 반등 부분 곡선 왜저래 좀 이상한데 수정하고 점선도 같은 굵기로 해" + "그리고 윗줄 문구 모두 빨간색으로 하고 진짜 반등 노란색으로 해 계속 진행해 그리고 퍼샌트 수치 노란색으로 해":
@@ -37,7 +38,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EP = HERE.parent
 W, H = 1280, 720
-VERSION = "v1.10"
+VERSION = "v1.11"
 SEED = 20261130                                                            # 예상 점선 모양 씨앗 (고정 — 다시 그려도 같은 그림)
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = lambda st, **kv: logging.info(f"[{st}] [{dt.datetime.now().isoformat(timespec='seconds')}] " + " ".join(f"{k}={v}" for k, v in kv.items()))
@@ -169,16 +170,22 @@ def main():
     SY, SH = 358, 86                                                       # 띠 세로 (v1.10 글 키움)
     BY, BH = SY + 7, SH - 14
     tagL = [(LX0 + LXM) / 2, (LXM + LX1) / 2]
-    tagR = [674 + 75, 674 + 150 + 36 + 137, 674 + 150 + 36 + 274 + 36 + 35]   # 오른쪽은 차례로 (v1.10 상자 크게)
+    tagR = [704 + 75, 704 + 150 + 70 + 75, 704 + 150 + 70 + 150 + 70 + 35]   # v1.11 오른쪽은 차례로 · 사이 화살표 70px (가운데 맞춤)
     boxes = [  # (가운데 x, 너비, 바탕, 글 조각 [(글, 색)], 왜) — v1.10 글 흰색 · '폭락' 뺌 · 크게 (사용자 지시)
         (tagL[0], 150, DOWN, [(txt['L_down'], "W")], "2022 하락 반 (꼭대기 → 바닥)"),
         (tagL[1], 180, "#FF2A2A", [("우상향", "W")], "2022 상승 반"),
         (tagR[0], 150, DOWN, [(txt['R_down'], "W")], "2026 하락 반 (꼭대기 → 11-20 저점)"),
-        (tagR[1], 274, "#FF2A2A", [(txt['R_up'], "W"), (" 반등", "W")], "2026 저점 뒤 (11-20 → 11-23)"),
+        (tagR[1], 150, "#FF2A2A", [(txt['R_up'], "W")], "2026 저점 뒤 (11-20 → 11-23) — v1.11 '반등' 뺌"),
         (tagR[2], 70, YEL, [("?", "K")], "2026 예상"),
     ]
     rects = [(round(cx - w / 2), w) for cx, w, *_ in boxes]
-    chev = lambda xa, xb: (lambda c: f'<path d="M{c-7:.0f},{SY+SH/2-11:.0f} L{c+5:.0f},{SY+SH/2:.0f} L{c-7:.0f},{SY+SH/2+11:.0f}" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>')((xa + xb) / 2)
+    def chev(xa, xb, L_=62):
+        """v1.11 진짜 화살표 꼴 (줄기 + 세모 머리) — 사이 가운데, 길이 L_ (사용자 지시 '> 이렇게만 하지말고 진짜 화살표 모양처럼')."""
+        c, cy = (xa + xb) / 2, SY + SH / 2
+        L_ = min(L_, (xb - xa) - 24)                                       # 상자와 12px 씩 띄움
+        a, b = c - L_ / 2, c + L_ / 2
+        return (f'<line x1="{a:.0f}" y1="{cy:.0f}" x2="{b-20:.0f}" y2="{cy:.0f}" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>'
+                f'<path d="M{b-26:.0f},{cy-17:.0f} L{b:.0f},{cy:.0f} L{b-26:.0f},{cy+17:.0f} Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>')
     arrows = chev(rects[0][0] + rects[0][1], rects[1][0]) + chev(rects[2][0] + rects[2][1], rects[3][0]) + chev(rects[3][0] + rects[3][1], rects[4][0])
     log("STRIP", y=f"{SY}~{SY+SH}", boxes=" | ".join(f"{''.join(t for t, _ in b[3])}@{r[0]}~{r[0]+r[1]}" for b, r in zip(boxes, rects)))
     box_svg = "".join(f'<rect x="{r[0]}" y="{BY}" width="{r[1]}" height="{BH}" rx="9" fill="{b[2]}"/>' for b, r in zip(boxes, rects))

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.12 — 2026-12-01 — fetch_settings 가 언어별 자막 subs/<영상ID>.<언어>.srt 도 받음 — 예전엔 시트·한국어 자막·썸네일만 받아 업로드 시트가 '자막 올리기 = 언어별'이어도 한국어만 올라감 (SOXL 가짜 반등 편 · 사용자 지시 "잘못 올렸어 … 썸네일 안올라가는것 같은데 확인해봐").
+# VERSION: v1.13 — 2026-12-01 — 재업로드 줄의 '올린 적 없음' 칸 = ✅ (재업로드 — 지금 기록은 youtube_history.json 으로) — 예전엔 점검 표의 '이미 올림' ✗ 가 그대로 남아 준비 안 됨으로 [재업로드]가 막힘 (do_reupload 는 이 칸을 빼고 봄 — 같은 기준으로, 사용자 지시 "✗ 올린 적 없음 이렇게 나와서 업로드 안돼잖아").
+# (v1.12) — 2026-12-01 — fetch_settings 가 언어별 자막 subs/<영상ID>.<언어>.srt 도 받음 — 예전엔 시트·한국어 자막·썸네일만 받아 업로드 시트가 '자막 올리기 = 언어별'이어도 한국어만 올라감 (SOXL 가짜 반등 편 · 사용자 지시 "잘못 올렸어 … 썸네일 안올라가는것 같은데 확인해봐").
 # (v1.11) — 2026-11-27 — ① YOUTUBE_CLIENT_ID·SECRET = 모든 주제 공통 (맨 위 .env — 키 칸도 '공통'), 주제마다는 YOUTUBE_REFRESH_TOKEN 만 (<주제>/.env ·
 #          맨 위 .env 의 <주제>_YOUTUBE_REFRESH_TOKEN 도 읽음) ② '올릴 대본' = 제작 판에서 '업로드 준비 완료'를 체크하고 동기화한 편만 (main studio/state/gates.json —
 #          나머지는 숨김, 업로드도 거부) ③ 재업로드 = 제작 판 [재업로드] → 동기화 → 올릴 목록에 [재업로드] 줄 (요청 시각이 지금 업로드보다 나중일 때만 —
@@ -80,7 +81,7 @@ import youtube_auth as ya  # noqa: E402
 import youtube_upload as yu  # noqa: E402
 import upload_pack as up  # noqa: E402
 
-VERSION = "v1.12"
+VERSION = "v1.13"
 COMMON_KEYS = ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET")    # v1.11 모든 주제 공통 (맨 위 .env)
 REPO, MAIN, UPL = "yeomin1024/yeomin1024-ytb", "main", "uploads"
 LAST_KEY_CHANNEL: dict[str, dict] = {}     # v1.2 주제 → 마지막으로 '다르다'고 나온 키의 채널 {channel_id, name} ('기억'은 이 값만 씀 — 화면이 보낸 ID 를 믿지 않음)
@@ -379,6 +380,7 @@ def list_videos(topic: str) -> dict:
                 r = up.check_one(topic, vid)
                 items = {k: list(v) for k, v in r["items"].items()}
                 items["재업로드 요청"] = [True, f"제작 판 [재업로드] {asked[:16].replace('T', ' ')} — 옛 영상 {st.get('videoId', '?')} 는 스튜디오에서 지우거나 비공개로"]
+                items["올린 적 없음"] = [True, f"재업로드 — 지금 기록({st.get('videoId', '?')})은 올릴 때 youtube_history.json 으로"]   # v1.13 do_reupload 와 같은 기준 (이 칸 때문에 ✗ 로 버튼이 막혔음)
                 vj = yu.src_dir(topic, vid) / "video.json"
                 if vj.is_file():
                     rec = json.loads(vj.read_text("utf-8"))

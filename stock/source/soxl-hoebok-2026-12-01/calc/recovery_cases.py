@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.1 — 2026-12-01 — regimes(): 지수가 1년 제자리(±10%)일 때 변동성 세 갈래별 SOXL 결과 + 지수 수익 구간별 (SOXL − 3×지수) — 제목 '변동성 장세에서 레버리지가 최악' 근거 (사용자 지시 "…지금 같은 변동성 장세에서 레버리지가 최악인 이유 이런식으로 해야될 것 같은데…").
+# VERSION: v1.2 — 2026-12-01 — '지금' 절에 SOXL 본전 상승률(지수 고점 날 값까지)과 지수 회복 때 SOXL 상한의 고점 대비 % — 사용자 제목 꼴 "주식시장 폭락 ~% 상승하면 복구, SOXL는 ~%? …" 숫자.
+# 이전 v1.1 — 2026-12-01 — regimes(): 지수가 1년 제자리(±10%)일 때 변동성 세 갈래별 SOXL 결과 + 지수 수익 구간별 (SOXL − 3×지수) — 제목 '변동성 장세에서 레버리지가 최악' 근거 (사용자 지시 "…지금 같은 변동성 장세에서 레버리지가 최악인 이유 이런식으로 해야될 것 같은데…").
 # 이전 v1.0 — 2026-12-01 — 최초. 반도체 지수(^SOX)가 고점에서 N% 넘게 빠졌다가 그 고점을 되찾은 날, SOXL 은 지수 고점 날 값보다 얼마였나 (과거 전부).
 #   사용자 지시 2026-12-01 "그럼 그 주제로 제목을 지어봐 …" — 제목 숫자('과거 7번')를 계산 코드 출력으로 (CLAUDE.md '숫자는 계산 코드 출력만').
 # CHANGELOG
 # | 버전 | 날짜 | 바뀐 것 | 함수 |
 # |---|---|---|---|
+# | v1.2 | 2026-12-01 | 지금 절: SOXL 본전 상승률 · 상한의 고점 대비 % | main |
 # | v1.1 | 2026-12-01 | 변동성·국면별 1년 구간 표 | regimes · main |
 # | v1.0 | 2026-12-01 | 최초 — fetch(Yahoo 일별 수정 종가) · cases(하락 기준별 회복 사례) · windows(1년 구간 전부) · bound(지수 고점 회복 때 SOXL 상한) | 전부 |
 """
@@ -30,7 +32,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-VERSION = "v1.1"
+VERSION = "v1.2"
 import math
 HERE = Path(__file__).resolve().parent
 LOG = logging.getLogger("recovery_cases")
@@ -144,10 +146,11 @@ def main(argv=None) -> int:
     # 지금: 지수 1년 고점 대비, 그 고점을 되찾을 때 SOXL 상한 (하루 1+3r ≤ (1+r)^3 → SOXL 배수 ≤ 지수 배수^3, 수수료 전)
     last = days[-1]; yr = [d for d in days if d > (dt.date.fromisoformat(last) - dt.timedelta(days=365)).isoformat()]
     hi = max(yr, key=lambda d: sox[d]); m = sox[hi] / sox[last]; cap = soxl[last] * m ** 3
-    LOG.info("[SIGNAL] last=%s sox_1y_high=%s need=x%.3f soxl_cap=%.2f soxl_at_high=%.2f", last, hi, m, cap, soxl[hi])
+    LOG.info("[SIGNAL] last=%s sox_1y_high=%s need=x%.3f soxl_cap=%.2f soxl_at_high=%.2f soxl_need=%.4f", last, hi, m, cap, soxl[hi], soxl[hi] / soxl[last] - 1)
     L += [f"## 지금 ({last})", "",
           f"- 지수 1년 고점 {hi} · 지금 고점 대비 {100*(1/m-1):.1f}% · 고점까지 ×{m:.3f}",
-          f"- 지수가 그 고점을 되찾을 때 SOXL 상한(수수료 전) = 지금 × {m**3:.3f} = {cap:.2f} · 지수 고점 날 SOXL {soxl[hi]:.2f} 의 {100*cap/soxl[hi]:.1f}%",
+          f"- 지수 본전 상승률 +{100*(m-1):.1f}% · SOXL 지금 {soxl[last]:.2f} = 지수 고점 날 SOXL 대비 {100*(soxl[last]/soxl[hi]-1):.1f}% · SOXL 본전 상승률 +{100*(soxl[hi]/soxl[last]-1):.1f}%",
+          f"- 지수가 그 고점을 되찾을 때 SOXL 상한(수수료 전) = 지금 × {m**3:.3f} = {cap:.2f} · 지수 고점 날 SOXL {soxl[hi]:.2f} 의 {100*cap/soxl[hi]:.1f}% (= 여전히 {100*(cap/soxl[hi]-1):.1f}%) · 그동안 SOXL 많아야 +{100*(m**3-1):.0f}%",
           "- 까닭: 하루 수익 r 일 때 1+3r ≤ (1+r)³ (차이 r²(3+r) ≥ 0) → 기간 SOXL 배수 ≤ (지수 배수)³", ""]
     Path(a.out).write_text("\n".join(L), encoding="utf-8")
     LOG.info("[DONE] out=%s", a.out)

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.1 — 2026-12-01 — 이틀 예시를 SOXL 100원에서 시작 (반론 6회차 — 300원이면 가격이 세 배로 오해) · 실제 사흘 · 고점·바닥·상한 줄.
+# VERSION: v1.2.1 — 2026-12-01 — 마감 기준일 2026-11-30 고정 (12-01 종가가 들어와 숫자가 바뀌던 것) · 이틀 예시 SOXL 300원.
+# 이전 v1.2 — 2026-12-01 — 이틀 예시를 사용자 뼈대 숫자(SOXL 300원)로 되돌림 — 사용자 지시 "내가 수정해서 준 대본 그대로 안했어".
+# 이전 v1.1 — 2026-12-01 — 이틀 예시를 SOXL 100원에서 시작 (반론 6회차 — 300원이면 가격이 세 배로 오해) · 실제 사흘 · 고점·바닥·상한 줄.
 # 이전 v1.0 — 2026-12-01 — 최초. 대본 v2 숫자 — SOXX(1배, SOXL 과 같은 지수를 따라감) vs SOXL: 1년 고점 대비·본전 상승률 ·
 #   이틀 예시(±10%·±20%, SOXX 100원·SOXL 300원·1000만 원) · 월별 하루 ±3% 날·월간 고저 폭·SOXL−3×SOXX (2026 vs 2011~2025 평균) ·
 #   잔잔하게 오른 해. 사용자 지시 2026-12-01 "내가 필요없는 부분은 다 없앴으니 다시 보완해 … 핵심만".
@@ -8,7 +10,7 @@
 from __future__ import annotations
 import datetime as dt, json, logging, statistics, sys, time, urllib.parse, urllib.request
 from pathlib import Path
-VERSION = "v1.1"; HERE = Path(__file__).resolve().parent; LOG = logging.getLogger("soxx_vs_soxl")
+VERSION = "v1.2"; HERE = Path(__file__).resolve().parent; LOG = logging.getLogger("soxx_vs_soxl")
 
 def fetch(sym):
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?period1=1262304000&period2={int(time.time())}&interval=1d&events=split"
@@ -22,7 +24,7 @@ def fetch(sym):
 def main():
     logging.basicConfig(level="INFO", format="%(message)s")
     x, l = fetch("SOXX"), fetch("SOXL")
-    d = sorted(set(x) & set(l)); last = d[-1]; win = d[-252:]
+    d = [k for k in sorted(set(x) & set(l)) if k <= "2026-11-30"]; last = d[-1]; win = d[-252:]   # 마감 기준일 = 대본·영상·제목 11-30
     L = [f"# SOXX vs SOXL — `calc/soxx_vs_soxl.py` {VERSION} · 마감 {last}", "", "※ 연구·교육용 — 투자 조언이 아님.", ""]
     res = [(l[d[i]]/l[d[i-1]]-1) - 3*(x[d[i]]/x[d[i-1]]-1) for i in range(1, len(d))]
     L.append(f"- 하루 SOXL − 3×SOXX 차이 표준편차 {100*statistics.pstdev(res):.2f}%p (같은 지수 — SOXX 보수·분배금 차이)")
@@ -37,10 +39,10 @@ def main():
     seq = ["2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24"]
     L.append("- 실제 사흘: " + " · ".join(f"{seq[i]} SOXX {100*(x[seq[i]]/x[seq[i-1]]-1):+.1f}% SOXL {100*(l[seq[i]]/l[seq[i-1]]-1):+.1f}%" for i in range(1, 4))
              + f" → 사흘 합 SOXX {100*(x[seq[3]]/x[seq[0]]-1):+.1f}% · SOXL {100*(l[seq[3]]/l[seq[0]]-1):+.1f}% (SOXX×3 = {300*(x[seq[3]]/x[seq[0]]-1):+.1f}%)")
-    L += ["", "## 이틀 예시 (SOXX 100원 · SOXL 100원 · SOXL 1000만 원)", ""]
+    L += ["", "## 이틀 예시 (SOXX 100원 · SOXL 300원 · SOXL 1000만 원 — 사용자 뼈대 숫자)", ""]
     for up in (0.10, 0.20):
         down = 1/(1+up) - 1; m1 = 1+3*up; m2 = m1*(1+3*down)
-        L.append(f"- SOXX +{100*up:.0f}% → 원래 자리({100*down:.2f}%): SOXX 100→{100*(1+up):.0f}→100 · SOXL 100→{100*m1:.0f}→{100*m2:.1f}원 · 1000만→{1000*m1:.0f}만→{1000*m2:.1f}만 원 ({100*(m2-1):+.1f}%)")
+        L.append(f"- SOXX +{100*up:.0f}% → 원래 자리({100*down:.2f}%): SOXX 100→{100*(1+up):.0f}→100 · SOXL 300→{300*m1:.0f}→{300*m2:.1f}원 · 1000만→{1000*m1:.0f}만→{1000*m2:.1f}만 원 ({100*(m2-1):+.1f}%)")
         LOG.info("[FEATURE] toy up=%.2f soxl=%.4f", up, m2-1)
     # 월별
     mon = {}

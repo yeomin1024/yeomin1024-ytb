@@ -1,0 +1,63 @@
+-도입
+Son yarı iletken çöküşüyle, 3 kat kaldıraçlı yarı iletken ürünü SOXL, haziran zirvesinden %89,7 düştü, ardından tek günde %39,9 yükseldi.
+Zirve yakın görünse de hâlâ çok uzakta.
+Yeniden gerilediği kasım sonu itibarıyla ABD'nin ana endeksi S&P500 %6,3, 1 kat yarı iletken ürünü SOXX %58 yükselirse zirveye dönüyor, ama haziran zirvesinde alınan SOXL başa baş için %659 yükselmeli.
+Bu fark neden bu kadar büyük?
+Kaldıracın neden daha çok eridiğine ve zarardan kaçınmak için şimdi yapılmaması gerekenlere bakacağız.
+-첫 번째, 3배는 하루만 3배입니다
+SOXL, 30 ABD yarı iletken şirketinden oluşan ICE yarı iletken endeksini üç kat takip eden bir üründür.
+SOXX ise aynı endeksi 1 kat takip eder.
+Ama burada bir tuzak var.
+Üç kat yalnızca günlük bazda geçerli.
+Sadece o günün hareketini üçe katlar, ertesi gün değişen fiyattan yeniden hesaplar.
+SOXX ve SOXL'ın ikisi de 100 won iken, 10 milyon wonluk SOXL aldığınızı düşünelim.
+Ertesi gün SOXX %10 yükselip 110 won olursa, SOXL %30 yükselip 130 won olur, paranız da 13 milyon won olur.
+Sonraki gün SOXX yeniden 100 wona dönerse bu %9,1 düşüş demektir, yani SOXL %27,3 düşer.
+SOXL 94,5 won olur, paranız da 9,455 milyon won.
+SOXX yerinde sayıyor ama siz 545 bin won kaybettiniz.
+Dalgalanma büyüdükçe zarar da büyür.
+SOXX %20 yükselip eski yerine dönerse, 10 milyon won 8 milyon wona iner.
+Dalgalanma iki kat ama 2 milyon wonluk zarar neredeyse dört kat büyüdü.
+Gerçekte de böyle oldu.
+20 Kasım'da SOXX %10,5, SOXL ise %31,8 düştü.
+23'ünde sert yükseldi, 24'ünde yeniden düştü.
+Bu üç günde SOXX %6,8 düşerken SOXL, üç katı olan %20,3'ün çok üzerinde, %28 düştü.
+Bu tekrarlandıkça, endeks yerinde saysa bile SOXL erimeye devam eder.
+Bu yüzden SOXX %58 yükselip zirvesini tamamen geri alsa bile, haziran zirvesinde alınan SOXL, komisyon ve masraflar hariç en iyi senaryoda bile zirvesinin ancak yarısı civarında kalır.
+Kaldıraç, sadece yönü doğru tahmin etmenin yettiği bir ürün değildir.
+Peki şu an piyasa normalden ne kadar fazla dalgalanıyor?
+-두 번째, 크게 움직이는 날이 평소의 세 배입니다
+Son 15 yılda SOXX'in bir günde %3'ten fazla hareket ettiği gün sayısı ayda ortalama 2'ydi.
+Bu yıl ise ayda ortalama 6,7 gün.
+Haziran'da 13, Kasım'da 12 gün; işlem günlerinin yarısından fazlasında böyle sert hareket etti.
+Bu kadar dalgalanınca SOXL daha da çok eridi.
+Kasım ayında SOXX %12,3 düşerken SOXL, üç katı olan %36,9'un çok üzerinde, %48,6 düştü.
+Yılın tamamına bakınca SOXX %37,6 yükseldi, SOXL ise tersine %5,7 zararda.
+2024'te de SOXX %12,9 yükselirken SOXL %12,3 zarar etti.
+Aralık'ta da sert dalgalanmaya yol açabilecek bir takvim var.
+ABD saatiyle 9 Aralık'ta faiz kararı ve büyük yarı iletken hissesi Broadcom'un bilançosu aynı gün açıklanıyor.
+Peki kaldıraç ne zaman işe yarar?
+-세 번째, 레버리지가 통하는 때는 따로 있습니다
+İstikrarlı ve sakin yükselen bir piyasada.
+2013'te SOXX %41,6 yükseldi, SOXL ise üç katından fazla, %156,7 yükseldi.
+O yıl SOXX'in bir günde %3'ten fazla hareket ettiği gün, yılda sadece 4'tü.
+2017'de de SOXX %39,8, SOXL %141,7 yükseldi; böyle günler yalnızca 3 taneydi.
+Sakin yükseliş günleri sürdükçe, artan paranın üzerine yeniden üç kat eklenir.
+Buna karşılık bu yıl bu tür günler şimdiden 74 oldu.
+Kaldıraç, yön doğru ve dalgalanma küçük olduğunda işe yarar.
+Peki bugünkü gibi dalgalı bir piyasada kesinlikle yapılmaması gereken nedir?
+-결론, 변동성 장세에서 절대 하지 말아야 할 것
+Birincisi, SOXL ile büyük para kazanma hikâyelerini ya da "burası alım noktası" sözlerini temkinle dinleyin.
+Yönü doğru bilseniz bile, bu dalgalanmada üç kat kazanmak zordur.
+İkincisi, şimdiki gibi sert dalgalanan bir piyasada kaldıracı uzun süre elde tutmayın.
+Bu yıl SOXX %37,6 yükselmesine rağmen, o süre boyunca SOXL tutanlar zarardaydı.
+Üçüncüsü, ortalama maliyetinize bakarak direnmeyin.
+Zararı kesinleştirmek herkese zor gelir, ama geleceği belirleyen ortalama maliyet değil, şu an elinizde kalan paradır.
+Sakin yükselişte SOXL daha çok kazandırır ama şu an öyle bir piyasa yok.
+Bu yüzden tutmaya devam edip etmeyeceğinize ortalama maliyete göre değil, dalgalanmanın yatışıp yatışmadığına bakarak karar verin.
+Yarı iletkenle ilgileniyorsanız 1 kat ürünlere bakın.
+1 kat ürünler de endeks kadar iner çıkar, ama günlük hesaplamadan doğan erime olmaz.
+Kaldıracı, son birkaç ayda günde %3'ten fazla hareket edilen günler 2013 ya da 2017'deki gibi parmakla sayılacak kadar azaldıktan sonra yeniden değerlendirebilirsiniz.
+Bu arada toparlanmanın başını kaçırabilirsiniz, ama her gün eriyen zarardan kaçınırsınız.
+Şimdi yönü tahmin etmekten çok, her gün daha az erimenin yolunu önce düşünme zamanı.
+İzlediğiniz için teşekkürler.

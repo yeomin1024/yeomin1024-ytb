@@ -1,424 +1,303 @@
 1
-00:00:00,300 --> 00:00:02,921
-Setelah anjloknya saham
-chip baru-baru ini,
+00:00:00,300 --> 00:00:03,171
+Akibat anjloknya pasar
+saham baru-baru ini,
 
 2
-00:00:02,921 --> 00:00:05,359
-SOXL, produk semikonduktor 3 kali lipat,
+00:00:03,171 --> 00:00:05,708
+SOXL turun 90% dari puncak sebelumnya,
 
 3
-00:00:05,359 --> 00:00:09,504
-turun 89,7% dari puncak Juni, lalu
-rebound 39,9% hanya dalam sehari.
+00:00:05,708 --> 00:00:09,380
+lalu rebound hampir 40% dan
+menunjukkan kenaikan besar.
 
 4
-00:00:09,884 --> 00:00:13,045
-Puncaknya terasa dekat,
-tetapi masih jauh sekali.
+00:00:09,760 --> 00:00:13,069
+Kalau terus rebound, rasanya akan
+cepat kembali ke puncak lama,
 
 5
-00:00:13,425 --> 00:00:15,676
-Setelah turun lagi, per akhir November,
+00:00:13,069 --> 00:00:15,170
+tetapi grafiknya menunjukkan masih jauh.
 
 6
-00:00:15,676 --> 00:00:19,196
-indeks utama AS S&P500 cukup
-naik 6,3% dan SOXX semikonduktor
+00:00:15,550 --> 00:00:19,390
+Kalau dihitung, SOXL harus
+naik 659% untuk balik modal.
 
 7
-00:00:19,196 --> 00:00:22,196
-1 kali lipat cukup naik 58%
-untuk kembali ke puncak,
+00:00:19,770 --> 00:00:22,336
+Dengan begini, pemulihan hampir mustahil.
 
 8
-00:00:22,196 --> 00:00:26,409
-tetapi SOXL yang dibeli di puncak Juni
-harus naik 659% untuk balik modal.
+00:00:22,716 --> 00:00:26,173
+SOXX, yang mengikuti indeks
+semikonduktor 1 kali lipat,
 
 9
-00:00:26,789 --> 00:00:28,171
-Kenapa selisihnya sebesar ini?
+00:00:26,173 --> 00:00:28,813
+cukup naik 58%, jadi bedanya sangat besar.
 
 10
-00:00:28,551 --> 00:00:30,436
-Kita akan lihat kenapa
-leverage lebih tergerus,
+00:00:29,193 --> 00:00:32,249
+Mari kita lihat kenapa leverage
+pasti turun lebih dalam.
 
 11
-00:00:30,436 --> 00:00:33,485
-sampai apa yang tidak boleh dilakukan
-sekarang agar terhindar dari kerugian.
+00:00:33,249 --> 00:00:36,223
+SOXL adalah produk yang mengikuti
+ICE Semiconductor Index,
 
 12
-00:00:34,485 --> 00:00:37,492
-SOXL adalah produk yang mengikuti
-Indeks Semikonduktor ICE,
+00:00:36,223 --> 00:00:38,427
+berisi perusahaan chip
+AS, tiga kali lipat.
 
 13
-00:00:37,492 --> 00:00:40,397
-yang terdiri dari 30 perusahaan
-chip AS, tiga kali lipat.
+00:00:38,807 --> 00:00:40,470
+Tapi di sini ada jebakan.
 
 14
-00:00:40,777 --> 00:00:43,334
-SOXX mengikuti indeks
-yang sama 1 kali lipat.
-
-15
-00:00:43,714 --> 00:00:45,393
-Tetapi di sini ada jebakan.
-
-16
-00:00:45,773 --> 00:00:47,650
+00:00:40,850 --> 00:00:42,738
 Tiga kali lipat itu hanya berlaku harian.
 
+15
+00:00:43,118 --> 00:00:46,540
+Artinya, ia hanya mengikuti
+gerak hari itu tiga kali lipat,
+
+16
+00:00:46,540 --> 00:00:50,658
+dan esoknya menghitung untung-rugi
+lagi dari harga penutupan yang baru.
+
 17
-00:00:48,030 --> 00:00:50,350
-Ia hanya mengikuti gerak
-hari itu tiga kali lipat,
+00:00:51,038 --> 00:00:54,123
+Misalnya SOXX, yang mengikuti
+indeks 1 kali lipat,
 
 18
-00:00:50,350 --> 00:00:53,088
-dan esoknya menghitung ulang
-dari harga yang sudah berubah.
+00:00:54,123 --> 00:00:58,750
+di KRW 100 dan SOXL di KRW 300, lalu
+Anda membeli SOXL senilai 10 juta KRW.
 
 19
-00:00:53,468 --> 00:00:58,201
-Misalkan SOXX dan SOXL sama-sama KRW 100,
-dan Anda membeli SOXL senilai 10 juta KRW.
+00:00:59,130 --> 00:01:02,664
+Lalu jika indeks naik
+10%, SOXX menjadi KRW 110,
 
 20
-00:00:58,581 --> 00:01:01,490
-Jika esoknya SOXX naik
-10% menjadi KRW 110,
-
-21
-00:01:01,490 --> 00:01:05,888
-SOXL naik 30% menjadi KRW 130,
+00:01:02,664 --> 00:01:07,450
+SOXL naik 30% menjadi KRW 390,
 dan uang Anda menjadi 13 juta KRW.
 
+21
+00:01:07,830 --> 00:01:11,068
+Esoknya SOXX kembali ke KRW 100,
+
 22
-00:01:06,268 --> 00:01:12,682
-Jika lusa SOXX kembali ke KRW 100,
-itu turun 9,1%, jadi SOXL turun 27,3%.
+00:01:11,068 --> 00:01:17,950
+tetapi SOXL turun 27,3% ke KRW
+283,6, atau 5,5% di bawah harga awal.
 
 23
-00:01:13,062 --> 00:01:17,164
-SOXL menjadi KRW 94,5, dan uang
-Anda tinggal 9.455.000 KRW.
+00:01:18,330 --> 00:01:23,375
+Jadi Anda rugi 545.000 KRW, yaitu
+5,5% dari 10 juta KRW yang Anda beli.
 
 24
-00:01:17,544 --> 00:01:21,504
-SOXX kembali ke posisi semula,
-tetapi Anda rugi 545.000 KRW.
+00:01:23,755 --> 00:01:27,005
+Kalau ini terjadi berkali-kali,
+kerugian terus bertambah.
 
 25
-00:01:21,884 --> 00:01:24,401
-Makin besar naik-turunnya,
-makin besar kerugiannya.
+00:01:27,385 --> 00:01:30,985
+Dan makin besar naik-turunnya,
+makin besar kerugian ini.
 
 26
-00:01:24,781 --> 00:01:29,505
-Jika SOXX naik 20% lalu kembali ke posisi
-semula, 10 juta KRW menjadi 8 juta KRW.
+00:01:31,365 --> 00:01:34,591
+Dengan hitungan yang sama
+untuk naik-turun 20%,
 
 27
-00:01:29,885 --> 00:01:31,097
-Ayunannya dua kali lipat,
+00:01:34,591 --> 00:01:37,885
+10 juta KRW menjadi 8
+juta KRW, rugi 2 juta KRW.
 
 28
-00:01:31,097 --> 00:01:34,053
-tetapi kerugiannya hampir empat
-kali lipat, yaitu 2 juta KRW.
-
-29
-00:01:34,433 --> 00:01:35,693
-Kenyataannya juga begitu.
-
-30
-00:01:36,073 --> 00:01:41,950
-Pada 20 November, SOXX turun
-10,5%, dan SOXL turun 31,8%.
-
-31
-00:01:42,330 --> 00:01:45,400
-Tanggal 23 naik tajam,
-lalu tanggal 24 turun lagi.
-
-32
-00:01:45,780 --> 00:01:50,001
-Dalam tiga hari itu SOXX turun
-6,8%, tetapi SOXL turun 28%,
-
-33
-00:01:50,001 --> 00:01:53,005
-jauh lebih besar dari tiga kalinya, 20,3%.
-
-34
-00:01:53,385 --> 00:01:57,783
-Makin sering ini berulang, SOXL terus
-menyusut meski indeksnya tetap di tempat.
-
-35
-00:01:58,163 --> 00:02:01,331
-Jadi, meski SOXX naik 58% dan
-kembali penuh ke puncaknya,
-
-36
-00:02:01,331 --> 00:02:03,110
-SOXL yang dibeli di puncak Juni,
-
-37
-00:02:03,110 --> 00:02:06,111
-tanpa menghitung biaya dan
-dalam skenario terbaik pun,
-
-38
-00:02:06,111 --> 00:02:08,501
-hanya kembali ke sekitar
-separuh puncaknya.
-
-39
-00:02:08,881 --> 00:02:11,581
+00:01:38,265 --> 00:01:40,965
 Leverage bukan produk yang
 cukup ditebak arahnya saja.
 
-40
-00:02:11,961 --> 00:02:14,952
-Lalu, seberapa besar gejolaknya
+29
+00:01:41,345 --> 00:01:44,502
+Lalu seberapa besar gejolak pasar
 sekarang dibanding biasanya?
 
-41
-00:02:15,952 --> 00:02:18,530
+30
+00:01:45,502 --> 00:01:46,944
 Selama 15 tahun terakhir,
-hari ketika SOXX bergerak
 
-42
-00:02:18,530 --> 00:02:21,260
-lebih dari 3% dalam sehari
-rata-rata 2 hari per bulan.
+31
+00:01:46,944 --> 00:01:50,810
+hari ketika SOXX bergerak lebih
+dari 3% rata-rata 2 hari per bulan.
 
-43
-00:02:21,640 --> 00:02:23,887
+32
+00:01:51,190 --> 00:01:53,437
 Tahun ini rata-ratanya 6,7 hari per bulan.
 
-44
-00:02:24,267 --> 00:02:26,620
+33
+00:01:53,817 --> 00:01:56,170
 Juni ada 13 hari dan November 12 hari,
 
-45
-00:02:26,620 --> 00:02:29,777
+34
+00:01:56,170 --> 00:01:59,327
 lebih dari separuh hari
 bursa bergerak sebesar ini.
 
-46
-00:02:30,157 --> 00:02:33,167
-Dengan gejolak seperti ini,
-SOXL tergerus lebih banyak.
+35
+00:01:59,707 --> 00:02:02,717
+Karena bergejolak seperti
+ini, SOXL makin tergerus.
 
-47
-00:02:33,547 --> 00:02:38,883
-Sepanjang November, SOXX turun
+36
+00:02:03,097 --> 00:02:08,655
+Selama November, SOXX turun
 12,3%, tetapi SOXL turun 48,6%,
 
-48
-00:02:38,883 --> 00:02:42,497
-jauh lebih besar dari tiga kalinya, 36,9%.
+37
+00:02:08,655 --> 00:02:12,047
+jauh lebih dari tiga kalinya, 36,9%.
 
-49
-00:02:42,877 --> 00:02:49,117
+38
+00:02:12,427 --> 00:02:18,667
 Sepanjang tahun ini, SOXX naik
 37,6%, tetapi SOXL justru rugi 5,7%.
 
-50
-00:02:49,497 --> 00:02:55,553
-Pada 2024 juga, SOXX naik 12,9%,
-sementara SOXL rugi 12,3%.
+39
+00:02:19,047 --> 00:02:21,314
+Gejolak bisa makin besar
+juga di bulan Desember.
 
-51
-00:02:55,933 --> 00:02:58,713
-Desember juga punya jadwal
-yang bisa memicu gejolak besar.
-
-52
-00:02:59,093 --> 00:03:02,284
+40
+00:02:21,694 --> 00:02:24,885
 Pada 9 Desember waktu AS,
 keputusan suku bunga dan laporan
 
-53
-00:03:02,284 --> 00:03:05,144
+41
+00:02:24,885 --> 00:02:27,745
 laba raksasa chip Broadcom
 keluar di hari yang sama.
 
-54
-00:03:05,524 --> 00:03:07,630
-Lalu, kapan leverage berhasil?
+42
+00:02:28,125 --> 00:02:31,130
+Jadi, kapan waktu yang tepat
+untuk membeli leverage?
 
-55
-00:03:08,630 --> 00:03:10,977
-Saat pasar naik dengan stabil dan tenang.
+43
+00:02:32,130 --> 00:02:34,180
+Ada waktu tertentu
+ketika leverage berhasil.
 
-56
-00:03:11,357 --> 00:03:18,387
+44
+00:02:34,560 --> 00:02:36,907
+Yaitu pasar yang naik terus dengan tenang.
+
+45
+00:02:37,287 --> 00:02:44,317
 Pada 2013, SOXX naik 41,6%, dan SOXL
-naik 156,7%, lebih dari tiga kali lipat.
+naik 156,7%, lebih dari tiga kalinya.
 
-57
-00:03:18,767 --> 00:03:23,097
+46
+00:02:44,697 --> 00:02:49,027
 Tahun itu, hari ketika SOXX bergerak
-lebih dari 3% dalam sehari hanya 4 hari.
+lebih dari 3% hanya 4 hari dalam 1 tahun.
 
-58
-00:03:23,477 --> 00:03:30,077
-Pada 2017 juga, SOXX naik 39,8% dan SOXL
-141,7%, dengan hanya 3 hari seperti itu.
+47
+00:02:49,407 --> 00:02:52,366
+Sebaliknya tahun ini, hari
+seperti itu sudah 74 hari.
 
-59
-00:03:30,457 --> 00:03:32,322
-Jika hari naik yang
-tenang terus berlanjut,
-
-60
-00:03:32,322 --> 00:03:35,271
-tiga kali lipat itu menempel lagi
-di atas uang yang sudah bertambah.
-
-61
-00:03:35,651 --> 00:03:38,610
-Sebaliknya, tahun ini hari
-seperti itu sudah ada 74 hari.
-
-62
-00:03:38,990 --> 00:03:42,496
-Leverage berhasil saat arahnya
+48
+00:02:52,746 --> 00:02:56,252
+Leverage berhasil ketika arahnya
 benar dan gejolaknya kecil.
 
-63
-00:03:42,876 --> 00:03:45,225
-Lalu, di pasar yang
-bergejolak seperti sekarang,
+49
+00:02:56,632 --> 00:02:59,351
+Terakhir, mari rangkum
+hal yang sama sekali tidak
 
-64
-00:03:45,225 --> 00:03:47,329
-apa yang sama sekali
-tidak boleh dilakukan?
+50
+00:02:59,351 --> 00:03:02,292
+boleh dilakukan di pasar
+bergejolak seperti sekarang.
 
-65
-00:03:48,329 --> 00:03:51,195
-Pertama, saring cerita
-soal untung besar dari
+51
+00:03:03,292 --> 00:03:06,506
+Pertama, saring omongan
+seperti "ada yang untung
 
-66
-00:03:51,195 --> 00:03:53,869
-SOXL atau klaim bahwa sekarang titik beli.
+52
+00:03:06,506 --> 00:03:09,452
+besar dari SOXL" atau
+"ini titik beli SOXL".
 
-67
-00:03:54,249 --> 00:03:58,693
-Meski arahnya benar, dalam gejolak seperti
-sekarang sulit untung tiga kali lipat.
+53
+00:03:09,832 --> 00:03:10,929
+Meski arahnya benar,
 
-68
-00:03:59,073 --> 00:04:02,085
-Kedua, di pasar yang bergejolak
-hebat seperti sekarang,
+54
+00:03:10,929 --> 00:03:14,276
+sulit untung tiga kali lipat
+dengan gejolak seperti sekarang.
 
-69
-00:04:02,085 --> 00:04:03,892
-jangan pegang leverage lama-lama.
+55
+00:03:14,656 --> 00:03:17,662
+Kedua, jangan investasi
+jangka panjang di leverage.
 
-70
-00:04:04,272 --> 00:04:09,692
+56
+00:03:18,042 --> 00:03:23,462
 Seperti tahun ini, meski SOXX naik 37,6%,
 SOXL yang dipegang selama itu tetap rugi.
 
-71
-00:04:10,072 --> 00:04:12,432
-Ketiga, jangan bertahan berpatokan
-pada harga rata-rata beli.
+57
+00:03:23,842 --> 00:03:25,565
+Ketiga, jangan bertahan
+dengan niat menjual
 
-72
-00:04:12,812 --> 00:04:14,648
-Mengunci kerugian memang
-sulit bagi siapa pun,
+58
+00:03:25,565 --> 00:03:27,127
+begitu kembali ke harga rata-rata beli.
 
-73
-00:04:14,648 --> 00:04:16,804
-tetapi yang menentukan ke
-depan bukan harga rata-rata,
+59
+00:03:27,507 --> 00:03:29,991
+Meski SOXX merebut
+kembali seluruh puncaknya,
 
-74
-00:04:16,804 --> 00:04:18,281
-melainkan uang yang tersisa sekarang.
+60
+00:03:29,991 --> 00:03:32,641
+SOXL hanya pulih sekitar
+separuh dari puncaknya.
 
-75
-00:04:18,661 --> 00:04:20,996
-Saat pasar naik dengan tenang,
-SOXL untung lebih banyak,
+61
+00:03:33,021 --> 00:03:35,531
+Kesalahan ini paling
+sering dilakukan pemula.
 
-76
-00:04:20,996 --> 00:04:22,663
-tetapi sekarang bukan pasar seperti itu.
+62
+00:03:35,911 --> 00:03:37,411
+Sekarang, daripada menebak arah,
 
-77
-00:04:23,043 --> 00:04:26,122
-Jadi, putuskan mau terus pegang atau
-tidak bukan dari harga rata-rata,
+63
+00:03:37,411 --> 00:03:40,037
+saatnya memilih yang lebih
+sedikit tergerus setiap hari.
 
-78
-00:04:26,122 --> 00:04:28,014
-tetapi dari apakah
-gejolaknya mulai mereda.
-
-79
-00:04:28,394 --> 00:04:31,193
-Kalau penasaran dengan semikonduktor,
-lihatlah produk 1 kali lipat.
-
-80
-00:04:31,573 --> 00:04:33,715
-Produk 1 kali lipat tetap
-naik-turun sebesar indeksnya,
-
-81
-00:04:33,715 --> 00:04:35,741
-tetapi tidak ada kerugian
-akibat perhitungan harian.
-
-82
-00:04:36,121 --> 00:04:40,533
-Leverage boleh ditimbang lagi setelah
-hari dengan gerak lebih dari 3% dalam
-
-83
-00:04:40,533 --> 00:04:43,944
-beberapa bulan terakhir tinggal
-bisa dihitung dengan jari,
-
-84
-00:04:43,944 --> 00:04:45,297
-seperti 2013 atau 2017.
-
-85
-00:04:45,677 --> 00:04:47,751
-Selama itu Anda mungkin
-melewatkan awal rebound,
-
-86
-00:04:47,751 --> 00:04:50,300
-tetapi bisa menghindari kerugian
-yang tergerus setiap hari.
-
-87
-00:04:50,680 --> 00:04:53,116
-Sekarang saatnya lebih dulu
-memikirkan cara agar tidak
-
-88
-00:04:53,116 --> 00:04:55,417
-banyak tergerus setiap
-hari, daripada menebak arah.
-
-89
-00:04:55,797 --> 00:04:57,327
+64
+00:03:40,417 --> 00:03:41,947
 Terima kasih sudah menonton.

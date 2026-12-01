@@ -1,384 +1,272 @@
 1
-00:00:00,300 --> 00:00:05,201
-Sau đợt sụp đổ gần đây của cổ phiếu bán
-dẫn, SOXL, sản phẩm bán dẫn đòn bẩy 3 lần,
+00:00:00,300 --> 00:00:05,620
+Do thị trường chứng khoán lao dốc gần
+đây, SOXL giảm 90% so với đỉnh trước,
 
 2
-00:00:05,201 --> 00:00:09,504
-đã giảm 89,7% so với đỉnh tháng 6 rồi
-bật tăng 39,9% chỉ trong một ngày.
+00:00:05,620 --> 00:00:09,380
+rồi bật tăng gần 40%, cho
+thấy một đợt tăng rất mạnh.
 
 3
-00:00:09,884 --> 00:00:13,045
-Tưởng như sắp về lại đỉnh,
-nhưng thực ra vẫn còn rất xa.
+00:00:09,760 --> 00:00:13,056
+Nếu cứ bật thêm như vậy, có
+vẻ sẽ sớm về lại đỉnh cũ,
 
 4
-00:00:13,425 --> 00:00:16,406
-Tính đến cuối tháng 11,
-sau khi giảm trở lại,
+00:00:13,056 --> 00:00:15,170
+nhưng nhìn biểu đồ thì còn xa lắm.
 
 5
-00:00:16,406 --> 00:00:19,652
-chỉ số tiêu biểu của Mỹ
-S&P500 chỉ cần tăng 6,3%,
+00:00:15,550 --> 00:00:19,390
+Tính ra, SOXL phải tăng 659% mới hòa vốn.
 
 6
-00:00:19,652 --> 00:00:22,766
-sản phẩm bán dẫn 1 lần
-SOXX cần 58% để về đỉnh,
+00:00:19,770 --> 00:00:22,336
+Đến mức này thì gần
+như không thể hồi phục.
 
 7
-00:00:22,766 --> 00:00:26,409
-còn SOXL mua ở đỉnh tháng 6
-phải tăng 659% mới hòa vốn.
+00:00:22,716 --> 00:00:25,360
+SOXX, quỹ theo chỉ số bán dẫn 1 lần,
 
 8
-00:00:26,789 --> 00:00:28,171
-Vì sao lại chênh lệch đến vậy?
+00:00:25,360 --> 00:00:28,813
+chỉ cần tăng 58%, nên so
+ra chênh lệch rất lớn.
 
 9
-00:00:28,551 --> 00:00:30,927
-Chúng ta sẽ xem vì sao đòn
-bẩy bị bào mòn nhiều hơn,
+00:00:29,193 --> 00:00:32,249
+Hãy xem vì sao đòn bẩy
+buộc phải giảm sâu hơn.
 
 10
-00:00:30,927 --> 00:00:33,485
-và cả những điều không nên
-làm lúc này để tránh thua lỗ.
+00:00:33,249 --> 00:00:38,427
+SOXL là sản phẩm theo chỉ số bán dẫn
+ICE, gồm các công ty chip Mỹ, gấp ba lần.
 
 11
-00:00:34,485 --> 00:00:40,397
-SOXL là sản phẩm bám theo gấp ba lần chỉ
-số bán dẫn ICE, gồm 30 công ty bán dẫn Mỹ.
-
-12
-00:00:40,777 --> 00:00:43,334
-SOXX bám theo cùng chỉ số đó ở mức 1 lần.
-
-13
-00:00:43,714 --> 00:00:45,393
+00:00:38,807 --> 00:00:40,470
 Nhưng ở đây có một cái bẫy.
 
+12
+00:00:40,850 --> 00:00:42,738
+Đó là gấp ba lần chỉ tính theo từng ngày.
+
+13
+00:00:43,118 --> 00:00:47,058
+Tức là nó chỉ theo biến động
+của riêng ngày hôm đó gấp ba,
+
 14
-00:00:45,773 --> 00:00:47,650
-Gấp ba lần chỉ tính theo từng ngày.
+00:00:47,058 --> 00:00:50,658
+rồi ngày hôm sau tính lại
+lãi lỗ từ giá đóng cửa mới.
 
 15
-00:00:48,030 --> 00:00:50,894
-Nó chỉ nhân ba biến động
-của riêng ngày hôm đó,
+00:00:51,038 --> 00:00:54,579
+Ví dụ, SOXX theo chỉ số
+1 lần đang ở 100 won,
 
 16
-00:00:50,894 --> 00:00:53,088
-rồi hôm sau tính lại từ mức giá mới.
+00:00:54,579 --> 00:00:58,750
+SOXL ở 300 won, và bạn mua
+SOXL trị giá 10 triệu won.
 
 17
-00:00:53,468 --> 00:00:58,201
-Giả sử SOXX và SOXL đều có giá 100 won,
-và bạn mua SOXL trị giá 10 triệu won.
+00:00:59,130 --> 00:01:02,629
+Sau đó nếu chỉ số tăng
+10%, SOXX lên 110 won,
 
 18
-00:00:58,581 --> 00:01:01,252
-Hôm sau SOXX tăng 10% lên 110 won,
+00:01:02,629 --> 00:01:07,450
+SOXL tăng 30% lên 390 won, và
+tiền của bạn thành 13 triệu won.
 
 19
-00:01:01,252 --> 00:01:05,888
-SOXL tăng 30% lên 130 won, tiền
-của bạn thành 13 triệu won.
+00:01:07,830 --> 00:01:11,309
+Ngày hôm sau SOXX về lại 100 won,
 
 20
-00:01:06,268 --> 00:01:12,682
-Ngày tiếp theo SOXX quay về 100 won,
-tức là giảm 9,1%, nên SOXL giảm 27,3%.
+00:01:11,309 --> 00:01:17,950
+nhưng SOXL giảm 27,3% còn 283,6
+won, thấp hơn giá ban đầu 5,5%.
 
 21
-00:01:13,062 --> 00:01:17,164
-SOXL còn 94,5 won, tiền của
-bạn còn 9,455 triệu won.
+00:01:18,330 --> 00:01:23,375
+Vậy là bạn lỗ 545.000 won, tức
+5,5% của 10 triệu won đã mua.
 
 22
-00:01:17,544 --> 00:01:21,504
-SOXX vẫn đứng yên, còn
-bạn đã mất 545.000 won.
+00:01:23,755 --> 00:01:27,005
+Nếu chuyện này lặp lại nhiều
+lần, bạn cứ thế lỗ mãi.
 
 23
-00:01:21,884 --> 00:01:24,401
-Biến động càng lớn, thua lỗ càng lớn.
+00:01:27,385 --> 00:01:30,985
+Và biến động càng lớn,
+khoản lỗ này càng lớn.
 
 24
-00:01:24,781 --> 00:01:29,505
-Nếu SOXX tăng 20% rồi quay về chỗ
-cũ, 10 triệu won chỉ còn 8 triệu won.
+00:01:31,365 --> 00:01:37,885
+Tính tương tự khi lên xuống 20%, 10 triệu
+won còn 8 triệu won, lỗ 2 triệu won.
 
 25
-00:01:29,885 --> 00:01:34,053
-Biến động gấp đôi, nhưng khoản lỗ
-2 triệu won lớn gần gấp bốn lần.
+00:01:38,265 --> 00:01:40,965
+Đòn bẩy không phải sản phẩm chỉ
+cần đoán đúng hướng là được.
 
 26
-00:01:34,433 --> 00:01:35,693
-Thực tế cũng đã diễn ra như vậy.
+00:01:41,345 --> 00:01:44,502
+Vậy hiện nay thị trường biến
+động hơn bình thường bao nhiêu?
 
 27
-00:01:36,073 --> 00:01:41,950
-Ngày 20 tháng 11, SOXX giảm
-10,5%, còn SOXL giảm 31,8%.
-
-28
-00:01:42,330 --> 00:01:45,400
-Ngày 23 tăng mạnh, rồi ngày 24 lại giảm.
-
-29
-00:01:45,780 --> 00:01:48,489
-Trong ba ngày đó, SOXX giảm 6,8%,
-
-30
-00:01:48,489 --> 00:01:53,005
-nhưng SOXL giảm 28%, nhiều
-hơn hẳn mức gấp ba là 20,3%.
-
-31
-00:01:53,385 --> 00:01:57,783
-Chuyện này càng lặp lại, dù chỉ số
-đứng yên, SOXL vẫn cứ hao hụt dần.
-
-32
-00:01:58,163 --> 00:02:03,107
-Vì vậy, dù SOXX tăng 58% và lấy lại toàn
-bộ đỉnh cũ, SOXL mua ở đỉnh tháng 6,
-
-33
-00:02:03,107 --> 00:02:08,501
-tính theo trường hợp tốt nhất và chưa gồm
-phí, cũng chỉ về được khoảng một nửa đỉnh.
-
-34
-00:02:08,881 --> 00:02:11,581
-Đòn bẩy không phải là sản
-phẩm chỉ cần đoán đúng hướng.
-
-35
-00:02:11,961 --> 00:02:14,952
-Vậy hiện nay thị trường đang biến
-động mạnh hơn bình thường đến mức nào?
-
-36
-00:02:15,952 --> 00:02:18,635
+00:01:45,502 --> 00:01:48,185
 Trong 15 năm qua, số ngày
 SOXX biến động hơn 3%
 
-37
-00:02:18,635 --> 00:02:21,260
+28
+00:01:48,185 --> 00:01:50,810
 trong một ngày trung
 bình là 2 ngày mỗi tháng.
 
-38
-00:02:21,640 --> 00:02:23,887
+29
+00:01:51,190 --> 00:01:53,437
 Năm nay là trung bình 6,7 ngày mỗi tháng.
 
-39
-00:02:24,267 --> 00:02:26,516
+30
+00:01:53,817 --> 00:01:56,066
 Tháng 6 có 13 ngày, tháng 11 có 12 ngày,
 
-40
-00:02:26,516 --> 00:02:29,777
+31
+00:01:56,066 --> 00:01:59,327
 tức hơn một nửa số phiên giao
 dịch biến động mạnh như vậy.
 
-41
-00:02:30,157 --> 00:02:33,167
-Biến động như thế khiến
-SOXL bị bào mòn nhiều hơn.
+32
+00:01:59,707 --> 00:02:02,717
+Dao động như vậy nên SOXL
+càng bị bào mòn nhiều hơn.
 
-42
-00:02:33,547 --> 00:02:39,078
+33
+00:02:03,097 --> 00:02:08,549
 Riêng tháng 11, SOXX giảm
-12,3%, nhưng SOXL giảm 48,6%,
+12,3%, còn SOXL giảm 48,6%,
 
-43
-00:02:39,078 --> 00:02:42,497
+34
+00:02:08,549 --> 00:02:12,047
 nhiều hơn hẳn mức gấp ba là 36,9%.
 
-44
-00:02:42,877 --> 00:02:49,117
-Tính cả năm, SOXX tăng
-37,6%, còn SOXL lại lỗ 5,7%.
+35
+00:02:12,427 --> 00:02:18,667
+Tính cả năm, SOXX tăng 37,6%
+nhưng SOXL ngược lại lỗ 5,7%.
 
-45
-00:02:49,497 --> 00:02:55,553
-Năm 2024 cũng vậy, SOXX tăng
-12,9%, còn SOXL lỗ 12,3%.
+36
+00:02:19,047 --> 00:02:21,314
+Tháng 12 biến động cũng có thể mạnh hơn.
 
-46
-00:02:55,933 --> 00:02:58,713
-Tháng 12 cũng có những sự kiện
-có thể gây biến động mạnh.
-
-47
-00:02:59,093 --> 00:03:00,377
+37
+00:02:21,694 --> 00:02:23,220
 Ngày 9 tháng 12 theo giờ Mỹ,
 
+38
+00:02:23,220 --> 00:02:25,401
+quyết định lãi suất và báo cáo lợi nhuận
+
+39
+00:02:25,401 --> 00:02:27,745
+của ông lớn chip Broadcom
+ra cùng một ngày.
+
+40
+00:02:28,125 --> 00:02:31,130
+Vậy khi nào là lúc đúng để mua đòn bẩy?
+
+41
+00:02:32,130 --> 00:02:34,180
+Đòn bẩy chỉ hiệu quả
+vào những lúc nhất định.
+
+42
+00:02:34,560 --> 00:02:36,907
+Đó là thị trường tăng đều đặn, êm ả.
+
+43
+00:02:37,287 --> 00:02:44,317
+Năm 2013, SOXX tăng 41,6%, còn
+SOXL tăng 156,7%, hơn gấp ba.
+
+44
+00:02:44,697 --> 00:02:49,027
+Năm đó, số ngày SOXX biến động hơn 3%
+trong một ngày chỉ có 4 ngày trong 1 năm.
+
+45
+00:02:49,407 --> 00:02:52,366
+Ngược lại năm nay, những
+ngày như vậy đã là 74 ngày.
+
+46
+00:02:52,746 --> 00:02:56,252
+Đòn bẩy hiệu quả khi đúng
+hướng và dao động nhỏ.
+
+47
+00:02:56,632 --> 00:02:59,491
+Cuối cùng, hãy tóm lại
+những điều tuyệt đối không
+
 48
-00:03:00,377 --> 00:03:02,898
-quyết định lãi suất và kết
-quả kinh doanh của Broadcom,
+00:02:59,491 --> 00:03:02,292
+nên làm trong thị trường
+biến động như hiện nay.
 
 49
-00:03:02,898 --> 00:03:05,144
-cổ phiếu bán dẫn lớn, được
-công bố cùng một ngày.
+00:03:03,292 --> 00:03:06,279
+Thứ nhất, hãy nghe có
+chọn lọc những câu như "có
 
 50
-00:03:05,524 --> 00:03:07,630
-Vậy khi nào đòn bẩy mới hiệu quả?
+00:03:06,279 --> 00:03:09,452
+người lãi lớn nhờ SOXL"
+hay "đây là điểm mua SOXL".
 
 51
-00:03:08,630 --> 00:03:10,977
-Đó là khi thị trường tăng đều đặn và êm ả.
+00:03:09,832 --> 00:03:14,276
+Dù đoán đúng hướng, với dao động như
+bây giờ cũng khó kiếm được gấp ba.
 
 52
-00:03:11,357 --> 00:03:18,387
-Năm 2013, SOXX tăng 41,6%, còn SOXL
-tăng 156,7%, hơn cả mức gấp ba.
+00:03:14,656 --> 00:03:17,662
+Thứ hai, đừng đầu tư dài hạn vào đòn bẩy.
 
 53
-00:03:18,767 --> 00:03:23,097
-Năm đó, số ngày SOXX biến động hơn 3%
-trong một ngày chỉ có 4 ngày cả năm.
+00:03:18,042 --> 00:03:23,462
+Như năm nay, dù SOXX tăng 37,6%,
+SOXL giữ suốt thời gian đó vẫn lỗ.
 
 54
-00:03:23,477 --> 00:03:30,077
-Năm 2017 cũng vậy, SOXX tăng 39,8%, SOXL
-tăng 141,7%, và chỉ có 3 ngày như thế.
+00:03:23,842 --> 00:03:27,127
+Thứ ba, đừng cố giữ với
+ý định về giá vốn là bán.
 
 55
-00:03:30,457 --> 00:03:32,567
-Khi những ngày tăng êm ả nối tiếp nhau,
+00:03:27,507 --> 00:03:32,641
+Dù SOXX lấy lại toàn bộ đỉnh, SOXL
+cũng chỉ hồi phục khoảng một nửa đỉnh.
 
 56
-00:03:32,567 --> 00:03:35,271
-mức gấp ba lại được cộng
-lên trên số tiền đã tăng.
+00:03:33,021 --> 00:03:35,531
+Những sai lầm này người mới hay mắc nhất.
 
 57
-00:03:35,651 --> 00:03:38,610
-Ngược lại, năm nay đã
-có tới 74 ngày như vậy.
+00:03:35,911 --> 00:03:40,037
+Bây giờ, thay vì đoán hướng, đã đến
+lúc chọn phía ít bị bào mòn mỗi ngày.
 
 58
-00:03:38,990 --> 00:03:42,496
-Đòn bẩy hiệu quả khi đúng
-hướng và biến động nhỏ.
-
-59
-00:03:42,876 --> 00:03:47,329
-Vậy trong thị trường biến động như hiện
-nay, điều tuyệt đối không nên làm là gì?
-
-60
-00:03:48,329 --> 00:03:51,071
-Thứ nhất, những câu chuyện
-kiếm bộn tiền nhờ SOXL
-
-61
-00:03:51,071 --> 00:03:53,869
-hay lời nói đây là điểm
-mua, hãy nghe có chọn lọc.
-
-62
-00:03:54,249 --> 00:03:58,693
-Dù đúng hướng, với biến động như
-hiện nay cũng khó kiếm được gấp ba.
-
-63
-00:03:59,073 --> 00:04:03,892
-Thứ hai, trong thị trường biến động mạnh
-như bây giờ, đừng nắm giữ đòn bẩy lâu dài.
-
-64
-00:04:04,272 --> 00:04:09,692
-Như năm nay, dù SOXX tăng 37,6%, người
-giữ SOXL suốt thời gian đó vẫn bị lỗ.
-
-65
-00:04:10,072 --> 00:04:12,432
-Thứ ba, đừng cố gồng lỗ
-chỉ vì giá mua trung bình.
-
-66
-00:04:12,812 --> 00:04:15,569
-Ai cũng khó chấp nhận cắt lỗ,
-nhưng điều quyết định tương lai
-
-67
-00:04:15,569 --> 00:04:18,281
-không phải giá mua trung bình
-mà là số tiền còn lại bây giờ.
-
-68
-00:04:18,661 --> 00:04:20,749
-Nếu thị trường tăng êm ả
-thì SOXL lời nhiều hơn,
-
-69
-00:04:20,749 --> 00:04:22,663
-nhưng bây giờ không
-phải thị trường như vậy.
-
-70
-00:04:23,043 --> 00:04:26,544
-Vì thế, có tiếp tục giữ hay không nên dựa
-vào việc biến động có dịu đi hay không,
-
-71
-00:04:26,544 --> 00:04:28,014
-chứ không phải giá mua trung bình.
-
-72
-00:04:28,394 --> 00:04:31,193
-Nếu quan tâm đến bán dẫn,
-hãy xem các sản phẩm 1 lần.
-
-73
-00:04:31,573 --> 00:04:33,562
-Sản phẩm 1 lần cũng lên xuống theo chỉ số,
-
-74
-00:04:33,562 --> 00:04:35,741
-nhưng không bị thua lỗ
-do cách tính theo ngày.
-
-75
-00:04:36,121 --> 00:04:40,895
-Với đòn bẩy, có thể cân nhắc lại khi số
-ngày biến động hơn 3% trong vài tháng
-
-76
-00:04:40,895 --> 00:04:45,297
-gần đây giảm xuống chỉ còn đếm trên
-đầu ngón tay như năm 2013 hay 2017.
-
-77
-00:04:45,677 --> 00:04:48,332
-Trong lúc đó bạn có thể lỡ
-giai đoạn đầu của đợt hồi phục,
-
-78
-00:04:48,332 --> 00:04:50,300
-nhưng sẽ tránh được
-khoản hao hụt mỗi ngày.
-
-79
-00:04:50,680 --> 00:04:53,469
-Lúc này, điều cần cân nhắc trước
-không phải là đoán đúng hướng,
-
-80
-00:04:53,469 --> 00:04:55,417
-mà là làm sao để mỗi
-ngày bị bào mòn ít hơn.
-
-81
-00:04:55,797 --> 00:04:57,327
+00:03:40,417 --> 00:03:41,947
 Cảm ơn các bạn đã theo dõi.

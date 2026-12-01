@@ -1,63 +1,49 @@
 -도입
-After the recent chip crash, SOXL, a 3x semiconductor product, fell 89.7% from its June peak, then rebounded 39.9% in a single day.
-The peak may seem close, but it's still a long way off.
-After slipping again, as of late November, the main US index S&P500 needs 6.3% and the 1x chip fund SOXX needs 58% to reach their peaks, but SOXL bought at the June peak must rise 659% to break even.
-Why is the gap so big?
-We'll look at why leverage erodes more, and even what not to do right now to avoid losses.
+After the recent market crash, SOXL fell 90% from its previous peak, then rebounded nearly 40%, showing a huge rally.
+If it keeps rebounding, it may look like it'll reach the old peak soon, but the chart shows it's still a long way off.
+Do the math, and SOXL needs to rise 659% to break even.
+At this point, recovery is almost impossible.
+SOXX, which tracks the chip index at 1x, only needs 58%, so the gap is huge by comparison.
+Let's look at why leverage can't help but fall further.
 -첫 번째, 3배는 하루만 3배입니다
-SOXL is a product that tracks the ICE Semiconductor Index, made up of 30 US chip companies, at three times.
-SOXX tracks the same index at 1x.
+SOXL is a product that tracks the ICE Semiconductor Index, made of US chip companies, at three times.
 But there's a trap here.
-The three times applies to a single day.
-It tracks only that day's move at three times, and the next day it recalculates from the new price.
-Say SOXX and SOXL are both KRW 100, and you buy 10 million KRW worth of SOXL.
-If SOXX rises 10% the next day to KRW 110, SOXL rises 30% to KRW 130, and your money becomes 13 million KRW.
-If SOXX returns to KRW 100 the day after, that's a 9.1% drop, so SOXL falls 27.3%.
-SOXL is now KRW 94.5, and your money is 9,455,000 KRW.
-SOXX is back where it started, but you've lost 545,000 KRW.
-The bigger the swings, the bigger the loss.
-If SOXX rises 20% and then returns to where it started, 10 million KRW becomes 8 million KRW.
-The swing doubled, but the loss grew almost fourfold, to 2 million KRW.
-That's exactly what happened.
-On November 20, SOXX fell 10.5%, and SOXL fell 31.8%.
-On the 23rd it jumped sharply, then fell again on the 24th.
-Over those three days, SOXX fell 6.8%, but SOXL fell 28%, far more than the threefold 20.3%.
-The more this repeats, the more SOXL keeps shrinking, even if the index goes nowhere.
-So even if SOXX rises 58% and fully regains its peak, SOXL bought at the June peak only gets back to about half its peak, even in the best case, leaving out fees and costs.
-Leverage isn't a product where you just need to get the direction right.
-So how much more is it swinging now than usual?
+It's three times on a daily basis.
+In other words, it follows only that day's move at three times, and the next day it calculates gains and losses again from the new closing price.
+For example, say SOXX, which tracks the chip index at 1x, is KRW 100 and SOXL is KRW 300, and you buy 10 million KRW worth of SOXL.
+Then if the chip index rises 10%, SOXX is KRW 110, SOXL rises 30% to KRW 390, and your money becomes 13 million KRW.
+The next day SOXX returns to KRW 100, but SOXL falls 27.3% to KRW 283.6, 5.5% below its original price.
+So you've lost 545,000 KRW, 5.5% of the 10 million KRW you bought.
+If this happens again and again, you keep losing money.
+And the bigger the swings, the bigger this loss gets.
+Doing the same math with 20% ups and downs, 10 million KRW becomes 8 million KRW, a loss of 2 million KRW.
+Leverage isn't a product where you only need to get the direction right.
+So how much more volatile is it now than usual?
 -두 번째, 크게 움직이는 날이 평소의 세 배입니다
-Over the past 15 years, SOXX moved more than 3% in a day on an average of 2 days a month.
+Over the past 15 years, SOXX moved more than 3% in a day on 2 days a month on average.
 This year, it's 6.7 days a month on average.
-June had 13 such days and November had 12, more than half of all trading days.
-With swings like these, SOXL eroded even more.
-In November alone, SOXX fell 12.3%, but SOXL fell 48.6%, far more than the threefold 36.9%.
+June had 13 such days and November 12, so it moved this much on more than half of trading days.
+With swings like this, SOXL was eroded even more.
+In November alone, SOXX fell 12.3%, but SOXL fell 48.6%, far more than three times that, 36.9%.
 For the whole year, SOXX is up 37.6%, but SOXL is actually down 5.7%.
-In 2024 too, SOXX rose 12.9%, while SOXL lost 12.3%.
-December also has events that could cause big swings.
+Volatility could get worse in December, too.
 On December 9, US time, the rate decision and earnings from chip giant Broadcom come out on the same day.
-So when does leverage work?
+So when is the right time to buy leverage?
 -세 번째, 레버리지가 통하는 때는 따로 있습니다
-In a market that rises steadily and calmly.
-In 2013, SOXX rose 41.6%, and SOXL rose 156.7%, more than three times as much.
-That year, SOXX moved more than 3% in a day on only 4 days.
-In 2017 too, SOXX rose 39.8% and SOXL 141.7%, with just 3 such days.
-When calm up days keep coming, the threefold gain builds on money that has already grown.
+There's a specific time when leverage works.
+A market that rises steadily and calmly.
+In 2013, SOXX rose 41.6%, and SOXL rose 156.7%, more than three times that.
+That year, SOXX moved more than 3% in a day on just 4 days in 1 year.
 This year, by contrast, there have already been 74 such days.
 Leverage works when the direction is right and the swings are small.
-So in a volatile market like now, what should you never do?
+Finally, let's sum up what you should never do in a volatile market like this one.
 -결론, 변동성 장세에서 절대 하지 말아야 할 것
-First, take stories of making big money on SOXL, or claims that this is the buying point, with a grain of salt.
-Even if you get the direction right, it's hard to make three times as much in swings like these.
-Second, in a market swinging this hard, don't hold leverage for long.
-Even when SOXX rose 37.6% like this year, the SOXL held during that time lost money.
-Third, don't hold on based on your average cost.
-Locking in a loss is hard for everyone, but what shapes what comes next is not your average cost, but the money you have left now.
-In a calmly rising market SOXL earns more, but this isn't that kind of market.
-So decide whether to keep holding not by your average cost, but by whether the swings are calming down.
-If you're curious about semiconductors, look at a 1x product.
-A 1x product still rises and falls as much as the index, but has no loss from daily recalculation.
-You can reconsider leverage once days with moves over 3% in recent months drop to just a handful, as in 2013 or 2017.
-You may miss the start of a rebound in the meantime, but you can avoid the daily erosion.
-Right now, it's time to think first about losing less each day, rather than guessing the direction.
+First, take claims like "someone made big money with SOXL" or "this is the SOXL buy point" with a grain of salt.
+Even if you get the direction right, it's hard to make three times as much with swings like these.
+Second, don't hold leverage for the long term.
+Like this year, even when SOXX rose 37.6%, SOXL held all along was at a loss.
+Third, don't hold on, telling yourself you'll sell once it's back to your average cost.
+Even if SOXX fully regains its peak, SOXL recovers only about half of its peak.
+Beginners make these mistakes the most.
+Right now, rather than guessing the direction, it's time to choose the side that erodes less each day.
 Thank you for watching.

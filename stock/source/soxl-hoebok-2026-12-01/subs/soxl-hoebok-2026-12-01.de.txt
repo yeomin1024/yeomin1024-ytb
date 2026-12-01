@@ -1,63 +1,49 @@
 -도입
-Nach dem jüngsten Halbleiter-Crash fiel SOXL, das 3-fach gehebelte Halbleiterprodukt, vom Hoch im Juni um 89,7 % und sprang dann an einem Tag um 39,9 %.
-Das Hoch scheint nah, ist aber noch weit entfernt.
-Stand Ende November, nach erneuten Verlusten, braucht der US-Leitindex S&P500 6,3 % und das einfache Halbleiterprodukt SOXX 58 % bis zum Hoch, doch wer SOXL im Juni am Hoch kaufte, braucht 659 %, nur um seinen Einsatz zurückzubekommen.
-Warum dieser Unterschied?
-Wir schauen, warum Hebelprodukte stärker schrumpfen und was man jetzt nicht tun sollte, um Verluste zu vermeiden.
+Nach dem jüngsten Börsencrash fiel SOXL um 90 % von seinem früheren Hoch und erholte sich dann um fast 40 % – ein enormer Anstieg.
+Wenn es so weiter steigt, scheint das alte Hoch bald erreicht, doch der Chart zeigt: Es ist noch ein weiter Weg.
+Rechnet man nach, muss SOXL um 659 % steigen, um die Verluste aufzuholen.
+Damit ist eine Erholung nahezu unmöglich.
+SOXX, das den Halbleiterindex 1-fach abbildet, muss nur um 58 % steigen – der Unterschied ist riesig.
+Schauen wir uns an, warum Hebelprodukte zwangsläufig stärker fallen.
 -첫 번째, 3배는 하루만 3배입니다
-SOXL bildet den ICE-Halbleiterindex aus 30 US-Halbleiterfirmen dreifach ab.
-SOXX bildet denselben Index einfach ab.
-Doch genau hier liegt eine Falle.
+SOXL ist ein Produkt, das den ICE Semiconductor Index aus US-Chipunternehmen dreifach abbildet.
+Doch hier gibt es eine Falle.
 Das Dreifache gilt nur pro Tag.
-Es verdreifacht nur die Bewegung eines Tages und rechnet am nächsten Tag vom neuen Preis aus neu.
-Angenommen, SOXX und SOXL kosten beide 100 Won und Sie kaufen SOXL für 10 Millionen Won.
-Steigt SOXX am nächsten Tag um 10 % auf 110 Won, steigt SOXL um 30 % auf 130 Won, und Ihr Geld wächst auf 13 Millionen Won.
-Fällt SOXX am Tag danach wieder auf 100 Won, ist das ein Minus von 9,1 %, also fällt SOXL um 27,3 %.
-SOXL steht dann bei 94,5 Won, Ihr Geld bei 9,455 Millionen Won.
-SOXX ist wieder am Ausgangspunkt, aber Sie haben 545.000 Won verloren.
-Je größer die Schwankungen, desto größer der Verlust.
-Steigt SOXX um 20 % und kehrt dann zurück, werden aus 10 Millionen Won nur 8 Millionen Won.
-Die Schwankung ist doppelt so groß, der Verlust von 2 Millionen Won aber fast viermal so groß.
-So war es auch wirklich.
-Am 20. November fiel SOXX um 10,5 %, SOXL um 31,8 %.
-Am 23. ging es stark nach oben, am 24. wieder nach unten.
-In diesen drei Tagen fiel SOXX um 6,8 %, SOXL aber um 28 %, weit mehr als das Dreifache von 20,3 %.
-Je öfter das passiert, desto mehr schrumpft SOXL, selbst wenn der Index auf der Stelle tritt.
-Selbst wenn SOXX um 58 % steigt und sein Hoch ganz zurückholt, kommt SOXL, im Juni am Hoch gekauft, im besten Fall und ohne Gebühren und Kosten nur auf etwa die Hälfte seines Hochs.
-Bei Hebeln reicht die richtige Richtung allein nicht.
-Wie stark schwankt der Markt also gerade im Vergleich zu sonst?
+Das heißt, es bildet nur die Bewegung dieses Tages dreifach ab und rechnet am nächsten Tag Gewinn und Verlust vom neuen Schlusskurs aus.
+Angenommen, SOXX, das den Index 1-fach abbildet, steht bei 100 Won, SOXL bei 300 Won, und Sie kaufen SOXL für 10 Millionen Won.
+Steigt der Index dann um 10 %, steht SOXX bei 110 Won, SOXL steigt um 30 % auf 390 Won, und Ihr Geld wächst auf 13 Millionen Won.
+Am nächsten Tag ist SOXX wieder bei 100 Won, aber SOXL fällt um 27,3 % auf 283,6 Won – 5,5 % unter dem Ausgangspreis.
+Sie haben also 545.000 Won verloren, 5,5 % der gekauften 10 Millionen Won.
+Passiert das immer wieder, verlieren Sie immer weiter.
+Und je größer die Schwankungen, desto größer dieser Verlust.
+Rechnet man genauso mit 20 % auf und ab, werden aus 10 Millionen Won 8 Millionen Won – ein Verlust von 2 Millionen Won.
+Hebelprodukte sind keine Produkte, bei denen es reicht, die Richtung zu treffen.
+Wie viel stärker schwankt der Markt jetzt also als sonst?
 -두 번째, 크게 움직이는 날이 평소의 세 배입니다
-In den letzten 15 Jahren bewegte sich SOXX im Schnitt an 2 Tagen pro Monat um mehr als 3 % an einem Tag.
-Dieses Jahr: im Schnitt 6,7 Tage pro Monat.
-Im Juni waren es 13 Tage, im November 12, also mehr als die Hälfte aller Handelstage.
-Bei so starken Schwankungen schrumpfte SOXL noch mehr.
-Im November fiel SOXX um 12,3 %, SOXL aber um 48,6 %, weit mehr als das Dreifache von 36,9 %.
-Aufs ganze Jahr gesehen stieg SOXX um 37,6 %, während SOXL sogar 5,7 % im Minus liegt.
-Auch 2024 stieg SOXX um 12,9 %, und SOXL machte 12,3 % Verlust.
-Auch im Dezember drohen Termine mit starken Ausschlägen.
-Am 9. Dezember US-Zeit kommen der Zinsentscheid und die Quartalszahlen des großen Halbleiterwerts Broadcom am selben Tag.
-Wann funktioniert ein Hebel dann überhaupt?
+In den letzten 15 Jahren bewegte sich SOXX an durchschnittlich 2 Tagen im Monat um mehr als 3 % an einem Tag.
+Dieses Jahr sind es im Schnitt 6,7 Tage pro Monat.
+Im Juni waren es 13 Tage, im November 12 – mehr als die Hälfte aller Handelstage.
+Bei solchen Schwankungen wurde SOXL noch stärker aufgezehrt.
+Allein im November fiel SOXX um 12,3 %, SOXL aber um 48,6 % – weit mehr als das Dreifache von 36,9 %.
+Aufs ganze Jahr gesehen stieg SOXX um 37,6 %, SOXL liegt dagegen 5,7 % im Minus.
+Auch im Dezember könnten die Schwankungen zunehmen.
+Am 9. Dezember US-Zeit kommen der Zinsentscheid und die Zahlen des Chipriesen Broadcom am selben Tag.
+Wann ist also der richtige Zeitpunkt, Hebelprodukte zu kaufen?
 -세 번째, 레버리지가 통하는 때는 따로 있습니다
+Hebel funktionieren nur zu bestimmten Zeiten.
 In einem Markt, der stetig und ruhig steigt.
-2013 stieg SOXX um 41,6 %, SOXL sogar um 156,7 %, mehr als das Dreifache.
-In jenem Jahr bewegte sich SOXX nur an 4 Tagen im Jahr um mehr als 3 % an einem Tag.
-Auch 2017 waren es 39,8 % bei SOXX und 141,7 % bei SOXL, bei nur 3 solchen Tagen.
-Folgen ruhige Anstiegstage aufeinander, wirkt das Dreifache jedes Mal auf das bereits gewachsene Geld.
-Dieses Jahr dagegen gab es schon 74 solcher Tage.
-Ein Hebel funktioniert, wenn die Richtung stimmt und die Schwankungen klein sind.
-Was sollte man in einem so schwankungsreichen Markt also auf keinen Fall tun?
+2013 stieg SOXX um 41,6 %, und SOXL stieg um 156,7 % – mehr als das Dreifache.
+In jenem Jahr bewegte sich SOXX an nur 4 Tagen in 1 Jahr um mehr als 3 % an einem Tag.
+Dieses Jahr dagegen sind es schon 74 solcher Tage.
+Hebel funktionieren, wenn die Richtung stimmt und die Schwankungen klein sind.
+Zum Schluss fassen wir zusammen, was Sie in einem so volatilen Markt wie jetzt auf keinen Fall tun sollten.
 -결론, 변동성 장세에서 절대 하지 말아야 할 것
-Erstens: Geschichten vom großen Geld mit SOXL oder Sprüche wie „Jetzt ist der Kaufzeitpunkt“ sollten Sie kritisch hören.
-Selbst mit der richtigen Richtung ist bei diesen Schwankungen das Dreifache kaum zu holen.
-Zweitens: Halten Sie in einem so stark schwankenden Markt Hebelprodukte nicht lange.
-Wie in diesem Jahr: SOXX stieg um 37,6 %, und wer SOXL hielt, lag trotzdem im Minus.
-Drittens: Klammern Sie sich nicht an den Einstiegskurs.
-Verluste zu realisieren fällt jedem schwer, doch über die Zukunft entscheidet nicht der Einstiegskurs, sondern das Geld, das Ihnen jetzt bleibt.
-Bei ruhigem Anstieg verdient SOXL mehr, aber so ein Markt ist es gerade nicht.
-Ob Sie weiter halten, sollten Sie daher nicht am Einstiegskurs festmachen, sondern daran, ob die Schwankungen nachlassen.
-Für Halbleiter schauen Sie lieber auf 1x-Produkte.
-Auch 1x-Produkte schwanken so stark wie der Index, aber es gibt keinen Verlust durch die tägliche Neuberechnung.
-Hebelprodukte können Sie neu prüfen, wenn die Tage mit über 3 % Bewegung in den letzten Monaten wie 2013 oder 2017 an einer Hand abzuzählen sind.
-Dabei verpassen Sie vielleicht den Beginn einer Erholung, vermeiden aber den Verlust, der jeden Tag am Geld nagt.
-Jetzt zählt zuerst, wie man täglich weniger verliert, nicht das Erraten der Richtung.
+Erstens: Hören Sie bei Sätzen wie „Jemand hat mit SOXL viel verdient“ oder „Hier ist der SOXL-Kaufpunkt“ kritisch hin.
+Selbst wenn Sie die Richtung treffen, ist es bei solchen Schwankungen schwer, das Dreifache zu verdienen.
+Zweitens: Investieren Sie nicht langfristig in Hebelprodukte.
+Wie dieses Jahr: Obwohl SOXX um 37,6 % stieg, lag das die ganze Zeit gehaltene SOXL im Minus.
+Drittens: Harren Sie nicht aus mit dem Gedanken, zu verkaufen, sobald Ihr Einstiegskurs wieder erreicht ist.
+Selbst wenn SOXX sein Hoch ganz zurückholt, erholt sich SOXL nur auf etwa die Hälfte seines Hochs.
+Diese Fehler machen Anfänger am häufigsten.
+Jetzt geht es weniger darum, die Richtung zu treffen, als die Seite zu wählen, die jeden Tag weniger aufgezehrt wird.
 Vielen Dank fürs Zuschauen.

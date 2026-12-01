@@ -1,393 +1,294 @@
 1
-00:00:00,300 --> 00:00:04,690
-After the recent chip crash,
-SOXL, a 3x semiconductor product,
+00:00:00,300 --> 00:00:05,623
+After the recent market crash, SOXL
+fell 90% from its previous peak,
 
 2
-00:00:04,690 --> 00:00:09,504
-fell 89.7% from its June peak, then
-rebounded 39.9% in a single day.
+00:00:05,623 --> 00:00:09,380
+then rebounded nearly
+40%, showing a huge rally.
 
 3
-00:00:09,884 --> 00:00:13,045
-The peak may seem close, but
-it's still a long way off.
+00:00:09,760 --> 00:00:13,043
+If it keeps rebounding, it may look
+like it'll reach the old peak soon,
 
 4
-00:00:13,425 --> 00:00:16,207
-After slipping again, as of late November,
+00:00:13,043 --> 00:00:15,170
+but the chart shows it's
+still a long way off.
 
 5
-00:00:16,207 --> 00:00:19,255
-the main US index S&P500
-needs 6.3% and the 1x
+00:00:15,550 --> 00:00:19,390
+Do the math, and SOXL needs
+to rise 659% to break even.
 
 6
-00:00:19,255 --> 00:00:22,302
-chip fund SOXX needs 58%
-to reach their peaks,
+00:00:19,770 --> 00:00:22,336
+At this point, recovery
+is almost impossible.
 
 7
-00:00:22,302 --> 00:00:26,409
-but SOXL bought at the June peak
-must rise 659% to break even.
+00:00:22,716 --> 00:00:25,456
+SOXX, which tracks the chip index at 1x,
 
 8
-00:00:26,789 --> 00:00:28,171
-Why is the gap so big?
+00:00:25,456 --> 00:00:28,813
+only needs 58%, so the
+gap is huge by comparison.
 
 9
-00:00:28,551 --> 00:00:30,713
-We'll look at why leverage erodes more,
+00:00:29,193 --> 00:00:32,249
+Let's look at why leverage
+can't help but fall further.
 
 10
-00:00:30,713 --> 00:00:33,485
-and even what not to do
-right now to avoid losses.
-
-11
-00:00:34,485 --> 00:00:37,720
+00:00:33,249 --> 00:00:36,252
 SOXL is a product that tracks
 the ICE Semiconductor Index,
 
+11
+00:00:36,252 --> 00:00:38,427
+made of US chip companies, at three times.
+
 12
-00:00:37,720 --> 00:00:40,397
-made up of 30 US chip
-companies, at three times.
-
-13
-00:00:40,777 --> 00:00:43,334
-SOXX tracks the same index at 1x.
-
-14
-00:00:43,714 --> 00:00:45,393
+00:00:38,807 --> 00:00:40,470
 But there's a trap here.
 
+13
+00:00:40,850 --> 00:00:42,738
+It's three times on a daily basis.
+
+14
+00:00:43,118 --> 00:00:46,417
+In other words, it follows only
+that day's move at three times,
+
 15
-00:00:45,773 --> 00:00:47,650
-The three times applies to a single day.
+00:00:46,417 --> 00:00:50,658
+and the next day it calculates gains and
+losses again from the new closing price.
 
 16
-00:00:48,030 --> 00:00:50,404
-It tracks only that day's
-move at three times,
+00:00:51,038 --> 00:00:54,419
+For example, say SOXX, which
+tracks the chip index at 1x,
 
 17
-00:00:50,404 --> 00:00:53,088
-and the next day it
-recalculates from the new price.
-
-18
-00:00:53,468 --> 00:00:58,201
-Say SOXX and SOXL are both KRW 100, and
+00:00:54,419 --> 00:00:58,750
+is KRW 100 and SOXL is KRW 300, and
 you buy 10 million KRW worth of SOXL.
 
-19
-00:00:58,581 --> 00:01:01,449
-If SOXX rises 10% the next day to KRW 110,
+18
+00:00:59,130 --> 00:01:02,747
+Then if the chip index
+rises 10%, SOXX is KRW 110,
 
-20
-00:01:01,449 --> 00:01:05,888
-SOXL rises 30% to KRW 130, and
+19
+00:01:02,747 --> 00:01:07,450
+SOXL rises 30% to KRW 390, and
 your money becomes 13 million KRW.
 
+20
+00:01:07,830 --> 00:01:11,501
+The next day SOXX returns to KRW 100,
+
 21
-00:01:06,268 --> 00:01:12,682
-If SOXX returns to KRW 100 the day after,
-that's a 9.1% drop, so SOXL falls 27.3%.
+00:01:11,501 --> 00:01:17,950
+but SOXL falls 27.3% to KRW 283.6,
+5.5% below its original price.
 
 22
-00:01:13,062 --> 00:01:17,164
-SOXL is now KRW 94.5, and
-your money is 9,455,000 KRW.
+00:01:18,330 --> 00:01:23,375
+So you've lost 545,000 KRW, 5.5%
+of the 10 million KRW you bought.
 
 23
-00:01:17,544 --> 00:01:21,504
-SOXX is back where it started,
-but you've lost 545,000 KRW.
+00:01:23,755 --> 00:01:27,005
+If this happens again and
+again, you keep losing money.
 
 24
-00:01:21,884 --> 00:01:24,401
-The bigger the swings,
-the bigger the loss.
+00:01:27,385 --> 00:01:30,985
+And the bigger the swings,
+the bigger this loss gets.
 
 25
-00:01:24,781 --> 00:01:27,605
-If SOXX rises 20% and then
-returns to where it started,
+00:01:31,365 --> 00:01:34,035
+Doing the same math
+with 20% ups and downs,
 
 26
-00:01:27,605 --> 00:01:29,505
-10 million KRW becomes 8 million KRW.
+00:01:34,035 --> 00:01:37,885
+10 million KRW becomes 8 million
+KRW, a loss of 2 million KRW.
 
 27
-00:01:29,885 --> 00:01:34,053
-The swing doubled, but the loss grew
-almost fourfold, to 2 million KRW.
+00:01:38,265 --> 00:01:40,965
+Leverage isn't a product where you
+only need to get the direction right.
 
 28
-00:01:34,433 --> 00:01:35,693
-That's exactly what happened.
+00:01:41,345 --> 00:01:44,502
+So how much more volatile
+is it now than usual?
 
 29
-00:01:36,073 --> 00:01:41,950
-On November 20, SOXX fell
-10.5%, and SOXL fell 31.8%.
-
-30
-00:01:42,330 --> 00:01:45,400
-On the 23rd it jumped sharply,
-then fell again on the 24th.
-
-31
-00:01:45,780 --> 00:01:48,797
-Over those three days, SOXX fell 6.8%,
-
-32
-00:01:48,797 --> 00:01:53,005
-but SOXL fell 28%, far more
-than the threefold 20.3%.
-
-33
-00:01:53,385 --> 00:01:57,783
-The more this repeats, the more SOXL keeps
-shrinking, even if the index goes nowhere.
-
-34
-00:01:58,163 --> 00:02:01,386
-So even if SOXX rises 58%
-and fully regains its peak,
-
-35
-00:02:01,386 --> 00:02:05,460
-SOXL bought at the June peak only
-gets back to about half its peak,
-
-36
-00:02:05,460 --> 00:02:08,501
-even in the best case,
-leaving out fees and costs.
-
-37
-00:02:08,881 --> 00:02:11,581
-Leverage isn't a product where you
-just need to get the direction right.
-
-38
-00:02:11,961 --> 00:02:14,952
-So how much more is it
-swinging now than usual?
-
-39
-00:02:15,952 --> 00:02:17,339
+00:01:45,502 --> 00:01:46,938
 Over the past 15 years,
 
-40
-00:02:17,339 --> 00:02:21,260
+30
+00:01:46,938 --> 00:01:50,810
 SOXX moved more than 3% in a day
-on an average of 2 days a month.
+on 2 days a month on average.
 
-41
-00:02:21,640 --> 00:02:23,887
+31
+00:01:51,190 --> 00:01:53,437
 This year, it's 6.7
 days a month on average.
 
-42
-00:02:24,267 --> 00:02:29,777
-June had 13 such days and November had
-12, more than half of all trading days.
+32
+00:01:53,817 --> 00:01:56,044
+June had 13 such days and November 12,
 
-43
-00:02:30,157 --> 00:02:33,167
-With swings like these,
-SOXL eroded even more.
+33
+00:01:56,044 --> 00:01:59,327
+so it moved this much on more
+than half of trading days.
 
-44
-00:02:33,547 --> 00:02:37,028
-In November alone, SOXX fell 12.3%,
+34
+00:01:59,707 --> 00:02:02,717
+With swings like this,
+SOXL was eroded even more.
 
-45
-00:02:37,028 --> 00:02:42,497
-but SOXL fell 48.6%, far more
-than the threefold 36.9%.
+35
+00:02:03,097 --> 00:02:08,429
+In November alone, SOXX fell
+12.3%, but SOXL fell 48.6%,
 
-46
-00:02:42,877 --> 00:02:49,117
+36
+00:02:08,429 --> 00:02:12,047
+far more than three times that, 36.9%.
+
+37
+00:02:12,427 --> 00:02:18,667
 For the whole year, SOXX is up 37.6%,
 but SOXL is actually down 5.7%.
 
-47
-00:02:49,497 --> 00:02:55,553
-In 2024 too, SOXX rose
-12.9%, while SOXL lost 12.3%.
+38
+00:02:19,047 --> 00:02:21,314
+Volatility could get
+worse in December, too.
 
-48
-00:02:55,933 --> 00:02:58,713
-December also has events
-that could cause big swings.
-
-49
-00:02:59,093 --> 00:03:02,235
+39
+00:02:21,694 --> 00:02:24,836
 On December 9, US time, the
 rate decision and earnings
 
-50
-00:03:02,235 --> 00:03:05,144
+40
+00:02:24,836 --> 00:02:27,745
 from chip giant Broadcom
 come out on the same day.
 
-51
-00:03:05,524 --> 00:03:07,630
-So when does leverage work?
+41
+00:02:28,125 --> 00:02:31,130
+So when is the right time to buy leverage?
 
-52
-00:03:08,630 --> 00:03:10,977
-In a market that rises
-steadily and calmly.
+42
+00:02:32,130 --> 00:02:34,180
+There's a specific time
+when leverage works.
 
-53
-00:03:11,357 --> 00:03:18,387
+43
+00:02:34,560 --> 00:02:36,907
+A market that rises steadily and calmly.
+
+44
+00:02:37,287 --> 00:02:44,317
 In 2013, SOXX rose 41.6%, and SOXL rose
-156.7%, more than three times as much.
+156.7%, more than three times that.
 
-54
-00:03:18,767 --> 00:03:23,097
-That year, SOXX moved more than
-3% in a day on only 4 days.
+45
+00:02:44,697 --> 00:02:49,027
+That year, SOXX moved more than 3%
+in a day on just 4 days in 1 year.
 
-55
-00:03:23,477 --> 00:03:30,077
-In 2017 too, SOXX rose 39.8% and
-SOXL 141.7%, with just 3 such days.
-
-56
-00:03:30,457 --> 00:03:32,098
-When calm up days keep coming,
-
-57
-00:03:32,098 --> 00:03:35,271
-the threefold gain builds on
-money that has already grown.
-
-58
-00:03:35,651 --> 00:03:38,610
+46
+00:02:49,407 --> 00:02:52,366
 This year, by contrast, there
 have already been 74 such days.
 
-59
-00:03:38,990 --> 00:03:42,496
+47
+00:02:52,746 --> 00:02:56,252
 Leverage works when the direction
 is right and the swings are small.
 
-60
-00:03:42,876 --> 00:03:47,329
-So in a volatile market like
-now, what should you never do?
+48
+00:02:56,632 --> 00:02:59,637
+Finally, let's sum up
+what you should never
 
-61
-00:03:48,329 --> 00:03:50,746
-First, take stories of
-making big money on SOXL,
+49
+00:02:59,637 --> 00:03:02,292
+do in a volatile market like this one.
 
-62
-00:03:50,746 --> 00:03:53,869
-or claims that this is the buying
-point, with a grain of salt.
+50
+00:03:03,292 --> 00:03:06,511
+First, take claims like "someone
+made big money with SOXL"
 
-63
-00:03:54,249 --> 00:03:55,933
+51
+00:03:06,511 --> 00:03:09,452
+or "this is the SOXL buy
+point" with a grain of salt.
+
+52
+00:03:09,832 --> 00:03:11,481
 Even if you get the direction right,
 
-64
-00:03:55,933 --> 00:03:58,693
+53
+00:03:11,481 --> 00:03:14,276
 it's hard to make three times
-as much in swings like these.
+as much with swings like these.
 
-65
-00:03:59,073 --> 00:04:03,892
-Second, in a market swinging this
-hard, don't hold leverage for long.
+54
+00:03:14,656 --> 00:03:17,662
+Second, don't hold
+leverage for the long term.
 
-66
-00:04:04,272 --> 00:04:09,692
-Even when SOXX rose 37.6% like this year,
-the SOXL held during that time lost money.
+55
+00:03:18,042 --> 00:03:23,462
+Like this year, even when SOXX rose
+37.6%, SOXL held all along was at a loss.
 
-67
-00:04:10,072 --> 00:04:12,432
-Third, don't hold on based
-on your average cost.
+56
+00:03:23,842 --> 00:03:24,644
+Third, don't hold on,
 
-68
-00:04:12,812 --> 00:04:14,478
-Locking in a loss is hard for everyone,
+57
+00:03:24,644 --> 00:03:27,127
+telling yourself you'll sell once
+it's back to your average cost.
 
-69
-00:04:14,478 --> 00:04:16,914
-but what shapes what comes
-next is not your average cost,
+58
+00:03:27,507 --> 00:03:32,641
+Even if SOXX fully regains its peak, SOXL
+recovers only about half of its peak.
 
-70
-00:04:16,914 --> 00:04:18,281
-but the money you have left now.
+59
+00:03:33,021 --> 00:03:35,531
+Beginners make these mistakes the most.
 
-71
-00:04:18,661 --> 00:04:22,663
-In a calmly rising market SOXL earns
-more, but this isn't that kind of market.
+60
+00:03:35,911 --> 00:03:37,790
+Right now, rather than
+guessing the direction,
 
-72
-00:04:23,043 --> 00:04:25,918
-So decide whether to keep
-holding not by your average cost,
+61
+00:03:37,790 --> 00:03:40,037
+it's time to choose the side
+that erodes less each day.
 
-73
-00:04:25,918 --> 00:04:28,014
-but by whether the
-swings are calming down.
-
-74
-00:04:28,394 --> 00:04:31,193
-If you're curious about
-semiconductors, look at a 1x product.
-
-75
-00:04:31,573 --> 00:04:33,979
-A 1x product still rises and
-falls as much as the index,
-
-76
-00:04:33,979 --> 00:04:35,741
-but has no loss from daily recalculation.
-
-77
-00:04:36,121 --> 00:04:40,788
-You can reconsider leverage
-once days with moves over 3% in
-
-78
-00:04:40,788 --> 00:04:45,297
-recent months drop to just a
-handful, as in 2013 or 2017.
-
-79
-00:04:45,677 --> 00:04:48,409
-You may miss the start of
-a rebound in the meantime,
-
-80
-00:04:48,409 --> 00:04:50,300
-but you can avoid the daily erosion.
-
-81
-00:04:50,680 --> 00:04:53,725
-Right now, it's time to think
-first about losing less each day,
-
-82
-00:04:53,725 --> 00:04:55,417
-rather than guessing the direction.
-
-83
-00:04:55,797 --> 00:04:57,327
+62
+00:03:40,417 --> 00:03:41,947
 Thank you for watching.

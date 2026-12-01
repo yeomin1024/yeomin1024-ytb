@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920">
 <title>SOXL 본전 편</title>
-<!-- VERSION: v0.3.1 — 2026-12-01 — 장 사이 1초 쉼에 검은 화면이 나던 것 — 장 끝 장면을 다음 장 시작까지.
+<!-- VERSION: v0.3.2 — 2026-12-01 — 2장 달 막대: 빨강·고리 = 대본이 말한 6월·11월만 (7월 11일도 빨강·고리였음).
+     이전 v0.3.1 — 2026-12-01 — 장 사이 1초 쉼에 검은 화면이 나던 것 — 장 끝 장면을 다음 장 시작까지.
      이전 v0.3 — 2026-12-01 — 대본 v3 (사용자 뼈대 그대로 · 44문장) 장면 다시: 사흘 막대·2017·2024 뺌 · 예시 SOXL 300원 · 결론 3개 + 초보자 실수.
      이전 v0.2 — 2026-12-01 — still 점검 고침: 표 장면 세 칸(SOXX·속슬·내 돈) · 사흘·세 묶음 막대 크기 · 제목과 장 이름표 겹침 · 올해 속슬 칸 빠짐.
      이전 v0.1 — 2026-12-01 — 첫 판 (사용자 지시 "음성, 이미지 확인해서 영상 렌더해") — 앞 SOXL 편 다큐 재연 꼴(scene_kit 복사 v1.3) ·
@@ -170,7 +171,7 @@ chip("2 · 크게 움직이는 날이 평소의 3배", S(20) - 0.2, E(28));
   const avg = el(`<div class="a" style="left:${x0 - 20}px;top:${zy - 2.0 * k}px;width:${bw * 11 + 40}px;border-top:4px dashed ${YL};opacity:0"></div>`, P.top);
   show(avg, S(20) + 0.4); lbl(P.top, `지난 15년 평균 2일`, x0 + bw * 11 + 160, zy - 2.0 * k, S(20) + 0.4, null, "yl", 36);
   C.months.forEach(([m, n], i) => {
-    const hot = n >= 11, x = x0 + i * bw;
+    const hot = m === "2026-06" || m === "2026-11", x = x0 + i * bw;   // v0.3.2 대본이 말하는 달만 (7월 11일 = 거래일 절반 — 넘지 않음)
     const b = el(`<div class="a" style="left:${x + 18}px;top:${zy - n * k}px;width:${bw - 36}px;height:${n * k}px;background:${hot ? RD : MU};border-radius:6px;transform-origin:50% 100%;opacity:0"></div>`, P.top);
     tl.fromTo(b, { opacity: 1, scaleY: 0 }, { scaleY: 1, duration: 0.4, immediateRender: false }, S(21) + i * 0.12);
     const v = el(`<div class="lbl" style="left:${x + bw / 2}px;top:${zy - n * k - 30}px;font-size:36px">${n}</div>`, P.top); tl.fromTo(v, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, S(21) + i * 0.12 + 0.3);

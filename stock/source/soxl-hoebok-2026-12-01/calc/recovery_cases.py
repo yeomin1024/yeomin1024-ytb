@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.2 — 2026-12-01 — '지금' 절에 SOXL 본전 상승률(지수 고점 날 값까지)과 지수 회복 때 SOXL 상한의 고점 대비 % — 사용자 제목 꼴 "주식시장 폭락 ~% 상승하면 복구, SOXL는 ~%? …" 숫자.
+# VERSION: v1.3 — 2026-12-01 — market(): SPY(주식시장) 1년 최고가(직전 252거래일 최고 종가) 대비 · 본전 상승률 · 1년 최대 하락 + toy(): ±10% 10번 되풀이 1배 vs 3배 — 사용자 지시 "반도체 말고 SPY로 계산해 그냥 내말대로 주식시장으로 변경해".
+# 이전 v1.2 — 2026-12-01 — '지금' 절에 SOXL 본전 상승률(지수 고점 날 값까지)과 지수 회복 때 SOXL 상한의 고점 대비 % — 사용자 제목 꼴 "주식시장 폭락 ~% 상승하면 복구, SOXL는 ~%? …" 숫자.
 # 이전 v1.1 — 2026-12-01 — regimes(): 지수가 1년 제자리(±10%)일 때 변동성 세 갈래별 SOXL 결과 + 지수 수익 구간별 (SOXL − 3×지수) — 제목 '변동성 장세에서 레버리지가 최악' 근거 (사용자 지시 "…지금 같은 변동성 장세에서 레버리지가 최악인 이유 이런식으로 해야될 것 같은데…").
 # 이전 v1.0 — 2026-12-01 — 최초. 반도체 지수(^SOX)가 고점에서 N% 넘게 빠졌다가 그 고점을 되찾은 날, SOXL 은 지수 고점 날 값보다 얼마였나 (과거 전부).
 #   사용자 지시 2026-12-01 "그럼 그 주제로 제목을 지어봐 …" — 제목 숫자('과거 7번')를 계산 코드 출력으로 (CLAUDE.md '숫자는 계산 코드 출력만').
 # CHANGELOG
 # | 버전 | 날짜 | 바뀐 것 | 함수 |
 # |---|---|---|---|
+# | v1.3 | 2026-12-01 | SPY 1년 고점 대비·본전 상승률 · SOXL 같은 기준 · ±10% 되풀이 예 | market · toy · main |
 # | v1.2 | 2026-12-01 | 지금 절: SOXL 본전 상승률 · 상한의 고점 대비 % | main |
 # | v1.1 | 2026-12-01 | 변동성·국면별 1년 구간 표 | regimes · main |
 # | v1.0 | 2026-12-01 | 최초 — fetch(Yahoo 일별 수정 종가) · cases(하락 기준별 회복 사례) · windows(1년 구간 전부) · bound(지수 고점 회복 때 SOXL 상한) | 전부 |
@@ -32,7 +34,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-VERSION = "v1.2"
+VERSION = "v1.3"
 import math
 HERE = Path(__file__).resolve().parent
 LOG = logging.getLogger("recovery_cases")
@@ -112,13 +114,46 @@ def regimes(days, sox, soxl):
     return out
 
 
+def high252(series: dict, days: list[str]) -> tuple[str, float]:
+    """1년 최고가 = 마지막 날까지 직전 252거래일 최고 종가 (stock/guides/timely_script.md 2번)."""
+    win = days[-WINDOW:]
+    d = max(win, key=lambda x: series[x])
+    return d, series[d]
+
+
+def market(spy: dict, soxl: dict) -> list[str]:
+    sd = sorted(spy); ld = sorted(soxl)
+    h_d, h = high252(spy, sd); last = sd[-1]; now = spy[last]
+    peak, mdd, mdd_d = 0.0, 0.0, None
+    for d in sd[-WINDOW:]:
+        peak = max(peak, spy[d]); dd = spy[d] / peak - 1
+        if dd < mdd: mdd, mdd_d = dd, d
+    xh_d, xh = high252(soxl, ld); xl = ld[-1]
+    LOG.info("[SIGNAL] spy_high=%s spy_now=%s dd=%.4f need=%.4f spy_mdd_1y=%.4f@%s soxl_high=%s need=%.4f",
+             h_d, last, now / h - 1, h / now - 1, mdd, mdd_d, xh_d, xh / soxl[xl] - 1)
+    return ["## 주식시장(SPY) vs SOXL — 각자 1년 최고가(직전 252거래일 최고 종가) 기준", "",
+            "| | 1년 최고가 날 | 최고가 | 지금 | 최고가 대비 | 본전까지 필요한 상승 |", "|---|---|---|---|---|---|",
+            f"| SPY | {h_d} | {h:.2f} | {now:.2f} ({last}) | {100*(now/h-1):.1f}% | +{100*(h/now-1):.1f}% |",
+            f"| SOXL | {xh_d} | {xh:.2f} | {soxl[xl]:.2f} ({xl}) | {100*(soxl[xl]/xh-1):.1f}% | +{100*(xh/soxl[xl]-1):.1f}% |", "",
+            f"- SPY 1년 안 가장 크게 빠졌던 때: {mdd_d} 최고가 대비 {100*mdd:.1f}% (수정 종가 — 분배금 포함)", ""]
+
+
+def toy() -> list[str]:
+    one = three = 1.0
+    for _ in range(10):
+        one *= 1.10 * 0.90; three *= 1.30 * 0.70
+    LOG.info("[FEATURE] toy_one=%.4f toy_three=%.4f", one, three)
+    return ["## 예: 하루 +10% · 다음 날 −10% 를 10번 (20일)", "",
+            f"- 1배: {100*(one-1):.1f}% · 3배(하루 +30% · −30%): {100*(three-1):.1f}%", ""]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(HERE / "recovery_cases.md"))
     ap.add_argument("--log", default="INFO")
     a = ap.parse_args(argv)
     logging.basicConfig(level=a.log, format="%(message)s")
-    sox, soxl = fetch("^SOX"), fetch("SOXL")
+    sox, soxl, spy = fetch("^SOX"), fetch("SOXL"), fetch("SPY")
     days = validate(sox, soxl)
     res = [(soxl[days[i]] / soxl[days[i - 1]] - 1) - 3 * (sox[days[i]] / sox[days[i - 1]] - 1) for i in range(1, len(days))]
     track = statistics.pstdev(res)
@@ -142,6 +177,7 @@ def main(argv=None) -> int:
     L += [f"## 1년(252거래일) 구간 전부 {n}개", "",
           f"- 지수는 올랐는데 SOXL 은 내린 구간: {a1}개 ({100*a1/n:.1f}%)",
           f"- SOXL 수익률이 지수(1배)보다 낮은 구간: {b1}개 ({100*b1/n:.1f}%)", ""]
+    L += market(spy, soxl) + toy()
     L += regimes(days, sox, soxl)
     # 지금: 지수 1년 고점 대비, 그 고점을 되찾을 때 SOXL 상한 (하루 1+3r ≤ (1+r)^3 → SOXL 배수 ≤ 지수 배수^3, 수수료 전)
     last = days[-1]; yr = [d for d in days if d > (dt.date.fromisoformat(last) - dt.timedelta(days=365)).isoformat()]

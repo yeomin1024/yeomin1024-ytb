@@ -1,0 +1,282 @@
+{
+ "tool": "tts_narration.py v1.19.1",
+ "created": "2026-12-01T15:00:17",
+ "topic": "stock",
+ "id": "soxl-hoebok-2026-12-01-patch",
+ "script": "stock/source/soxl-hoebok-2026-12-01-patch/soxl-hoebok-2026-12-01-patch.txt",
+ "script_sha1": "9eb8613fb6bc573a",
+ "sentences": 28,
+ "seconds": 142.61,
+ "engine": {
+  "engine": "qwen3-tts-clone",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "ref": "50cadf7c6444f49d",
+  "mode": "icl",
+  "language": "Korean",
+  "dtype": "float32",
+  "gen": {
+   "temperature": 0.55
+  }
+ },
+ "voices": {
+  "host": {
+   "name": "진행자",
+   "parts": [
+    "*"
+   ],
+   "engine": "clone",
+   "lock": true,
+   "speaker": "Sohee",
+   "instruct": "",
+   "part_instruct": {},
+   "seed": 5701,
+   "gap": 0.38,
+   "generation": {
+    "temperature": 0.55
+   },
+   "ref_audio": "voices/ref/host.wav",
+   "ref_sha": "50cadf7c6444f49d",
+   "ref_f0": 145.5,
+   "files": [
+    "voices/host.json"
+   ]
+  }
+ },
+ "voice_ids": {
+  "host": "6b2a2800ef56d6f8"
+ },
+ "gaps": {
+  "lead_in": 0.3,
+  "part": 1.0,
+  "tail": 0.8,
+  "cards": []
+ },
+ "items": [
+  {
+   "n": 1,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "최근 주식시장 폭락으로 속슬이 전고점에서 -90% 하락 후 다시 40% 가까이 반등하면서 엄청난 상승을 보여주었습니다.",
+   "start": 0.3,
+   "end": 9.38
+  },
+  {
+   "n": 2,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "이대로 좀 더 반등한다면 전고점까지 금방 갈 것 같지만 차트를 보면 한참 남았습니다.",
+   "start": 9.76,
+   "end": 15.17
+  },
+  {
+   "n": 3,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "계산을 해보면 SOXL은 659%가 올라야 본전입니다.",
+   "start": 15.55,
+   "end": 19.39
+  },
+  {
+   "n": 4,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "이 정도면 거의 복구가 불가능한 상황입니다.",
+   "start": 19.77,
+   "end": 22.336
+  },
+  {
+   "n": 5,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "반도체 지수를 1배 따라가는 SOXX는 58%만 오르면 되니, 비교해 봐도 차이가 많이 납니다.",
+   "start": 22.716,
+   "end": 28.813
+  },
+  {
+   "n": 6,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "레버리지가 더 하락할 수밖에 없는 이유를 알아보겠습니다.",
+   "start": 29.193,
+   "end": 32.249
+  },
+  {
+   "n": 7,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "SOXL은 미국 반도체 회사들로 만든 ICE 반도체 지수를 세 배로 따라가는 상품입니다.",
+   "start": 32.629,
+   "end": 37.807
+  },
+  {
+   "n": 8,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "근데 여기서 함정이 있습니다.",
+   "start": 38.187,
+   "end": 39.85
+  },
+  {
+   "n": 9,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "바로 하루 기준 세 배라는 겁니다.",
+   "start": 40.23,
+   "end": 42.118
+  },
+  {
+   "n": 10,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "이 말은 즉, 그날 하루 주가 흐름만 세 배로 따라가고, 다음 날 변경된 종가, 금액으로 다시 손익을 계산한다는 것입니다.",
+   "start": 42.498,
+   "end": 50.038
+  },
+  {
+   "n": 11,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "예를 들면 반도체 지수 1배 따라가는 SOXX가 100원, 속슬이 300원인 상태에서 속슬을 1000만 원어치 매수했다고 생각해보겠습니다.",
+   "start": 50.418,
+   "end": 58.13
+  },
+  {
+   "n": 12,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "그 후 반도체 지수가 10% 오르면 SOXX는 110원, 속슬은 30% 올라 390원이고, 내 돈은 1300만 원이 됩니다.",
+   "start": 58.51,
+   "end": 66.83
+  },
+  {
+   "n": 13,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "그 다음 날 SOXX는 100원으로 원래 자리로 돌아왔지만, 속슬 가격은 27.3% 내려 283.6원, 원래 가격보다 5.5% 감소했습니다.",
+   "start": 67.21,
+   "end": 77.33
+  },
+  {
+   "n": 14,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "그럼 매수 금액 1000만 원의 5.5%인 54.5만 원을 손해 본 것입니다.",
+   "start": 77.71,
+   "end": 82.755
+  },
+  {
+   "n": 15,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "이런 일이 여러 번 일어나면 계속 손해를 보는 구조입니다.",
+   "start": 83.135,
+   "end": 86.385
+  },
+  {
+   "n": 16,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "또한, 변동폭이 커질수록, 이런 손해는 더 커집니다.",
+   "start": 86.765,
+   "end": 90.365
+  },
+  {
+   "n": 17,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "20%씩 오르고 내리고 할 때도 똑같이 계산하면, 1000만 원은 800만 원이 돼 200만 원을 손해 봅니다.",
+   "start": 90.745,
+   "end": 97.265
+  },
+  {
+   "n": 18,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "그럼 지금은 평소보다 얼마나 변동성이 클까요?",
+   "start": 97.645,
+   "end": 100.802
+  },
+  {
+   "n": 19,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "12월에도 변동이 심해질 수 있습니다.",
+   "start": 101.182,
+   "end": 103.449
+  },
+  {
+   "n": 20,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "그렇다면 레버리지를 올바르게 매수할 때는 언제일까요?",
+   "start": 103.829,
+   "end": 106.834
+  },
+  {
+   "n": 21,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "레버리지가 통하는 때는 따로 있습니다.",
+   "start": 107.214,
+   "end": 109.264
+  },
+  {
+   "n": 22,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "그럼 마지막으로, 현재와 같은 변동성 장세에서 절대 하지 말아야 할 것을 정리해 보겠습니다.",
+   "start": 109.644,
+   "end": 115.304
+  },
+  {
+   "n": 23,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "첫 번째로, 누가 속슬로 큰 수익을 얻었다, 여기가 속슬 매수 지점이다 하는 말은 걸러 들으세요.",
+   "start": 115.684,
+   "end": 121.844
+  },
+  {
+   "n": 24,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "두 번째로, 레버리지 장기 투자는 하지 마세요.",
+   "start": 122.224,
+   "end": 125.23
+  },
+  {
+   "n": 25,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "세 번째로, 평단만 오면 팔겠다며 버티지 마세요.",
+   "start": 125.61,
+   "end": 128.895
+  },
+  {
+   "n": 26,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "SOXX가 고점을 다 되찾아도, 속슬은 고점의 절반 정도밖에 회복하지 못합니다.",
+   "start": 129.275,
+   "end": 134.409
+  },
+  {
+   "n": 27,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "이런 실수는 초보자들이 가장 많이 합니다.",
+   "start": 134.789,
+   "end": 137.299
+  },
+  {
+   "n": 28,
+   "role": "host",
+   "part": "패치 (대본 v3 에서 바뀐 문장만 — calc/splice_audio.py 가 이어 붙임)",
+   "text": "지금은 방향을 맞히는 것보다, 매일 덜 깎이는 쪽을 고를 때입니다.",
+   "start": 137.679,
+   "end": 141.805
+  }
+ ],
+ "voice_sha1": "67155a53ae90a91a",
+ "queue_stamp": "2026-12-01T14:43:45.000Z"
+}

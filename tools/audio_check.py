@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.0 — 2026-11-05 — 내레이션 이상한 소리·발음 확인 후보 찾기 (사용자 지시 2026-11-05 "2편 음성 확인해서 발음 이상하거나 이상한 소리나는 부분 찾아봐").
+# VERSION: v1.1 — 2026-12-01 — 이어 붙인 음성(tts_narration.json spliced)은 tts_report.md REPORT 후보를 건너뜀 (번호가 옛 대본 것) · 없는 번호는 건너뜀.
+# 이전 v1.0 — 2026-11-05 — 내레이션 이상한 소리·발음 확인 후보 찾기 (사용자 지시 2026-11-05 "2편 음성 확인해서 발음 이상하거나 이상한 소리나는 부분 찾아봐").
 #   이 클라우드 환경에서는 음성 인식 모델(Whisper·Vosk)을 받을 수 없어(호스트 막힘) '무엇을 말했는지'는 못 듣는다 → 소리 모양으로 찾고, 발음은 '틀리기 쉬운 낱말' 목록 + 들을 조각으로.
 #   검사 (문장마다, narration.mp3 + tts_narration.json 의 문장 시각):
 #     ONSET  첫 낱말 앞 웅얼거림 — 말소리 시작 뒤 300ms 안에 깊은 끊김(-58dB 아래 30ms 넘게)이 있는데, 그 자리에 글자상 끊길 까닭(파열음·받침 닫힘·쉼표)이 없음
@@ -217,8 +218,13 @@ def main(argv=None):
         seg = audio[int(it["start"] * SR): int(it["end"] * SR)]
         for kind, t, why in check_sentence(it, seg, spoken[it["n"]], rate_med):
             found.append((it["n"], kind, t, why))
-    for n, why in report_flags(src).items():
-        it = next(x for x in items if x["n"] == n)
+    meta_sp = json.loads((src / "tts_narration.json").read_text("utf-8")).get("spliced") if (src / "tts_narration.json").is_file() else None
+    if meta_sp:   # v1.1: 이어 붙인 음성 — tts_report.md 번호는 옛 대본 것이라 쓰지 않음 (조각 폴더에서 따로 확인)
+        print(f"[INPUT] spliced={meta_sp.get('tool')} note=tts_report.md 의 문장 번호는 옛 대본 것 — REPORT 후보 건너뜀 (-patch 폴더를 따로 점검)", flush=True)
+    for n, why in ({} if meta_sp else report_flags(src)).items():
+        it = next((x for x in items if x["n"] == n), None)
+        if it is None:
+            continue
         found.append((n, "REPORT", it["start"], why))
     words = []
     for it in items:

@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920">
 <title>SOXL 본전 편</title>
-<!-- VERSION: v0.2 — 2026-12-01 — still 점검 고침: 표 장면 세 칸(SOXX·속슬·내 돈) · 사흘·세 묶음 막대 크기 · 제목과 장 이름표 겹침 · 올해 속슬 칸 빠짐.
+<!-- VERSION: v0.3.1 — 2026-12-01 — 장 사이 1초 쉼에 검은 화면이 나던 것 — 장 끝 장면을 다음 장 시작까지.
+     이전 v0.3 — 2026-12-01 — 대본 v3 (사용자 뼈대 그대로 · 44문장) 장면 다시: 사흘 막대·2017·2024 뺌 · 예시 SOXL 300원 · 결론 3개 + 초보자 실수.
+     이전 v0.2 — 2026-12-01 — still 점검 고침: 표 장면 세 칸(SOXX·속슬·내 돈) · 사흘·세 묶음 막대 크기 · 제목과 장 이름표 겹침 · 올해 속슬 칸 빠짐.
      이전 v0.1 — 2026-12-01 — 첫 판 (사용자 지시 "음성, 이미지 확인해서 영상 렌더해") — 앞 SOXL 편 다큐 재연 꼴(scene_kit 복사 v1.3) ·
      배경판 PLT-12~17 · 물건 OBJ-11~13 · 실루엣 SIL-06·07 · 그래프·숫자 = calc(scene_data.py · soxx_vs_soxl.py) · 자막 = SRT(2줄 규칙) · 색 = 뜻(빨강 오름·위험 · 파랑 내림 · 노랑 기준 · 청록 1배·풀림).
      연구·교육용 — 투자 권유 아님. -->
@@ -56,7 +58,7 @@ html,body{margin:0;background:#05080F}
 </head>
 <body>
 <div id="wrap" style="position:relative;width:1920px;height:1080px;overflow:hidden"><div id="stage" style="width:1920px;height:1080px;transform-origin:0 0"><div id="st"></div></div></div>
-<script>/*EP-DATA:BEGIN*/window.EP={"id": "soxl-hoebok-2026-12-01", "topic": "stock", "duration": 298.83, "audio": "../../../stock/source/soxl-hoebok-2026-12-01/narration.mp3", "estimated": false};/*EP-DATA:END*/</script>
+<script>/*EP-DATA:BEGIN*/window.EP={"id": "soxl-hoebok-2026-12-01", "topic": "stock", "duration": 223.45, "audio": "../../../stock/source/soxl-hoebok-2026-12-01/narration.mp3", "estimated": false};/*EP-DATA:END*/</script>
 <script>window.END_PAD = 1.5;</script>
 <script src="scene_kit.js"></script>
 <script>
@@ -91,7 +93,7 @@ function vpair(par, cx, zy, k, a, b, t, lab, labY) {
 }
 const RD = "#FF4D3D", BL = "#3D8BFF", YL = "#FFD400", TL = "#22C7B0", MU = "#9AA7BF";
 
-// ───────── 도입 (1~5)
+// ───────── 도입 (1~6)
 { const P = shot(0, E(2) + 0.4, "PLT-12-SUBWAY", { drift: 0.06, filter: "brightness(.62)" });
   const m = spr(P.wld, ["SIL-06-COMMUTER_1", "SIL-06-COMMUTER_2", "SIL-06-COMMUTER_3", "SIL-06-COMMUTER_4"], 520, 900, 560); show(m, 0.2);
   state(m, W(1, "반등"), 1); state(m, S(2), 2);
@@ -99,41 +101,40 @@ const RD = "#FF4D3D", BL = "#3D8BFF", YL = "#FFD400", TL = "#22C7B0", MU = "#9AA
   const ch = chart(P.top, C.ser.map(r => [r[0], r[2]]), { x: 960, y: 190, w: 780, h: 420 }, { min: 0, max: 105 });
   const i1 = ch.idx("2026-11-20"), i2 = ch.idx("2026-11-23");
   const l1 = ch.seg(0, i1, BL, 8); ch.draw(l1, 0.8, 3.2);
-  const l2 = ch.seg(i1, i2, RD, 10); ch.draw(l2, W(1, "하루"), 0.6);
+  const l2 = ch.seg(i1, i2, RD, 10); ch.draw(l2, W(1, "40%"), 0.6);
   const l3 = ch.seg(i2, C.ser.length - 1, MU, 6, "10 10"); ch.draw(l3, S(2), 0.8);
-  big(P.top, `<span class="bl" style="color:${BL}">-89.7%</span>`, 1380, 330, W(1, "89.7"), W(1, "하루"), 110);
-  big(P.top, `<span class="rd">+39.9%</span>`, 1560, 560, W(1, "39.9"), E(2), 100);
+  big(P.top, `<span style="color:${BL}">-89.7%</span>`, 1380, 330, W(1, "-90%"), W(1, "40%"), 110);
+  big(P.top, `<span class="rd">+39.9%</span>`, 1560, 560, W(1, "40%"), E(2), 100);
   const pk = el(`<div class="a" style="left:960px;top:${ch.Y(100)}px;width:780px;border-top:4px dashed ${YL};opacity:0"></div>`, P.top); show(pk, S(2));
-  tag(P.top, `고점까지 <span class="yl">아직 한참</span>`, 1350, 120, S(2) + 0.3, E(2));
+  tag(P.top, `전고점까지 <span class="yl">한참</span>`, 1350, 120, S(2) + 0.3, E(2));
 }
-{ const P = shot(S(3) - 0.3, E(5) + 0.3, "PLT-12-SUBWAY", { drift: 0.04, filter: "blur(7px) brightness(.38)" });
-  lbl(P.top, `본전까지 필요한 상승 <span class="mu" style="font-size:34px">(11월 말 기준)</span>`, 960, 150, S(3), null, "wh", 50);
-  hbars(P.top, [["S&P500", 6.3, TL], ["SOXX (1배)", 58, YL], ["속슬 (3배)", 659, RD]], 560, 250, 1050, W(3, "S&P500"), 150, 659);
-  big(P.top, `왜?`, 960, 760, S(4), null, 150, "yl");
-  tag(P.top, `① 레버리지가 깎이는 이유`, 620, 830, S(5), null);
-  tag(P.top, `② 지금 하지 말아야 할 것`, 1300, 830, W(5, "하지"), null);
+{ const P = shot(S(3) - 0.3, S(7) - 0.1, "PLT-12-SUBWAY", { drift: 0.04, filter: "blur(7px) brightness(.38)" });
+  lbl(P.top, `본전까지 필요한 상승 <span class="mu" style="font-size:34px">(11월 30일 기준)</span>`, 1060, 150, S(3), null, "wh", 50);
+  const rows = [["S&P500", 6.3, TL], ["SOXX (1배)", 58, YL], ["속슬 (3배)", 659, RD]];
+  const hb = hbars(P.top, rows.slice(2), 560, 550, 1050, W(3, "659"), 150, 659);
+  hbars(P.top, rows.slice(0, 1), 560, 250, 1050, S(3) + 0.2, 150, 659);
+  hbars(P.top, rows.slice(1, 2), 560, 400, 1050, S(5), 150, 659);
+  tag(P.top, `거의 <span class="rd">복구 불가능</span>`, 1350, 690, S(4), null);
+  big(P.top, `레버리지가 더 하락할 수밖에 없는 <span class="yl">이유</span>`, 960, 800, S(6), null, 60);
 }
-// ───────── 1장 (6~26)
-chip("1 · 3배는 하루만 3배", S(6) - 0.2, E(26));
-{ const P = shot(S(6) - 0.3, E(10) + 0.3, "PLT-13-CLEANROOM", { drift: 0.05, filter: "brightness(.6)" });
-  const tr = spr(P.top, ["OBJ-12-CHIPS_3"], 960, 560, 340); popIn(tr, S(6));
-  lbl(P.top, `ICE 반도체 지수 · 미국 반도체 <span class="yl">30곳</span>`, 960, 160, S(6), E(7), "wh", 52);
-  tag(P.top, `SOXX = <span class="tl">×1</span>`, 560, 660, S(7), E(9));
-  tag(P.top, `속슬 = <span class="rd">×3</span>`, 1360, 660, S(6) + 1.2, E(9));
+// ───────── 1장 (7~19)
+chip("1 · 3배는 하루만 3배", S(7) - 0.2, E(19));
+{ const P = shot(S(7) - 0.3, E(10) + 0.3, "PLT-13-CLEANROOM", { drift: 0.05, filter: "brightness(.6)" });
+  const tr = spr(P.top, ["OBJ-12-CHIPS_3"], 960, 560, 340); popIn(tr, S(7));
+  lbl(P.top, `ICE 반도체 지수 · 미국 반도체 회사`, 960, 160, S(7), E(7), "wh", 52);
+  tag(P.top, `속슬 = <span class="rd">×3</span>`, 960, 660, S(7) + 1.2, E(7));
   hide(tr, S(8));
   big(P.top, `함정`, 960, 380, S(8), S(9), 170, "rd"); flash(S(8), "#FF4D3D");
   big(P.top, `<span class="rd">×3</span> = <span class="yl">하루</span> 기준`, 960, 380, S(9), null, 130);
   const cal = spr(P.top, ["OBJ-13-EVENTS_1", "OBJ-13-EVENTS_2"], 960, 820, 260); show(cal, S(10)); cycle(cal, S(10) + 0.3, E(10), 2, [1, 0]);
 }
-{ const P = shot(S(11) - 0.3, E(18) + 0.3, "PLT-14-TABLE", { drift: 0.03, filter: "brightness(.55)" });
-  // 왼쪽 SOXX · 오른쪽 속슬 가격 · 가운데 내 돈
-  const hdr = (x, t, c) => lbl(P.top, t, x, 150, S(11), E(18), c, 50);
+{ const P = shot(S(11) - 0.3, E(17) + 0.3, "PLT-14-TABLE", { drift: 0.03, filter: "brightness(.55)" });
+  const hdr = (x, t, c) => lbl(P.top, t, x, 150, S(11), E(17), c, 50);
   hdr(380, "SOXX", "tl"); hdr(960, "속슬", "rd"); hdr(1560, "내 돈 (속슬)", "yl");
-  const steps = [ // [시각, SOXX, 속슬, 돈, 돈 상태]
-    [S(11), "100원", "100원", "1000만 원", 0],
-    [W(12, "110"), `<span class="rd">110원</span> <small style="font-size:34px">+10%</small>`, `<span class="rd">130원</span> <small style="font-size:34px">+30%</small>`, `<span class="rd">1300만 원</span>`, 1],
-    [S(13), `<span style="color:${BL}">100원</span> <small style="font-size:34px">-9.1%</small>`, `<span style="color:${BL}">↓</span> <small style="font-size:34px">-27.3%</small>`, `<span class="rd">1300만 원</span>`, 1],
-    [S(14), `<span style="color:${BL}">100원</span>`, `<span style="color:${BL}">94.5원</span>`, `<span style="color:${BL}">945.5만 원</span>`, 2],
+  const steps = [
+    [S(11), "100원", "300원", "1000만 원", 0],
+    [W(12, "110"), `<span class="rd">110원</span> <small style="font-size:34px">+10%</small>`, `<span class="rd">390원</span> <small style="font-size:34px">+30%</small>`, `<span class="rd">1300만 원</span>`, 1],
+    [S(13), `<span style="color:${BL}">100원</span> <small style="font-size:34px">-9.1%</small>`, `<span style="color:${BL}">283.6원</span> <small style="font-size:34px">-27.3%</small>`, `<span style="color:${BL}">945.5만 원</span>`, 2],
   ];
   const cash = spr(P.top, ["OBJ-11-CASH_1", "OBJ-11-CASH_2", "OBJ-11-CASH_3", "OBJ-11-CASH_4"], 1560, 620, 280); show(cash, S(11));
   steps.forEach((s, i) => {
@@ -141,109 +142,95 @@ chip("1 · 3배는 하루만 3배", S(6) - 0.2, E(26));
     big(P.top, s[1], 380, 330, s[0], nx, 76); big(P.top, s[2], 960, 330, s[0], nx, 76); big(P.top, s[3], 1560, 720, s[0], nx, 60);
     state(cash, s[0], s[4]);
   });
-  big(P.top, `SOXX <span class="mu">제자리</span> → 나는 <span class="rd">-54.5만 원</span>`, 700, 580, S(15), S(16), 62);
-  // 20% 예
-  lbl(P.top, `오르내림 <span class="yl">2배</span> (±20%)`, 680, 260, S(16), E(18), "wh", 50);
-  big(P.top, `SOXX 100 → 120 → 100`, 680, 380, S(17), E(18), 56);
-  big(P.top, `속슬 100 → 160 → <span style="color:${BL}">80</span>`, 680, 470, S(17), E(18), 56);
+  big(P.top, `원래보다 <span style="color:${BL}">-5.5%</span> → <span class="rd">-54.5만 원</span>`, 700, 580, S(14), S(16), 62);
+  tag(P.top, `반복될수록 <span class="rd">계속 손해</span>`, 700, 700, S(15), S(16));
+  lbl(P.top, `변동폭 <span class="yl">2배</span> (±20%)`, 680, 260, S(16), E(17), "wh", 50);
+  big(P.top, `SOXX 100 → 120 → 100`, 680, 380, S(17), E(17), 56);
+  big(P.top, `속슬 300 → 480 → <span style="color:${BL}">240</span>`, 680, 470, S(17), E(17), 56);
   state(cash, S(17), 3);
-  big(P.top, `<span style="color:${BL}">800만 원</span>`, 1560, 720, S(17), E(18), 60);
-  tag(P.top, `손해 <span class="rd">54.5만 → 200만 원</span> · 4배 가까이`, 960, 860, S(18), E(18));
+  big(P.top, `<span style="color:${BL}">800만 원</span>`, 1560, 720, S(17), E(17), 60);
+  tag(P.top, `손해 <span class="rd">200만 원</span>`, 680, 600, W(17, "200만"), E(17));
 }
-{ const P = shot(S(19) - 0.3, E(23) + 0.3, "PLT-15-BROKERAGE", { drift: 0.04, filter: "brightness(.55)" });
-  lbl(P.top, `실제 11월 사흘`, 960, 100, S(19), null, "wh", 52);
-  const zy = 390, k = 5;
-  el(`<div class="a" style="left:220px;top:${zy}px;width:1480px;height:3px;background:rgba(255,255,255,.35)"></div>`, P.top);
-  vpair(P.top, 420, zy, k, -10.5, -31.8, S(20), "11/20"); vpair(P.top, 960, zy, k, 13.6, 39.9, W(21, "23"), "11/23"); vpair(P.top, 1500, zy, k, -8.3, -24.6, W(21, "24"), "11/24");
-  box(P.top, `사흘 합 · SOXX <span class="mu">-6.8%</span> · 3배라면 <span class="yl">-20.3%</span> · 속슬 <span class="rd">-28%</span>`, 960, 820, S(22), E(23));
-}
-{ const P = shot(S(24) - 0.3, E(26) + 0.3, "PLT-13-CLEANROOM", { drift: 0.03, filter: "blur(6px) brightness(.4)" });
+{ const P = shot(S(18) - 0.3, S(20) - 0.1, "PLT-13-CLEANROOM", { drift: 0.03, filter: "blur(6px) brightness(.4)" });
   const bx = { x: 260, y: 170, w: 1400, h: 600 };
   const a = chart(P.top, C.ser.map(r => [r[0], r[1]]), bx, { min: 0, max: 105 }), b = chart(P.top, C.ser.map(r => [r[0], r[2]]), bx, { min: 0, max: 105 });
-  const pk = el(`<div class="a" style="left:${bx.x}px;top:${a.Y(100)}px;width:${bx.w}px;border-top:4px dashed ${YL};opacity:0"></div>`, P.top); show(pk, S(24));
-  lbl(P.top, `6월 고점`, bx.x + 120, a.Y(100) - 34, S(24), null, "yl", 38);
-  const la = a.seg(0, C.ser.length - 1, TL, 8); a.draw(la, S(24), 1.4);
-  const lb = b.seg(0, C.ser.length - 1, RD, 8); b.draw(lb, S(24) + 0.4, 1.4);
-  lbl(P.top, `SOXX`, bx.x + bx.w + 70, a.Y(C.ser[C.ser.length - 1][1]), S(24) + 1.4, null, "tl", 40);
-  lbl(P.top, `속슬`, bx.x + bx.w + 70, b.Y(C.ser[C.ser.length - 1][2]), S(24) + 1.8, null, "rd", 40);
-  const half = el(`<div class="a" style="left:${bx.x}px;top:${a.Y(52)}px;width:${bx.w}px;border-top:4px dashed ${RD};opacity:0"></div>`, P.top);
-  show(half, W(24, "절반"));
-  tag(P.top, `SOXX가 고점 회복해도 속슬은 <span class="rd">가장 좋아도 절반 정도</span>`, 960, a.Y(52) - 60, W(24, "절반"), E(24));
-  tag(P.top, `방향만 맞히면 <span class="rd">✕</span>`, 960, 860, S(25), E(25));
-  big(P.top, `지금은 얼마나 출렁일까?`, 960, 460, S(26), null, 80, "yl");
+  const pk = el(`<div class="a" style="left:${bx.x}px;top:${a.Y(100)}px;width:${bx.w}px;border-top:4px dashed ${YL};opacity:0"></div>`, P.top); show(pk, S(18));
+  lbl(P.top, `6월 고점`, bx.x + 120, a.Y(100) - 34, S(18), null, "yl", 38);
+  a.draw(a.seg(0, C.ser.length - 1, TL, 8), S(18), 1.2); b.draw(b.seg(0, C.ser.length - 1, RD, 8), S(18) + 0.3, 1.2);
+  lbl(P.top, `SOXX`, bx.x + bx.w + 70, a.Y(C.ser[C.ser.length - 1][1]), S(18) + 1.2, null, "tl", 40);
+  lbl(P.top, `속슬`, bx.x + bx.w + 70, b.Y(C.ser[C.ser.length - 1][2]), S(18) + 1.5, null, "rd", 40);
+  tag(P.top, `방향만 맞히면 <span class="rd">✕</span>`, 960, 860, S(18), E(18));
+  big(P.top, `지금은 얼마나 출렁일까?`, 960, 460, S(19), null, 80, "yl");
 }
-// ───────── 2장 (27~36)
-chip("2 · 크게 움직이는 날이 평소의 3배", S(27) - 0.2, E(36));
-{ const P = shot(S(27) - 0.3, E(29) + 0.3, "PLT-15-BROKERAGE", { drift: 0.04, filter: "brightness(.5)" });
-  lbl(P.top, `SOXX가 하루 ±3% 넘게 움직인 날 (한 달)`, 1060, 150, S(27), null, "wh", 48);
+// ───────── 2장 (20~28)
+chip("2 · 크게 움직이는 날이 평소의 3배", S(20) - 0.2, E(28));
+{ const P = shot(S(20) - 0.3, E(22) + 0.3, "PLT-15-BROKERAGE", { drift: 0.04, filter: "brightness(.5)" });
+  lbl(P.top, `SOXX가 하루 ±3% 넘게 움직인 날 (한 달)`, 1060, 150, S(20), null, "wh", 48);
   const x0 = 260, bw = 120, zy = 760, k = 38;
   const avg = el(`<div class="a" style="left:${x0 - 20}px;top:${zy - 2.0 * k}px;width:${bw * 11 + 40}px;border-top:4px dashed ${YL};opacity:0"></div>`, P.top);
-  show(avg, S(27) + 0.4); lbl(P.top, `지난 15년 평균 2일`, x0 + bw * 11 + 160, zy - 2.0 * k, S(27) + 0.4, null, "yl", 36);
+  show(avg, S(20) + 0.4); lbl(P.top, `지난 15년 평균 2일`, x0 + bw * 11 + 160, zy - 2.0 * k, S(20) + 0.4, null, "yl", 36);
   C.months.forEach(([m, n], i) => {
     const hot = n >= 11, x = x0 + i * bw;
     const b = el(`<div class="a" style="left:${x + 18}px;top:${zy - n * k}px;width:${bw - 36}px;height:${n * k}px;background:${hot ? RD : MU};border-radius:6px;transform-origin:50% 100%;opacity:0"></div>`, P.top);
-    tl.fromTo(b, { opacity: 1, scaleY: 0 }, { scaleY: 1, duration: 0.4, immediateRender: false }, S(28) + i * 0.12);
-    const v = el(`<div class="lbl" style="left:${x + bw / 2}px;top:${zy - n * k - 30}px;font-size:36px">${n}</div>`, P.top); tl.fromTo(v, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, S(28) + i * 0.12 + 0.3);
-    const ml = el(`<div class="lbl mu" style="left:${x + bw / 2}px;top:${zy + 34}px;font-size:32px">${+m.slice(5)}월</div>`, P.top); tl.fromTo(ml, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, S(28) + i * 0.12);
-    if (hot) rings(P.top, x + bw / 2, zy - n * k - 30, S(29) + (i === 5 ? 0 : 0.8), RD, 2);
+    tl.fromTo(b, { opacity: 1, scaleY: 0 }, { scaleY: 1, duration: 0.4, immediateRender: false }, S(21) + i * 0.12);
+    const v = el(`<div class="lbl" style="left:${x + bw / 2}px;top:${zy - n * k - 30}px;font-size:36px">${n}</div>`, P.top); tl.fromTo(v, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, S(21) + i * 0.12 + 0.3);
+    const ml = el(`<div class="lbl mu" style="left:${x + bw / 2}px;top:${zy + 34}px;font-size:32px">${+m.slice(5)}월</div>`, P.top); tl.fromTo(ml, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, S(21) + i * 0.12);
+    if (hot) rings(P.top, x + bw / 2, zy - n * k - 30, S(22) + (i === 5 ? 0 : 0.8), RD, 2);
   });
-  tag(P.top, `올해 한 달 평균 <span class="rd">6.7일</span>`, 560, 240, S(28) + 1.5, null);
+  tag(P.top, `올해 한 달 평균 <span class="rd">6.7일</span>`, 560, 240, S(21) + 1.5, null);
 }
-{ const P = shot(S(30) - 0.3, E(33) + 0.3, "PLT-15-BROKERAGE", { drift: 0.03, filter: "blur(6px) brightness(.4)" });
-  lbl(P.top, `출렁이니 더 깎임`, 960, 110, S(30), S(32) - 0.2, "wh", 52);
+{ const P = shot(S(23) - 0.3, E(25) + 0.3, "PLT-15-BROKERAGE", { drift: 0.03, filter: "blur(6px) brightness(.4)" });
+  lbl(P.top, `출렁이니 더 깎임`, 960, 110, S(23), S(25) - 0.2, "wh", 52);
   const zy = 380;
-  el(`<div class="a" style="left:200px;top:${zy}px;width:1520px;height:3px;background:rgba(255,255,255,.35)"></div>`, P.top);
-  // 11월
-  vpair(P.top, 420, zy, 5, -12.3, -48.6, S(31), "11월", 730);
-  const t3 = el(`<div class="a" style="left:${420 + 70 - 55}px;top:${zy + 36.9 * 8}px;width:110px;border-top:5px dashed ${YL};opacity:0"></div>`, P.top);
-  show(t3, W(31, "36.9")); lbl(P.top, `3배라면 -36.9%`, 640, zy + 36.9 * 5, W(31, "36.9"), null, "yl", 34);
-  vpair(P.top, 1000, zy, 5, 37.6, -5.7, S(32), "올해 (1~11월)", 730);
-  vpair(P.top, 1520, zy, 5, 12.9, -12.3, S(33), "2024년", 730);
+  el(`<div class="a" style="left:300px;top:${zy}px;width:1320px;height:3px;background:rgba(255,255,255,.35)"></div>`, P.top);
+  vpair(P.top, 640, zy, 5, -12.3, -48.6, S(24), "11월", 730);
+  const t3 = el(`<div class="a" style="left:${640 + 70 - 55}px;top:${zy + 36.9 * 5}px;width:110px;border-top:5px dashed ${YL};opacity:0"></div>`, P.top);
+  show(t3, W(24, "36.9")); lbl(P.top, `3배라면 -36.9%`, 860, zy + 36.9 * 5, W(24, "36.9"), null, "yl", 34);
+  vpair(P.top, 1320, zy, 5, 37.6, -5.7, S(25), "올해 (1~11월)", 730);
 }
-{ const P = shot(S(34) - 0.3, E(35) + 0.3, "PLT-16-CENTRALBANK", { drift: 0.06, filter: "brightness(.6)" });
-  const cal = spr(P.top, ["OBJ-13-EVENTS_1", "OBJ-13-EVENTS_2"], 520, 640, 300); popIn(cal, S(34)); state(cal, S(34) + 0.8, 1);
-  big(P.top, `12월 9일 <small>미국 시간</small>`, 1180, 220, S(35), null, 110, "yl");
-  const g = spr(P.top, ["OBJ-13-EVENTS_3"], 900, 760, 220); popIn(g, W(35, "금리"));
-  const rp = spr(P.top, ["OBJ-13-EVENTS_4"], 1450, 760, 240); popIn(rp, W(35, "브로드컴"));
-  tag(P.top, `금리 결정`, 900, 820, W(35, "금리"), null); tag(P.top, `브로드컴 실적`, 1450, 820, W(35, "브로드컴"), null);
+{ const P = shot(S(26) - 0.3, E(27) + 0.3, "PLT-16-CENTRALBANK", { drift: 0.06, filter: "brightness(.6)" });
+  const cal = spr(P.top, ["OBJ-13-EVENTS_1", "OBJ-13-EVENTS_2"], 520, 640, 300); popIn(cal, S(26)); state(cal, S(26) + 0.8, 1);
+  big(P.top, `12월 9일 <small>미국 시간</small>`, 1180, 220, S(27), null, 110, "yl");
+  const g = spr(P.top, ["OBJ-13-EVENTS_3"], 900, 760, 220); popIn(g, W(27, "금리"));
+  const rp = spr(P.top, ["OBJ-13-EVENTS_4"], 1450, 760, 240); popIn(rp, W(27, "브로드컴"));
+  tag(P.top, `금리 결정`, 900, 820, W(27, "금리"), null); tag(P.top, `브로드컴 실적`, 1450, 820, W(27, "브로드컴"), null);
 }
-{ const P = shot(S(36) - 0.3, E(36) + 0.3, "PLT-17-MORNING", { drift: 0.04, filter: "blur(8px) brightness(.45)" });
-  big(P.top, `레버리지는 언제 통할까?`, 960, 460, S(36), null, 90, "yl");
+{ const P = shot(S(28) - 0.3, S(29) - 0.1, "PLT-17-MORNING", { drift: 0.04, filter: "blur(8px) brightness(.45)" });
+  big(P.top, `레버리지, 언제 사야 할까?`, 960, 460, S(28), null, 90, "yl");
 }
-// ───────── 3장 (37~44)
-chip("3 · 레버리지가 통하는 때", S(37) - 0.2, E(44));
-{ const P = shot(S(37) - 0.3, E(43) + 0.3, "PLT-17-MORNING", { drift: 0.04, filter: "brightness(.55)" });
-  big(P.top, `꾸준히 · <span class="tl">잔잔하게</span> 오르는 장`, 960, 140, S(37), null, 72);
-  const cols = [["", "SOXX", "속슬", "하루 ±3% 날"], ["2013년", "+41.6%", "+156.7%", "4일"], ["2017년", "+39.8%", "+141.7%", "3일"], ["올해", "+37.6%", "-5.7%", "74일"]];
-  const xs = [430, 800, 1150, 1530], ys = [270, 400, 520, 660];
-  const when = [S(38), S(38), S(40), S(42)];
+// ───────── 3장 (29~35)
+chip("3 · 레버리지가 통하는 때", S(29) - 0.2, E(35));
+{ const P = shot(S(29) - 0.3, E(34) + 0.3, "PLT-17-MORNING", { drift: 0.04, filter: "brightness(.55)" });
+  big(P.top, `꾸준히 · <span class="tl">잔잔하게</span> 오르는 장`, 960, 140, S(30), null, 72);
+  big(P.top, `레버리지가 통하는 때는 <span class="yl">따로</span>`, 960, 140, S(29), S(30), 72);
+  const cols = [["", "SOXX", "속슬", "하루 ±3% 날"], ["2013년", "+41.6%", "+156.7%", "4일"], ["올해", "+37.6%", "-5.7%", "74일"]];
+  const xs = [430, 800, 1150, 1530], ys = [290, 430, 580];
+  const when = [S(31), S(31), S(33)];
   cols.forEach((row, r) => row.forEach((c, j) => {
-    let cls = "wh"; if (r > 0 && j === 2) cls = r === 3 ? "" : "rd"; if (r > 0 && j === 3) cls = r === 3 ? "rd" : "tl"; if (r === 0) cls = "mu";
-    const col = (r === 3 && j === 2) ? `color:${BL};` : "";
-    const n = el(`<div class="cell ${cls}" style="${col}left:${xs[j]}px;top:${ys[r]}px;font-size:${r ? 58 : 40}px">${c}</div>`, P.top);
-    const t = r === 1 && j === 3 ? S(39) : when[r];
+    let cls = "wh"; if (r > 0 && j === 2) cls = r === 2 ? "" : "rd"; if (r > 0 && j === 3) cls = r === 2 ? "rd" : "tl"; if (r === 0) cls = "mu";
+    const col = (r === 2 && j === 2) ? `color:${BL};` : "";
+    const n = el(`<div class="cell ${cls}" style="${col}left:${xs[j]}px;top:${ys[r]}px;font-size:${r ? 62 : 40}px">${c}</div>`, P.top);
+    const t = r === 1 && j === 3 ? S(32) : when[r];
     tl.fromTo(n, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, t + j * 0.15);
   }));
-  tag(P.top, `늘어난 돈 위에 다시 <span class="yl">×3</span>`, 960, 790, S(41), E(41));
-  box(P.top, `방향 <span class="tl">✓</span> + 출렁임 <span class="tl">작을 때</span>`, 960, 800, S(43), null);
+  box(P.top, `방향 <span class="tl">✓</span> + 출렁임 <span class="tl">작을 때</span>`, 960, 790, S(34), null);
 }
-{ const P = shot(S(44) - 0.3, E(44) + 0.3, "PLT-17-MORNING", { drift: 0.04, filter: "blur(8px) brightness(.4)" });
-  big(P.top, `지금 하지 말아야 할 것은?`, 960, 460, S(44), null, 90, "yl");
+{ const P = shot(S(35) - 0.3, S(36) - 0.1, "PLT-17-MORNING", { drift: 0.04, filter: "blur(8px) brightness(.4)" });
+  big(P.top, `절대 하지 말아야 할 것`, 960, 460, S(35), null, 96, "yl");
 }
-// ───────── 결론 (45~58)
-chip("결론 · 변동성 장세에서 하지 말아야 할 것", S(45) - 0.2, END);
-{ const P = shot(S(45) - 0.3, END, "PLT-17-MORNING", { drift: 0.05, filter: "brightness(.42)" });
-  const man = spr(P.top, ["SIL-07-DECIDE_1", "SIL-07-DECIDE_2", "SIL-07-DECIDE_3", "SIL-07-DECIDE_4"], 1500, 860, 420); show(man, S(45));
-  state(man, S(45), 1); state(man, S(47), 0); state(man, S(51), 2); state(man, S(55), 3);
-  const ck = checklist(P.top, ["큰 수익담 · '매수 지점' → 걸러 듣기", "출렁이는 장에 레버리지 오래 들고 가기", "평단 기준으로 버티기"], 120, 190, S(45), 0.95);
-  ck.mark(0, W(45, "걸러"), "x"); ck.mark(1, S(47), "x"); ck.mark(2, S(49), "x");
-  tag(P.top, `올해 SOXX <span class="rd">+37.6%</span> · 속슬 <span style="color:${BL}">손해</span>`, 560, 620, S(48), E(48));
-  tag(P.top, `기준 = 평단 ✕ → <span class="tl">지금 남은 돈 · 출렁임</span>`, 620, 620, S(50), E(52));
-  tag(P.top, `반도체가 궁금하면 <span class="tl">1배</span> · 하루 깎임 없음`, 620, 620, S(53), E(54));
-  tag(P.top, `레버리지는 하루 ±3% 날이 <span class="yl">손에 꼽을 만큼</span> 줄면 다시`, 760, 620, S(55), E(56));
-  box(P.top, `방향 맞히기보다 <span class="tl">매일 덜 깎이는 쪽</span>`, 760, 760, S(57), null);
+// ───────── 결론 (36~44)
+chip("결론 · 변동성 장세에서 절대 하지 말아야 할 것", S(36) - 0.2, END);
+{ const P = shot(S(36) - 0.3, END, "PLT-17-MORNING", { drift: 0.05, filter: "brightness(.42)" });
+  const man = spr(P.top, ["SIL-07-DECIDE_1", "SIL-07-DECIDE_2", "SIL-07-DECIDE_3", "SIL-07-DECIDE_4"], 1500, 860, 420); show(man, S(36));
+  state(man, S(36), 1); state(man, S(38), 0); state(man, S(40), 2); state(man, S(43), 3);
+  const ck = checklist(P.top, ["큰 수익담 · '매수 지점' → 걸러 듣기", "레버리지 장기 투자", "평단만 오면 판다며 버티기"], 120, 190, S(36), 0.95);
+  ck.mark(0, W(36, "걸러"), "x"); ck.mark(1, S(38), "x"); ck.mark(2, S(40), "x");
+  tag(P.top, `방향 맞혀도 <span class="rd">×3 못 벌어</span>`, 600, 620, S(37), E(37));
+  tag(P.top, `올해 SOXX <span class="rd">+37.6%</span> · 속슬 <span style="color:${BL}">손해</span>`, 600, 620, S(39), E(39));
+  tag(P.top, `SOXX 고점 회복해도 속슬은 <span class="rd">절반 정도</span>`, 620, 620, S(41), E(41));
+  tag(P.top, `초보자가 <span class="yl">가장 많이</span> 하는 실수`, 560, 620, S(42), E(42));
+  box(P.top, `방향 맞히기보다 <span class="tl">매일 덜 깎이는 쪽</span>`, 760, 760, S(43), null);
 }
-
 tl.to({}, { duration: 0 }, END);
 window.__dur = END;
 window.SB = { seek: t => { tl.seek(t, false); } };

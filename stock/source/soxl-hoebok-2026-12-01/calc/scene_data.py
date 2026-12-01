@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.0 — 2026-12-01 — 장면 자료: 문장 시각(tts_narration.json) · 자막(SRT) · SOXX/SOXL 일별(6-22=100) · 11월 20~24일 · 2026 월별 하루 ±3% 날
+# VERSION: v1.0.1 — 2026-12-01 — 월별도 11-30 까지 (12-01 종가가 들어와 12월 0일 막대가 생기던 것).
+# 이전 v1.0 — 2026-12-01 — 장면 자료: 문장 시각(tts_narration.json) · 자막(SRT) · SOXX/SOXL 일별(6-22=100) · 11월 20~24일 · 2026 월별 하루 ±3% 날
 #   → video/episodes/soxl-hoebok-2026-12-01/data.js. 사용자 지시 2026-12-01 "음성, 이미지 확인해서 영상 렌더해". 숫자는 calc/soxx_vs_soxl.py 와 같은 Yahoo 수정 종가.
 # ※ 연구·교육용 — 투자 조언이 아님.
 import json, re, sys, time, logging, datetime as dt, urllib.request, urllib.parse
@@ -24,7 +25,7 @@ seg = [k for k in d if "2026-06-22" <= k <= "2026-11-30"]
 ser = [[k, round(100 * x[k] / x[seg[0]], 2), round(100 * l[k] / l[seg[0]], 2)] for k in seg]
 mon = {}
 for i in range(1, len(d)):
-    if d[i] >= "2026-01-01": mon.setdefault(d[i][:7], 0); mon[d[i][:7]] += abs(x[d[i]] / x[d[i-1]] - 1) > 0.03
+    if "2026-01-01" <= d[i] <= "2026-11-30": mon.setdefault(d[i][:7], 0); mon[d[i][:7]] += abs(x[d[i]] / x[d[i-1]] - 1) > 0.03
 out = {"sent": sent, "subs": subs, "seconds": meta["seconds"], "ser": ser, "months": sorted(mon.items()), "past_avg": 2.0}
 (ROOT / f"video/episodes/{ID}/data.js").write_text("// 자동 — calc/scene_data.py v1.0\nwindow.SCENE_DATA=" + json.dumps(out, ensure_ascii=False) + ";\n", "utf-8")
 LOG.info("[DONE] sent=%d subs=%d ser=%d months=%s last=%s soxx=%.1f soxl=%.1f", len(sent), len(subs), len(ser), dict(mon), ser[-1][0], ser[-1][1], ser[-1][2])

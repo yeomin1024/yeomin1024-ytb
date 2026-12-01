@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.3 — 2026-12-01 — market(): SPY(주식시장) 1년 최고가(직전 252거래일 최고 종가) 대비 · 본전 상승률 · 1년 최대 하락 + toy(): ±10% 10번 되풀이 1배 vs 3배 — 사용자 지시 "반도체 말고 SPY로 계산해 그냥 내말대로 주식시장으로 변경해".
+# VERSION: v1.6 — 2026-12-01 — technicals(): 200일 평균과의 거리 · 상대강도지수(14일, 단순 평균) — research.md 4번 (stock/guides/timely_script.md).
+# 이전 v1.5 — 2026-12-01 — years(): 해마다 반도체 지수·SOXL 수익·변동성 (전부) · month(): 11월 한 달 · toy 이틀 숫자 — 대본 근거.
+# 이전 v1.4 — 2026-12-01 — swings(): 반도체 지수 하루 ±3% 넘은 날 수(최근 20거래일 vs 제자리 해 변동성 갈래별 20일 평균) · 1년 +30% 넘은 구간의 변동성 가운데값·SOXL>3×지수 몫 · 11월 SOXL 큰 날 — 대본 결론 '지금은 레버리지 하지 않기' 근거 (사용자 지시 "…결론을 현재는 변동성 장세이니 … 레버리지 관련은 하지 않는게 좋다 … 대본 써서 파일로").
+# 이전 v1.3 — 2026-12-01 — market(): SPY(주식시장) 1년 최고가(직전 252거래일 최고 종가) 대비 · 본전 상승률 · 1년 최대 하락 + toy(): ±10% 10번 되풀이 1배 vs 3배 — 사용자 지시 "반도체 말고 SPY로 계산해 그냥 내말대로 주식시장으로 변경해".
 # 이전 v1.2 — 2026-12-01 — '지금' 절에 SOXL 본전 상승률(지수 고점 날 값까지)과 지수 회복 때 SOXL 상한의 고점 대비 % — 사용자 제목 꼴 "주식시장 폭락 ~% 상승하면 복구, SOXL는 ~%? …" 숫자.
 # 이전 v1.1 — 2026-12-01 — regimes(): 지수가 1년 제자리(±10%)일 때 변동성 세 갈래별 SOXL 결과 + 지수 수익 구간별 (SOXL − 3×지수) — 제목 '변동성 장세에서 레버리지가 최악' 근거 (사용자 지시 "…지금 같은 변동성 장세에서 레버리지가 최악인 이유 이런식으로 해야될 것 같은데…").
 # 이전 v1.0 — 2026-12-01 — 최초. 반도체 지수(^SOX)가 고점에서 N% 넘게 빠졌다가 그 고점을 되찾은 날, SOXL 은 지수 고점 날 값보다 얼마였나 (과거 전부).
@@ -8,6 +11,9 @@
 # CHANGELOG
 # | 버전 | 날짜 | 바뀐 것 | 함수 |
 # |---|---|---|---|
+# | v1.6 | 2026-12-01 | 200일 평균 거리 · RSI14 | technicals · main |
+# | v1.5 | 2026-12-01 | 해마다 표 · 11월 한 달 · toy 이틀 | years · month · toy · main |
+# | v1.4 | 2026-12-01 | 하루 ±3% 날 수 · 상승 구간 변동성 · 11월 큰 날 | swings · main |
 # | v1.3 | 2026-12-01 | SPY 1년 고점 대비·본전 상승률 · SOXL 같은 기준 · ±10% 되풀이 예 | market · toy · main |
 # | v1.2 | 2026-12-01 | 지금 절: SOXL 본전 상승률 · 상한의 고점 대비 % | main |
 # | v1.1 | 2026-12-01 | 변동성·국면별 1년 구간 표 | regimes · main |
@@ -34,7 +40,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-VERSION = "v1.3"
+VERSION = "v1.6"
 import math
 HERE = Path(__file__).resolve().parent
 LOG = logging.getLogger("recovery_cases")
@@ -144,7 +150,84 @@ def toy() -> list[str]:
         one *= 1.10 * 0.90; three *= 1.30 * 0.70
     LOG.info("[FEATURE] toy_one=%.4f toy_three=%.4f", one, three)
     return ["## 예: 하루 +10% · 다음 날 −10% 를 10번 (20일)", "",
+            f"- 100만 원 이틀: 1배 100 → 110 → {110*0.9:.0f}만 원 · 3배 100 → 130 → {130*0.7:.0f}만 원",
             f"- 1배: {100*(one-1):.1f}% · 3배(하루 +30% · −30%): {100*(three-1):.1f}%", ""]
+
+
+def swings(days, sox, soxl) -> list[str]:
+    """출렁임을 시청자가 볼 수 있는 숫자로: 반도체 지수가 하루 3% 넘게 움직인 날 수 (20거래일마다)."""
+    r = {days[k]: sox[days[k]] / sox[days[k - 1]] - 1 for k in range(1, len(days))}
+    lr = [math.log(1 + r[days[k]]) for k in range(1, len(days))]
+    big = lambda ds: sum(abs(r[d]) > 0.03 for d in ds)
+    now20 = days[-20:]
+    rows = []
+    for i in range(WINDOW, len(days)):
+        s = sox[days[i]] / sox[days[i - WINDOW]] - 1; x = soxl[days[i]] / soxl[days[i - WINDOW]] - 1
+        v = statistics.pstdev(lr[i - WINDOW:i]) * math.sqrt(252)
+        rows.append((i, s, x, v, big(days[i - WINDOW + 1:i + 1]) * 20 / WINDOW))
+    flat = [q for q in rows if abs(q[1]) < 0.10]
+    vs = sorted(q[3] for q in flat); t1, t2 = vs[len(vs) // 3], vs[2 * len(vs) // 3]
+    lo = [q for q in flat if q[3] < t1]; hi = [q for q in flat if q[3] >= t2]
+    up = [q for q in rows if q[1] >= 0.30]
+    n_now = big(now20)
+    LOG.info("[SIGNAL] big3_now20=%d flat_low_per20=%.2f flat_high_per20=%.2f up30_vol_med=%.3f up30_beat3x=%.2f",
+             n_now, statistics.mean(q[4] for q in lo), statistics.mean(q[4] for q in hi),
+             statistics.median(q[3] for q in up), sum(q[2] > 3 * q[1] for q in up) / len(up))
+    out = ["## 출렁임을 날 수로 — 반도체 지수가 하루 3% 넘게 오르거나 내린 날", "",
+           f"- 최근 20거래일 ({now20[0]} ~ {now20[-1]}): {n_now}일",
+           f"- 지수 1년 제자리 + 덜 출렁인 해(연 {100*min(q[3] for q in lo):.0f}~{100*max(q[3] for q in lo):.0f}%): 20거래일마다 평균 {statistics.mean(q[4] for q in lo):.1f}일",
+           f"- 지수 1년 제자리 + 많이 출렁인 해(연 {100*min(q[3] for q in hi):.0f}~{100*max(q[3] for q in hi):.0f}%): 20거래일마다 평균 {statistics.mean(q[4] for q in hi):.1f}일",
+           f"- 지수 1년 +30% 넘게 오른 구간 {len(up)}개: 변동성 가운데 연 {100*statistics.median(q[3] for q in up):.0f}% · SOXL 이 지수×3 보다 더 번 몫 {100*sum(q[2] > 3*q[1] for q in up)/len(up):.0f}%", "",
+           "## 11월 SOXL 하루 움직임 (±20% 넘은 날)", ""]
+    for d in days[-25:]:
+        ch = soxl[d] / soxl[days[days.index(d) - 1]] - 1
+        if abs(ch) > 0.20:
+            out.append(f"- {d}: SOXL {100*ch:+.1f}% · 반도체 지수 {100*r[d]:+.1f}%")
+    return out + [""]
+
+
+def years(days, sox, soxl) -> list[str]:
+    """해마다 (전년 마지막 거래일 → 그해 마지막 거래일). 첫해(2010)는 SOXL 첫날부터 — 표에 표시. 올해는 11-30 까지."""
+    by = {}
+    for d in days:
+        by.setdefault(d[:4], []).append(d)
+    rows = []
+    ys = sorted(by); out = ["## 해마다 — 반도체 지수 vs SOXL (전부)", "",
+                            "| 해 | 기간 | 반도체 지수 | SOXL | 지수×3 | SOXL − 지수×3 | 지수 변동성(연율) | 하루 ±3% 넘은 날 |", "|---|---|---|---|---|---|---|---|"]
+    for k, y in enumerate(ys):
+        a = by[ys[k - 1]][-1] if k else by[y][0]; b = by[y][-1]
+        seg = [d for d in days if a <= d <= b]
+        lr = [math.log(sox[seg[j]] / sox[seg[j - 1]]) for j in range(1, len(seg))]
+        v = statistics.pstdev(lr) * math.sqrt(252)
+        big = sum(abs(math.exp(x) - 1) > 0.03 for x in lr)
+        s_ = sox[b] / sox[a] - 1; x_ = soxl[b] / soxl[a] - 1
+        rows.append((y, s_, x_, big))
+        out.append(f"| {y} | {a} ~ {b} | {100*s_:+.1f}% | {100*x_:+.1f}% | {300*s_:+.1f}% | {100*(x_-3*s_):+.1f}%p | {100*v:.0f}% | {big} |")
+        LOG.info("[SIGNAL] year=%s sox=%.3f soxl=%.3f vol=%.3f big3=%d", y, s_, x_, v, big)
+    full = [r for r in rows if r[0] not in (ys[0], ys[-1]) and r[1] >= 0.30]
+    beat = [r for r in full if r[2] > 3 * r[1]]; under = [r for r in full if r[2] <= 3 * r[1]]
+    LOG.info("[SIGNAL] up30_full_years=%d beat=%d under=%d beat_big_max=%d under_big_min=%d", len(full), len(beat), len(under),
+             max(r[3] for r in beat), min(r[3] for r in under))
+    return out + ["", "- 2010 은 SOXL 첫 거래일(2010-03-11)부터 · 2026 은 마감 기준일까지 (한 해가 다 차지 않음).",
+                  f"- 다 찬 해(2011~2025) 중 지수 +30% 넘은 해 {len(full)}번: SOXL 이 지수×3 보다 더 번 해 {len(beat)}번 ({', '.join(r[0] for r in beat)} · 하루 ±3% 날 {min(r[3] for r in beat)}~{max(r[3] for r in beat)}일) · 못 미친 해 {len(under)}번 ({', '.join(r[0] for r in under)} · {min(r[3] for r in under)}~{max(r[3] for r in under)}일)",
+                  f"- 하루 ±3% 넘은 날이 가장 많은 해: " + " · ".join(f"{r[0]} {r[3]}일" for r in sorted(rows, key=lambda r: -r[3])[:3]), ""]
+
+
+def month(days, sox, soxl, start="2026-10-30") -> list[str]:
+    a = max(d for d in days if d <= start); b = days[-1]
+    LOG.info("[SIGNAL] month %s→%s sox=%.4f soxl=%.4f", a, b, sox[b] / sox[a] - 1, soxl[b] / soxl[a] - 1)
+    return [f"## 11월 한 달 ({a} 종가 → {b} 종가)", "",
+            f"- 반도체 지수 {100*(sox[b]/sox[a]-1):+.1f}% · SOXL {100*(soxl[b]/soxl[a]-1):+.1f}% (지수×3 = {300*(sox[b]/sox[a]-1):+.1f}%)", ""]
+
+
+def technicals(series: dict, name: str) -> str:
+    d = sorted(series); v = [series[x] for x in d]
+    ma200 = statistics.mean(v[-200:])
+    ch = [v[i] - v[i - 1] for i in range(len(v) - 14, len(v))]
+    up = sum(c for c in ch if c > 0) / 14; dn = -sum(c for c in ch if c < 0) / 14
+    rsi = 100.0 if dn == 0 else 100 - 100 / (1 + up / dn)
+    LOG.info("[FEATURE] %s ma200_gap=%.4f rsi14=%.1f", name, v[-1] / ma200 - 1, rsi)
+    return f"- {name} ({d[-1]}): 200일 평균 {ma200:.2f} 대비 {100*(v[-1]/ma200-1):+.1f}% · 상대강도지수(14일) {rsi:.0f}"
 
 
 def main(argv=None) -> int:
@@ -178,7 +261,8 @@ def main(argv=None) -> int:
           f"- 지수는 올랐는데 SOXL 은 내린 구간: {a1}개 ({100*a1/n:.1f}%)",
           f"- SOXL 수익률이 지수(1배)보다 낮은 구간: {b1}개 ({100*b1/n:.1f}%)", ""]
     L += market(spy, soxl) + toy()
-    L += regimes(days, sox, soxl)
+    L += ["## 기술적 지표 (research.md 4번)", "", technicals(sox, "반도체 지수 ^SOX"), technicals(soxl, "SOXL"), technicals(spy, "SPY"), ""]
+    L += regimes(days, sox, soxl) + swings(days, sox, soxl) + years(days, sox, soxl) + month(days, sox, soxl)
     # 지금: 지수 1년 고점 대비, 그 고점을 되찾을 때 SOXL 상한 (하루 1+3r ≤ (1+r)^3 → SOXL 배수 ≤ 지수 배수^3, 수수료 전)
     last = days[-1]; yr = [d for d in days if d > (dt.date.fromisoformat(last) - dt.timedelta(days=365)).isoformat()]
     hi = max(yr, key=lambda d: sox[d]); m = sox[hi] / sox[last]; cap = soxl[last] * m ** 3

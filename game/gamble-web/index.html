@@ -1,6 +1,6 @@
 <title>Gamble Mind</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- VERSION: v0.15.0-web.1 — 2026-11-30 — 결과 창 '속임수를 밝힐까요?' 예·아니오 줄 · 결과 창 높이 = 내용만큼 · 이전 v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
+<!-- VERSION: v0.16.0-web.1 — 2026-12-01 — 새 구조: 준비 = 시작 칩(최소 6) · 판 걸기 창 · 미니게임 창(타이밍·순서) · 결과 창 = 밝혀내기(반사경·협력자)·거짓말탐지기·넘어가기 · 의심 게이지 막대 · 이전 v0.15.0-web.1 — 2026-11-30 — 결과 창 '속임수를 밝힐까요?' 예·아니오 줄 · 결과 창 높이 = 내용만큼 · 이전 v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -60,13 +60,14 @@
   #settings label.wide { grid-column: 1 / -1; color: var(--text); }
   #suspect { left: 970px; top: 130px; width: 304px; height: 200px; padding: 10px 14px; }
   #sus-title { font-family: var(--font-display); font-size: 19px; }
-  #lamp-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 15px; font-weight: 700; min-height: 28px; }
+  #lamp-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 15px; font-weight: 700; min-height: 26px; }
   #lamp { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #3a2c2c; border: 2px solid #5b4848; }
   #lamp.on { background: radial-gradient(circle at 40% 35%, #ffd6cf, #ff3b2e 55%, #8a0f0a); border-color: #ffb0a0; box-shadow: 0 0 14px 4px rgba(255, 60, 40, 0.7); }
   .bar { height: 16px; border-radius: 5px; background: #26252c; overflow: hidden; margin-top: 4px; }
   .bar > div { height: 100%; width: 0; border-radius: 5px; }
-  #call-fill { background: #5fd3ff; }
-  #sus-lines { font-size: 14px; line-height: 1.5; margin-top: 8px; white-space: pre-line; }
+  #call-fill { background: linear-gradient(90deg, #4fc36e, #ffd040 55%, #ff4a3a); transition: width 0.15s; }
+  #call-bar { height: 18px; }
+  #sus-lines { font-size: 13.5px; line-height: 1.45; margin-top: 6px; white-space: pre-line; }
   #actions { left: 8px; top: 140px; width: 304px; height: 384px; padding: 6px 8px; }
   #act-head { font-family: var(--font-display); font-size: 20px; padding: 2px 4px; }
   #actions .hint { font-size: 12px; color: var(--muted); padding: 0 4px 6px; }
@@ -104,7 +105,27 @@
   #result .ask { margin: 12px 0 0; padding: 10px 14px; border: 2px solid #ffd060; border-radius: 12px; background: rgba(255, 208, 96, 0.08); font-size: 18px; color: #fff; }
   #result .ask .muted { font-size: 14px; color: var(--muted); }
   #result .ask-sub { font-size: 14px; color: #d6d1c8; margin-top: 4px; }
-  #ask-row { display: flex; gap: 12px; justify-content: center; }
+  #ask-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  #ask-row .ask-btn { font-size: 16px; height: 48px; padding: 0 14px; }
+  #ask-row .ask-btn:disabled { background: #2a2830; color: #77727f; cursor: default; }
+  #bet { left: 390px; top: 170px; width: 500px; padding: 16px 26px; text-align: center; }
+  #bet h2, #mini h2 { font-family: var(--font-display); font-size: 30px; margin: 0 0 6px; font-weight: 400; }
+  #bet .row { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 10px; }
+  #bet .row .sub-btn { height: 44px; min-width: 56px; padding: 0 10px; }
+  #bet-info { font-size: 15px; color: #d6d1c8; }
+  #mini { left: 340px; top: 150px; width: 600px; padding: 16px 26px; text-align: center; }
+  #mini-desc { font-size: 15px; color: #d6d1c8; min-height: 22px; }
+  #mini-track { position: relative; height: 46px; margin: 18px 8px 8px; background: #26252c; border-radius: 10px; overflow: hidden; }
+  #mini-zone { position: absolute; top: 0; bottom: 0; background: rgba(79, 195, 110, 0.75); }
+  #mini-marker { position: absolute; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; background: #fff; box-shadow: 0 0 8px #fff; }
+  #mini-seq { display: flex; gap: 10px; justify-content: center; margin: 18px 0 8px; font: 900 34px var(--font-body); }
+  #mini-seq span { width: 52px; height: 56px; border-radius: 10px; background: #26252c; display: grid; place-items: center; }
+  #mini-seq span.done { background: #2f9e5b; }
+  #mini-seq span.now { outline: 3px solid var(--lamp); }
+  #mini-pad { display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
+  #mini-pad .sub-btn { width: 64px; height: 50px; font-size: 24px; }
+  #mini-time { height: 8px; background: #26252c; border-radius: 4px; overflow: hidden; margin: 8px 8px 0; }
+  #mini-time > div { height: 100%; background: #ffd040; }
   #ask-row[hidden] { display: none; }
   .big-btn { font: 700 21px var(--font-body); color: #1a1205; background: var(--brass); border: 0; border-radius: 12px; height: 54px; padding: 0 30px; cursor: pointer; }
   .big-btn:hover { background: #f0b94c; }
@@ -123,6 +144,7 @@
   #setup .objs-title { color: #ffe080; font-size: 16px; font-weight: 700; margin-top: 10px; }
   #setup .objs { display: flex; justify-content: center; margin-top: 6px; }
   #setup .objs label { font-size: 13px; color: var(--muted); display: grid; gap: 4px; width: 340px; }
+  #setup input[type=number], #bet input[type=number] { font: 700 22px var(--font-body); color: var(--text); background: #1d1b24; border: 1px solid var(--line); border-radius: 8px; height: 44px; padding: 0 10px; width: 100%; box-sizing: border-box; text-align: center; }
   #setup select { font: 500 16px var(--font-body); color: var(--text); background: #1d1b24; border: 1px solid var(--line); border-radius: 8px; height: 40px; padding: 0 8px; }
   #setup .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
   #setup .row { display: flex; justify-content: center; margin-top: 12px; }
@@ -164,34 +186,47 @@
       <div id="sus-title">의심 표시</div>
       <div id="lamp-row"><span id="lamp" aria-hidden="true"></span><span id="lamp-label"></span></div>
       <div id="sus-lines"></div>
-      <div class="bar" id="call-bar" hidden><div id="call-fill"></div></div>
+      <div class="bar" id="call-bar"><div id="call-fill"></div></div>
     </div>
     <div class="panel ui" id="actions">
       <div id="act-head">내 행동</div>
-      <div class="hint">버튼 위에선 시선이 그대로 — 엿보다 눌러도 돼요</div>
+      <div class="hint" id="act-hint">상대가 카드를 고르는 동안 · 속임수는 미니게임</div>
       <div id="act-list"></div>
     </div>
     <div id="toasts" aria-live="polite"></div>
     <div class="overlay ui" id="result" hidden>
       <h2 id="result-title"></h2>
       <div id="result-lines"></div>
-      <div id="ask-row" hidden><button class="big-btn" id="btn-ask-yes" type="button">예 — 밝히기 (Q)</button><button class="big-btn sub-btn" id="btn-ask-no" type="button">아니오 — 결과 그대로 (Enter)</button></div>
+      <div id="ask-row" hidden><button class="big-btn ask-btn" id="btn-exp-mirror" type="button">반사경 밝혀내기 (1)</button><button class="big-btn ask-btn" id="btn-exp-acc" type="button">협력자 밝혀내기 (2)</button><button class="big-btn ask-btn" id="btn-exp-detector" type="button">거짓말탐지기 (3)</button><button class="big-btn sub-btn ask-btn" id="btn-exp-pass" type="button">넘어가기 (Enter)</button></div>
       <button class="big-btn" id="btn-result" type="button">다음 ▶</button>
     </div>
     <div class="overlay ui" id="setup">
       <h2>게임 준비</h2>
       <div class="rules" id="rules-setup"></div>
-      <div class="objs-title">손에 들 물건 하나 — 반사경이 든 것과 빈 것은 상대 눈엔 똑같아 보여요 (상대의 물건 확인은 매치에 1번 · 반사경이면 압수)</div>
+      <div class="objs-title">이번 매치에 가져올 칩 — 최소 6개 (상대도 같은 수) · 상대 칩이 다 떨어지면 이김</div>
       <div class="objs">
-        <label>든 물건<select id="obj0"></select></label>
+        <label>시작 칩<input id="start-chips" type="number" min="6" max="200" step="1" value="20"></label>
       </div>
       <div class="note" id="setup-note"></div>
       <div class="row"><button class="big-btn" id="btn-start" type="button">시작 ▶</button></div>
     </div>
+    <div class="overlay ui" id="bet" hidden>
+      <h2>이번 판 걸기</h2>
+      <div id="bet-info"></div>
+      <div class="row"><button class="big-btn sub-btn" id="bet-minus" type="button">−</button><input id="bet-n" type="number" min="1" step="1" value="3" aria-label="걸 칩 수" style="width:110px"><button class="big-btn sub-btn" id="bet-plus" type="button">+</button><button class="big-btn sub-btn" id="bet-max" type="button">전부</button></div>
+      <div class="row"><button class="big-btn" id="btn-bet" type="button">걸기 ▶ (Enter)</button></div>
+    </div>
+    <div class="overlay ui" id="mini" hidden>
+      <h2 id="mini-title"></h2>
+      <div id="mini-desc"></div>
+      <div id="mini-timing"><div id="mini-track"><div id="mini-zone"></div><div id="mini-marker"></div></div><button class="big-btn" id="mini-stop" type="button">멈추기 (Space)</button></div>
+      <div id="mini-sequence"><div id="mini-seq"></div><div id="mini-pad"><button class="big-btn sub-btn" data-arrow="L" type="button">←</button><button class="big-btn sub-btn" data-arrow="U" type="button">↑</button><button class="big-btn sub-btn" data-arrow="D" type="button">↓</button><button class="big-btn sub-btn" data-arrow="R" type="button">→</button></div></div>
+      <div id="mini-time"><div id="mini-time-fill"></div></div>
+    </div>
     <div class="overlay ui" id="opts" hidden>
       <h2>상대 행동 켜기·끄기 <span style="font: 500 15px var(--font-body); color: var(--muted)">(보는 동안 시간 멈춤 · 바로 적용 · 다음 매치에도 그대로)</span></h2>
       <div class="opts-cols">
-        <div><div class="opts-head">공통</div><div class="opts-group" id="opts-both"></div>
+        <div><div class="opts-group" id="opts-both" hidden></div>
           <div class="opts-head s">상대가 노예일 때</div><div class="opts-group" id="opts-slave"></div></div>
         <div><div class="opts-head k">상대가 왕일 때</div><div class="opts-group" id="opts-king"></div>
           <div class="opts-note">끈 행동은 상대 AI 가 하지 않아요. 시험하고 싶은 행동만 남겨 두세요. 사람(나)의 행동엔 영향 없음.</div></div>

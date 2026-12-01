@@ -1,0 +1,449 @@
+1
+00:00:00,300 --> 00:00:03,061
+Nach dem jüngsten
+Halbleiter-Crash fiel SOXL,
+
+2
+00:00:03,061 --> 00:00:05,454
+das 3-fach gehebelte Halbleiterprodukt,
+
+3
+00:00:05,454 --> 00:00:09,504
+vom Hoch im Juni um 89,7 % und
+sprang dann an einem Tag um 39,9 %.
+
+4
+00:00:09,884 --> 00:00:13,045
+Das Hoch scheint nah, ist
+aber noch weit entfernt.
+
+5
+00:00:13,425 --> 00:00:15,954
+Stand Ende November,
+nach erneuten Verlusten,
+
+6
+00:00:15,954 --> 00:00:18,484
+braucht der US-Leitindex
+S&P500 6,3 % und das
+
+7
+00:00:18,484 --> 00:00:21,294
+einfache Halbleiterprodukt
+SOXX 58 % bis zum Hoch,
+
+8
+00:00:21,294 --> 00:00:24,217
+doch wer SOXL im Juni am
+Hoch kaufte, braucht 659 %,
+
+9
+00:00:24,217 --> 00:00:26,409
+nur um seinen Einsatz zurückzubekommen.
+
+10
+00:00:26,789 --> 00:00:28,171
+Warum dieser Unterschied?
+
+11
+00:00:28,551 --> 00:00:30,974
+Wir schauen, warum Hebelprodukte
+stärker schrumpfen und
+
+12
+00:00:30,974 --> 00:00:33,485
+was man jetzt nicht tun sollte,
+um Verluste zu vermeiden.
+
+13
+00:00:34,485 --> 00:00:40,397
+SOXL bildet den ICE-Halbleiterindex
+aus 30 US-Halbleiterfirmen dreifach ab.
+
+14
+00:00:40,777 --> 00:00:43,334
+SOXX bildet denselben Index einfach ab.
+
+15
+00:00:43,714 --> 00:00:45,393
+Doch genau hier liegt eine Falle.
+
+16
+00:00:45,773 --> 00:00:47,650
+Das Dreifache gilt nur pro Tag.
+
+17
+00:00:48,030 --> 00:00:50,559
+Es verdreifacht nur die
+Bewegung eines Tages und
+
+18
+00:00:50,559 --> 00:00:53,088
+rechnet am nächsten Tag
+vom neuen Preis aus neu.
+
+19
+00:00:53,468 --> 00:00:55,753
+Angenommen, SOXX und SOXL kosten beide 100
+
+20
+00:00:55,753 --> 00:00:58,201
+Won und Sie kaufen SOXL
+für 10 Millionen Won.
+
+21
+00:00:58,581 --> 00:01:01,456
+Steigt SOXX am nächsten
+Tag um 10 % auf 110 Won,
+
+22
+00:01:01,456 --> 00:01:05,888
+steigt SOXL um 30 % auf 130 Won, und
+Ihr Geld wächst auf 13 Millionen Won.
+
+23
+00:01:06,268 --> 00:01:09,119
+Fällt SOXX am Tag danach
+wieder auf 100 Won,
+
+24
+00:01:09,119 --> 00:01:12,682
+ist das ein Minus von 9,1 %,
+also fällt SOXL um 27,3 %.
+
+25
+00:01:13,062 --> 00:01:17,164
+SOXL steht dann bei 94,5 Won,
+Ihr Geld bei 9,455 Millionen Won.
+
+26
+00:01:17,544 --> 00:01:21,504
+SOXX ist wieder am Ausgangspunkt,
+aber Sie haben 545.000 Won verloren.
+
+27
+00:01:21,884 --> 00:01:24,401
+Je größer die Schwankungen,
+desto größer der Verlust.
+
+28
+00:01:24,781 --> 00:01:26,986
+Steigt SOXX um 20 % und kehrt dann zurück,
+
+29
+00:01:26,986 --> 00:01:29,505
+werden aus 10 Millionen
+Won nur 8 Millionen Won.
+
+30
+00:01:29,885 --> 00:01:31,454
+Die Schwankung ist doppelt so groß,
+
+31
+00:01:31,454 --> 00:01:34,053
+der Verlust von 2 Millionen
+Won aber fast viermal so groß.
+
+32
+00:01:34,433 --> 00:01:35,693
+So war es auch wirklich.
+
+33
+00:01:36,073 --> 00:01:41,950
+Am 20. November fiel SOXX
+um 10,5 %, SOXL um 31,8 %.
+
+34
+00:01:42,330 --> 00:01:45,400
+Am 23. ging es stark nach
+oben, am 24. wieder nach unten.
+
+35
+00:01:45,780 --> 00:01:48,729
+In diesen drei Tagen fiel SOXX um 6,8 %,
+
+36
+00:01:48,729 --> 00:01:53,005
+SOXL aber um 28 %, weit mehr
+als das Dreifache von 20,3 %.
+
+37
+00:01:53,385 --> 00:01:55,727
+Je öfter das passiert,
+desto mehr schrumpft SOXL,
+
+38
+00:01:55,727 --> 00:01:57,783
+selbst wenn der Index
+auf der Stelle tritt.
+
+39
+00:01:58,163 --> 00:02:01,764
+Selbst wenn SOXX um 58 % steigt
+und sein Hoch ganz zurückholt,
+
+40
+00:02:01,764 --> 00:02:03,855
+kommt SOXL, im Juni am Hoch gekauft,
+
+41
+00:02:03,855 --> 00:02:06,352
+im besten Fall und ohne
+Gebühren und Kosten
+
+42
+00:02:06,352 --> 00:02:08,501
+nur auf etwa die Hälfte seines Hochs.
+
+43
+00:02:08,881 --> 00:02:11,581
+Bei Hebeln reicht die richtige
+Richtung allein nicht.
+
+44
+00:02:11,961 --> 00:02:14,952
+Wie stark schwankt der Markt also
+gerade im Vergleich zu sonst?
+
+45
+00:02:15,952 --> 00:02:18,683
+In den letzten 15 Jahren
+bewegte sich SOXX im Schnitt
+
+46
+00:02:18,683 --> 00:02:21,260
+an 2 Tagen pro Monat um
+mehr als 3 % an einem Tag.
+
+47
+00:02:21,640 --> 00:02:23,887
+Dieses Jahr: im Schnitt
+6,7 Tage pro Monat.
+
+48
+00:02:24,267 --> 00:02:26,956
+Im Juni waren es 13 Tage, im November 12,
+
+49
+00:02:26,956 --> 00:02:29,777
+also mehr als die Hälfte
+aller Handelstage.
+
+50
+00:02:30,157 --> 00:02:33,167
+Bei so starken Schwankungen
+schrumpfte SOXL noch mehr.
+
+51
+00:02:33,547 --> 00:02:38,703
+Im November fiel SOXX um
+12,3 %, SOXL aber um 48,6 %,
+
+52
+00:02:38,703 --> 00:02:42,497
+weit mehr als das Dreifache von 36,9 %.
+
+53
+00:02:42,877 --> 00:02:46,181
+Aufs ganze Jahr gesehen
+stieg SOXX um 37,6 %,
+
+54
+00:02:46,181 --> 00:02:49,117
+während SOXL sogar 5,7 % im Minus liegt.
+
+55
+00:02:49,497 --> 00:02:55,553
+Auch 2024 stieg SOXX um 12,9 %,
+und SOXL machte 12,3 % Verlust.
+
+56
+00:02:55,933 --> 00:02:58,713
+Auch im Dezember drohen Termine
+mit starken Ausschlägen.
+
+57
+00:02:59,093 --> 00:03:01,866
+Am 9. Dezember US-Zeit kommen
+der Zinsentscheid und die
+
+58
+00:03:01,866 --> 00:03:05,144
+Quartalszahlen des großen
+Halbleiterwerts Broadcom am selben Tag.
+
+59
+00:03:05,524 --> 00:03:07,630
+Wann funktioniert ein
+Hebel dann überhaupt?
+
+60
+00:03:08,630 --> 00:03:10,977
+In einem Markt, der
+stetig und ruhig steigt.
+
+61
+00:03:11,357 --> 00:03:18,387
+2013 stieg SOXX um 41,6 %, SOXL sogar
+um 156,7 %, mehr als das Dreifache.
+
+62
+00:03:18,767 --> 00:03:20,854
+In jenem Jahr bewegte sich SOXX nur an 4
+
+63
+00:03:20,854 --> 00:03:23,097
+Tagen im Jahr um mehr
+als 3 % an einem Tag.
+
+64
+00:03:23,477 --> 00:03:30,077
+Auch 2017 waren es 39,8 % bei SOXX und
+141,7 % bei SOXL, bei nur 3 solchen Tagen.
+
+65
+00:03:30,457 --> 00:03:32,316
+Folgen ruhige Anstiegstage aufeinander,
+
+66
+00:03:32,316 --> 00:03:35,271
+wirkt das Dreifache jedes Mal
+auf das bereits gewachsene Geld.
+
+67
+00:03:35,651 --> 00:03:38,610
+Dieses Jahr dagegen gab
+es schon 74 solcher Tage.
+
+68
+00:03:38,990 --> 00:03:42,496
+Ein Hebel funktioniert, wenn die Richtung
+stimmt und die Schwankungen klein sind.
+
+69
+00:03:42,876 --> 00:03:45,513
+Was sollte man in einem
+so schwankungsreichen
+
+70
+00:03:45,513 --> 00:03:47,329
+Markt also auf keinen Fall tun?
+
+71
+00:03:48,329 --> 00:03:51,029
+Erstens: Geschichten vom großen
+Geld mit SOXL oder Sprüche
+
+72
+00:03:51,029 --> 00:03:53,869
+wie „Jetzt ist der Kaufzeitpunkt“
+sollten Sie kritisch hören.
+
+73
+00:03:54,249 --> 00:03:56,646
+Selbst mit der richtigen
+Richtung ist bei diesen
+
+74
+00:03:56,646 --> 00:03:58,693
+Schwankungen das Dreifache kaum zu holen.
+
+75
+00:03:59,073 --> 00:04:01,279
+Zweitens: Halten Sie in einem so stark
+
+76
+00:04:01,279 --> 00:04:03,892
+schwankenden Markt
+Hebelprodukte nicht lange.
+
+77
+00:04:04,272 --> 00:04:09,692
+Wie in diesem Jahr: SOXX stieg um 37,6 %,
+und wer SOXL hielt, lag trotzdem im Minus.
+
+78
+00:04:10,072 --> 00:04:12,432
+Drittens: Klammern Sie sich
+nicht an den Einstiegskurs.
+
+79
+00:04:12,812 --> 00:04:14,468
+Verluste zu realisieren
+fällt jedem schwer,
+
+80
+00:04:14,468 --> 00:04:16,702
+doch über die Zukunft entscheidet
+nicht der Einstiegskurs,
+
+81
+00:04:16,702 --> 00:04:18,281
+sondern das Geld, das Ihnen jetzt bleibt.
+
+82
+00:04:18,661 --> 00:04:22,663
+Bei ruhigem Anstieg verdient SOXL mehr,
+aber so ein Markt ist es gerade nicht.
+
+83
+00:04:23,043 --> 00:04:26,108
+Ob Sie weiter halten, sollten Sie daher
+nicht am Einstiegskurs festmachen,
+
+84
+00:04:26,108 --> 00:04:28,014
+sondern daran, ob die
+Schwankungen nachlassen.
+
+85
+00:04:28,394 --> 00:04:31,193
+Für Halbleiter schauen Sie
+lieber auf 1x-Produkte.
+
+86
+00:04:31,573 --> 00:04:33,450
+Auch 1x-Produkte schwanken
+so stark wie der Index,
+
+87
+00:04:33,450 --> 00:04:35,741
+aber es gibt keinen Verlust
+durch die tägliche Neuberechnung.
+
+88
+00:04:36,121 --> 00:04:38,431
+Hebelprodukte können Sie neu prüfen,
+
+89
+00:04:38,431 --> 00:04:41,639
+wenn die Tage mit über 3
+% Bewegung in den letzten
+
+90
+00:04:41,639 --> 00:04:45,297
+Monaten wie 2013 oder 2017 an
+einer Hand abzuzählen sind.
+
+91
+00:04:45,677 --> 00:04:48,030
+Dabei verpassen Sie vielleicht
+den Beginn einer Erholung,
+
+92
+00:04:48,030 --> 00:04:50,300
+vermeiden aber den Verlust,
+der jeden Tag am Geld nagt.
+
+93
+00:04:50,680 --> 00:04:53,669
+Jetzt zählt zuerst, wie man
+täglich weniger verliert,
+
+94
+00:04:53,669 --> 00:04:55,417
+nicht das Erraten der Richtung.
+
+95
+00:04:55,797 --> 00:04:57,327
+Vielen Dank fürs Zuschauen.

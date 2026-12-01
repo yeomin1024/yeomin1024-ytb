@@ -1,0 +1,395 @@
+1
+00:00:00,300 --> 00:00:05,180
+Com a recente queda dos chips, o SOXL,
+produto de 3 vezes sobre semicondutores,
+
+2
+00:00:05,180 --> 00:00:09,504
+caiu 89,7% desde o pico de junho e
+depois subiu 39,9% em um único dia.
+
+3
+00:00:09,884 --> 00:00:13,045
+Parece que o pico está logo
+ali, mas ainda falta muito.
+
+4
+00:00:13,425 --> 00:00:16,382
+No fim de novembro, após
+nova queda, o S&P500,
+
+5
+00:00:16,382 --> 00:00:19,660
+principal índice dos EUA,
+precisa de 6,3% e o SOXX,
+
+6
+00:00:19,660 --> 00:00:22,038
+de 1 vez, de 58% para voltar ao pico,
+
+7
+00:00:22,038 --> 00:00:26,409
+mas quem comprou SOXL no pico de
+junho precisa de 659% para empatar.
+
+8
+00:00:26,789 --> 00:00:28,171
+Por que essa diferença tão grande?
+
+9
+00:00:28,551 --> 00:00:31,046
+Vamos ver por que a
+alavancagem perde mais e
+
+10
+00:00:31,046 --> 00:00:33,485
+o que não fazer agora
+para evitar prejuízo.
+
+11
+00:00:34,485 --> 00:00:38,289
+O SOXL é um produto que replica três
+vezes o índice de semicondutores ICE,
+
+12
+00:00:38,289 --> 00:00:40,397
+formado por 30 empresas de chips dos EUA.
+
+13
+00:00:40,777 --> 00:00:43,334
+O SOXX replica o mesmo índice uma vez só.
+
+14
+00:00:43,714 --> 00:00:45,393
+Mas aqui há uma armadilha.
+
+15
+00:00:45,773 --> 00:00:47,650
+As três vezes valem só por dia.
+
+16
+00:00:48,030 --> 00:00:50,481
+Ele acompanha apenas o
+movimento daquele dia e,
+
+17
+00:00:50,481 --> 00:00:53,088
+no dia seguinte, recalcula
+a partir do novo preço.
+
+18
+00:00:53,468 --> 00:00:58,201
+Imagine que SOXX e SOXL custem 100 wons
+e você compre 10 milhões de wons em SOXL.
+
+19
+00:00:58,581 --> 00:01:01,516
+No dia seguinte, o SOXX
+sobe 10% para 110 wons,
+
+20
+00:01:01,516 --> 00:01:05,888
+o SOXL sobe 30% para 130 wons, e seu
+dinheiro vira 13 milhões de wons.
+
+21
+00:01:06,268 --> 00:01:12,682
+No outro dia, o SOXX volta a 100 wons,
+uma queda de 9,1%, então o SOXL cai 27,3%.
+
+22
+00:01:13,062 --> 00:01:17,164
+O SOXL fica em 94,5 wons, e seu
+dinheiro em 9,455 milhões de wons.
+
+23
+00:01:17,544 --> 00:01:21,504
+O SOXX ficou no mesmo lugar,
+mas você perdeu 545 mil wons.
+
+24
+00:01:21,884 --> 00:01:24,401
+Quanto maior a oscilação,
+maior o prejuízo.
+
+25
+00:01:24,781 --> 00:01:27,489
+Se o SOXX sobe 20% e
+volta ao ponto de partida,
+
+26
+00:01:27,489 --> 00:01:29,505
+10 milhões de wons viram 8 milhões.
+
+27
+00:01:29,885 --> 00:01:31,543
+A oscilação dobrou, mas o prejuízo,
+
+28
+00:01:31,543 --> 00:01:34,053
+de 2 milhões de wons, ficou
+quase quatro vezes maior.
+
+29
+00:01:34,433 --> 00:01:35,693
+E foi o que aconteceu de verdade.
+
+30
+00:01:36,073 --> 00:01:41,950
+Em 20 de novembro, o SOXX
+caiu 10,5% e o SOXL, 31,8%.
+
+31
+00:01:42,330 --> 00:01:45,400
+No dia 23 subiu forte e,
+no dia 24, caiu de novo.
+
+32
+00:01:45,780 --> 00:01:48,654
+Nesses três dias, o SOXX caiu 6,8%,
+
+33
+00:01:48,654 --> 00:01:53,005
+mas o SOXL caiu 28%, bem
+mais que o triplo, de 20,3%.
+
+34
+00:01:53,385 --> 00:01:57,783
+Quanto mais isso se repete, mais o SOXL
+encolhe, mesmo com o índice parado.
+
+35
+00:01:58,163 --> 00:02:01,609
+Por isso, mesmo que o SOXX suba
+58% e recupere todo o pico,
+
+36
+00:02:01,609 --> 00:02:05,522
+quem comprou SOXL no pico de junho
+fica em cerca de metade do pico,
+
+37
+00:02:05,522 --> 00:02:08,501
+mesmo no melhor cenário,
+sem contar taxas e custos.
+
+38
+00:02:08,881 --> 00:02:11,581
+Alavancagem não é um produto
+em que basta acertar a direção.
+
+39
+00:02:11,961 --> 00:02:14,952
+Então, quanto o mercado está oscilando
+agora em comparação com o normal?
+
+40
+00:02:15,952 --> 00:02:21,260
+Nos últimos 15 anos, o SOXX se moveu mais
+de 3% em um dia, em média, 2 dias por mês.
+
+41
+00:02:21,640 --> 00:02:23,887
+Neste ano, a média é de 6,7 dias por mês.
+
+42
+00:02:24,267 --> 00:02:26,357
+Junho teve 13 dias e novembro 12,
+
+43
+00:02:26,357 --> 00:02:29,777
+mais da metade dos pregões
+com movimentos tão grandes.
+
+44
+00:02:30,157 --> 00:02:33,167
+Com tanta oscilação, o
+SOXL encolheu ainda mais.
+
+45
+00:02:33,547 --> 00:02:36,773
+Em novembro, o SOXX caiu 12,3%,
+
+46
+00:02:36,773 --> 00:02:42,497
+mas o SOXL caiu 48,6%, bem
+mais que o triplo, de 36,9%.
+
+47
+00:02:42,877 --> 00:02:49,117
+No ano todo, o SOXX subiu 37,6%, mas
+o SOXL está com prejuízo de 5,7%.
+
+48
+00:02:49,497 --> 00:02:55,553
+Em 2024, o SOXX também subiu 12,9%,
+e o SOXL teve prejuízo de 12,3%.
+
+49
+00:02:55,933 --> 00:02:58,713
+Em dezembro também há eventos que
+podem causar grandes oscilações.
+
+50
+00:02:59,093 --> 00:03:01,007
+Em 9 de dezembro, no horário dos EUA,
+
+51
+00:03:01,007 --> 00:03:05,144
+saem no mesmo dia a decisão de juros e o
+balanço da Broadcom, gigante dos chips.
+
+52
+00:03:05,524 --> 00:03:07,630
+Então, quando a alavancagem funciona?
+
+53
+00:03:08,630 --> 00:03:10,977
+Em mercados que sobem de
+forma constante e tranquila.
+
+54
+00:03:11,357 --> 00:03:18,387
+Em 2013, o SOXX subiu 41,6%, e o
+SOXL, mais que o triplo: 156,7%.
+
+55
+00:03:18,767 --> 00:03:23,097
+Naquele ano, o SOXX se moveu mais
+de 3% em um dia em apenas 4 dias.
+
+56
+00:03:23,477 --> 00:03:30,077
+Em 2017, foi igual: SOXX 39,8% e
+SOXL 141,7%, com só 3 dias assim.
+
+57
+00:03:30,457 --> 00:03:32,591
+Quando os dias de alta
+tranquila se seguem,
+
+58
+00:03:32,591 --> 00:03:35,271
+o triplo volta a incidir
+sobre o dinheiro que cresceu.
+
+59
+00:03:35,651 --> 00:03:38,610
+Já neste ano, esses dias somam 74.
+
+60
+00:03:38,990 --> 00:03:42,496
+A alavancagem funciona quando a direção
+está certa e a oscilação é pequena.
+
+61
+00:03:42,876 --> 00:03:47,329
+Então, num mercado volátil como o de
+agora, o que você nunca deve fazer?
+
+62
+00:03:48,329 --> 00:03:51,099
+Primeiro, desconfie de
+histórias de quem ficou rico
+
+63
+00:03:51,099 --> 00:03:53,869
+com SOXL ou de quem diz
+que aqui é ponto de compra.
+
+64
+00:03:54,249 --> 00:03:58,693
+Mesmo acertando a direção, com a oscilação
+de agora é difícil ganhar o triplo.
+
+65
+00:03:59,073 --> 00:04:01,756
+Segundo, num mercado que
+oscila tanto como agora,
+
+66
+00:04:01,756 --> 00:04:03,892
+não segure alavancagem por muito tempo.
+
+67
+00:04:04,272 --> 00:04:07,341
+Como neste ano: mesmo
+com o SOXX subindo 37,6%,
+
+68
+00:04:07,341 --> 00:04:09,692
+quem segurou SOXL ficou no prejuízo.
+
+69
+00:04:10,072 --> 00:04:12,432
+Terceiro, não se apegue ao
+preço médio para aguentar.
+
+70
+00:04:12,812 --> 00:04:14,619
+Assumir a perda é difícil para todos,
+
+71
+00:04:14,619 --> 00:04:18,281
+mas o que define o futuro não é o preço
+médio, e sim o dinheiro que sobrou.
+
+72
+00:04:18,661 --> 00:04:22,663
+Em alta tranquila, o SOXL ganha mais,
+mas o mercado de agora não é assim.
+
+73
+00:04:23,043 --> 00:04:26,183
+Por isso, decida se continua
+segurando não pelo preço médio,
+
+74
+00:04:26,183 --> 00:04:28,014
+e sim vendo se a oscilação diminui.
+
+75
+00:04:28,394 --> 00:04:31,193
+Se você se interessa por
+semicondutores, olhe produtos de 1 vez.
+
+76
+00:04:31,573 --> 00:04:33,786
+O de 1 vez também sobe
+e cai como o índice,
+
+77
+00:04:33,786 --> 00:04:35,741
+mas não tem a perda do cálculo diário.
+
+78
+00:04:36,121 --> 00:04:40,709
+Pode reavaliar a alavancagem quando
+os dias com movimento de mais de
+
+79
+00:04:40,709 --> 00:04:45,297
+3% nos últimos meses caírem para
+pouquíssimos, como em 2013 ou 2017.
+
+80
+00:04:45,677 --> 00:04:48,281
+Até lá, você pode perder
+o começo da recuperação,
+
+81
+00:04:48,281 --> 00:04:50,300
+mas evita a perda que corrói todo dia.
+
+82
+00:04:50,680 --> 00:04:52,487
+Agora, mais do que acertar a direção,
+
+83
+00:04:52,487 --> 00:04:55,417
+é hora de pensar primeiro em
+como encolher menos a cada dia.
+
+84
+00:04:55,797 --> 00:04:57,327
+Obrigado por assistir.

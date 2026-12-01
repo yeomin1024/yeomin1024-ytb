@@ -1,0 +1,391 @@
+1
+00:00:00,300 --> 00:00:04,970
+Son yarı iletken çöküşüyle, 3 kat
+kaldıraçlı yarı iletken ürünü SOXL,
+
+2
+00:00:04,970 --> 00:00:09,504
+haziran zirvesinden %89,7 düştü,
+ardından tek günde %39,9 yükseldi.
+
+3
+00:00:09,884 --> 00:00:13,045
+Zirve yakın görünse de hâlâ çok uzakta.
+
+4
+00:00:13,425 --> 00:00:18,188
+Yeniden gerilediği kasım sonu itibarıyla
+ABD'nin ana endeksi S&P500 %6,3,
+
+5
+00:00:18,188 --> 00:00:22,168
+1 kat yarı iletken ürünü SOXX
+%58 yükselirse zirveye dönüyor,
+
+6
+00:00:22,168 --> 00:00:26,409
+ama haziran zirvesinde alınan SOXL
+başa baş için %659 yükselmeli.
+
+7
+00:00:26,789 --> 00:00:28,171
+Bu fark neden bu kadar büyük?
+
+8
+00:00:28,551 --> 00:00:30,847
+Kaldıracın neden daha
+çok eridiğine ve zarardan
+
+9
+00:00:30,847 --> 00:00:33,485
+kaçınmak için şimdi yapılmaması
+gerekenlere bakacağız.
+
+10
+00:00:34,485 --> 00:00:37,587
+SOXL, 30 ABD yarı iletken
+şirketinden oluşan ICE yarı
+
+11
+00:00:37,587 --> 00:00:40,397
+iletken endeksini üç kat
+takip eden bir üründür.
+
+12
+00:00:40,777 --> 00:00:43,334
+SOXX ise aynı endeksi 1 kat takip eder.
+
+13
+00:00:43,714 --> 00:00:45,393
+Ama burada bir tuzak var.
+
+14
+00:00:45,773 --> 00:00:47,650
+Üç kat yalnızca günlük bazda geçerli.
+
+15
+00:00:48,030 --> 00:00:50,312
+Sadece o günün hareketini üçe katlar,
+
+16
+00:00:50,312 --> 00:00:53,088
+ertesi gün değişen
+fiyattan yeniden hesaplar.
+
+17
+00:00:53,468 --> 00:00:58,201
+SOXX ve SOXL'ın ikisi de 100 won iken, 10
+milyon wonluk SOXL aldığınızı düşünelim.
+
+18
+00:00:58,581 --> 00:01:01,614
+Ertesi gün SOXX %10
+yükselip 110 won olursa,
+
+19
+00:01:01,614 --> 00:01:05,888
+SOXL %30 yükselip 130 won olur,
+paranız da 13 milyon won olur.
+
+20
+00:01:06,268 --> 00:01:11,060
+Sonraki gün SOXX yeniden 100 wona
+dönerse bu %9,1 düşüş demektir,
+
+21
+00:01:11,060 --> 00:01:12,682
+yani SOXL %27,3 düşer.
+
+22
+00:01:13,062 --> 00:01:17,164
+SOXL 94,5 won olur, paranız
+da 9,455 milyon won.
+
+23
+00:01:17,544 --> 00:01:21,504
+SOXX yerinde sayıyor ama
+siz 545 bin won kaybettiniz.
+
+24
+00:01:21,884 --> 00:01:24,401
+Dalgalanma büyüdükçe zarar da büyür.
+
+25
+00:01:24,781 --> 00:01:29,505
+SOXX %20 yükselip eski yerine dönerse,
+10 milyon won 8 milyon wona iner.
+
+26
+00:01:29,885 --> 00:01:34,053
+Dalgalanma iki kat ama 2 milyon wonluk
+zarar neredeyse dört kat büyüdü.
+
+27
+00:01:34,433 --> 00:01:35,693
+Gerçekte de böyle oldu.
+
+28
+00:01:36,073 --> 00:01:41,950
+20 Kasım'da SOXX %10,5,
+SOXL ise %31,8 düştü.
+
+29
+00:01:42,330 --> 00:01:45,400
+23'ünde sert yükseldi,
+24'ünde yeniden düştü.
+
+30
+00:01:45,780 --> 00:01:48,952
+Bu üç günde SOXX %6,8 düşerken SOXL,
+
+31
+00:01:48,952 --> 00:01:53,005
+üç katı olan %20,3'ün
+çok üzerinde, %28 düştü.
+
+32
+00:01:53,385 --> 00:01:57,783
+Bu tekrarlandıkça, endeks yerinde
+saysa bile SOXL erimeye devam eder.
+
+33
+00:01:58,163 --> 00:02:01,647
+Bu yüzden SOXX %58 yükselip
+zirvesini tamamen geri alsa bile,
+
+34
+00:02:01,647 --> 00:02:03,418
+haziran zirvesinde alınan SOXL,
+
+35
+00:02:03,418 --> 00:02:05,931
+komisyon ve masraflar
+hariç en iyi senaryoda
+
+36
+00:02:05,931 --> 00:02:08,501
+bile zirvesinin ancak
+yarısı civarında kalır.
+
+37
+00:02:08,881 --> 00:02:11,581
+Kaldıraç, sadece yönü doğru tahmin
+etmenin yettiği bir ürün değildir.
+
+38
+00:02:11,961 --> 00:02:14,952
+Peki şu an piyasa normalden
+ne kadar fazla dalgalanıyor?
+
+39
+00:02:15,952 --> 00:02:18,517
+Son 15 yılda SOXX'in
+bir günde %3'ten fazla
+
+40
+00:02:18,517 --> 00:02:21,260
+hareket ettiği gün sayısı
+ayda ortalama 2'ydi.
+
+41
+00:02:21,640 --> 00:02:23,887
+Bu yıl ise ayda ortalama 6,7 gün.
+
+42
+00:02:24,267 --> 00:02:26,084
+Haziran'da 13, Kasım'da 12 gün;
+
+43
+00:02:26,084 --> 00:02:29,777
+işlem günlerinin yarısından
+fazlasında böyle sert hareket etti.
+
+44
+00:02:30,157 --> 00:02:33,167
+Bu kadar dalgalanınca
+SOXL daha da çok eridi.
+
+45
+00:02:33,547 --> 00:02:37,502
+Kasım ayında SOXX %12,3 düşerken SOXL,
+
+46
+00:02:37,502 --> 00:02:42,497
+üç katı olan %36,9'un çok
+üzerinde, %48,6 düştü.
+
+47
+00:02:42,877 --> 00:02:49,117
+Yılın tamamına bakınca SOXX %37,6
+yükseldi, SOXL ise tersine %5,7 zararda.
+
+48
+00:02:49,497 --> 00:02:55,553
+2024'te de SOXX %12,9 yükselirken
+SOXL %12,3 zarar etti.
+
+49
+00:02:55,933 --> 00:02:58,713
+Aralık'ta da sert dalgalanmaya
+yol açabilecek bir takvim var.
+
+50
+00:02:59,093 --> 00:03:02,313
+ABD saatiyle 9 Aralık'ta faiz
+kararı ve büyük yarı iletken
+
+51
+00:03:02,313 --> 00:03:05,144
+hissesi Broadcom'un bilançosu
+aynı gün açıklanıyor.
+
+52
+00:03:05,524 --> 00:03:07,630
+Peki kaldıraç ne zaman işe yarar?
+
+53
+00:03:08,630 --> 00:03:10,977
+İstikrarlı ve sakin yükselen bir piyasada.
+
+54
+00:03:11,357 --> 00:03:18,387
+2013'te SOXX %41,6 yükseldi, SOXL ise
+üç katından fazla, %156,7 yükseldi.
+
+55
+00:03:18,767 --> 00:03:23,097
+O yıl SOXX'in bir günde %3'ten fazla
+hareket ettiği gün, yılda sadece 4'tü.
+
+56
+00:03:23,477 --> 00:03:30,077
+2017'de de SOXX %39,8, SOXL %141,7
+yükseldi; böyle günler yalnızca 3 taneydi.
+
+57
+00:03:30,457 --> 00:03:35,271
+Sakin yükseliş günleri sürdükçe, artan
+paranın üzerine yeniden üç kat eklenir.
+
+58
+00:03:35,651 --> 00:03:38,610
+Buna karşılık bu yıl bu tür
+günler şimdiden 74 oldu.
+
+59
+00:03:38,990 --> 00:03:42,496
+Kaldıraç, yön doğru ve dalgalanma
+küçük olduğunda işe yarar.
+
+60
+00:03:42,876 --> 00:03:47,329
+Peki bugünkü gibi dalgalı bir piyasada
+kesinlikle yapılmaması gereken nedir?
+
+61
+00:03:48,329 --> 00:03:51,125
+Birincisi, SOXL ile büyük
+para kazanma hikâyelerini ya
+
+62
+00:03:51,125 --> 00:03:53,869
+da "burası alım noktası"
+sözlerini temkinle dinleyin.
+
+63
+00:03:54,249 --> 00:03:58,693
+Yönü doğru bilseniz bile, bu
+dalgalanmada üç kat kazanmak zordur.
+
+64
+00:03:59,073 --> 00:04:01,454
+İkincisi, şimdiki gibi sert dalgalanan bir
+
+65
+00:04:01,454 --> 00:04:03,892
+piyasada kaldıracı uzun
+süre elde tutmayın.
+
+66
+00:04:04,272 --> 00:04:09,692
+Bu yıl SOXX %37,6 yükselmesine rağmen,
+o süre boyunca SOXL tutanlar zarardaydı.
+
+67
+00:04:10,072 --> 00:04:12,432
+Üçüncüsü, ortalama maliyetinize
+bakarak direnmeyin.
+
+68
+00:04:12,812 --> 00:04:14,682
+Zararı kesinleştirmek herkese zor gelir,
+
+69
+00:04:14,682 --> 00:04:18,281
+ama geleceği belirleyen ortalama maliyet
+değil, şu an elinizde kalan paradır.
+
+70
+00:04:18,661 --> 00:04:22,663
+Sakin yükselişte SOXL daha çok
+kazandırır ama şu an öyle bir piyasa yok.
+
+71
+00:04:23,043 --> 00:04:24,713
+Bu yüzden tutmaya devam
+edip etmeyeceğinize
+
+72
+00:04:24,713 --> 00:04:25,839
+ortalama maliyete göre değil,
+
+73
+00:04:25,839 --> 00:04:28,014
+dalgalanmanın yatışıp
+yatışmadığına bakarak karar verin.
+
+74
+00:04:28,394 --> 00:04:31,193
+Yarı iletkenle ilgileniyorsanız
+1 kat ürünlere bakın.
+
+75
+00:04:31,573 --> 00:04:35,741
+1 kat ürünler de endeks kadar iner çıkar,
+ama günlük hesaplamadan doğan erime olmaz.
+
+76
+00:04:36,121 --> 00:04:38,624
+Kaldıracı, son birkaç
+ayda günde %3'ten fazla
+
+77
+00:04:38,624 --> 00:04:40,959
+hareket edilen günler 2013 ya da 2017'deki
+
+78
+00:04:40,959 --> 00:04:45,297
+gibi parmakla sayılacak kadar azaldıktan
+sonra yeniden değerlendirebilirsiniz.
+
+79
+00:04:45,677 --> 00:04:48,146
+Bu arada toparlanmanın
+başını kaçırabilirsiniz,
+
+80
+00:04:48,146 --> 00:04:50,300
+ama her gün eriyen zarardan kaçınırsınız.
+
+81
+00:04:50,680 --> 00:04:52,449
+Şimdi yönü tahmin etmekten çok,
+
+82
+00:04:52,449 --> 00:04:55,417
+her gün daha az erimenin
+yolunu önce düşünme zamanı.
+
+83
+00:04:55,797 --> 00:04:57,327
+İzlediğiniz için teşekkürler.

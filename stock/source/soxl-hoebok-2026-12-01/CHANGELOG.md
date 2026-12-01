@@ -14,3 +14,4 @@
 | v1.0 | 2026-12-01 | 썸네일 1 — 앞 편 thumbnail_4 꼴 코드 차트 (calc/thumb_chart.py v1.1 · 실제 SOXX -37% · SOXL -87% · 6월 고점 노란 점선 · 예상 점선 SOXX 고점 회복 / SOXL ?) · 문구 = thumb_main | calc/thumb_chart.py · images/TH-CODE.svg · thumbnails/thumbnail_1.* · package.json |
 | v1.1 | 2026-12-01 | 제목 = 사용자 문구 「주식시장 6.3%면 복구 SOXL은 659%? 지금 레버리지가 최악인 이유」(모바일 2줄 — 줄바꿈이 '/' 자리) · 썸네일 v2 반 나눔 (왼쪽 주식시장 SPY · 오른쪽 SOXL · 같은 눈금 · 띠 -6%→+6.3%면 복구 / -87%→+659%? · 아래 '지금 레버리지가 / 최악인 이유') | package.json · calc/thumb_chart.py v2.0 · thumbnails/thumbnail_1.* |
 | v1.2 | 2026-12-01 | 썸네일 아래 2줄 = 제목 그대로 두 줄 (사용자 지시) · calc/thumb_chart.py v2.1 · 피드 시험 11회차 기록 (둘 다 썸네일 보고 누름·의심) | package.json · calc/thumb_chart.py · thumbnails/thumbnail_1.* · persona_loop.json |
+| v1.3 | 2026-12-01 | 업로드 준비 — upload.md v0.2 (설명란 = 앞 편 규칙 · 챕터 5 · 태그 25 · 언어별 9) · 외국어 자막 9 (오류 0) · 언어별 썸네일 9 · titles.md [x] 채택 · upload_pack check ✅ | upload.md · subs/ · thumbnails/ · titles.md |

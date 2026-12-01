@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.2 — 2026-11-30 — ANCHOR 에 도입~3장 실루엣: SIL-04 개인 투자자(1·2 서 있음 = 가운데 · 3·4 의자 = 왼쪽) · SIL-05 투표 위원(의자 = 왼쪽)
+# VERSION: v1.3 — 2026-12-01 — ANCHOR 에 SIL-07-DECIDE(의자·탁자 = 왼쪽 끝) — SOXL 본전 편.
+# 이전 v1.2 — 2026-11-30 — ANCHOR 에 도입~3장 실루엣: SIL-04 개인 투자자(1·2 서 있음 = 가운데 · 3·4 의자 = 왼쪽) · SIL-05 투표 위원(의자 = 왼쪽)
 # 이전 v1.1 — 2026-11-30 — 실루엣 칸 맞춤 기준 ANCHOR: 가운데 대신 고정된 가구 쪽 끝(SIL-02 전문가 A = 왼쪽 의자 · B = 오른쪽 의자 · SIL-03 발표자 = 오른쪽 연단) — 칸을 바꿀 때 의자·연단이 튀지 않게
 # 이전 v1.0 — 2026-11-30 — 물건 시트(순자홍 바탕)·실루엣 시트(흰 바탕) → 칸마다 투명 PNG 조각 + 장면 파일이 읽는 목록(sprites.js).
 #   사용자 지시 2026-11-30 "이미지 올렸어 확인하고 4,5장 영상 만들어" (요청 파일 stock/source/soxl-gaejja-bandeung-2026-11-29/images_chatgpt_ch45.md v1.1 —
@@ -8,6 +9,7 @@
 # CHANGELOG
 # | 버전 | 날짜 | 바뀐 것 | 함수 |
 # |---|---|---|---|
+# | v1.3 | 2026-12-01 | ANCHOR += SIL-07 | ANCHOR |
 # | v1.2 | 2026-11-30 | ANCHOR += SIL-04 · SIL-05 | ANCHOR |
 # | v1.1 | 2026-11-30 | ANCHOR — 시트·칸마다 맞출 끝(left·right·center) | cut |
 # | v1.0 | 2026-11-30 | 최초 — 바탕 지우기(자홍: 색 거리로 부드러운 가장자리 + 자홍 번짐 빼기 · 흰: 밝기로 검은 실루엣만) · 칸 자르기 · 빈 테두리 잘라냄 · 실루엣 칸은 같은 아래 끝(발) 높이로 맞춤 · sprites.js | key_magenta · key_white · cut · main |
@@ -32,7 +34,7 @@ from PIL import Image
 
 VERSION = "v1.2"
 ANCHOR = {"SIL-02-EXPERTS": ["left", "left", "right", "right"], "SIL-03-SPEAKER": ["right"] * 4,
-          "SIL-04-INVESTORS": ["center", "center", "left", "left"], "SIL-05-MEMBERS": ["left"] * 4}   # 없으면 center
+          "SIL-04-INVESTORS": ["center", "center", "left", "left"], "SIL-05-MEMBERS": ["left"] * 4, "SIL-07-DECIDE": ["left"] * 4}   # 없으면 center
 ROOT = Path(__file__).resolve().parent.parent
 
 

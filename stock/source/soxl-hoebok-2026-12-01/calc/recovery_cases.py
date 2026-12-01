@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.6 — 2026-12-01 — technicals(): 200일 평균과의 거리 · 상대강도지수(14일, 단순 평균) — research.md 4번 (stock/guides/timely_script.md).
+# VERSION: v1.7 — 2026-12-01 — monthly(): 올해 하루 ±3% 날의 20거래일 평균 · 과거 20거래일 구간 중 12일 이상 횟수(겹치지 않게 센 묶음) — 반론 1회차 '한 달과 1년 비교'.
+# 이전 v1.6 — 2026-12-01 — technicals(): 200일 평균과의 거리 · 상대강도지수(14일, 단순 평균) — research.md 4번 (stock/guides/timely_script.md).
 # 이전 v1.5 — 2026-12-01 — years(): 해마다 반도체 지수·SOXL 수익·변동성 (전부) · month(): 11월 한 달 · toy 이틀 숫자 — 대본 근거.
 # 이전 v1.4 — 2026-12-01 — swings(): 반도체 지수 하루 ±3% 넘은 날 수(최근 20거래일 vs 제자리 해 변동성 갈래별 20일 평균) · 1년 +30% 넘은 구간의 변동성 가운데값·SOXL>3×지수 몫 · 11월 SOXL 큰 날 — 대본 결론 '지금은 레버리지 하지 않기' 근거 (사용자 지시 "…결론을 현재는 변동성 장세이니 … 레버리지 관련은 하지 않는게 좋다 … 대본 써서 파일로").
 # 이전 v1.3 — 2026-12-01 — market(): SPY(주식시장) 1년 최고가(직전 252거래일 최고 종가) 대비 · 본전 상승률 · 1년 최대 하락 + toy(): ±10% 10번 되풀이 1배 vs 3배 — 사용자 지시 "반도체 말고 SPY로 계산해 그냥 내말대로 주식시장으로 변경해".
@@ -40,7 +41,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-VERSION = "v1.6"
+VERSION = "v1.7"
 import math
 HERE = Path(__file__).resolve().parent
 LOG = logging.getLogger("recovery_cases")
@@ -230,6 +231,22 @@ def technicals(series: dict, name: str) -> str:
     return f"- {name} ({d[-1]}): 200일 평균 {ma200:.2f} 대비 {100*(v[-1]/ma200-1):+.1f}% · 상대강도지수(14일) {rsi:.0f}"
 
 
+def monthly(days, sox) -> list[str]:
+    r = [abs(sox[days[k]] / sox[days[k - 1]] - 1) > 0.03 for k in range(1, len(days))]
+    dd = days[1:]
+    ytd = [i for i, d in enumerate(dd) if d >= "2026-01-01"]
+    per20 = sum(r[i] for i in ytd) / len(ytd) * 20
+    hits, i, ep = [], 19, []
+    while i < len(r):
+        if sum(r[i - 19:i + 1]) >= 12:
+            ep.append(dd[i]); i += 20
+        else:
+            i += 1
+    LOG.info("[SIGNAL] ytd_days=%d per20=%.2f episodes12=%d %s", len(ytd), per20, len(ep), ep)
+    return ["## 같은 길이로 — 하루 ±3% 날", "", f"- 올해({len(ytd)}거래일): 20거래일마다 평균 {per20:.1f}일",
+            f"- 2010~지금 20거래일 구간 중 12일 이상 (겹치지 않게): {len(ep)}번 — 끝난 날 {', '.join(ep)}", ""]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(HERE / "recovery_cases.md"))
@@ -262,7 +279,7 @@ def main(argv=None) -> int:
           f"- SOXL 수익률이 지수(1배)보다 낮은 구간: {b1}개 ({100*b1/n:.1f}%)", ""]
     L += market(spy, soxl) + toy()
     L += ["## 기술적 지표 (research.md 4번)", "", technicals(sox, "반도체 지수 ^SOX"), technicals(soxl, "SOXL"), technicals(spy, "SPY"), ""]
-    L += regimes(days, sox, soxl) + swings(days, sox, soxl) + years(days, sox, soxl) + month(days, sox, soxl)
+    L += regimes(days, sox, soxl) + swings(days, sox, soxl) + years(days, sox, soxl) + monthly(days, sox) + month(days, sox, soxl)
     # 지금: 지수 1년 고점 대비, 그 고점을 되찾을 때 SOXL 상한 (하루 1+3r ≤ (1+r)^3 → SOXL 배수 ≤ 지수 배수^3, 수수료 전)
     last = days[-1]; yr = [d for d in days if d > (dt.date.fromisoformat(last) - dt.timedelta(days=365)).isoformat()]
     hi = max(yr, key=lambda d: sox[d]); m = sox[hi] / sox[last]; cap = soxl[last] * m ** 3

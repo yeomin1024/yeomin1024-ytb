@@ -179,132 +179,118 @@ Auch im Dezember könnten
 die Schwankungen zunehmen.
 
 38
-00:02:21,694 --> 00:02:24,780
-Am 9. Dezember US-Zeit
-kommen der Zinsentscheid und
-
-39
-00:02:24,780 --> 00:02:27,745
-die Zahlen des Chipriesen
-Broadcom am selben Tag.
-
-40
-00:02:28,125 --> 00:02:31,130
+00:02:21,658 --> 00:02:24,663
 Wann ist also der richtige
 Zeitpunkt, Hebelprodukte zu kaufen?
 
-41
-00:02:32,130 --> 00:02:34,180
+39
+00:02:25,663 --> 00:02:27,713
 Hebel funktionieren nur
 zu bestimmten Zeiten.
 
-42
-00:02:34,560 --> 00:02:36,907
+40
+00:02:28,093 --> 00:02:30,440
 In einem Markt, der
 stetig und ruhig steigt.
 
-43
-00:02:37,287 --> 00:02:44,317
+41
+00:02:30,820 --> 00:02:37,850
 2013 stieg SOXX um 41,6 %, und SOXL stieg
 um 156,7 % – mehr als das Dreifache.
 
-44
-00:02:44,697 --> 00:02:46,735
+42
+00:02:38,230 --> 00:02:40,268
 In jenem Jahr bewegte sich SOXX an nur 4
 
-45
-00:02:46,735 --> 00:02:49,027
+43
+00:02:40,268 --> 00:02:42,560
 Tagen in 1 Jahr um mehr
 als 3 % an einem Tag.
 
-46
-00:02:49,407 --> 00:02:52,366
+44
+00:02:42,940 --> 00:02:45,899
 Dieses Jahr dagegen sind
 es schon 74 solcher Tage.
 
-47
-00:02:52,746 --> 00:02:56,252
+45
+00:02:46,279 --> 00:02:49,785
 Hebel funktionieren, wenn die Richtung
 stimmt und die Schwankungen klein sind.
 
-48
-00:02:56,632 --> 00:02:58,341
+46
+00:02:50,165 --> 00:02:51,874
 Zum Schluss fassen wir zusammen,
 
-49
-00:02:58,341 --> 00:03:02,292
+47
+00:02:51,874 --> 00:02:55,825
 was Sie in einem so volatilen Markt
 wie jetzt auf keinen Fall tun sollten.
 
-50
-00:03:03,292 --> 00:03:06,398
+48
+00:02:56,825 --> 00:02:59,931
 Erstens: Hören Sie bei Sätzen
 wie „Jemand hat mit SOXL viel
 
-51
-00:03:06,398 --> 00:03:09,452
+49
+00:02:59,931 --> 00:03:02,985
 verdient“ oder „Hier ist der
 SOXL-Kaufpunkt“ kritisch hin.
 
-52
-00:03:09,832 --> 00:03:11,413
+50
+00:03:03,365 --> 00:03:04,946
 Selbst wenn Sie die Richtung treffen,
 
-53
-00:03:11,413 --> 00:03:14,276
+51
+00:03:04,946 --> 00:03:07,809
 ist es bei solchen Schwankungen
 schwer, das Dreifache zu verdienen.
 
-54
-00:03:14,656 --> 00:03:17,662
+52
+00:03:08,189 --> 00:03:11,195
 Zweitens: Investieren Sie nicht
 langfristig in Hebelprodukte.
 
-55
-00:03:18,042 --> 00:03:20,693
+53
+00:03:11,575 --> 00:03:14,226
 Wie dieses Jahr: Obwohl
 SOXX um 37,6 % stieg,
 
-56
-00:03:20,693 --> 00:03:23,462
+54
+00:03:14,226 --> 00:03:16,995
 lag das die ganze Zeit
 gehaltene SOXL im Minus.
 
-57
-00:03:23,842 --> 00:03:25,316
+55
+00:03:17,375 --> 00:03:18,849
 Drittens: Harren Sie nicht
 aus mit dem Gedanken,
 
-58
-00:03:25,316 --> 00:03:27,127
+56
+00:03:18,849 --> 00:03:20,660
 zu verkaufen, sobald Ihr
 Einstiegskurs wieder erreicht ist.
 
-59
-00:03:27,507 --> 00:03:29,783
+57
+00:03:21,040 --> 00:03:23,316
 Selbst wenn SOXX sein
 Hoch ganz zurückholt,
 
-60
-00:03:29,783 --> 00:03:32,641
+58
+00:03:23,316 --> 00:03:26,174
 erholt sich SOXL nur auf
 etwa die Hälfte seines Hochs.
 
-61
-00:03:33,021 --> 00:03:35,531
+59
+00:03:26,554 --> 00:03:29,064
 Diese Fehler machen
 Anfänger am häufigsten.
 
-62
-00:03:35,911 --> 00:03:37,796
+60
+00:03:29,444 --> 00:03:31,329
 Jetzt geht es weniger darum,
 die Richtung zu treffen,
 
-63
-00:03:37,796 --> 00:03:40,037
+61
+00:03:31,329 --> 00:03:33,570
 als die Seite zu wählen, die
 jeden Tag weniger aufgezehrt wird.
-
-64
-00:03:40,417 --> 00:03:41,947
-Vielen Dank fürs Zuschauen.

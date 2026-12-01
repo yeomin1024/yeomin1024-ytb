@@ -1,18 +1,18 @@
 {
  "tool": "upload_pack.py v1.1",
- "made": "2026-12-01T15:17:14+00:00",
+ "made": "2026-12-01T20:35:20+00:00",
  "file": "final_1080p.mp4",
- "size": 49784645,
- "sha256": "3c31da62b23c68ec562b8493372bf8f04c2d9df81c0cdb89993edb8ec7b55773",
- "md5": "0b5336bb7cb8bc80a25743e7e857b71f",
+ "size": 49964383,
+ "sha256": "b043e046c727bfe5ee0eda15c73f8bcd35257eca436da0c1ed2dad4947d20fd1",
+ "md5": "6ef9920ed5e48fcbbbcc196526813a6f",
  "branch": "uploads",
  "dir": "stock/soxl-hoebok-2026-12-01",
  "parts": [
   {
    "name": "final_1080p.mp4.part01",
-   "size": 49784645,
-   "sha256": "3c31da62b23c68ec562b8493372bf8f04c2d9df81c0cdb89993edb8ec7b55773"
+   "size": 49964383,
+   "sha256": "b043e046c727bfe5ee0eda15c73f8bcd35257eca436da0c1ed2dad4947d20fd1"
   }
  ],
- "duration_s": 223.47
+ "duration_s": 214.37
 }

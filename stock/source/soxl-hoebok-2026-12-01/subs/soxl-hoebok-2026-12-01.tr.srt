@@ -179,106 +179,92 @@ ama SOXL tersine %5,7 zararda.
 Aralık'ta da dalgalanma artabilir.
 
 39
-00:02:21,694 --> 00:02:24,886
-ABD saatiyle 9 Aralık'ta
-faiz kararı ve çip devi
-
-40
-00:02:24,886 --> 00:02:27,745
-Broadcom'un bilançosu
-aynı gün açıklanıyor.
-
-41
-00:02:28,125 --> 00:02:31,130
+00:02:21,658 --> 00:02:24,663
 Peki kaldıraçlı ürün almanın
 doğru zamanı ne zaman?
 
-42
-00:02:32,130 --> 00:02:34,180
+40
+00:02:25,663 --> 00:02:27,713
 Kaldıracın işe yaradığı
 ayrı bir zaman var.
 
-43
-00:02:34,560 --> 00:02:36,907
+41
+00:02:28,093 --> 00:02:30,440
 İstikrarlı ve sakin yükselen piyasa.
 
-44
-00:02:37,287 --> 00:02:44,317
+42
+00:02:30,820 --> 00:02:37,850
 2013'te SOXX %41,6 yükseldi, SOXL ise
 üç katından fazla, %156,7 yükseldi.
 
-45
-00:02:44,697 --> 00:02:49,027
+43
+00:02:38,230 --> 00:02:42,560
 O yıl SOXX'in bir günde %3'ten fazla
 hareket ettiği gün 1 yılda sadece 4'tü.
 
-46
-00:02:49,407 --> 00:02:52,366
+44
+00:02:42,940 --> 00:02:45,899
 Bu yıl ise bu tür günler şimdiden 74.
 
-47
-00:02:52,746 --> 00:02:56,252
+45
+00:02:46,279 --> 00:02:49,785
 Kaldıraç, yön doğru ve
 dalgalanma küçükken işe yarar.
 
-48
-00:02:56,632 --> 00:02:59,371
+46
+00:02:50,165 --> 00:02:52,904
 Son olarak, şimdiki gibi
 dalgalı bir piyasada
 
-49
-00:02:59,371 --> 00:03:02,292
+47
+00:02:52,904 --> 00:02:55,825
 kesinlikle yapılmaması
 gerekenleri toparlayalım.
 
-50
-00:03:03,292 --> 00:03:06,113
+48
+00:02:56,825 --> 00:02:59,646
 Birincisi, "biri SOXL'la
 büyük kazanç elde etti",
 
-51
-00:03:06,113 --> 00:03:09,452
+49
+00:02:59,646 --> 00:03:02,985
 "SOXL alım noktası burası"
 gibi sözleri süzgeçten geçirin.
 
-52
-00:03:09,832 --> 00:03:14,276
+50
+00:03:03,365 --> 00:03:07,809
 Yönü doğru bilseniz bile, şimdiki
 gibi dalgalanmada üç kat kazanmak zor.
 
-53
-00:03:14,656 --> 00:03:17,662
+51
+00:03:08,189 --> 00:03:11,195
 İkincisi, kaldıraçta uzun
 vadeli yatırım yapmayın.
 
-54
-00:03:18,042 --> 00:03:23,462
+52
+00:03:11,575 --> 00:03:16,995
 Bu yılki gibi SOXX %37,6 yükselse bile,
 o süre boyunca tutulan SOXL zarardaydı.
 
-55
-00:03:23,842 --> 00:03:27,127
+53
+00:03:17,375 --> 00:03:20,660
 Üçüncüsü, ortalama maliyetime
 gelince satarım diye direnmeyin.
 
-56
-00:03:27,507 --> 00:03:29,957
+54
+00:03:21,040 --> 00:03:23,490
 SOXX zirvesini tamamen geri alsa bile SOXL
 
-57
-00:03:29,957 --> 00:03:32,641
+55
+00:03:23,490 --> 00:03:26,174
 zirvesinin ancak yarısı
 kadarını geri kazanır.
 
-58
-00:03:33,021 --> 00:03:35,531
+56
+00:03:26,554 --> 00:03:29,064
 Bu hataları en çok yeni başlayanlar yapar.
 
-59
-00:03:35,911 --> 00:03:40,037
+57
+00:03:29,444 --> 00:03:33,570
 Şimdi yönü tahmin etmekten çok, her
 gün daha az eriyen tarafı seçme zamanı.
-
-60
-00:03:40,417 --> 00:03:41,947
-İzlediğiniz için teşekkürler.

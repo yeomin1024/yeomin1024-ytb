@@ -181,114 +181,100 @@ Volatility could get
 worse in December, too.
 
 39
-00:02:21,694 --> 00:02:24,836
-On December 9, US time, the
-rate decision and earnings
-
-40
-00:02:24,836 --> 00:02:27,745
-from chip giant Broadcom
-come out on the same day.
-
-41
-00:02:28,125 --> 00:02:31,130
+00:02:21,658 --> 00:02:24,663
 So when is the right time to buy leverage?
 
-42
-00:02:32,130 --> 00:02:34,180
+40
+00:02:25,663 --> 00:02:27,713
 There's a specific time
 when leverage works.
 
-43
-00:02:34,560 --> 00:02:36,907
+41
+00:02:28,093 --> 00:02:30,440
 A market that rises steadily and calmly.
 
-44
-00:02:37,287 --> 00:02:44,317
+42
+00:02:30,820 --> 00:02:37,850
 In 2013, SOXX rose 41.6%, and SOXL rose
 156.7%, more than three times that.
 
-45
-00:02:44,697 --> 00:02:49,027
+43
+00:02:38,230 --> 00:02:42,560
 That year, SOXX moved more than 3%
 in a day on just 4 days in 1 year.
 
-46
-00:02:49,407 --> 00:02:52,366
+44
+00:02:42,940 --> 00:02:45,899
 This year, by contrast, there
 have already been 74 such days.
 
-47
-00:02:52,746 --> 00:02:56,252
+45
+00:02:46,279 --> 00:02:49,785
 Leverage works when the direction
 is right and the swings are small.
 
-48
-00:02:56,632 --> 00:02:59,637
+46
+00:02:50,165 --> 00:02:53,170
 Finally, let's sum up
 what you should never
 
-49
-00:02:59,637 --> 00:03:02,292
+47
+00:02:53,170 --> 00:02:55,825
 do in a volatile market like this one.
 
-50
-00:03:03,292 --> 00:03:06,511
+48
+00:02:56,825 --> 00:03:00,044
 First, take claims like "someone
 made big money with SOXL"
 
-51
-00:03:06,511 --> 00:03:09,452
+49
+00:03:00,044 --> 00:03:02,985
 or "this is the SOXL buy
 point" with a grain of salt.
 
-52
-00:03:09,832 --> 00:03:11,481
+50
+00:03:03,365 --> 00:03:05,014
 Even if you get the direction right,
 
-53
-00:03:11,481 --> 00:03:14,276
+51
+00:03:05,014 --> 00:03:07,809
 it's hard to make three times
 as much with swings like these.
 
-54
-00:03:14,656 --> 00:03:17,662
+52
+00:03:08,189 --> 00:03:11,195
 Second, don't hold
 leverage for the long term.
 
-55
-00:03:18,042 --> 00:03:23,462
+53
+00:03:11,575 --> 00:03:16,995
 Like this year, even when SOXX rose
 37.6%, SOXL held all along was at a loss.
 
-56
-00:03:23,842 --> 00:03:24,644
+54
+00:03:17,375 --> 00:03:18,177
 Third, don't hold on,
 
-57
-00:03:24,644 --> 00:03:27,127
+55
+00:03:18,177 --> 00:03:20,660
 telling yourself you'll sell once
 it's back to your average cost.
 
-58
-00:03:27,507 --> 00:03:32,641
+56
+00:03:21,040 --> 00:03:26,174
 Even if SOXX fully regains its peak, SOXL
 recovers only about half of its peak.
 
-59
-00:03:33,021 --> 00:03:35,531
+57
+00:03:26,554 --> 00:03:29,064
 Beginners make these mistakes the most.
 
-60
-00:03:35,911 --> 00:03:37,790
+58
+00:03:29,444 --> 00:03:31,323
 Right now, rather than
 guessing the direction,
 
-61
-00:03:37,790 --> 00:03:40,037
+59
+00:03:31,323 --> 00:03:33,570
 it's time to choose the side
 that erodes less each day.
-
-62
-00:03:40,417 --> 00:03:41,947
-Thank you for watching.

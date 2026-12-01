@@ -194,127 +194,110 @@ La volatilidad también
 podría aumentar en diciembre.
 
 42
-00:02:21,694 --> 00:02:23,444
-El 9 de diciembre, hora de EE. UU.,
-
-43
-00:02:23,444 --> 00:02:25,495
-la decisión de tasas y los resultados del
-
-44
-00:02:25,495 --> 00:02:27,745
-gigante de chips Broadcom
-salen el mismo día.
-
-45
-00:02:28,125 --> 00:02:31,130
+00:02:21,658 --> 00:02:24,663
 Entonces, ¿cuándo es el momento
 correcto para comprar apalancamiento?
 
-46
-00:02:32,130 --> 00:02:34,180
+43
+00:02:25,663 --> 00:02:27,713
 Hay un momento específico en
 que el apalancamiento funciona.
 
-47
-00:02:34,560 --> 00:02:36,907
+44
+00:02:28,093 --> 00:02:30,440
 Es un mercado que sube de
 forma constante y tranquila.
 
-48
-00:02:37,287 --> 00:02:44,317
+45
+00:02:30,820 --> 00:02:37,850
 En 2013, SOXX subió 41.6%, y SOXL
 subió 156.7%, más del triple.
 
-49
-00:02:44,697 --> 00:02:49,027
+46
+00:02:38,230 --> 00:02:42,560
 Ese año, los días en que SOXX se movió
 más de 3% fueron solo 4 en 1 año.
 
-50
-00:02:49,407 --> 00:02:52,366
+47
+00:02:42,940 --> 00:02:45,899
 En cambio, este año esos días ya son 74.
 
-51
-00:02:52,746 --> 00:02:54,538
+48
+00:02:46,279 --> 00:02:48,071
 El apalancamiento funciona
 cuando la dirección
 
-52
-00:02:54,538 --> 00:02:56,252
+49
+00:02:48,071 --> 00:02:49,785
 es correcta y las
 oscilaciones son pequeñas.
 
-53
-00:02:56,632 --> 00:02:59,296
+50
+00:02:50,165 --> 00:02:52,829
 Por último, resumamos lo que nunca debes
 
-54
-00:02:59,296 --> 00:03:02,292
+51
+00:02:52,829 --> 00:02:55,825
 hacer en un mercado
 volátil como el de ahora.
 
-55
-00:03:03,292 --> 00:03:06,308
+52
+00:02:56,825 --> 00:02:59,841
 Primero, filtra frases
 como "alguien ganó mucho
 
-56
-00:03:06,308 --> 00:03:09,452
+53
+00:02:59,841 --> 00:03:02,985
 con SOXL" o "este es el
 punto de compra de SOXL".
 
-57
-00:03:09,832 --> 00:03:11,248
+54
+00:03:03,365 --> 00:03:04,781
 Aunque aciertes la dirección,
 
-58
-00:03:11,248 --> 00:03:14,276
+55
+00:03:04,781 --> 00:03:07,809
 con oscilaciones como las de
 ahora es difícil ganar el triple.
 
-59
-00:03:14,656 --> 00:03:17,662
+56
+00:03:08,189 --> 00:03:11,195
 Segundo, no inviertas a largo
 plazo en apalancamiento.
 
-60
-00:03:18,042 --> 00:03:20,244
+57
+00:03:11,575 --> 00:03:13,777
 Como este año, aunque SOXX subió 37.6%,
 
-61
-00:03:20,244 --> 00:03:23,462
+58
+00:03:13,777 --> 00:03:16,995
 el SOXL que se mantuvo todo
 ese tiempo estuvo en pérdida.
 
-62
-00:03:23,842 --> 00:03:27,127
+59
+00:03:17,375 --> 00:03:20,660
 Tercero, no aguantes diciendo que venderás
 cuando vuelva a tu precio promedio.
 
-63
-00:03:27,507 --> 00:03:29,656
+60
+00:03:21,040 --> 00:03:23,189
 Aunque SOXX recupere todo su máximo,
 
-64
-00:03:29,656 --> 00:03:32,641
+61
+00:03:23,189 --> 00:03:26,174
 SOXL solo recupera cerca
 de la mitad de su máximo.
 
-65
-00:03:33,021 --> 00:03:35,531
+62
+00:03:26,554 --> 00:03:29,064
 Estos son los errores que más
 cometen los principiantes.
 
-66
-00:03:35,911 --> 00:03:37,543
+63
+00:03:29,444 --> 00:03:31,076
 Ahora, más que acertar la dirección,
 
-67
-00:03:37,543 --> 00:03:40,037
+64
+00:03:31,076 --> 00:03:33,570
 es momento de elegir lo que
 se desgasta menos cada día.
-
-68
-00:03:40,417 --> 00:03:41,947
-Gracias por ver.

@@ -188,114 +188,101 @@ A volatilidade pode
 aumentar também em dezembro.
 
 41
-00:02:21,694 --> 00:02:23,641
-Em 9 de dezembro, no horário dos EUA,
-
-42
-00:02:23,641 --> 00:02:27,745
-a decisão de juros e o balanço da gigante
-de chips Broadcom saem no mesmo dia.
-
-43
-00:02:28,125 --> 00:02:31,130
+00:02:21,658 --> 00:02:24,663
 Então, quando é o momento
 certo de comprar alavancagem?
 
-44
-00:02:32,130 --> 00:02:34,180
+42
+00:02:25,663 --> 00:02:27,713
 Existe um momento específico
 em que a alavancagem funciona.
 
-45
-00:02:34,560 --> 00:02:36,907
+43
+00:02:28,093 --> 00:02:30,440
 É o mercado que sobe de
 forma constante e tranquila.
 
-46
-00:02:37,287 --> 00:02:44,317
+44
+00:02:30,820 --> 00:02:37,850
 Em 2013, o SOXX subiu 41,6%, e o SOXL
 subiu 156,7%, mais que três vezes.
 
-47
-00:02:44,697 --> 00:02:49,027
+45
+00:02:38,230 --> 00:02:42,560
 Naquele ano, os dias em que o SOXX se
 moveu mais de 3% foram só 4 em 1 ano.
 
-48
-00:02:49,407 --> 00:02:52,366
+46
+00:02:42,940 --> 00:02:45,899
 Já neste ano, esses dias já são 74.
 
-49
-00:02:52,746 --> 00:02:56,252
+47
+00:02:46,279 --> 00:02:49,785
 A alavancagem funciona quando a direção
 está certa e a oscilação é pequena.
 
-50
-00:02:56,632 --> 00:02:59,528
+48
+00:02:50,165 --> 00:02:53,061
 Por fim, vamos resumir
 o que você nunca deve
 
-51
-00:02:59,528 --> 00:03:02,292
+49
+00:02:53,061 --> 00:02:55,825
 fazer num mercado volátil como o de agora.
 
-52
-00:03:03,292 --> 00:03:06,404
+50
+00:02:56,825 --> 00:02:59,937
 Primeiro, filtre frases
 como "fulano lucrou muito
 
-53
-00:03:06,404 --> 00:03:09,452
+51
+00:02:59,937 --> 00:03:02,985
 com SOXL" ou "este é o
 ponto de compra do SOXL".
 
-54
-00:03:09,832 --> 00:03:11,102
+52
+00:03:03,365 --> 00:03:04,635
 Mesmo acertando a direção,
 
-55
-00:03:11,102 --> 00:03:14,276
+53
+00:03:04,635 --> 00:03:07,809
 com oscilações como as de agora
 é difícil ganhar três vezes mais.
 
-56
-00:03:14,656 --> 00:03:17,662
+54
+00:03:08,189 --> 00:03:11,195
 Segundo, não faça investimento
 de longo prazo em alavancagem.
 
-57
-00:03:18,042 --> 00:03:20,937
+55
+00:03:11,575 --> 00:03:14,470
 Como neste ano, mesmo
 com o SOXX subindo 37,6%,
 
-58
-00:03:20,937 --> 00:03:23,462
+56
+00:03:14,470 --> 00:03:16,995
 o SOXL mantido o tempo todo deu prejuízo.
 
-59
-00:03:23,842 --> 00:03:27,127
+57
+00:03:17,375 --> 00:03:20,660
 Terceiro, não fique segurando dizendo que
 vai vender quando voltar ao preço médio.
 
-60
-00:03:27,507 --> 00:03:32,641
+58
+00:03:21,040 --> 00:03:26,174
 Mesmo que o SOXX recupere todo o pico, o
 SOXL só recupera cerca de metade do pico.
 
-61
-00:03:33,021 --> 00:03:35,531
+59
+00:03:26,554 --> 00:03:29,064
 Esses são os erros que os
 iniciantes mais cometem.
 
-62
-00:03:35,911 --> 00:03:37,501
+60
+00:03:29,444 --> 00:03:31,034
 Agora, mais do que acertar a direção,
 
-63
-00:03:37,501 --> 00:03:40,037
+61
+00:03:31,034 --> 00:03:33,570
 é hora de escolher o lado que
 se desgasta menos a cada dia.
-
-64
-00:03:40,417 --> 00:03:41,947
-Obrigado por assistir.

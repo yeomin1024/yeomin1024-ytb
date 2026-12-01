@@ -1,0 +1,184 @@
+{
+ "_설명": "calc/thumb_chart.py v2.0 — 왼쪽 주식시장(SPY 10-06 고점=100) · 오른쪽 SOXL(06-22 고점=100) · 06-22~11-30 실제 수정 종가 · 띠 숫자 = 계산 · 아래 2줄 = 제목 뒷부분 · 언어 de",
+ "out": "thumbnail_1.jpg",
+ "size": [
+  1280,
+  720
+ ],
+ "images": [
+  {
+   "src": "../../images/TH-CODE2.svg",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "lines",
+   "box": [
+    40,
+    8,
+    400,
+    82
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 4,
+   "lines": [
+    [
+     [
+      "Aktienmarkt",
+      "W"
+     ]
+    ]
+   ],
+   "_": "왼쪽 머리"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    680,
+    8,
+    300,
+    82
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 4,
+   "lines": [
+    [
+     [
+      "SOXL",
+      "Y"
+     ]
+    ]
+   ],
+   "_": "오른쪽 머리"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    52,
+    368,
+    546,
+    62
+   ],
+   "align": "center",
+   "valign": "center",
+   "stroke": 0,
+   "lines": [
+    [
+     [
+      "-6%",
+      "#2F7BFF"
+     ],
+     [
+      " → ",
+      "W"
+     ],
+     [
+      "+6,3%",
+      "R"
+     ],
+     [
+      " zur Erholung",
+      "W"
+     ]
+    ]
+   ],
+   "_": ""
+  },
+  {
+   "kind": "lines",
+   "box": [
+    692,
+    368,
+    536,
+    62
+   ],
+   "align": "center",
+   "valign": "center",
+   "stroke": 0,
+   "lines": [
+    [
+     [
+      "-87%",
+      "#2F7BFF"
+     ],
+     [
+      " → ",
+      "W"
+     ],
+     [
+      "+659%",
+      "R"
+     ],
+     [
+      "?",
+      "Y"
+     ]
+    ]
+   ],
+   "_": ""
+  },
+  {
+   "kind": "lines",
+   "box": [
+    28,
+    470,
+    1224,
+    118
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 6,
+   "lines": [
+    [
+     [
+      "Warum ",
+      "W"
+     ],
+     [
+      "Hebel-ETFs",
+      "Y"
+     ]
+    ]
+   ],
+   "_": "줄 1 — 제목 뒷부분"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    28,
+    592,
+    1010,
+    120
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 6,
+   "lines": [
+    [
+     [
+      "jetzt am ",
+      "W"
+     ],
+     [
+      "schlimmsten",
+      "R"
+     ],
+     [
+      " sind",
+      "W"
+     ]
+    ]
+   ],
+   "_": "줄 2 · 오른쪽 아래 18% 비움"
+  }
+ ],
+ "lang": "de"
+}

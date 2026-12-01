@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v2.1 — 2026-12-01 — 아래 2줄 = 제목 그대로 두 줄 (사용자 지시 "주식시장 6.3%면 복구 SOXL은 659%? / 지금 레버리지가 최악인 이유 이걸 두줄로 하라고").
+# VERSION: v2.3 — 2026-12-01 — 마감 기준일 2026-11-30 고정 (12-01 종가가 들어와 숫자가 제목·영상과 달라졌음).
+# 이전 v2.2 — 2026-12-01 — 아래 2줄 = v2.0 '지금 레버리지가 / 최악인 이유'로 되돌림 (사용자가 그 그림을 붙이며 "썸네일 이걸로하고 업로드 준비해").
+# 이전 v2.1 — 2026-12-01 — 아래 2줄 = 제목 그대로 두 줄 (사용자 지시 "주식시장 6.3%면 복구 SOXL은 659%? / 지금 레버리지가 최악인 이유 이걸 두줄로 하라고").
 # 이전 v2.0 — 2026-12-01 — 사용자 지시 "주식시장 6.3%면 복구 SOXL은 659%? / 지금 레버리지가 최악인 이유 이렇게하고 왼쪽 주식시장, 오른쪽 SOXL로 다시해":
 #   앞 편 thumbnail_4 꼴 반 나눔 — 왼쪽 주식시장(SPY · 10-06 고점 = 100) · 오른쪽 SOXL(06-22 고점 = 100) · 같은 기간 06-22 ~ 11-30 실제 수정 종가 선 ·
 #   두 칸 같은 눈금(0~104) · 고점 = 노란 점선 · 지금 = 노란 점 · 차트 밑 띠 (주식시장 -6% → +6.3%면 복구 · SOXL -87% → +659%?) · 아래 2줄 = 제목 뒷부분 '지금 레버리지가 / 최악인 이유'.
@@ -15,7 +17,7 @@ def fetch(sym):
     r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))["chart"]["result"][0]
     return {dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat(): a for t, a in zip(r["timestamp"], r["indicators"]["adjclose"][0]["adjclose"]) if a}
 spy, sx = fetch("SPY"), fetch("SOXL")
-d_all = sorted(set(spy) & set(sx)); win = d_all[-252:]
+d_all = [k for k in sorted(set(spy) & set(sx)) if k <= "2026-11-30"]; win = d_all[-252:]   # 마감 기준일 = 영상·제목과 같은 11-30
 hs = max(win, key=lambda k: spy[k]); hx = max(win, key=lambda k: sx[k]); last = d_all[-1]
 d = [k for k in d_all if "2026-06-22" <= k <= last]
 ps = [100 * spy[k] / spy[hs] for k in d]; px = [100 * sx[k] / sx[hx] for k in d]
@@ -59,7 +61,7 @@ cfg = {"_설명": "calc/thumb_chart.py v2.0 — 왼쪽 주식시장(SPY 10-06 �
                   blk([680, 8, 300, 82], [[["SOXL", "Y"]]], _="오른쪽 머리"),
                   blk([52, 368, 546, 62], [[[f"-{r(dd_s)}%", "#2F7BFF"], [" → ", "W"], [f"+{need_s*100:.1f}%", "R"], ["면 복구", "W"]]], al="center", st=0),
                   blk([692, 368, 536, 62], [[[f"-{r(dd_x)}%", "#2F7BFF"], [" → ", "W"], [f"+{need_x*100:.0f}%", "R"], ["?", "Y"]]], al="center", st=0),
-                  blk([28, 472, 1224, 112], [[["주식시장 ", "W"], ["6.3%", "R"], ["면 복구 ", "W"], ["SOXL", "Y"], ["은 ", "W"], ["659%", "R"], ["?", "Y"]]], st=6, _="줄 1 — 사용자 문구 (제목 앞)"),
-                  blk([28, 594, 1010, 116], [[["지금 ", "W"], ["레버리지", "Y"], ["가 ", "W"], ["최악", "R"], ["인 이유", "W"]]], st=6, _="줄 2 — 사용자 문구 (제목 뒤) · 오른쪽 아래 18% 비움")]}
+                  blk([28, 470, 1224, 118], [[["지금 ", "W"], ["레버리지", "Y"], ["가", "W"]]], st=6, _="줄 1 — 제목 뒷부분"),
+                  blk([28, 592, 1010, 120], [[["최악", "R"], ["인 이유", "W"]]], st=6, _="줄 2 · 오른쪽 아래 18% 비움")]}
 (EP / "thumbnails" / "thumbnail_1.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
 LOG.info("[DONE] svg=images/TH-CODE2.svg spy=-%.1f%% need=+%.1f%% soxl=-%.1f%% need=+%.1f%%", -dd_s * 100, need_s * 100, -dd_x * 100, need_x * 100)

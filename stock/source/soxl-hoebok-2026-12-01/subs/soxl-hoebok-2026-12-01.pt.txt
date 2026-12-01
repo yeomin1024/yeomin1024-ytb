@@ -1,0 +1,63 @@
+-도입
+Com a recente queda dos chips, o SOXL, produto de 3 vezes sobre semicondutores, caiu 89,7% desde o pico de junho e depois subiu 39,9% em um único dia.
+Parece que o pico está logo ali, mas ainda falta muito.
+No fim de novembro, após nova queda, o S&P500, principal índice dos EUA, precisa de 6,3% e o SOXX, de 1 vez, de 58% para voltar ao pico, mas quem comprou SOXL no pico de junho precisa de 659% para empatar.
+Por que essa diferença tão grande?
+Vamos ver por que a alavancagem perde mais e o que não fazer agora para evitar prejuízo.
+-첫 번째, 3배는 하루만 3배입니다
+O SOXL é um produto que replica três vezes o índice de semicondutores ICE, formado por 30 empresas de chips dos EUA.
+O SOXX replica o mesmo índice uma vez só.
+Mas aqui há uma armadilha.
+As três vezes valem só por dia.
+Ele acompanha apenas o movimento daquele dia e, no dia seguinte, recalcula a partir do novo preço.
+Imagine que SOXX e SOXL custem 100 wons e você compre 10 milhões de wons em SOXL.
+No dia seguinte, o SOXX sobe 10% para 110 wons, o SOXL sobe 30% para 130 wons, e seu dinheiro vira 13 milhões de wons.
+No outro dia, o SOXX volta a 100 wons, uma queda de 9,1%, então o SOXL cai 27,3%.
+O SOXL fica em 94,5 wons, e seu dinheiro em 9,455 milhões de wons.
+O SOXX ficou no mesmo lugar, mas você perdeu 545 mil wons.
+Quanto maior a oscilação, maior o prejuízo.
+Se o SOXX sobe 20% e volta ao ponto de partida, 10 milhões de wons viram 8 milhões.
+A oscilação dobrou, mas o prejuízo, de 2 milhões de wons, ficou quase quatro vezes maior.
+E foi o que aconteceu de verdade.
+Em 20 de novembro, o SOXX caiu 10,5% e o SOXL, 31,8%.
+No dia 23 subiu forte e, no dia 24, caiu de novo.
+Nesses três dias, o SOXX caiu 6,8%, mas o SOXL caiu 28%, bem mais que o triplo, de 20,3%.
+Quanto mais isso se repete, mais o SOXL encolhe, mesmo com o índice parado.
+Por isso, mesmo que o SOXX suba 58% e recupere todo o pico, quem comprou SOXL no pico de junho fica em cerca de metade do pico, mesmo no melhor cenário, sem contar taxas e custos.
+Alavancagem não é um produto em que basta acertar a direção.
+Então, quanto o mercado está oscilando agora em comparação com o normal?
+-두 번째, 크게 움직이는 날이 평소의 세 배입니다
+Nos últimos 15 anos, o SOXX se moveu mais de 3% em um dia, em média, 2 dias por mês.
+Neste ano, a média é de 6,7 dias por mês.
+Junho teve 13 dias e novembro 12, mais da metade dos pregões com movimentos tão grandes.
+Com tanta oscilação, o SOXL encolheu ainda mais.
+Em novembro, o SOXX caiu 12,3%, mas o SOXL caiu 48,6%, bem mais que o triplo, de 36,9%.
+No ano todo, o SOXX subiu 37,6%, mas o SOXL está com prejuízo de 5,7%.
+Em 2024, o SOXX também subiu 12,9%, e o SOXL teve prejuízo de 12,3%.
+Em dezembro também há eventos que podem causar grandes oscilações.
+Em 9 de dezembro, no horário dos EUA, saem no mesmo dia a decisão de juros e o balanço da Broadcom, gigante dos chips.
+Então, quando a alavancagem funciona?
+-세 번째, 레버리지가 통하는 때는 따로 있습니다
+Em mercados que sobem de forma constante e tranquila.
+Em 2013, o SOXX subiu 41,6%, e o SOXL, mais que o triplo: 156,7%.
+Naquele ano, o SOXX se moveu mais de 3% em um dia em apenas 4 dias.
+Em 2017, foi igual: SOXX 39,8% e SOXL 141,7%, com só 3 dias assim.
+Quando os dias de alta tranquila se seguem, o triplo volta a incidir sobre o dinheiro que cresceu.
+Já neste ano, esses dias somam 74.
+A alavancagem funciona quando a direção está certa e a oscilação é pequena.
+Então, num mercado volátil como o de agora, o que você nunca deve fazer?
+-결론, 변동성 장세에서 절대 하지 말아야 할 것
+Primeiro, desconfie de histórias de quem ficou rico com SOXL ou de quem diz que aqui é ponto de compra.
+Mesmo acertando a direção, com a oscilação de agora é difícil ganhar o triplo.
+Segundo, num mercado que oscila tanto como agora, não segure alavancagem por muito tempo.
+Como neste ano: mesmo com o SOXX subindo 37,6%, quem segurou SOXL ficou no prejuízo.
+Terceiro, não se apegue ao preço médio para aguentar.
+Assumir a perda é difícil para todos, mas o que define o futuro não é o preço médio, e sim o dinheiro que sobrou.
+Em alta tranquila, o SOXL ganha mais, mas o mercado de agora não é assim.
+Por isso, decida se continua segurando não pelo preço médio, e sim vendo se a oscilação diminui.
+Se você se interessa por semicondutores, olhe produtos de 1 vez.
+O de 1 vez também sobe e cai como o índice, mas não tem a perda do cálculo diário.
+Pode reavaliar a alavancagem quando os dias com movimento de mais de 3% nos últimos meses caírem para pouquíssimos, como em 2013 ou 2017.
+Até lá, você pode perder o começo da recuperação, mas evita a perda que corrói todo dia.
+Agora, mais do que acertar a direção, é hora de pensar primeiro em como encolher menos a cada dia.
+Obrigado por assistir.

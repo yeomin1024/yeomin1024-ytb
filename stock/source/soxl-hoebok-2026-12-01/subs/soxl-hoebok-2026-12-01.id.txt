@@ -1,0 +1,63 @@
+-도입
+Setelah anjloknya saham chip baru-baru ini, SOXL, produk semikonduktor 3 kali lipat, turun 89,7% dari puncak Juni, lalu rebound 39,9% hanya dalam sehari.
+Puncaknya terasa dekat, tetapi masih jauh sekali.
+Setelah turun lagi, per akhir November, indeks utama AS S&P500 cukup naik 6,3% dan SOXX semikonduktor 1 kali lipat cukup naik 58% untuk kembali ke puncak, tetapi SOXL yang dibeli di puncak Juni harus naik 659% untuk balik modal.
+Kenapa selisihnya sebesar ini?
+Kita akan lihat kenapa leverage lebih tergerus, sampai apa yang tidak boleh dilakukan sekarang agar terhindar dari kerugian.
+-첫 번째, 3배는 하루만 3배입니다
+SOXL adalah produk yang mengikuti Indeks Semikonduktor ICE, yang terdiri dari 30 perusahaan chip AS, tiga kali lipat.
+SOXX mengikuti indeks yang sama 1 kali lipat.
+Tetapi di sini ada jebakan.
+Tiga kali lipat itu hanya berlaku harian.
+Ia hanya mengikuti gerak hari itu tiga kali lipat, dan esoknya menghitung ulang dari harga yang sudah berubah.
+Misalkan SOXX dan SOXL sama-sama KRW 100, dan Anda membeli SOXL senilai 10 juta KRW.
+Jika esoknya SOXX naik 10% menjadi KRW 110, SOXL naik 30% menjadi KRW 130, dan uang Anda menjadi 13 juta KRW.
+Jika lusa SOXX kembali ke KRW 100, itu turun 9,1%, jadi SOXL turun 27,3%.
+SOXL menjadi KRW 94,5, dan uang Anda tinggal 9.455.000 KRW.
+SOXX kembali ke posisi semula, tetapi Anda rugi 545.000 KRW.
+Makin besar naik-turunnya, makin besar kerugiannya.
+Jika SOXX naik 20% lalu kembali ke posisi semula, 10 juta KRW menjadi 8 juta KRW.
+Ayunannya dua kali lipat, tetapi kerugiannya hampir empat kali lipat, yaitu 2 juta KRW.
+Kenyataannya juga begitu.
+Pada 20 November, SOXX turun 10,5%, dan SOXL turun 31,8%.
+Tanggal 23 naik tajam, lalu tanggal 24 turun lagi.
+Dalam tiga hari itu SOXX turun 6,8%, tetapi SOXL turun 28%, jauh lebih besar dari tiga kalinya, 20,3%.
+Makin sering ini berulang, SOXL terus menyusut meski indeksnya tetap di tempat.
+Jadi, meski SOXX naik 58% dan kembali penuh ke puncaknya, SOXL yang dibeli di puncak Juni, tanpa menghitung biaya dan dalam skenario terbaik pun, hanya kembali ke sekitar separuh puncaknya.
+Leverage bukan produk yang cukup ditebak arahnya saja.
+Lalu, seberapa besar gejolaknya sekarang dibanding biasanya?
+-두 번째, 크게 움직이는 날이 평소의 세 배입니다
+Selama 15 tahun terakhir, hari ketika SOXX bergerak lebih dari 3% dalam sehari rata-rata 2 hari per bulan.
+Tahun ini rata-ratanya 6,7 hari per bulan.
+Juni ada 13 hari dan November 12 hari, lebih dari separuh hari bursa bergerak sebesar ini.
+Dengan gejolak seperti ini, SOXL tergerus lebih banyak.
+Sepanjang November, SOXX turun 12,3%, tetapi SOXL turun 48,6%, jauh lebih besar dari tiga kalinya, 36,9%.
+Sepanjang tahun ini, SOXX naik 37,6%, tetapi SOXL justru rugi 5,7%.
+Pada 2024 juga, SOXX naik 12,9%, sementara SOXL rugi 12,3%.
+Desember juga punya jadwal yang bisa memicu gejolak besar.
+Pada 9 Desember waktu AS, keputusan suku bunga dan laporan laba raksasa chip Broadcom keluar di hari yang sama.
+Lalu, kapan leverage berhasil?
+-세 번째, 레버리지가 통하는 때는 따로 있습니다
+Saat pasar naik dengan stabil dan tenang.
+Pada 2013, SOXX naik 41,6%, dan SOXL naik 156,7%, lebih dari tiga kali lipat.
+Tahun itu, hari ketika SOXX bergerak lebih dari 3% dalam sehari hanya 4 hari.
+Pada 2017 juga, SOXX naik 39,8% dan SOXL 141,7%, dengan hanya 3 hari seperti itu.
+Jika hari naik yang tenang terus berlanjut, tiga kali lipat itu menempel lagi di atas uang yang sudah bertambah.
+Sebaliknya, tahun ini hari seperti itu sudah ada 74 hari.
+Leverage berhasil saat arahnya benar dan gejolaknya kecil.
+Lalu, di pasar yang bergejolak seperti sekarang, apa yang sama sekali tidak boleh dilakukan?
+-결론, 변동성 장세에서 절대 하지 말아야 할 것
+Pertama, saring cerita soal untung besar dari SOXL atau klaim bahwa sekarang titik beli.
+Meski arahnya benar, dalam gejolak seperti sekarang sulit untung tiga kali lipat.
+Kedua, di pasar yang bergejolak hebat seperti sekarang, jangan pegang leverage lama-lama.
+Seperti tahun ini, meski SOXX naik 37,6%, SOXL yang dipegang selama itu tetap rugi.
+Ketiga, jangan bertahan berpatokan pada harga rata-rata beli.
+Mengunci kerugian memang sulit bagi siapa pun, tetapi yang menentukan ke depan bukan harga rata-rata, melainkan uang yang tersisa sekarang.
+Saat pasar naik dengan tenang, SOXL untung lebih banyak, tetapi sekarang bukan pasar seperti itu.
+Jadi, putuskan mau terus pegang atau tidak bukan dari harga rata-rata, tetapi dari apakah gejolaknya mulai mereda.
+Kalau penasaran dengan semikonduktor, lihatlah produk 1 kali lipat.
+Produk 1 kali lipat tetap naik-turun sebesar indeksnya, tetapi tidak ada kerugian akibat perhitungan harian.
+Leverage boleh ditimbang lagi setelah hari dengan gerak lebih dari 3% dalam beberapa bulan terakhir tinggal bisa dihitung dengan jari, seperti 2013 atau 2017.
+Selama itu Anda mungkin melewatkan awal rebound, tetapi bisa menghindari kerugian yang tergerus setiap hari.
+Sekarang saatnya lebih dulu memikirkan cara agar tidak banyak tergerus setiap hari, daripada menebak arah.
+Terima kasih sudah menonton.

@@ -3,3 +3,4 @@
 | 버전 | 날짜 | 바뀐 것 | 파일 |
 |---|---|---|---|
 | v0.1 | 2026-12-01 | 편 시작 — 제목·썸네일 문구 본안 (페르소나 피드 시험 5회차 ✅) · 실험안 2 (시험 안 함) · 제목 숫자 계산 (`recovery_cases.py` v1.0: 지수 20%↑ 하락 뒤 고점 회복 7번 모두 SOXL 손실) · 관련 영상 낱말 표. 사용자 지시 "그럼 그 주제로 제목을 지어봐 …". 대본·영상은 아직. | titles.md · package.json · persona_loop.json · calc/recovery_cases.py · calc/recovery_cases.md · stock/result/related/soxl-hoebok-2026-12-01.md |
+| v0.2 | 2026-12-01 | 사용자 꼴 제목 「반도체 제자리 와도 SOXL 돈 잃는다고? 변동성 장세에 레버리지가 최악인 이유」(원문 '속슬 내 평단 와도'는 사실과 달라 고침) · 썸네일 '반도체 4월→11월 제자리 / 3배 SOXL은 -55%' · 피드 시험 6·7회차 ❌ → 사용자 결정 · calc v1.1 변동성 국면 표 (제자리+높은 변동성 = SOXL 손실 100%) | titles.md · package.json · persona_loop.json · calc/recovery_cases.py · calc/recovery_cases.md |

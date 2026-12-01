@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.0 — 2026-12-01 — 최초. 반도체 지수(^SOX)가 고점에서 N% 넘게 빠졌다가 그 고점을 되찾은 날, SOXL 은 지수 고점 날 값보다 얼마였나 (과거 전부).
+# VERSION: v1.1 — 2026-12-01 — regimes(): 지수가 1년 제자리(±10%)일 때 변동성 세 갈래별 SOXL 결과 + 지수 수익 구간별 (SOXL − 3×지수) — 제목 '변동성 장세에서 레버리지가 최악' 근거 (사용자 지시 "…지금 같은 변동성 장세에서 레버리지가 최악인 이유 이런식으로 해야될 것 같은데…").
+# 이전 v1.0 — 2026-12-01 — 최초. 반도체 지수(^SOX)가 고점에서 N% 넘게 빠졌다가 그 고점을 되찾은 날, SOXL 은 지수 고점 날 값보다 얼마였나 (과거 전부).
 #   사용자 지시 2026-12-01 "그럼 그 주제로 제목을 지어봐 …" — 제목 숫자('과거 7번')를 계산 코드 출력으로 (CLAUDE.md '숫자는 계산 코드 출력만').
 # CHANGELOG
 # | 버전 | 날짜 | 바뀐 것 | 함수 |
 # |---|---|---|---|
+# | v1.1 | 2026-12-01 | 변동성·국면별 1년 구간 표 | regimes · main |
 # | v1.0 | 2026-12-01 | 최초 — fetch(Yahoo 일별 수정 종가) · cases(하락 기준별 회복 사례) · windows(1년 구간 전부) · bound(지수 고점 회복 때 SOXL 상한) | 전부 |
 """
   python3 calc/recovery_cases.py [--out calc/recovery_cases.md]
@@ -28,7 +30,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-VERSION = "v1.0"
+VERSION = "v1.1"
+import math
 HERE = Path(__file__).resolve().parent
 LOG = logging.getLogger("recovery_cases")
 THRESHOLDS = (0.20, 0.25, 0.30, 0.40)   # 지수 고점 대비 하락 기준
@@ -79,6 +82,34 @@ def cases(days, sox, soxl, th):
     return out
 
 
+def regimes(days, sox, soxl):
+    """1년(252일) 구간마다 (지수 수익, SOXL 수익, 지수 실현 변동성 연율). 구간 끝 날까지 값만 씀 (미래 정보 없음)."""
+    lr = [math.log(sox[days[k]] / sox[days[k - 1]]) for k in range(1, len(days))]
+    rows = []
+    for i in range(WINDOW, len(days)):
+        s = sox[days[i]] / sox[days[i - WINDOW]] - 1; x = soxl[days[i]] / soxl[days[i - WINDOW]] - 1
+        v = statistics.pstdev(lr[i - WINDOW:i]) * math.sqrt(252)
+        rows.append((s, x, v))
+    flat = [r for r in rows if abs(r[0]) < 0.10]
+    vs = sorted(r[2] for r in flat); t1, t2 = vs[len(vs) // 3], vs[2 * len(vs) // 3]
+    out = ["## 지수가 1년 동안 제자리(±10% 안)일 때 — 변동성 세 갈래 (구간 수 같게)", "",
+           "| 지수 변동성 (연율) | 구간 | 지수 가운데 | SOXL 가운데 | SOXL 손실 구간 |", "|---|---|---|---|---|"]
+    for lab, f in (("낮음", lambda r: r[2] < t1), ("중간", lambda r: t1 <= r[2] < t2), ("높음", lambda r: r[2] >= t2)):
+        g = [r for r in flat if f(r)]
+        med = lambda k: statistics.median(r[k] for r in g)
+        out.append(f"| {lab} {100*min(r[2] for r in g):.0f}~{100*max(r[2] for r in g):.0f}% | {len(g)} | {100*med(0):+.1f}% | {100*med(1):+.1f}% | {100*sum(r[1]<0 for r in g)/len(g):.0f}% |")
+        LOG.info("[SIGNAL] flat_vol=%s n=%d soxl_median=%.3f loss_share=%.2f", lab, len(g), med(1), sum(r[1] < 0 for r in g) / len(g))
+    out += ["", "## 지수 1년 수익 구간별 — SOXL 과 '지수 × 3' 의 차이", "",
+            "| 지수 1년 | 구간 | SOXL 가운데 | SOXL − 3×지수 (가운데) |", "|---|---|---|---|"]
+    for lo, hi, lab in ((-9, -0.2, "−20% 아래"), (-0.2, -0.1, "−20~−10%"), (-0.1, 0.1, "−10~+10% 제자리"), (0.1, 0.3, "+10~+30%"), (0.3, 99, "+30% 넘게")):
+        g = [r for r in rows if lo <= r[0] < hi]
+        out.append(f"| {lab} | {len(g)} | {100*statistics.median(r[1] for r in g):+.1f}% | {100*statistics.median(r[1]-3*r[0] for r in g):+.1f}%p |")
+    v60 = statistics.pstdev(lr[-60:]) * math.sqrt(252); v20 = statistics.pstdev(lr[-20:]) * math.sqrt(252)
+    LOG.info("[FEATURE] vol_now_60d=%.3f vol_now_20d=%.3f", v60, v20)
+    out += ["", f"- 지금 지수 변동성 (연율): 최근 60거래일 {100*v60:.0f}% · 최근 20거래일 {100*v20:.0f}% — 위 '높음' 갈래의 맨 위({100*max(r[2] for r in flat):.0f}%)보다 높음", ""]
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(HERE / "recovery_cases.md"))
@@ -109,6 +140,7 @@ def main(argv=None) -> int:
     L += [f"## 1년(252거래일) 구간 전부 {n}개", "",
           f"- 지수는 올랐는데 SOXL 은 내린 구간: {a1}개 ({100*a1/n:.1f}%)",
           f"- SOXL 수익률이 지수(1배)보다 낮은 구간: {b1}개 ({100*b1/n:.1f}%)", ""]
+    L += regimes(days, sox, soxl)
     # 지금: 지수 1년 고점 대비, 그 고점을 되찾을 때 SOXL 상한 (하루 1+3r ≤ (1+r)^3 → SOXL 배수 ≤ 지수 배수^3, 수수료 전)
     last = days[-1]; yr = [d for d in days if d > (dt.date.fromisoformat(last) - dt.timedelta(days=365)).isoformat()]
     hi = max(yr, key=lambda d: sox[d]); m = sox[hi] / sox[last]; cap = soxl[last] * m ** 3

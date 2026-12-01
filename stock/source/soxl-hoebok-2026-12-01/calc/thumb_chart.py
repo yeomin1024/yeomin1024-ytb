@@ -1,66 +1,64 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSION: v1.1 — 2026-12-01 — 글 자리: '6월 고점'·'고점 회복' 을 노란 점선 위 오른쪽 칸으로 (위 보조 문구·예상 점선과 겹침).
-# 이전 v1.0 — 2026-12-01 — 최초. 사용자 지시 2026-12-01 "썸네일도 전 영상처럼 만들어봐" — 앞 SOXL 편 thumbnail_4 꼴(calc/thumb_chart.py → SVG 차트, 글자는 thumb.mjs).
-#   실제 SOXX·SOXL 수정 종가 (6-22 = 100 · Yahoo) 선 · 6월 고점 노란 점선 · 예상 점선(값이 아닌 그림): SOXX 는 고점까지 · SOXL 은 위로 가다 '?' (영상의 답 '절반 정도'는 글로 쓰지 않음).
-#   글: 위 왼쪽 보조 '6월 고점에 물렸는데…' · 선 끝 'SOXX -37%' 'SOXL -87%' · 아래 2줄 = package.json thumb_main '반도체 다 회복하면 / 3배 SOXL은?'.
-#   출력 ../images/TH-CODE.svg · ../thumbnails/thumbnail_1.json → node video/render/thumb.mjs → thumbnail_1.jpg. ※ 연구·교육용 — 투자 권유 아님.
+# VERSION: v2.0 — 2026-12-01 — 사용자 지시 "주식시장 6.3%면 복구 SOXL은 659%? / 지금 레버리지가 최악인 이유 이렇게하고 왼쪽 주식시장, 오른쪽 SOXL로 다시해":
+#   앞 편 thumbnail_4 꼴 반 나눔 — 왼쪽 주식시장(SPY · 10-06 고점 = 100) · 오른쪽 SOXL(06-22 고점 = 100) · 같은 기간 06-22 ~ 11-30 실제 수정 종가 선 ·
+#   두 칸 같은 눈금(0~104) · 고점 = 노란 점선 · 지금 = 노란 점 · 차트 밑 띠 (주식시장 -6% → +6.3%면 복구 · SOXL -87% → +659%?) · 아래 2줄 = 제목 뒷부분 '지금 레버리지가 / 최악인 이유'.
+# 이전 v1.1 — 2026-12-01 — 한 칸 차트 (SOXX·SOXL · 예상 점선 · '반도체 다 회복하면 / 3배 SOXL은?').
+#   출력 ../images/TH-CODE2.svg · ../thumbnails/thumbnail_1.json → node video/render/thumb.mjs → thumbnail_1.jpg. ※ 연구·교육용 — 투자 권유 아님.
 import json, time, urllib.request, urllib.parse, datetime as dt, logging
 from pathlib import Path
 EP = Path(__file__).resolve().parents[1]; LOG = logging.getLogger("thumb"); logging.basicConfig(level="INFO", format="%(message)s")
-W, H = 1280, 720; X0, X1, XP = 50, 1220, 800; YT, YB = 95, 425; UP, DOWN, YEL, TEAL = "#FF2A2A", "#2F7BFF", "#FFD400", "#22C7B0"
+W, H = 1280, 720; UP, DOWN, YEL = "#FF2A2A", "#2F7BFF", "#FFD400"
 def fetch(sym):
-    u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?period1=1767225600&period2={int(time.time())}&interval=1d"
+    u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?period1=1735689600&period2={int(time.time())}&interval=1d"
     r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))["chart"]["result"][0]
     return {dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat(): a for t, a in zip(r["timestamp"], r["indicators"]["adjclose"][0]["adjclose"]) if a}
-x, l = fetch("SOXX"), fetch("SOXL"); d = [k for k in sorted(set(x) & set(l)) if "2026-06-22" <= k <= "2026-11-30"]
-sx = [100 * x[k] / x[d[0]] for k in d]; sl = [100 * l[k] / l[d[0]] for k in d]
-X = lambda i: X0 + i * (XP - X0) / (len(d) - 1); Y = lambda v: YB - v * (YB - YT) / 105
-pts = lambda s, a, b: " ".join(f"{X(i):.1f},{Y(s[i]):.1f}" for i in range(a, b + 1))
-i20, i23 = d.index("2026-11-20"), d.index("2026-11-23")
-ex, el_ = sx[-1], sl[-1]
-LOG.info("[DATA] days=%d soxx_now=%.1f soxl_now=%.1f low=%.1f", len(d), ex, el_, min(sl))
-# 예상 점선 (그림): SOXX 는 고점 100 까지 · SOXL 은 위로 가다 멈춤 — 오르내리는 모양 (값 아님)
-def wav(y0, y1, n, amp):
-    out = []
-    for k in range(n + 1):
-        f = k / n; xx = XP + f * (X1 - 70 - XP); yy = y0 + (y1 - y0) * f + (amp if k % 2 else -amp) * (1 - f * 0.3) * (0 if k in (0, n) else 1)
-        out.append(f"{xx:.1f},{yy:.1f}")
-    return " ".join(out)
-px = wav(Y(ex), Y(100), 10, 10); pl = wav(Y(el_), Y(50), 10, 26)
-qx, qy = X1 - 70, Y(50)
+spy, sx = fetch("SPY"), fetch("SOXL")
+d_all = sorted(set(spy) & set(sx)); win = d_all[-252:]
+hs = max(win, key=lambda k: spy[k]); hx = max(win, key=lambda k: sx[k]); last = d_all[-1]
+d = [k for k in d_all if "2026-06-22" <= k <= last]
+ps = [100 * spy[k] / spy[hs] for k in d]; px = [100 * sx[k] / sx[hx] for k in d]
+dd_s, need_s = spy[last] / spy[hs] - 1, spy[hs] / spy[last] - 1; dd_x, need_x = sx[last] / sx[hx] - 1, sx[hx] / sx[last] - 1
+LOG.info("[DATA] spy_high=%s dd=%.4f need=%.4f soxl_high=%s dd=%.4f need=%.4f days=%d", hs, dd_s, need_s, hx, dd_x, need_x, len(d))
+class Panel:
+    def __init__(s, x0, x1, lo, hi): s.x0, s.x1, s.lo, s.hi, s.yt, s.yb = x0, x1, lo, hi, 105, 345
+    def X(s, i): return s.x0 + i * (s.x1 - s.x0) / (len(d) - 1)
+    def Y(s, v): return s.yb - (v - s.lo) * (s.yb - s.yt) / (s.hi - s.lo)
+    def pts(s, v, a, b): return " ".join(f"{s.X(i):.1f},{s.Y(v[i]):.1f}" for i in range(a, b + 1))
+L, R = Panel(50, 600, 0, 104), Panel(690, 1230, 0, 104)   # 같은 눈금 — 왼쪽만 늘리면 6% 하락이 폭락처럼 보임
+def colored(P, v):   # 오르면 빨강 · 내리면 파랑 — 구간을 같은 방향끼리 묶어서
+    out, a = [], 0
+    for i in range(1, len(v)):
+        up = v[i] >= v[i - 1]
+        if i == len(v) - 1 or (v[i + 1] >= v[i]) != up:
+            out.append(f'<polyline points="{P.pts(v, a, i)}" fill="none" stroke="{UP if up else DOWN}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'); a = i
+    return "".join(out)
+def panel_svg(P, v, hi_i):
+    return f'''<line x1="{P.x0}" y1="{P.Y(100):.1f}" x2="{P.x1}" y2="{P.Y(100):.1f}" stroke="{YEL}" stroke-width="3" stroke-dasharray="10 8"/>
+{colored(P, v)}<circle cx="{P.X(len(v)-1):.1f}" cy="{P.Y(v[-1]):.1f}" r="9" fill="{YEL}" stroke="#000" stroke-width="2"/>'''
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f17"/><stop offset="1" stop-color="#000"/></linearGradient>
-<linearGradient id="aB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{DOWN}" stop-opacity="0.25"/><stop offset="1" stop-color="{DOWN}" stop-opacity="0"/></linearGradient>
-<filter id="g1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="g2" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.96"/></linearGradient></defs>
-<rect width="{W}" height="{H}" fill="url(#bg)"/>
-<rect x="{XP}" width="{W-XP}" height="440" fill="#1a0006" opacity="0.3"/>
-{''.join(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#1d2432" stroke-width="1"/>' for y in range(100, 430, 45))}
-<line x1="{X0}" y1="{Y(100):.1f}" x2="{X1}" y2="{Y(100):.1f}" stroke="{YEL}" stroke-width="3" stroke-dasharray="10 8"/>
-<line x1="{XP}" y1="80" x2="{XP}" y2="430" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 6" opacity="0.5"/>
-<path d="M{X0},{Y(sl[0]):.1f} L{pts(sl,0,len(d)-1).replace(' ',' L')} L{XP},{YB} L{X0},{YB} Z" fill="url(#aB)"/>
-<polyline points="{pts(sx,0,len(d)-1)}" fill="none" stroke="{TEAL}" stroke-width="5" stroke-linejoin="round" filter="url(#g1)"/>
-<polyline points="{pts(sl,0,i20)}" fill="none" stroke="{DOWN}" stroke-width="7" stroke-linejoin="round" filter="url(#g1)"/>
-<polyline points="{pts(sl,i20,i23)}" fill="none" stroke="{UP}" stroke-width="7" stroke-linejoin="round" filter="url(#g1)"/>
-<polyline points="{pts(sl,i23,len(d)-1)}" fill="none" stroke="{DOWN}" stroke-width="7" stroke-linejoin="round" filter="url(#g1)"/>
-<polyline points="{px}" fill="none" stroke="{TEAL}" stroke-width="5" stroke-dasharray="8 8" stroke-linecap="round"/>
-<polyline points="{pl}" fill="none" stroke="{UP}" stroke-width="6" stroke-dasharray="8 8" stroke-linecap="round"/>
-<circle cx="{XP}" cy="{Y(el_):.1f}" r="9" fill="{YEL}" stroke="#000" stroke-width="2"/>
-<circle cx="{XP}" cy="{Y(ex):.1f}" r="7" fill="{YEL}" stroke="#000" stroke-width="2"/>
+<rect width="{W}" height="{H}" fill="url(#bg)"/><rect x="640" width="640" height="{H}" fill="#1a0006" opacity="0.35"/>
+{''.join(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#1d2432" stroke-width="1"/>' for y in range(105, 350, 48))}
+{panel_svg(L, ps, d.index(hs) if hs in d else 0)}
+{panel_svg(R, px, 0)}
+<rect x="40" y="362" width="570" height="74" rx="12" fill="#121824" stroke="#26303f" stroke-width="1.5"/>
+<rect x="680" y="362" width="560" height="74" rx="12" fill="#121824" stroke="#26303f" stroke-width="1.5"/>
 <rect x="0" y="440" width="{W}" height="26" fill="url(#fade)"/><rect x="0" y="465" width="{W}" height="{H-465}" fill="#000" opacity="0.96"/>
+<line x1="640" y1="0" x2="640" y2="446" stroke="#ffffff" stroke-width="3" opacity="0.85" filter="url(#g2)"/>
 </svg>'''
-(EP / "images" / "TH-CODE.svg").write_text(svg, encoding="utf-8")
+(EP / "images" / "TH-CODE2.svg").write_text(svg, encoding="utf-8")
 blk = lambda box, lines, al="left", st=4, _="": {"kind": "lines", "box": box, "align": al, "valign": "center", "stroke": st, "lines": lines, "_": _}
-cfg = {"_설명": "calc/thumb_chart.py v1.0 — 실제 SOXX·SOXL 수정 종가 6-22=100 · 예상 점선 = 그림 · 아래 2줄 = package thumb_main", "out": "thumbnail_1.jpg", "size": [W, H],
-       "images": [{"src": "../images/TH-CODE.svg", "box": [0, 0, W, H]}],
-       "blocks": [blk([30, 8, 560, 74], [[["6월 고점에 물렸는데…", "W"]]], _="보조 문구"),
-                  blk([XP + 16, int(Y(100)) - 54, 200, 46], [[["6월 고점", "Y"]]], st=3),
-                  blk([560, int(Y(ex)) - 78, 230, 56], [[["SOXX ", "G"], [f"-{100-ex:.0f}%", "W"]]], st=3),
-                  blk([560, int(Y(el_)) - 84, 230, 56], [[["SOXL ", "#2F7BFF"], [f"-{100-el_:.0f}%", "W"]]], st=3),
-                  blk([X1 - 230, int(Y(100)) - 54, 210, 46], [[["고점 회복", "G"]]], al="right", st=3),
-                  blk([int(qx) - 10, int(qy) - 70, 90, 110], [[["?", "Y"]]], al="center", st=5),
-                  blk([28, 470, 1224, 118], [[["반도체 ", "W"], ["다 회복하면", "Y"]]], st=6, _="줄 1"),
-                  blk([28, 592, 1010, 120], [[["3배 SOXL", "R"], ["은?", "W"]]], st=6, _="줄 2 · 오른쪽 아래 18% 비움")]}
+r = lambda v: f"{abs(v) * 100:.0f}"
+cfg = {"_설명": "calc/thumb_chart.py v2.0 — 왼쪽 주식시장(SPY 10-06 고점=100) · 오른쪽 SOXL(06-22 고점=100) · 06-22~11-30 실제 수정 종가 · 띠 숫자 = 계산 · 아래 2줄 = 제목 뒷부분",
+       "out": "thumbnail_1.jpg", "size": [W, H], "images": [{"src": "../images/TH-CODE2.svg", "box": [0, 0, W, H]}],
+       "blocks": [blk([40, 8, 400, 82], [[["주식시장", "W"]]], _="왼쪽 머리"),
+                  blk([680, 8, 300, 82], [[["SOXL", "Y"]]], _="오른쪽 머리"),
+                  blk([52, 368, 546, 62], [[[f"-{r(dd_s)}%", "#2F7BFF"], [" → ", "W"], [f"+{need_s*100:.1f}%", "R"], ["면 복구", "W"]]], al="center", st=0),
+                  blk([692, 368, 536, 62], [[[f"-{r(dd_x)}%", "#2F7BFF"], [" → ", "W"], [f"+{need_x*100:.0f}%", "R"], ["?", "Y"]]], al="center", st=0),
+                  blk([28, 470, 1224, 118], [[["지금 ", "W"], ["레버리지", "Y"], ["가", "W"]]], st=6, _="줄 1 — 제목 뒷부분"),
+                  blk([28, 592, 1010, 120], [[["최악", "R"], ["인 이유", "W"]]], st=6, _="줄 2 · 오른쪽 아래 18% 비움")]}
 (EP / "thumbnails" / "thumbnail_1.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
-LOG.info("[DONE] svg=images/TH-CODE.svg json=thumbnails/thumbnail_1.json soxx=-%.1f%% soxl=-%.1f%%", 100 - ex, 100 - el_)
+LOG.info("[DONE] svg=images/TH-CODE2.svg spy=-%.1f%% need=+%.1f%% soxl=-%.1f%% need=+%.1f%%", -dd_s * 100, need_s * 100, -dd_x * 100, need_x * 100)

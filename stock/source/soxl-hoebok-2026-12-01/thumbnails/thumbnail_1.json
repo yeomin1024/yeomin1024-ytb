@@ -1,0 +1,205 @@
+{
+ "_설명": "calc/thumb_chart.py v1.0 — 실제 SOXX·SOXL 수정 종가 6-22=100 · 예상 점선 = 그림 · 아래 2줄 = package thumb_main",
+ "out": "thumbnail_1.jpg",
+ "size": [
+  1280,
+  720
+ ],
+ "images": [
+  {
+   "src": "../images/TH-CODE.svg",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "lines",
+   "box": [
+    30,
+    8,
+    560,
+    74
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 4,
+   "lines": [
+    [
+     [
+      "6월 고점에 물렸는데…",
+      "W"
+     ]
+    ]
+   ],
+   "_": "보조 문구"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    816,
+    56,
+    200,
+    46
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 3,
+   "lines": [
+    [
+     [
+      "6월 고점",
+      "Y"
+     ]
+    ]
+   ],
+   "_": ""
+  },
+  {
+   "kind": "lines",
+   "box": [
+    560,
+    148,
+    230,
+    56
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 3,
+   "lines": [
+    [
+     [
+      "SOXX ",
+      "G"
+     ],
+     [
+      "-37%",
+      "W"
+     ]
+    ]
+   ],
+   "_": ""
+  },
+  {
+   "kind": "lines",
+   "box": [
+    560,
+    299,
+    230,
+    56
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 3,
+   "lines": [
+    [
+     [
+      "SOXL ",
+      "#2F7BFF"
+     ],
+     [
+      "-87%",
+      "W"
+     ]
+    ]
+   ],
+   "_": ""
+  },
+  {
+   "kind": "lines",
+   "box": [
+    990,
+    56,
+    210,
+    46
+   ],
+   "align": "right",
+   "valign": "center",
+   "stroke": 3,
+   "lines": [
+    [
+     [
+      "고점 회복",
+      "G"
+     ]
+    ]
+   ],
+   "_": ""
+  },
+  {
+   "kind": "lines",
+   "box": [
+    1140,
+    197,
+    90,
+    110
+   ],
+   "align": "center",
+   "valign": "center",
+   "stroke": 5,
+   "lines": [
+    [
+     [
+      "?",
+      "Y"
+     ]
+    ]
+   ],
+   "_": ""
+  },
+  {
+   "kind": "lines",
+   "box": [
+    28,
+    470,
+    1224,
+    118
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 6,
+   "lines": [
+    [
+     [
+      "반도체 ",
+      "W"
+     ],
+     [
+      "다 회복하면",
+      "Y"
+     ]
+    ]
+   ],
+   "_": "줄 1"
+  },
+  {
+   "kind": "lines",
+   "box": [
+    28,
+    592,
+    1010,
+    120
+   ],
+   "align": "left",
+   "valign": "center",
+   "stroke": 6,
+   "lines": [
+    [
+     [
+      "3배 SOXL",
+      "R"
+     ],
+     [
+      "은?",
+      "W"
+     ]
+    ]
+   ],
+   "_": "줄 2 · 오른쪽 아래 18% 비움"
+  }
+ ]
+}

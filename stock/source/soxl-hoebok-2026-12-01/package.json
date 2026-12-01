@@ -32,5 +32,9 @@
  "prev_title_v3": {
   "title": "반도체 +55%면 복구, SOXL은 +659%? 변동성 장세에 레버리지가 최악인 이유",
   "why": "8·9회차 ❌ — 사용자 지시 2026-12-01 \"반도체 말고 SPY로 계산해 그냥 내말대로 주식시장으로 변경해\""
- }
+ },
+ "thumb_why": "사용자 지시 2026-12-01 \"썸네일도 전 영상처럼 만들어봐\" — 썸네일 1 = 코드 차트 (calc/thumb_chart.py v1.1 → images/TH-CODE.svg → thumbnails/thumbnail_1.json → thumb.mjs) · 실제 SOXX·SOXL 수정 종가 6-22=100 · 예상 점선은 그림",
+ "thumbnails": [
+  "thumbnails/thumbnail_1.jpg"
+ ]
 }

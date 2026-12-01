@@ -9,3 +9,4 @@
 | v0.5 | 2026-12-01 | 대본 v1 (흐름 v0.2 + 결론 = 지금은 레버리지 대신 확인할 것 · 사용자 지시) · research.md · calc v1.7 · 이탈·반론 각 5회차 — 반론 상 0·중 2 · 이탈 끄고 싶은 줄 2 → 사용자 결정 | soxl-hoebok-2026-12-01.txt · research.md · calc · persona_loop.json |
 | v0.6 | 2026-12-01 | 대본 v2 — 사용자 뼈대(도입 → 하루 3배 함정 → 지금 출렁임 → 통하는 때 → 하지 말아야 할 것) · SOXX 1배 비교 · calc/soxx_vs_soxl.py v1.1 · 이탈·반론 6~8회차 (반론 상 0 · 중 5 — 사용자 확인) | soxl-hoebok-2026-12-01.txt · calc/soxx_vs_soxl.* · persona_loop.json |
 | v0.7 | 2026-12-01 | 음성 준비 — tts_lexicon.tsv v1.0 (티커·소수점·발음) · 판 음성 줄 studio/state/tts_queue.json (전체) · 2줄 '속슬, SOXL은' → 'SOXL은'(음성 겹침) · 그림 요청 images_chatgpt.md (썸네일 3 + 장면 5) | tts_lexicon.tsv · images_chatgpt.md · studio/state/tts_queue.json |
+| v0.8 | 2026-12-01 | 그림 요청 v2.0 — 올린 SOXL 편과 같은 다큐 재연 꼴 (배경판 6 · 물건 시트 3 · 실루엣 시트 2 · 휴대폰은 앞 편 OBJ-02 다시 씀 · 썸네일은 코드 차트) — v1(2D 비유 8장) 버림 | images_chatgpt.md |

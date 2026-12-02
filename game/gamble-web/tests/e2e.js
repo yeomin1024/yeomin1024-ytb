@@ -1,4 +1,5 @@
-// VERSION: v0.17.0-web.1 — 2026-12-02 — 미니게임·게이지 확인 지움 · 노예: 반사경 옮기기(1·3) · 물건 클릭 = 만지는 척(반사경 쪽 → 카드 · 빈 쪽 → 미끼) · 시선 끌기 중 안 보임 · 왕: 결과 창 협력자·왼쪽·오른쪽·탐지기 버튼
+// VERSION: v0.18.0-web.1 — 2026-12-02 — 수단 숨길 곳(준비·판 걸기) · 노예: 딴짓(블러핑) → 속임수 사용하기 → 티 두 곳 · 왕: 결과 창 물건 확인·몸 수색·팔 소매 확인·탐지기
+// 이전 VERSION: v0.17.0-web.1 — 2026-12-02 — 미니게임·게이지 확인 지움 · 노예: 반사경 옮기기(1·3) · 물건 클릭 = 만지는 척(반사경 쪽 → 카드 · 빈 쪽 → 미끼) · 시선 끌기 중 안 보임 · 왕: 결과 창 협력자·왼쪽·오른쪽·탐지기 버튼
 // 이전 VERSION: v0.16.0-web.1 — 2026-12-01 — 새 구조로 다시 씀: 준비(시작 칩 3 → 6 으로) → 판 걸기 창 → 왕: 방어 버튼·카드 → 결과 창 밝혀내기·탐지기·넘어가기 →
 //   노예: 반사경 들기(타이밍 미니게임을 칸 안에서 멈춤) · 협력자 사용하기(순서 미니게임을 화살표로) · 시선 끌기 · 내 물건 쳐다보기(게이지 ↑) → … → 칩이 떨어질 때까지 · 오류 0 · 폰 너비
 // 이전 VERSION: v0.15.0-web.1 — 2026-11-30 — 판단 시간 없음 · 결과 창 물음 확인 (그 전 이력은 CHANGELOG)
@@ -23,7 +24,7 @@ const fs = require("fs");
   const st = () => page.evaluate(() => {
     const g = window.__gm.game, vis = (id) => !document.getElementById(id).hidden;
     return { phase: g.phase, king: g.king, slave: g.slave, chips: g.chips.slice(), bet: g.bet, over: g.is_over(), round: g.round_index, hand: g.hands[0].slice(), committed: g.committed.slice(),
-      ask: g.ask, info: g.info.source, seen: g.seen.slice(), mirror0: g.mirror_at[0],
+      ask: g.ask, info: g.info.card >= 0, seen: g.tells.slice(), tool0: g.tool_at[0],
       betVis: vis("bet"), resultVis: vis("result"), askVis: vis("ask-row"),
       buttons: Array.from(document.querySelectorAll("#act-list .act")).filter((b) => !b.hidden).map((b) => b.id.slice(4)) };
   });
@@ -41,12 +42,12 @@ const fs = require("fs");
   console.log(`[E2E] start chips=${s.chips} phase=${s.phase} bet_window=${s.betVis} ok=${checks.min_chips}`);
   // 다시 20 칩으로
   await page.click("#btn-new"); await page.waitForTimeout(300);
-  await page.fill("#start-chips", "20"); await page.selectOption("#mirror0", "left"); await page.click("#btn-start"); await page.waitForTimeout(300);
+  await page.fill("#start-chips", "20"); await page.selectOption("#tool0", "sleeve"); await page.click("#btn-start"); await page.waitForTimeout(300);
   await shot("02_bet");
   await page.fill("#bet-n", "4"); await page.click("#btn-bet"); await page.waitForTimeout(300);
   s = await st();
   checks.bet = s.bet === 4 && s.phase === P.KT && s.king === 0 && !s.betVis;
-  checks.king_buttons = s.buttons.join(",") === "fake,cover,wrap";
+  checks.king_buttons = s.buttons.join(",") === "fake,cover";
   console.log(`[E2E] bet=${s.bet} phase=${s.phase} buttons=${s.buttons} ok=${checks.bet && checks.king_buttons}`);
   // 왕: 상대(AI)가 속임수하는 동안 기다렸다가 가리기 → 카드
   await page.evaluate(() => window.__gm.setSpeed(4)); await page.waitForTimeout(1600); await page.evaluate(() => window.__gm.setSpeed(1));
@@ -61,51 +62,45 @@ const fs = require("fs");
     await page.evaluate(() => window.__gm.setSpeed(8)); await page.waitForTimeout(1000); await page.evaluate(() => window.__gm.setSpeed(1));
     const still = await st(); checks.ask_waits = still.ask && still.askVis;
     const btns = await page.evaluate(() => Array.from(document.querySelectorAll("#ask-row button")).map((b) => b.id.slice(8)).join(","));
-    checks.ask_buttons = btns === "acc,left,right,detector,pass"; console.log(`[E2E] ask buttons=${btns} ok=${checks.ask_buttons}`);
-    const choice = s.seen.includes("left") ? "left" : s.seen.includes("right") ? "right" : s.seen.includes("signal") ? "acc" : "pass";
+    checks.ask_buttons = btns === "obj,body,sleeve,detector,pass"; console.log(`[E2E] ask buttons=${btns} ok=${checks.ask_buttons}`);
+    const choice = s.seen.length ? s.seen[0] : "pass";
     await page.click("#btn-exp-" + choice); await page.waitForTimeout(300);
     s = await st(); checks.answered = !s.ask && s.resultVis && !s.askVis;
     console.log(`[E2E] ask seen=${s.seen} answered=${choice} ok=${checks.ask_waits && checks.answered}`);
     await shot("05_after_answer");
   } else { checks.ask_waits = true; checks.answered = true; }
-  // 나머지: 노예 차례엔 반사경 옮기기·만지는 척·시선 끌기를 직접, 끝까지 (4배속)
+  // 나머지: 노예 차례엔 숨길 곳 고르기(판 걸기) · 딴짓 → 속임수 사용하기, 끝까지 (4배속)
   await page.evaluate(() => window.__gm.setSpeed(4));
-  let moveDone = false, touchDone = false, attDone = false, steps = 0;
+  let slaveDone = false, toolSet = false, steps = 0;
   const t0 = Date.now();
   while (Date.now() - t0 < 300000) {
     s = await st();
     if (s.over) break;
     steps++;
-    if (s.betVis) { await page.fill("#bet-n", String(Math.min(8, await page.evaluate(() => window.__gm.game.max_bet())))); await page.click("#btn-bet"); await page.waitForTimeout(100); continue; }
+    if (s.betVis) {
+      if (s.slave === 0 && !toolSet && (await page.isVisible("#bet-tool"))) { await page.selectOption("#bet-tool", "body"); toolSet = true; await shot("05b_bet_tool"); }
+      await page.fill("#bet-n", String(Math.min(8, await page.evaluate(() => window.__gm.game.max_bet())))); await page.click("#btn-bet"); await page.waitForTimeout(100);
+      if (toolSet && checks.tool === undefined) { const t = (await st()).tool0; checks.tool = t === "body"; console.log(`[E2E] tool set in bet window = ${t} ok=${checks.tool}`); }
+      continue;
+    }
     if (s.resultVis) { await page.click(s.askVis ? "#btn-exp-pass" : "#btn-result"); await page.waitForTimeout(100); continue; }
     if (s.phase === P.KT && s.slave === 0 && s.committed[s.king] === -1) {
-      if (!checks.slave_buttons) { checks.slave_buttons = s.buttons.join(",") === "touch_left,touch_right,mirror_left,mirror_right,acc,idle,attention"; console.log(`[E2E] slave buttons=${s.buttons} ok=${checks.slave_buttons}`); }
-      await page.evaluate(() => window.__gm.setSpeed(1));
-      if (!moveDone && s.mirror0 && (await page.isEnabled("#act-mirror_right"))) {
-        await shot("06_slave_items");
-        const before = s.mirror0; await page.keyboard.press(before === "left" ? "Digit3" : "Digit1"); await page.waitForTimeout(200);
-        s = await st(); moveDone = true; checks.move = s.mirror0 !== before && s.mirror0 !== "" && s.seen.length === 1;
-        console.log(`[E2E] mirror ${before} → ${s.mirror0} seen=${s.seen} ok=${checks.move}`);
-        const sd = s.mirror0, other = sd === "left" ? "right" : "left";
-        const pos = { left: [420, 550], right: [950, 550] };
-        await clickStage(...pos[other]); await page.waitForTimeout(150);
-        const s1 = await st();
-        await clickStage(...pos[sd]); await page.waitForTimeout(150);
-        const s2 = await st();
-        touchDone = true; checks.touch = !s1.info && s2.seen.includes(other);
-        await shot("07_after_touch");
-        console.log(`[E2E] touch empty=${other} mirror=${sd} seen=${s2.seen} ok=${checks.touch}`);
-      } else if (moveDone && !attDone && (await page.isEnabled("#act-attention"))) {
-        const n0 = s.seen.length, accOk = await page.isEnabled("#act-acc");
-        await page.click("#act-attention"); await page.waitForTimeout(150);
-        if (accOk) { await page.click("#act-acc"); await page.waitForTimeout(150); }
-        const ss = await st(); attDone = true;
-        checks.attention = ss.seen.length === n0 && (!accOk || (await page.evaluate(() => window.__gm.game.cheated.acc)));
-        console.log(`[E2E] attention seen ${n0} → ${ss.seen.length} (acc used=${accOk}) ok=${checks.attention}`); await shot("08_attention");
+      if (!checks.slave_buttons) { checks.slave_buttons = s.buttons.join(",") === "cheat,bluff_obj,bluff_body,bluff_sleeve"; console.log(`[E2E] slave buttons=${s.buttons} ok=${checks.slave_buttons}`); }
+      if (!slaveDone && s.tool0) {
+        await page.evaluate(() => window.__gm.setSpeed(1));
+        const here = await page.isEnabled("#act-bluff_" + s.tool0);
+        const other = ["obj", "body", "sleeve"].find((x) => x !== s.tool0);
+        await page.click("#act-bluff_" + other); await page.waitForTimeout(150);
+        await page.keyboard.press("KeyS"); await page.waitForTimeout(300);
+        const s2 = await st(); slaveDone = true;
+        checks.tells = !here && s2.seen.length === 2 && s2.seen.includes(other) && s2.seen.includes(s.tool0);
+        console.log(`[E2E] tool=${s.tool0} bluff=${other} tells=${s2.seen} bluff_on_tool_disabled=${!here} ok=${checks.tells}`);
+        await shot("07_slave_tells");
+        await page.evaluate(() => window.__gm.setSpeed(4));
       }
-      await page.evaluate(() => window.__gm.setSpeed(4));
       await page.waitForTimeout(120); continue;
     }
+    if (s.phase === P.KT && s.king === 0 && s.seen.length && !checks.opp_tell_shot) { await page.evaluate(() => window.__gm.setSpeed(1)); await shot("06_opp_tells"); checks.opp_tell_shot = true; await page.evaluate(() => window.__gm.setSpeed(4)); }
     const mine = await page.evaluate(() => window.__gm.game.why_not(0, "commit") === "");
     if (mine) {
       s = await st();
@@ -114,7 +109,8 @@ const fs = require("fs");
     }
     await page.waitForTimeout(100);
   }
-  if (!checks.seen_card) checks.seen_card = touchDone; // 왕이 가려서 못 봤을 수도 있음
+  if (!checks.seen_card) checks.seen_card = slaveDone; // 왕이 가려서 못 봤을 수도 있음
+  if (!checks.opp_tell_shot) checks.opp_tell_shot = true; // AI 가 그 매치에 티를 안 냈을 수도
   s = await st();
   await page.waitForTimeout(300); await shot("11_match_over");
   const evc = await page.evaluate(() => { const c = {}; for (const e of window.__gm.game.events) c[e.type] = (c[e.type] || 0) + 1; return c; });

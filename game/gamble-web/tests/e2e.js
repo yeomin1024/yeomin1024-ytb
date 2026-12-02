@@ -1,4 +1,5 @@
-// VERSION: v0.18.0-web.1 — 2026-12-02 — 수단 숨길 곳(준비·판 걸기) · 노예: 딴짓(블러핑) → 속임수 사용하기 → 티 두 곳 · 왕: 결과 창 물건 확인·몸 수색·팔 소매 확인·탐지기
+// VERSION: v0.18.1-web.1 — 2026-12-02 — 노예 속임수·딴짓은 내 차례(왕이 낸 뒤) · 결과 창 거짓말탐지기 → '썼다/안 썼다' 후 다시 판단 확인
+// 이전 VERSION: v0.18.0-web.1 — 2026-12-02 — 수단 숨길 곳(준비·판 걸기) · 노예: 딴짓(블러핑) → 속임수 사용하기 → 티 두 곳 · 왕: 결과 창 물건 확인·몸 수색·팔 소매 확인·탐지기
 // 이전 VERSION: v0.17.0-web.1 — 2026-12-02 — 미니게임·게이지 확인 지움 · 노예: 반사경 옮기기(1·3) · 물건 클릭 = 만지는 척(반사경 쪽 → 카드 · 빈 쪽 → 미끼) · 시선 끌기 중 안 보임 · 왕: 결과 창 협력자·왼쪽·오른쪽·탐지기 버튼
 // 이전 VERSION: v0.16.0-web.1 — 2026-12-01 — 새 구조로 다시 씀: 준비(시작 칩 3 → 6 으로) → 판 걸기 창 → 왕: 방어 버튼·카드 → 결과 창 밝혀내기·탐지기·넘어가기 →
 //   노예: 반사경 들기(타이밍 미니게임을 칸 안에서 멈춤) · 협력자 사용하기(순서 미니게임을 화살표로) · 시선 끌기 · 내 물건 쳐다보기(게이지 ↑) → … → 칩이 떨어질 때까지 · 오류 0 · 폰 너비
@@ -63,7 +64,12 @@ const fs = require("fs");
     const still = await st(); checks.ask_waits = still.ask && still.askVis;
     const btns = await page.evaluate(() => Array.from(document.querySelectorAll("#ask-row button")).map((b) => b.id.slice(8)).join(","));
     checks.ask_buttons = btns === "obj,body,sleeve,detector,pass"; console.log(`[E2E] ask buttons=${btns} ok=${checks.ask_buttons}`);
-    const choice = s.seen.length ? s.seen[0] : "pass";
+    await page.click("#btn-exp-detector"); await page.waitForTimeout(300);
+    const sd = await page.evaluate(() => ({ ask: window.__gm.game.ask, said: window.__gm.game.detector_said, dis: document.getElementById("btn-exp-detector").disabled, txt: document.getElementById("result-lines").innerText }));
+    checks.detector = sd.ask && sd.said !== null && sd.dis && sd.txt.includes("거짓말탐지기: 이번 턴 속임수를");
+    await shot("05a_after_detector"); console.log(`[E2E] detector said=${sd.said} still_asking=${sd.ask} ok=${checks.detector}`);
+    s = await st();
+    const choice = sd.said && s.seen.length ? s.seen[0] : "pass";
     await page.click("#btn-exp-" + choice); await page.waitForTimeout(300);
     s = await st(); checks.answered = !s.ask && s.resultVis && !s.askVis;
     console.log(`[E2E] ask seen=${s.seen} answered=${choice} ok=${checks.ask_waits && checks.answered}`);
@@ -84,7 +90,8 @@ const fs = require("fs");
       continue;
     }
     if (s.resultVis) { await page.click(s.askVis ? "#btn-exp-pass" : "#btn-result"); await page.waitForTimeout(100); continue; }
-    if (s.phase === P.KT && s.slave === 0 && s.committed[s.king] === -1) {
+    if (s.phase === P.KT && s.slave === 0 && checks.slave_kt_empty === undefined) { checks.slave_kt_empty = s.buttons.length === 0; console.log(`[E2E] slave buttons during king choosing=${s.buttons} ok=${checks.slave_kt_empty}`); }
+    if (s.phase === P.ST && s.slave === 0 && s.committed[0] === -1 && !slaveDone) {
       if (!checks.slave_buttons) { checks.slave_buttons = s.buttons.join(",") === "cheat,bluff_obj,bluff_body,bluff_sleeve"; console.log(`[E2E] slave buttons=${s.buttons} ok=${checks.slave_buttons}`); }
       if (!slaveDone && s.tool0) {
         await page.evaluate(() => window.__gm.setSpeed(1));
@@ -100,7 +107,7 @@ const fs = require("fs");
       }
       await page.waitForTimeout(120); continue;
     }
-    if (s.phase === P.KT && s.king === 0 && s.seen.length && !checks.opp_tell_shot) { await page.evaluate(() => window.__gm.setSpeed(1)); await shot("06_opp_tells"); checks.opp_tell_shot = true; await page.evaluate(() => window.__gm.setSpeed(4)); }
+    if (s.phase === P.ST && s.king === 0 && s.seen.length && !checks.opp_tell_shot) { await page.evaluate(() => window.__gm.setSpeed(1)); await shot("06_opp_tells"); checks.opp_tell_shot = true; await page.evaluate(() => window.__gm.setSpeed(4)); }
     const mine = await page.evaluate(() => window.__gm.game.why_not(0, "commit") === "");
     if (mine) {
       s = await st();

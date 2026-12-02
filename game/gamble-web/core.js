@@ -1,4 +1,5 @@
-// VERSION: v0.18.0-web.1 — 2026-12-02 — 속임수 수단(반사경)을 물건·몸·팔 소매 중 한 곳에 숨김 · 노예 행동 = 속임수 사용하기(수단이 든 곳이 티 남) · 딴짓하기(수단이 없는 한 곳을 골라 똑같이 티 — 블러핑) ·
+// VERSION: v0.18.1-web.1 — 2026-12-02 — 속임수·딴짓은 왕이 카드를 낸 뒤(노예 차례 — 노예가 내기 전)에 · 거짓말탐지기 = 속임수를 썼는지만 알려 줌(압수·무효 없음) → 다시 판단(밝혀내기·넘어가기) — 사용자 지시 "야 속임수를 상대가 선택한 후에 해야지 그리고 거짓말탐지기는 속임수 여부만 알려주는거고 무효는 아니고 판단 페이즈로 돌아가는거야 다시 수정해"
+// 이전 VERSION: v0.18.0-web.1 — 2026-12-02 — 속임수 수단(반사경)을 물건·몸·팔 소매 중 한 곳에 숨김 · 노예 행동 = 속임수 사용하기(수단이 든 곳이 티 남) · 딴짓하기(수단이 없는 한 곳을 골라 똑같이 티 — 블러핑) ·
 //   밝혀내기 = 물건 확인 · 몸 수색 · 팔 소매 확인 (각각 매치 1번 · 수단이 그곳에 있으면 압수) · 협력자·시선 끌기·왼쪽/오른쪽 물건·손으로 감싸기 없앰 · 거짓말탐지기·바꿔치기·가리기·칩 매치 그대로 — Godot 판은 v0.11.0 그대로
 // 이전 VERSION: v0.17.0-web.1 — 2026-12-02 — 물건 왼쪽·오른쪽 + 반사경 넣기·빼기 + 만지는 척 · 밝혀내기 협력자·왼쪽·오른쪽 (이력은 CHANGELOG.md)
 //
@@ -7,7 +8,7 @@
 //   티가 나는 연출을 넣어라 / 밝혀내기도 3가지로 변경해 - 물건 확인 - 몸 수색 - 팔 소매 확인"
 // 사용자 지시 2026-12-01 (그대로인 것): 왕 고르는 중 바꿔치기·가리기(엿보기 안 통함) 매치에 각각 1번 · 결과 확인 뒤 거짓말탐지기(매치 1번 — 속임수를 썼으면 확실히) ·
 //   칩: 시작 칩(매치 전체) 최소 6 · 판마다 원하는 만큼 걸기 · 상대 칩을 다 소진할 때까지
-// 한 턴 = 왕 턴(왕이 고름 · 노예는 그동안 속임수 사용·딴짓) → 노예 턴(노예가 고름 · 알아낸 카드가 보임) → 공개 → 왕: 밝혀내기·거짓말탐지기·넘어가기 → 확정
+// 한 턴 = 왕 턴(왕이 고름 · 방어) → 노예 턴(왕이 낸 뒤 — 속임수 사용·딴짓 → 노예가 고름) → 공개 → 왕 판단: 밝혀내기·거짓말탐지기(알려만 줌 → 다시 판단)·넘어가기 → 확정
 // 난수: 시드 고정 mulberry32 (같은 시드 = 같은 매치). 연구·교육용 데모 — 실제 돈과 관계없음 (칩은 게임 점수).
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -67,7 +68,7 @@
     // 노예 행동: 속임수 사용하기(수단이 든 곳이 티) · 딴짓하기(수단이 없는 곳 하나 — 같은 티) — 턴마다 각각 1번
     SLAVE_ACTIONS: ["cheat", "bluff_obj", "bluff_body", "bluff_sleeve"],
     KING_DEFENSES: ["fake", "cover"],
-    EXPOSE_KINDS: ["obj", "body", "sleeve", "detector"], // 밝혀내기 = 물건 확인 · 몸 수색 · 팔 소매 확인 (각각 매치 1번) + 거짓말탐지기 (매치 1번)
+    EXPOSE_KINDS: ["obj", "body", "sleeve", "detector"], // 밝혀내기 = 물건 확인 · 몸 수색 · 팔 소매 확인 (각각 매치 1번) + 거짓말탐지기 (매치 1번 — 썼는지만 알려 주고 다시 판단)
     // 왕 눈에 보이는 티 (속임수든 딴짓이든 그곳이면 똑같음)
     TELL_TEXT: { obj: "상대 물건이 들썩이며 번쩍인다", body: "상대 품(가슴께)이 불룩하게 움찔한다", sleeve: "상대 팔 소매가 꿈틀하며 번쩍인다" },
     ACTION_NAMES: { cheat: "속임수 사용하기", bluff_obj: "딴짓 — 물건", bluff_body: "딴짓 — 몸", bluff_sleeve: "딴짓 — 팔 소매",
@@ -133,18 +134,21 @@
       }
       return steps;
     }
-    // 왕이 낼 때 방어 — 늘 난수 둘 (ctx.tells = 이번 턴 본 티)
+    // 왕이 낼 때 방어 — 늘 난수 둘. 속임수는 낸 뒤에 오므로 티를 보기 전 (상대가 지난 턴들에 티를 낸 횟수 ctx.sus 로 조금 더)
     king_defense(rng, ctx) {
-      const r1 = rng.randf(), r2 = rng.randf(), any = ctx.tells.length > 0;
+      const r1 = rng.randf(), r2 = rng.randf(), bonus = Math.min(0.3, 0.1 * ctx.sus);
       return {
-        cover: any && ctx.left.cover > 0 && this.allowed("cover") && r1 < this.defense_rate + 0.3,
-        fake: any && ctx.left.fake > 0 && this.allowed("fake") && r2 < this.defense_rate * 0.6,
+        cover: ctx.left.cover > 0 && this.allowed("cover") && r1 < this.defense_rate * 0.35 + bonus,
+        fake: ctx.left.fake > 0 && this.allowed("fake") && r2 < this.defense_rate * 0.2 + bonus * 0.5,
       };
     }
     // 결과를 본 뒤 — 늘 난수 셋. 티가 난 곳 중 하나를 확인 (둘이면 반반 — 블러핑에 속을 수 있음)
+    // ctx.known = 거짓말탐지기 결과 (true 썼음 · false 안 씀 · undefined 모름)
     decide_expose(rng, ctx) {
       const r1 = rng.randf(), r2 = rng.randf(), r3 = rng.randf();
       const tells = ctx.tells.filter((sp) => ctx.left[sp] > 0);
+      if (ctx.known === false) return "pass";
+      if (ctx.known === true) return tells.length && this.allowed("expose") ? tells[Math.min(tells.length - 1, Math.floor(r3 * tells.length))] : "pass";
       if (ctx.tells.length === 0 && !ctx.lost) return "pass";
       const w = ctx.lost ? 1.0 : 0.45;
       if (ctx.left.detector > 0 && this.allowed("detector") && r1 < this.detector_rate * w * Math.min(1, (ctx.tells.length + (ctx.lost ? 1 : 0)) / 2.5)) return "detector";
@@ -186,7 +190,7 @@
       this.tool_lost = two(false);                                       // 들켜서 압수됨 (매치 동안)
       this.def_left = { fake: two(1), cover: two(1) };                   // 왕 방어 — 매치에 각각 1번
       this.exp_left = { obj: two(1), body: two(1), sleeve: two(1), detector: two(1) }; // 밝혀내기 3 · 거짓말탐지기 — 매치에 각각 1번
-      this.strikes = two(0);
+      this.strikes = two(0); this.tells_seen = two(0);  // 자리마다 지금까지 티를 낸 턴 수 (AI 왕 방어 참고)
       this.plan = [{}, {}]; this.events = []; this._cursor = 0;
       this.stats = {}; for (const k of STAT_KEYS) this.stats[k] = [0, 0];
       this._reset_turn();
@@ -198,7 +202,7 @@
       this.cheated = false;                                            // 이번 턴 속임수를 씀
       this.tells = []; this.tell_t = {};                               // 이번 턴 티가 난 곳 · 그 시각 (연출)
       this.info = { card: -1, fake: false, blocked: false };
-      this.ask = false; this.void_next = false; this.pending_result = 0; this.answer = "";
+      this.ask = false; this.void_next = false; this.pending_result = 0; this.answer = ""; this.detector_said = null; // 거짓말탐지기 결과 (이번 판단)
     }
 
     setup(seed, brain0, brain1, start_chips = CheatRules.START_CHIPS, tool0 = "") {
@@ -278,7 +282,7 @@
     why_not(seat, action, arg = "") {
       if (CheatRules.SLAVE_ACTIONS.includes(action)) {
         if (seat !== this.slave) return "not_slave";
-        if (this.phase !== Phase.KING_TURN || this.committed[this.king] !== -1) return "king_choosing_only";
+        if (this.phase !== Phase.SLAVE_TURN || this.committed[seat] !== -1) return "after_king_commit"; // 왕이 낸 뒤 · 내가 내기 전
         if (action === "cheat") {
           if (this.done.cheat) return "done";
           if (this.tool_lost[seat]) return "tool_lost";
@@ -319,7 +323,7 @@
       this.committed[seat] = card;
       GameLog.info("COMMIT", { seat, role: seat === this.king ? "king" : "slave", t: +this.t.toFixed(2), card: CARD_NAMES[card], defense: this.defense, cheated: this.cheated });
       this._emit({ type: "commit", seat });
-      if (this.phase === Phase.KING_TURN) { this._deliver_info(); this._start_phase(Phase.SLAVE_TURN); }
+      if (this.phase === Phase.KING_TURN) this._start_phase(Phase.SLAVE_TURN);
       else this._reveal();
       return { ok: true };
     }
@@ -343,7 +347,7 @@
       this.tell_t[spot] = this.t;
       GameLog.info("ACT", { seat, kind, tell: spot, tool_at: this.tool_at[seat] || "none", t: +this.t.toFixed(2) });
       this._emit({ type: "tell", seat, spot, kind });
-      if (this.committed[this.king] !== -1) this._deliver_info();
+      if (kind === "cheat") this._deliver_info(); // 왕은 이미 냈음 → 바로 엿봄
       return { ok: true, spot };
     }
     // 노예가 알아낸 카드 — 가리기면 막힘 · 바꿔치기면 가짜가 보임
@@ -398,30 +402,29 @@
     }
     _make_plan(s, ph) {
       const b = this.brains[s];
-      if (ph === Phase.KING_TURN) {
-        if (s === this.king) return { commit_at: this.rng.randf_range(3.0, 8.0) };
-        const end = this.brains[this.king] ? this.plan[this.king].commit_at : 5.0;
-        const steps = b.slave_plan(this.rng, { can: (k) => this.why_not(s, k) === "" });
-        const times = steps.map(() => this.rng.randf_range(0.6, Math.max(0.8, end - 0.4)));
-        return { steps, times, i: 0, order: steps.map((_, i) => i).sort((x, y) => times[x] - times[y]) };
-      }
-      if (s === this.slave) return { commit_at: this.rng.randf_range(1.5, 4.0) };
-      return {};
+      if (ph === Phase.KING_TURN) return s === this.king ? { commit_at: this.rng.randf_range(3.0, 8.0) } : {};
+      if (s !== this.slave) return {};
+      // 노예 차례 (왕이 낸 뒤): 속임수·딴짓을 하고 나서 냄
+      const commit_at = this.rng.randf_range(2.5, 5.0);
+      const steps = b.slave_plan(this.rng, { can: (k) => this.why_not(s, k) === "" });
+      const times = steps.map(() => this.rng.randf_range(0.5, commit_at - 0.5));
+      return { commit_at, steps, times, i: 0, order: steps.map((_, i) => i).sort((x, y) => times[x] - times[y]) };
     }
     _ai_tick(s) {
       const p = this.plan[s];
       if (this.phase === Phase.KING_TURN) {
-        if (s === this.king) { if (this.committed[s] === -1 && this.t >= p.commit_at) this._ai_king_commit(s); return; }
-        while (p.steps && p.i < p.steps.length && this.t >= p.times[p.order[p.i]]) { const k = p.steps[p.order[p.i++]]; if (this.why_not(s, k) === "") this.act_by(s, k); }
+        if (s === this.king && this.committed[s] === -1 && this.t >= p.commit_at) this._ai_king_commit(s);
         return;
       }
-      if (s === this.slave && this.committed[s] === -1 && this.t >= p.commit_at) {
+      if (s !== this.slave || this.committed[s] !== -1) return;
+      while (p.steps && p.i < p.steps.length && this.t >= p.times[p.order[p.i]]) { const k = p.steps[p.order[p.i++]]; if (this.why_not(s, k) === "") this.act_by(s, k); }
+      if (this.t >= p.commit_at) {
         const info = this.info.card >= 0 ? { opp_card: this.info.card } : {};
         this.commit_by(s, this.brains[s].choose_card(this.rng, this.hands[s], this.sides[s], info));
       }
     }
     _ai_king_commit(s) {
-      const d = this.brains[s].king_defense(this.rng, { tells: this.tells, left: { fake: this.def_left.fake[s], cover: this.def_left.cover[s] } });
+      const d = this.brains[s].king_defense(this.rng, { sus: this.tells_seen[this.slave], left: { fake: this.def_left.fake[s], cover: this.def_left.cover[s] } });
       for (const k of ["fake", "cover"]) if (d[k] && this.why_not(s, k) === "") this.defend_by(s, k);
       this.commit_by(s, this.brains[s].choose_card(this.rng, this.hands[s], this.sides[s], {}));
     }
@@ -441,6 +444,7 @@
       if (!this.hands[0].includes(c0) || !this.hands[1].includes(c1)) { GameLog.warn("REVEAL", { problem: "card_not_in_hand", c0, c1 }); return; }
       const res = RankCards.resolve(c0, c1);
       this.phase = Phase.REVEALED; this.revealed = true; this.pending_result = res;
+      if (this.tells.length) this.tells_seen[this.slave] += 1;
       GameLog.info("REVEAL", { round: this.round_index + 1, turn: this.turn_in_round, card0: CARD_NAMES[c0], card1: CARD_NAMES[c1], result: res, cheated: this.cheated, tells: this.tells });
       this._emit({ type: "reveal", cards: [c0, c1], result: res });
       const k = this.king;
@@ -448,15 +452,19 @@
         this.ask = true;
         GameLog.info("ASK", { event: "ask", king: k, lost: this.king_lost(res), tells: this.tells, left: this._tools_left(k) });
         this._emit({ type: "ask_expose", king: k, lost: this.king_lost(res) });
-        if (this.brains[k]) {
-          const choice = this.brains[k].decide_expose(this.rng, { lost: this.king_lost(res), tells: this.tells, left: this._tools_left(k) });
-          this._answer(k, this.why_not(k, "expose", choice) === "" ? choice : "pass", "ai");
-        }
+        if (this.brains[k]) this._ai_judge(k);
         return;
       }
       this._settle("no_tools");
     }
-    // 왕의 선택: obj·body·sleeve = 그곳에 수단이 있으면 적중(압수) · detector = 이번 턴 속임수를 썼으면 적중 · pass
+    // AI 왕의 판단 (거짓말탐지기를 쓰면 그 결과를 알고 다시 판단)
+    _ai_judge(k) {
+      for (let guard = 0; guard < 3 && this.ask; guard++) {
+        const choice = this.brains[k].decide_expose(this.rng, { lost: this.king_lost(), tells: this.tells, left: this._tools_left(k), known: this.detector_said === null ? undefined : this.detector_said });
+        this._answer(k, this.why_not(k, "expose", choice) === "" ? choice : "pass", "ai");
+      }
+    }
+    // 왕의 선택: obj·body·sleeve = 그곳에 수단이 있으면 적중(압수 · 결과 무효 — 왕이 이긴 결과면 그대로) · detector = 이번 턴 속임수를 썼는지만 알려 줌(다시 판단) · pass
     _answer(by, choice, how) {
       const w = this.why_not(by, "expose", choice);
       if (w) return this._refuse("expose", by, w);
@@ -469,10 +477,16 @@
       }
       this.exp_left[choice][by] -= 1;
       const s = this.slave, where = this.tool_at[s];
-      const hit = choice === "detector" ? this.cheated : (where !== "" && where === choice);
+      if (choice === "detector") { // 속임수 여부만 — 압수·무효 없음 → 다시 판단
+        this.ask = true; this.detector_said = this.cheated; this.stats.detectors[by] += 1; if (this.cheated) this.stats.detector_hits[by] += 1;
+        GameLog.info("DETECTOR", { by, how, cheated: this.cheated, tells: this.tells, left: this.exp_left.detector[by] });
+        this._emit({ type: "detector", by, cheated: this.cheated, how });
+        if (!this.can_expose(by)) { this.ask = false; this._settle("detector_only"); }
+        return { ok: true, detector: true, cheated: this.cheated };
+      }
+      const hit = where !== "" && where === choice;
       const king_won = this.pending_result !== 0 && !this.king_lost();
-      if (choice === "detector") { this.stats.detectors[by] += 1; if (hit) this.stats.detector_hits[by] += 1; }
-      else { this.stats.exposes[by] += 1; if (hit) this.stats.expose_hits[by] += 1; }
+      this.stats.exposes[by] += 1; if (hit) this.stats.expose_hits[by] += 1;
       if (hit) { this.tool_lost[s] = true; this.tool_at[s] = ""; this.strikes[s] += 1; this.stats.caught[s] += 1; }
       GameLog.info("EXPOSE", { by, choice, how, hit, tool_was: where || "none", cheated: this.cheated, tells: this.tells, left: this.exp_left[choice][by], king_won });
       this._emit({ type: "expose", by, choice, hit, where, how, king_won });

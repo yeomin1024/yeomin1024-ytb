@@ -1,4 +1,5 @@
-// VERSION: v0.18.0-web.1 — 2026-12-02 — 수단 숨길 곳(물건·몸·팔 소매 — 준비·판 걸기 창) · 노예 버튼 = 속임수 사용하기 + 딴짓 3곳 · 티 연출(상대: 라이터 들썩·번쩍 / 가슴 불룩·반짝 / 소매 꿈틀·번쩍 · 나: 내 세 곳 아이콘이 같이 흔들림) ·
+// VERSION: v0.18.1-web.1 — 2026-12-02 — 노예 버튼(속임수·딴짓)은 왕이 낸 뒤 내 차례에 · 거짓말탐지기 = 결과 창에 '썼다/안 썼다'만 보여 주고 다시 판단 (탐지기 버튼만 꺼짐)
+// 이전 VERSION: v0.18.0-web.1 — 2026-12-02 — 수단 숨길 곳(물건·몸·팔 소매 — 준비·판 걸기 창) · 노예 버튼 = 속임수 사용하기 + 딴짓 3곳 · 티 연출(상대: 라이터 들썩·번쩍 / 가슴 불룩·반짝 / 소매 꿈틀·번쩍 · 나: 내 세 곳 아이콘이 같이 흔들림) ·
 //   결과 창 = 물건 확인·몸 수색·팔 소매 확인·거짓말탐지기·넘어가기 · 왼쪽/오른쪽 물건·협력자·시선 끌기·손으로 감싸기 없앰
 // 이전 VERSION: v0.17.0-web.1 — 2026-12-02 — 게이지·미니게임 창 없앰 · 노예 물건 왼쪽·오른쪽 둘(반사경 넣기·빼기·옮기기 · 만지는 척) · 상대 물건 둘(만진 쪽에 손·'만졌다!') ·
 //   결과 창 = 협력자·왼쪽 물건·오른쪽 물건 밝혀내기·거짓말탐지기·넘어가기 · 준비에 반사경 처음 자리 · 의심 칸 = 이번 턴 본 것·남은 도구
@@ -36,8 +37,8 @@
     '<h3>매치</h3>칩을 걸고 하는 매치 — 시작 칩 <b>최소 6개</b>(상대도 같은 수). 판마다 걸 칩을 정하고, 이긴 쪽이 <b>건 칩 × 1</b>(왕 측) · <b>× 2</b>(노예 측)를 가져감. <b>상대 칩이 다 떨어지면 끝</b><br>' +
     '카드: 왕 &gt; 시민 &gt; 암살자 &gt; 왕 · 한 턴 = <span class="k">왕</span>이 고름 → <span class="s">노예</span>가 고름 → 공개<br><br>' +
     '<span class="k">왕 — 카드를 고르는 중</span> 바꿔치기(엿봐도 가짜 카드) · 가리기(엿보기 안 통함) — <b>매치에 각각 1번</b> · 상대의 <b>티</b>(물건 들썩 · 가슴 불룩 · 소매 꿈틀)를 보세요<br>' +
-    '<span class="k">왕 — 결과를 본 뒤</span> 밝혀내기 — <b>물건 확인 / 몸 수색 / 팔 소매 확인</b> 중 하나(각각 매치 1번): 속임수 수단이 그곳에 있으면 걸림(압수) · <b>거짓말탐지기</b>(매치 1번 — 그 턴 속임수를 썼으면 확실히) · 걸리면 <b>그 결과 무효</b>(왕이 이긴 결과면 그대로)<br>' +
-    '<span class="s">노예</span> 속임수 수단을 <b>물건 · 몸 · 팔 소매</b> 중 한 곳에 숨김(준비 화면 · 판 걸기 때 바꿈) · 왕이 고르는 중 <b>속임수 사용하기</b> = 왕 카드가 보이지만 <b>숨긴 곳이 티가 남</b> · <b>딴짓하기</b> = 수단이 없는 곳 하나를 골라 똑같이 티를 냄(블러핑) · 각각 턴마다 1번<br>' +
+    '<span class="k">왕 — 결과를 본 뒤 (판단)</span> 밝혀내기 — <b>물건 확인 / 몸 수색 / 팔 소매 확인</b> 중 하나(각각 매치 1번): 속임수 수단이 그곳에 있으면 걸림(압수 + <b>그 결과 무효</b> — 왕이 이긴 결과면 그대로) · <b>거짓말탐지기</b>(매치 1번)는 그 턴에 <b>속임수를 썼는지만</b> 알려 주고 다시 판단으로<br>' +
+    '<span class="s">노예</span> 속임수 수단을 <b>물건 · 몸 · 팔 소매</b> 중 한 곳에 숨김(준비 화면 · 판 걸기 때 바꿈) · <b>왕이 카드를 낸 뒤</b> 내 차례에 <b>속임수 사용하기</b> = 왕 카드가 보이지만 <b>숨긴 곳이 티가 남</b> · <b>딴짓하기</b> = 수단이 없는 곳 하나를 골라 똑같이 티를 냄(블러핑) · 각각 턴마다 1번 · 그다음 내 카드를 냄<br>' +
     '<span class="muted">설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 칩은 게임 점수이며 실제 돈과 무관</span>';
   const TOAST_SECONDS = 2.8, TOAST_MAX = 3;
 
@@ -317,7 +318,7 @@
     const m = {
       not_slave: "노예일 때만", not_king: "왕일 때만", king_choosing_only: "상대(왕)가 고르는 중에만", choosing_only: "카드를 고르는 중에만",
       done: "이번 턴에 이미 함", tool_lost: "수단 압수됨", no_tool: "수단을 안 넣음 (판 걸기 때 넣기)", tool_here: "수단이 있는 곳 — 딴짓은 다른 곳",
-      no_uses: "매치에 1번 — 이미 씀", after_result: "결과를 본 뒤에", not_your_turn: "내 차례가 아님",
+      no_uses: "매치에 1번 — 이미 씀", after_result: "결과를 본 뒤에", not_your_turn: "내 차례가 아님", after_king_commit: "왕이 낸 뒤 내 차례에",
     };
     return m[code] !== undefined ? m[code] : code;
   }
@@ -352,13 +353,17 @@
       case "turn_start": turnNotes = []; lastReveal = {}; lastRoundEnd = {}; resultMode = ""; if (ev.replay) toast("이번 턴 무효 — 둘 다 다시 고르세요", "warn"); break;
       case "defense": if (me) toast(`${name(ev.kind)} 준비`, "good"); break;
       case "tell":
-        if (me) toast(ev.kind === "cheat" ? `속임수 사용 — ${SN[ev.spot]}에 티가 났다 · 상대가 내면 카드가 보임` : `딴짓 — ${SN[ev.spot]}에 티를 냈다 (블러핑)`, ev.kind === "cheat" ? "good" : "info");
+        if (me) toast(ev.kind === "cheat" ? `속임수 사용 — 왕 카드를 엿봄 · 대신 ${SN[ev.spot]}에 티가 났다` : `딴짓 — ${SN[ev.spot]}에 티를 냈다 (블러핑)`, ev.kind === "cheat" ? "good" : "info");
         else { toast(CheatRules.TELL_TEXT[ev.spot], "warn"); turnNotes.push("본 티: " + CheatRules.TELL_TEXT[ev.spot]); }
         break;
       case "info": if (me) { const c = RankCards.CARD_NAMES[ev.card]; toast(`엿봤다: 상대 카드 = ${c}`, "good"); turnNotes.push(`엿본 카드: ${c}`); } break;
       case "info_blocked": if (me) { const msg = "상대가 가렸다 — 엿보기가 안 통함"; toast(msg, "warn"); turnNotes.push(msg); } break;
       case "timeout": toast(`${me ? "내" : "상대"} 시간 초과 — 아무 카드나 냈다`, me ? "bad" : "info"); break;
       case "expose": renderExpose(ev); break;
+      case "detector": {
+        const msg = ev.by === 0 ? `거짓말탐지기: 상대는 이번 턴 속임수를 ${ev.cheated ? "썼다!" : "안 썼다"} — 이제 판단하세요` : `상대가 거짓말탐지기를 썼다 — ${ev.cheated ? "속임수를 쓴 게 드러남" : "속임수 안 쓴 게 드러남"}`;
+        toast(msg, ev.by === 0 ? (ev.cheated ? "good" : "info") : (ev.cheated ? "bad" : "info")); turnNotes.push(msg); break;
+      }
       case "expose_pass": if (ev.by !== 0) turnNotes.push("상대는 결과를 보고 넘어갔다"); break;
       case "turn_summary": noteSummary(ev); break;
       case "reveal": lastReveal = ev; break;
@@ -408,7 +413,8 @@
         const seen = game.tells.map((sp) => SN[sp]);
         const L = (k) => game.exp_left[k][0];
         lines.push(`<div class="ask"><b>속임수를 밝힐까요?</b> <span class="muted">(이번 턴 티: ${seen.length ? seen.join(" · ") : "못 봄"} — 하나는 딴짓일 수도)</span>` +
-          `<div class="ask-sub">물건 확인 · 몸 수색 · 팔 소매 확인 = 수단이 그곳에 있으면 걸림 (남은 횟수 ${L("obj")}·${L("body")}·${L("sleeve")}) · 거짓말탐지기 = 그 턴 속임수를 썼으면 확실히 (${L("detector")}번)<br>` +
+          (game.detector_said !== null ? `<div class="ask-sub"><b style="color:${game.detector_said ? "#ff8a6b" : "#7dff8a"}">거짓말탐지기: 이번 턴 속임수를 ${game.detector_said ? "썼다" : "안 썼다"}</b></div>` : "") +
+          `<div class="ask-sub">물건 확인 · 몸 수색 · 팔 소매 확인 = 수단이 그곳에 있으면 걸림 (남은 횟수 ${L("obj")}·${L("body")}·${L("sleeve")}) · 거짓말탐지기 = 그 턴 속임수를 썼는지만 알려 줌 (${L("detector")}번)<br>` +
           `걸리면 ${r > 0 ? "압수만 (<b>이긴 결과는 그대로</b>)" : "압수 + <b>이 결과 무효</b>(같은 턴 다시)"}</div></div>`);
       } else if (lastRoundEnd.winner !== undefined) {
         lines.push(`<div class="line">${lastRoundEnd.winner === 0 ? "내가" : "상대가"} 칩 +${lastRoundEnd.amount} (건 ${game.bet} × ${lastRoundEnd.mult}) → 칩 <b>${lastRoundEnd.chips[0]} : ${lastRoundEnd.chips[1]}</b></div>`);
@@ -434,9 +440,9 @@
     if (ph === Phase.IDLE) title = "시작 칩과 수단 숨길 곳을 정하고 시작하세요";
     else if (ph === Phase.BET) title = "이번 판에 걸 칩을 정하세요";
     else if (ph === Phase.KING_TURN && king) { title = "내 차례 — 카드를 골라 내세요"; sub = "고르는 동안 바꿔치기(X)·가리기(C) · 상대의 티(물건·몸·소매)를 보세요"; myMove = true; }
-    else if (ph === Phase.KING_TURN) { title = "상대(왕)가 고르는 중 — 지금 속임수!"; sub = `속임수 사용하기 S (${game.tool_at[0] ? SN[game.tool_at[0]] + "에 티" : "수단 없음"}) · 딴짓 1 물건 · 2 몸 · 3 소매`; myMove = true; }
-    else if (ph === Phase.SLAVE_TURN && king) { title = "상대가 고르는 중…"; sub = "결과를 본 뒤 물건 확인·몸 수색·팔 소매 확인·거짓말탐지기"; }
-    else if (ph === Phase.SLAVE_TURN) { title = "내 차례 — 카드를 내세요"; sub = game.info.card >= 0 ? `엿본 상대 카드: ${RankCards.CARD_NAMES[game.info.card]}` : game.info.blocked ? "상대가 가려서 못 봤다" : "상대 카드를 모름"; myMove = true; }
+    else if (ph === Phase.KING_TURN) { title = "상대(왕)가 고르는 중…"; sub = "왕이 내면 내 차례 — 그때 속임수·딴짓"; }
+    else if (ph === Phase.SLAVE_TURN && king) { title = "상대가 고르는 중 — 티를 보세요"; sub = "결과를 본 뒤 물건 확인·몸 수색·팔 소매 확인 · 거짓말탐지기(썼는지만)"; }
+    else if (ph === Phase.SLAVE_TURN) { title = "내 차례 — 속임수·딴짓 후 카드를 내세요"; sub = game.info.card >= 0 ? `엿본 상대 카드: ${RankCards.CARD_NAMES[game.info.card]}` : game.info.blocked ? "상대가 가려서 못 봤다" : `속임수 S (${game.tool_at[0] ? SN[game.tool_at[0]] + "에 티" : "수단 없음"}) · 딴짓 1 물건 · 2 몸 · 3 소매`; myMove = true; }
     else if (ph === Phase.REVEALED && game.ask && king) { title = "결과를 봤다 — 속임수를 밝힐까요?"; sub = "1 물건 확인 · 2 몸 수색 · 3 팔 소매 확인 · 4 거짓말탐지기 · Enter 넘어가기"; myMove = true; }
     else if (ph === Phase.REVEALED) title = "공개!";
     else if (ph === Phase.MATCH_OVER) title = "매치 끝";
@@ -474,9 +480,9 @@
     const role = king ? "king" : "slave";
     setText("act-head", ph === Phase.IDLE || ph === Phase.BET ? "내 행동" : king ? "내 행동 — 왕 (방어)" : "내 행동 — 노예 (공격)");
     $("act-head").style.color = ph === Phase.IDLE ? "" : king ? "var(--king)" : "var(--slave)";
-    setText("act-hint", king ? "카드를 고르는 동안 · 매치에 각각 1번" : "상대가 카드를 고르는 동안 · 속임수 1번 · 딴짓 한 곳");
+    setText("act-hint", king ? "카드를 고르는 동안 · 매치에 각각 1번" : "왕이 낸 뒤 내 차례 · 속임수 1번 · 딴짓 한 곳 → 그다음 카드");
     for (const [id, r, , , desc] of ACTIONS) {
-      const e = actionEls[id], show = r === role && ph === Phase.KING_TURN;
+      const e = actionEls[id], show = r === role && ph === (r === "king" ? Phase.KING_TURN : Phase.SLAVE_TURN);
       if (e.btn.hidden === show) e.btn.hidden = !show;
       if (!show) continue;
       const why = game.why_not(0, id);
@@ -540,6 +546,6 @@
   window.__gm = { get game() { return game; }, get view() { return view; }, newMatch, setupStart, placeBet, act, answer, toggleOpts,
     get oppAllow() { return oppAllow; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
   build(); newMatch();
-  GameLog.info("WEB", { event: "ready", version: "v0.18.0-web.1", start_chips: CheatRules.START_CHIPS, min_chips: CheatRules.START_CHIPS_MIN });
+  GameLog.info("WEB", { event: "ready", version: "v0.18.1-web.1", start_chips: CheatRules.START_CHIPS, min_chips: CheatRules.START_CHIPS_MIN });
   requestAnimationFrame(frame);
 })();

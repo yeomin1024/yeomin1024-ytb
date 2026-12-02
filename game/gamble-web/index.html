@@ -1,6 +1,6 @@
 <title>Gamble Mind</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- VERSION: v0.16.0-web.1 — 2026-12-01 — 새 구조: 준비 = 시작 칩(최소 6) · 판 걸기 창 · 미니게임 창(타이밍·순서) · 결과 창 = 밝혀내기(반사경·협력자)·거짓말탐지기·넘어가기 · 의심 게이지 막대 · 이전 v0.15.0-web.1 — 2026-11-30 — 결과 창 '속임수를 밝힐까요?' 예·아니오 줄 · 결과 창 높이 = 내용만큼 · 이전 v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
+<!-- VERSION: v0.17.0-web.1 — 2026-12-02 — 미니게임 창 없앰 · 결과 창 버튼 = 협력자·왼쪽·오른쪽·탐지기·넘어가기 · 준비에 반사경 처음 자리 · 이전 v0.16.0-web.1 — 2026-12-01 — 새 구조: 준비 = 시작 칩(최소 6) · 판 걸기 창 · 미니게임 창(타이밍·순서) · 결과 창 = 밝혀내기(반사경·협력자)·거짓말탐지기·넘어가기 · 의심 게이지 막대 · 이전 v0.15.0-web.1 — 2026-11-30 — 결과 창 '속임수를 밝힐까요?' 예·아니오 줄 · 결과 창 높이 = 내용만큼 · 이전 v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -68,12 +68,12 @@
   #call-fill { background: linear-gradient(90deg, #4fc36e, #ffd040 55%, #ff4a3a); transition: width 0.15s; }
   #call-bar { height: 18px; }
   #sus-lines { font-size: 13.5px; line-height: 1.45; margin-top: 6px; white-space: pre-line; }
-  #actions { left: 8px; top: 140px; width: 304px; height: 384px; padding: 6px 8px; }
+  #actions { left: 8px; top: 140px; width: 304px; height: 400px; padding: 6px 8px; } /* v0.17.0: 노예 버튼 7개 */
   #act-head { font-family: var(--font-display); font-size: 20px; padding: 2px 4px; }
   #actions .hint { font-size: 12px; color: var(--muted); padding: 0 4px 6px; }
-  #act-list { display: flex; flex-direction: column; gap: 6px; }
+  #act-list { display: flex; flex-direction: column; gap: 5px; }
   .act {
-    position: relative; width: 288px; height: 48px; text-align: left; padding: 3px 58px 3px 12px; border-radius: 10px; cursor: pointer;
+    position: relative; width: 288px; height: 44px; text-align: left; padding: 3px 58px 3px 12px; border-radius: 10px; cursor: pointer;
     font-family: var(--font-body); color: var(--text); border: 2px solid; touch-action: none;
   }
   .act.slave { background: #4a321a; border-color: #d18a3e; }
@@ -84,11 +84,11 @@
   .act:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
   .act .name { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
   .act .sub { display: block; font-size: 12px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .act .key { position: absolute; right: 8px; top: 7px; width: 44px; height: 30px; border-radius: 7px; background: rgba(255, 255, 255, 0.13); display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+  .act .key { position: absolute; right: 8px; top: 5px; width: 44px; height: 30px; border-radius: 7px; background: rgba(255, 255, 255, 0.13); display: grid; place-items: center; font-size: 14px; font-weight: 700; }
   .act.on { border-color: var(--lamp); box-shadow: inset 0 0 0 2px rgba(255, 200, 61, 0.55); filter: brightness(1.2); }
   .act.pulse { animation: pulse 0.9s ease-in-out infinite alternate; }
   @keyframes pulse { from { box-shadow: 0 0 0 0 rgba(255, 200, 61, 0); } to { box-shadow: 0 0 0 5px rgba(255, 200, 61, 0.6); filter: brightness(1.3); } }
-  #toasts { position: absolute; left: 8px; top: 532px; width: 304px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+  #toasts { position: absolute; left: 8px; top: 548px; width: 304px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
   .toast { min-height: 50px; border-radius: 10px; padding: 6px 10px; font-size: 15px; font-weight: 500; display: grid; place-items: center; text-align: center; transition: opacity 0.4s; }
   .toast.good { background: rgba(20, 108, 52, 0.94); }
   .toast.bad { background: rgba(150, 22, 22, 0.94); }
@@ -106,26 +106,13 @@
   #result .ask .muted { font-size: 14px; color: var(--muted); }
   #result .ask-sub { font-size: 14px; color: #d6d1c8; margin-top: 4px; }
   #ask-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-  #ask-row .ask-btn { font-size: 16px; height: 48px; padding: 0 14px; }
+  #ask-row .ask-btn { font-size: 15px; height: 46px; padding: 0 12px; }
   #ask-row .ask-btn:disabled { background: #2a2830; color: #77727f; cursor: default; }
   #bet { left: 390px; top: 170px; width: 500px; padding: 16px 26px; text-align: center; }
-  #bet h2, #mini h2 { font-family: var(--font-display); font-size: 30px; margin: 0 0 6px; font-weight: 400; }
+  #bet h2 { font-family: var(--font-display); font-size: 30px; margin: 0 0 6px; font-weight: 400; }
   #bet .row { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 10px; }
   #bet .row .sub-btn { height: 44px; min-width: 56px; padding: 0 10px; }
   #bet-info { font-size: 15px; color: #d6d1c8; }
-  #mini { left: 340px; top: 150px; width: 600px; padding: 16px 26px; text-align: center; }
-  #mini-desc { font-size: 15px; color: #d6d1c8; min-height: 22px; }
-  #mini-track { position: relative; height: 46px; margin: 18px 8px 8px; background: #26252c; border-radius: 10px; overflow: hidden; }
-  #mini-zone { position: absolute; top: 0; bottom: 0; background: rgba(79, 195, 110, 0.75); }
-  #mini-marker { position: absolute; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; background: #fff; box-shadow: 0 0 8px #fff; }
-  #mini-seq { display: flex; gap: 10px; justify-content: center; margin: 18px 0 8px; font: 900 34px var(--font-body); }
-  #mini-seq span { width: 52px; height: 56px; border-radius: 10px; background: #26252c; display: grid; place-items: center; }
-  #mini-seq span.done { background: #2f9e5b; }
-  #mini-seq span.now { outline: 3px solid var(--lamp); }
-  #mini-pad { display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
-  #mini-pad .sub-btn { width: 64px; height: 50px; font-size: 24px; }
-  #mini-time { height: 8px; background: #26252c; border-radius: 4px; overflow: hidden; margin: 8px 8px 0; }
-  #mini-time > div { height: 100%; background: #ffd040; }
   #ask-row[hidden] { display: none; }
   .big-btn { font: 700 21px var(--font-body); color: #1a1205; background: var(--brass); border: 0; border-radius: 12px; height: 54px; padding: 0 30px; cursor: pointer; }
   .big-btn:hover { background: #f0b94c; }
@@ -197,7 +184,7 @@
     <div class="overlay ui" id="result" hidden>
       <h2 id="result-title"></h2>
       <div id="result-lines"></div>
-      <div id="ask-row" hidden><button class="big-btn ask-btn" id="btn-exp-mirror" type="button">반사경 밝혀내기 (1)</button><button class="big-btn ask-btn" id="btn-exp-acc" type="button">협력자 밝혀내기 (2)</button><button class="big-btn ask-btn" id="btn-exp-detector" type="button">거짓말탐지기 (3)</button><button class="big-btn sub-btn ask-btn" id="btn-exp-pass" type="button">넘어가기 (Enter)</button></div>
+      <div id="ask-row" hidden><button class="big-btn ask-btn" id="btn-exp-acc" type="button">협력자 (1)</button><button class="big-btn ask-btn" id="btn-exp-left" type="button">왼쪽 물건 (2)</button><button class="big-btn ask-btn" id="btn-exp-right" type="button">오른쪽 물건 (3)</button><button class="big-btn ask-btn" id="btn-exp-detector" type="button">거짓말탐지기 (4)</button><button class="big-btn sub-btn ask-btn" id="btn-exp-pass" type="button">넘어가기 (Enter)</button></div>
       <button class="big-btn" id="btn-result" type="button">다음 ▶</button>
     </div>
     <div class="overlay ui" id="setup">
@@ -206,6 +193,7 @@
       <div class="objs-title">이번 매치에 가져올 칩 — 최소 6개 (상대도 같은 수) · 상대 칩이 다 떨어지면 이김</div>
       <div class="objs">
         <label>시작 칩<input id="start-chips" type="number" min="6" max="200" step="1" value="20"></label>
+        <label style="margin-left:14px">반사경 처음 자리 (내가 노예일 때 · 게임 중 넣기·빼기 됨)<select id="mirror0"><option value="">안 넣음</option><option value="left" selected>왼쪽 물건</option><option value="right">오른쪽 물건</option></select></label>
       </div>
       <div class="note" id="setup-note"></div>
       <div class="row"><button class="big-btn" id="btn-start" type="button">시작 ▶</button></div>
@@ -215,13 +203,6 @@
       <div id="bet-info"></div>
       <div class="row"><button class="big-btn sub-btn" id="bet-minus" type="button">−</button><input id="bet-n" type="number" min="1" step="1" value="3" aria-label="걸 칩 수" style="width:110px"><button class="big-btn sub-btn" id="bet-plus" type="button">+</button><button class="big-btn sub-btn" id="bet-max" type="button">전부</button></div>
       <div class="row"><button class="big-btn" id="btn-bet" type="button">걸기 ▶ (Enter)</button></div>
-    </div>
-    <div class="overlay ui" id="mini" hidden>
-      <h2 id="mini-title"></h2>
-      <div id="mini-desc"></div>
-      <div id="mini-timing"><div id="mini-track"><div id="mini-zone"></div><div id="mini-marker"></div></div><button class="big-btn" id="mini-stop" type="button">멈추기 (Space)</button></div>
-      <div id="mini-sequence"><div id="mini-seq"></div><div id="mini-pad"><button class="big-btn sub-btn" data-arrow="L" type="button">←</button><button class="big-btn sub-btn" data-arrow="U" type="button">↑</button><button class="big-btn sub-btn" data-arrow="D" type="button">↓</button><button class="big-btn sub-btn" data-arrow="R" type="button">→</button></div></div>
-      <div id="mini-time"><div id="mini-time-fill"></div></div>
     </div>
     <div class="overlay ui" id="opts" hidden>
       <h2>상대 행동 켜기·끄기 <span style="font: 500 15px var(--font-body); color: var(--muted)">(보는 동안 시간 멈춤 · 바로 적용 · 다음 매치에도 그대로)</span></h2>

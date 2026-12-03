@@ -1,4 +1,5 @@
-// VERSION: v0.19.0-web.1 — 2026-12-03 — 가위바위보 판 화면: 준비(카드 개수·선승·숨길 곳 수·AI 난이도) · 손패 3묶음(장수) · 상대 몸의 숨길 곳 표시점 + 표시(!) 연출 ·
+// VERSION: v0.19.1-web.1 — 2026-12-03 — 판 끝 요약에서 상대 포인트·속임수 여부 지움 · 포인트 들킨 뒤 속임수 버튼 막힘 안내 · 비기면 카드 그대로
+// 이전 VERSION: v0.19.0-web.1 — 2026-12-03 — 가위바위보 판 화면: 준비(카드 개수·선승·숨길 곳 수·AI 난이도) · 손패 3묶음(장수) · 상대 몸의 숨길 곳 표시점 + 표시(!) 연출 ·
 //   나중에 낼 때 버튼 = 속임수·시선 끌기 + '내 모습' 곳 클릭 = 딴짓 · 먼저 낼 때 = 바꿔치기 물음 창 · 결과 창 = 표시된 곳 밝혀내기·거짓말탐지기·넘어가기 · 상대 행동 켜기·끄기
 // 이전 VERSION: v0.18.1-web.1 — 2026-12-02 — 왕/노예·칩 화면 (그 전 이력은 CHANGELOG)
 // 규칙은 core.js(GambleCore) 에만. 시험용으로 window.__gm 에 지금 매치를 보여 줌. 연구·교육용 데모 — 실제 돈과 관계없음.
@@ -20,11 +21,11 @@
     ["attention", "시선 끌기", "F", "표시 없이 속임수 · 매치 1번"],
   ];
   const RULES_HTML =
-    '<h3>판</h3>가위·바위·보 카드 — 종류별 <b>4·3·2장</b>을 무작위로(설정에서 바꿈) · <b>먼저 4승</b>(설정) · 비기면 점수 없이 카드만 씀 · 바위 &gt; 가위 &gt; 보 &gt; 바위<br>' +
+    '<h3>판</h3>가위·바위·보 카드 — 종류별 <b>4·3·2장</b>을 무작위로(설정에서 바꿈) · <b>먼저 4승</b>(설정) · 비기거나 무효면 카드는 그대로 · 바위 &gt; 가위 &gt; 보 &gt; 바위<br>' +
     '한 판 = <b>먼저 내는 사람</b>이 고름 → <b>나중 사람</b>이 고름 · 먼저 내는 사람은 판마다 번갈아<br>' +
     '둘 다 몸의 <b>5곳</b>(설정) 중 한 곳에 <b>속임수 포인트</b>가 숨겨져 있음 (내 포인트는 나만 앎)<br><br>' +
     '<span class="s">나중에 내는 사람</span> <b>속임수</b> = 먼저 낸 카드가 보이지만 내 포인트에 <b>표시(!)</b>가 뜸 · <b>딴짓</b> = 포인트가 아닌 곳을 골라 표시를 띄움 · 표시는 <b>2곳까지</b> · <b>시선 끌기</b> = 표시 없이 속임수(매치 1번)<br>' +
-    '<span class="k">먼저 내는 사람</span> <b>바꿔치기</b> = 둘 다 고른 뒤 물어봄 → 손의 다른 카드로 바꿈 · 결과를 본 뒤 <b>밝혀내기</b> = 표시된 곳 중 하나 — 포인트면 <b>그 결과 무효 · 다시</b> · <b>거짓말탐지기</b> = 속임수를 썼는지만(매치 1번)<br>' +
+    '<span class="k">먼저 내는 사람</span> <b>바꿔치기</b> = 둘 다 고른 뒤 물어봄 → 손의 다른 카드로 바꿈 · 결과를 본 뒤 <b>밝혀내기</b> = 표시된 곳 중 하나 — 포인트면 <b>그 결과 무효 · 다시</b> · 포인트가 들킨 사람은 그 매치 동안 속임수 못 씀 · <b>거짓말탐지기</b> = 속임수를 썼는지만(매치 1번)<br>' +
     '<span class="muted">설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 실제 돈과 무관</span>';
   const TOAST_SECONDS = 2.8, TOAST_MAX = 3;
 
@@ -204,7 +205,7 @@
   }
   function why(code) {
     return ({ not_your_turn: "내 차례가 아님", no_card: "그 카드가 없음", not_second: "나중에 낼 때만", second_pick_only: "상대가 먼저 낸 뒤 내가 고를 때만", done: "이번 판에 이미 함",
-      no_uses: "다 씀", marks_full: "표시는 2곳까지", point_here: "포인트인 곳 — 딴짓은 다른 곳", bad_spot: "없는 곳", not_now: "지금은 아님", bad_card: "그 카드로 못 바꿈",
+      no_uses: "다 씀", point_found: "포인트가 들켜서 속임수 못 씀", marks_full: "표시는 2곳까지", point_here: "포인트인 곳 — 딴짓은 다른 곳", bad_spot: "없는 곳", not_now: "지금은 아님", bad_card: "그 카드로 못 바꿈",
       after_result: "결과를 본 뒤에", not_marked: "표시가 안 된 곳" })[code] || code;
   }
 
@@ -229,9 +230,9 @@
       case "cheat": if (ev.seat === 0) { toast(ev.way === "attention" ? `시선 끌기 — 표시 없이 엿봄: 상대 카드 = ${CN[ev.card]}` : `속임수 — 상대 카드 = ${CN[ev.card]} · 대신 ${SN[game.point[0]]}에 표시`, "good"); notes.push(`엿본 카드: ${CN[ev.card]}`); } break;
       case "swap": if (ev.seat === 0) notes.push(`바꿔치기: ${CN[ev.from]} → ${CN[ev.to]}`); else notes.push("상대가 바꿔치기를 했다!"); break;
       case "detector": { const m = ev.by === 0 ? `거짓말탐지기: 상대는 이번 판 속임수를 ${ev.cheated ? "썼다!" : "안 썼다"}` : `상대가 거짓말탐지기를 썼다 — 내 속임수 ${ev.cheated ? "들킴(무효는 아님)" : "안 쓴 게 드러남"}`; toast(m, ev.by === 0 ? "info" : ev.cheated ? "bad" : "info"); notes.push(m); resultMode = ""; break; }
-      case "expose": { const m = ev.by === 0 ? (ev.hit ? `밝혀내기 적중! ${SN[ev.spot]} = 상대 포인트 → 이 결과 무효 · 다시` : `밝혀내기 — ${SN[ev.spot]}는 포인트가 아님 · 결과 그대로`) : (ev.hit ? `들켰다! 상대가 ${SN[ev.spot]}(내 포인트)를 짚음 → 결과 무효 · 다시` : `상대가 ${SN[ev.spot]}를 짚음 — 헛짚음`); toast(m, (ev.by === 0) === ev.hit ? "good" : "bad"); notes.push(m); break; }
+      case "expose": { const m = ev.by === 0 ? (ev.hit ? `밝혀내기 적중! ${SN[ev.spot]} = 상대 포인트 → 이 결과 무효 · 다시 · 상대는 이제 속임수 못 씀` : `밝혀내기 — ${SN[ev.spot]}는 포인트가 아님 · 결과 그대로`) : (ev.hit ? `들켰다! 상대가 ${SN[ev.spot]}(내 포인트)를 짚음 → 결과 무효 · 다시 · 이제 속임수 못 씀` : `상대가 ${SN[ev.spot]}를 짚음 — 헛짚음`); toast(m, (ev.by === 0) === ev.hit ? "good" : "bad"); notes.push(m); break; }
       case "judge_pass": if (ev.by === 1) notes.push("상대는 넘어갔다"); break;
-      case "round_summary": if (ev.second === 1) { if (ev.cheated) notes.push(`상대는 속임수를 썼다 (${ev.way === "attention" ? "시선 끌기 — 표시 없이" : "포인트 " + SN[ev.point]})`); else notes.push("상대는 속임수를 안 썼다"); } break;
+      case "round_summary": break; // 상대의 속임수 여부·포인트는 안 알려 줌 (거짓말탐지기로만)
       case "reveal": lastReveal = ev; break;
       case "match_end": lastEnd = ev; break;
       case "timeout": toast("시간 초과 — 아무 카드나 냈다", "bad"); break;
@@ -312,7 +313,7 @@
       setText("sus-title", "속임수 상황"); $("sus-title").style.color = first ? "var(--king)" : "var(--slave)";
       const lamp = game.marks.length ? "on" : ""; if (cache.lamp !== lamp) { cache.lamp = lamp; $("lamp").className = lamp; }
       setText("lamp-label", `이번 판 표시: ${game.marks.length ? game.marks.map((m) => game.spot_names[m]).join(" · ") : "없음"}`);
-      setText("sus-lines", `내 포인트: ${game.spot_names[game.point[0]]} (나만 앎)\n시선 끌기: 나 ${game.attention_left[0]} · 상대 ${game.attention_left[1]}\n거짓말탐지기: 나 ${game.detector_left[0]} · 상대 ${game.detector_left[1]}`);
+      setText("sus-lines", `내 포인트: ${game.spot_names[game.point[0]]} (나만 앎)\n시선 끌기: 나 ${game.attention_left[0]} · 상대 ${game.attention_left[1]}${game.point_found[0] ? " · 내 포인트 들킴(속임수 ✗)" : ""}${game.point_found[1] ? " · 상대 포인트 밝힘(속임수 ✗)" : ""}\n거짓말탐지기: 나 ${game.detector_left[0]} · 상대 ${game.detector_left[1]}`);
     }
     setText("act-head", idle ? "내 행동" : first ? "내 행동 — 먼저 냄" : "내 행동 — 나중에 냄");
     setText("act-hint", first ? "바꿔치기·밝혀내기·탐지기는 물어볼 때 창에서" : "상대가 고른 뒤 · 표시는 2곳까지");
@@ -366,6 +367,6 @@
   }
   window.__gm = { get game() { return game; }, newMatch, setupStart, doAct, resultDefault, toggleOpts, get oppAllow() { return oppAllow; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
   build(); newMatch();
-  GameLog.info("WEB", { event: "ready", version: "v0.19.0-web.1", cfg: CheatRules.CONFIG });
+  GameLog.info("WEB", { event: "ready", version: "v0.19.1-web.1", cfg: CheatRules.CONFIG });
   requestAnimationFrame(frame);
 })();

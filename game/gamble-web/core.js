@@ -1,4 +1,5 @@
-// VERSION: v0.19.0-web.1 — 2026-12-03 — 새 게임 구조: 가위·바위·보 카드(종류별 4·3·2장 무작위 — 바꿀 수 있음) · 9판 4선승(바꿀 수 있음) · 먼저 내는 사람 번갈아 ·
+// VERSION: v0.19.1-web.1 — 2026-12-03 — 비긴 판·무효 판은 카드 개수 그대로(손으로) · 포인트가 밝혀지면 그 매치 동안 속임수·시선 끌기 못 씀(딴짓은 됨) · 판 끝 요약에 포인트·속임수 여부를 안 보여 줌(거짓말탐지기만 알려 줌) — 사용자 지시 "야 비기거나 무효되면 카드 개수 그대로로 하고 거짓말탐지기는 속임수 여부만 알려주는거야 포인트 위치는 알려주면 안돼 속임수 포인트 들키면 속임수 못쓰도록 해"
+// 이전 VERSION: v0.19.0-web.1 — 2026-12-03 — 새 게임 구조: 가위·바위·보 카드(종류별 4·3·2장 무작위 — 바꿀 수 있음) · 9판 4선승(바꿀 수 있음) · 먼저 내는 사람 번갈아 ·
 //   자리마다 5곳(바꿀 수 있음) 중 속임수 포인트 하나 · 나중에 내는 사람 = 속임수(먼저 낸 카드가 보이고 포인트에 표시) · 딴짓(포인트가 없는 곳에 표시) · 표시는 턴에 2곳까지 ·
 //   시선 끌기(표시 없이 속임수 — 매치 1번) · 먼저 내는 사람 = 바꿔치기(둘 다 고른 뒤 물어봄 → 손의 다른 카드로) · 밝혀내기(결과 뒤 표시된 곳 중 하나 — 맞으면 결과 무효·다시) ·
 //   거짓말탐지기(결과 뒤 속임수를 썼는지만 — 매치 1번) · AI 난이도 하·중·상 — 칩·왕/노예 카드는 없앰 · Godot 판은 v0.11.0 그대로
@@ -156,7 +157,7 @@
       this.hands = [[0, 0, 0], [0, 0, 0]]; this.point = [0, 0]; this.spot_names = [];
       this.score = [0, 0]; this.round_index = -1; this.first = 0; this.second = 1; this.start_first = 0;
       this.phase = Phase.IDLE; this.winner = -1; this.end_reason = ""; this.t = 0; this.time_limit = false;
-      this.attention_left = [1, 1]; this.detector_left = [1, 1]; this.swap_used = [0, 0]; this.expose_used = [0, 0];
+      this.attention_left = [1, 1]; this.detector_left = [1, 1]; this.point_found = [false, false]; this.round_count = 0; this.swap_used = [0, 0]; this.expose_used = [0, 0];
       this.plan = [{}, {}]; this.events = []; this._cursor = 0;
       this.stats = {}; for (const k of STAT_KEYS) this.stats[k] = [0, 0];
       this._reset_round();
@@ -210,6 +211,7 @@
           if (seat !== this.second) return "not_second";
           if (this.phase !== Phase.SECOND_PICK) return "second_pick_only";
           if (action !== "bluff" && this.cheated) return "done";
+          if (action !== "bluff" && this.point_found[seat]) return "point_found"; // 포인트가 들킴 → 매치 동안 속임수 ✗
           if (action === "attention" && this.attention_left[seat] <= 0) return "no_uses";
           if (action === "cheat" && this.marks.length >= CheatRules.MAX_MARKS && !this.marks.includes(this.point[seat])) return "marks_full";
           if (action === "bluff") {
@@ -305,7 +307,7 @@
       GameLog.info("EXPOSE", { by: seat, how, spot: this.spot_names[sp], hit, point: this.spot_names[this.point[s]], cheated: this.cheated });
       this._emit({ type: "expose", by: seat, spot: sp, hit });
       if (hit) {
-        this.stats.voids[s] += 1; this.void_next = true;
+        this.stats.voids[s] += 1; this.void_next = true; this.point_found[s] = true;
         GameLog.info("VOID", { round: this.round_index + 1 });
         this._emit({ type: "round_void", spot: sp });
         this._emit_summary();
@@ -315,6 +317,8 @@
 
     // ── 진행 ──
     _begin_round(replay = false) {
+      this.round_count += 1;
+      if (this.round_count > 60) { this._finish_by_score(); return; } // 안전장치 (비김이 너무 이어지면)
       if (!replay) {
         this.round_index += 1;
         if (this.total_cards(0) === 0 || this.total_cards(1) === 0) { this._finish_by_score(); return; }
@@ -381,9 +385,9 @@
       }
     }
     _settle(why) {
-      for (let s = 0; s < 2; s++) this.hands[s][this.picked[s]] -= 1;
-      this._emit_summary();
       const res = this.result;
+      if (res !== 0) for (let s = 0; s < 2; s++) this.hands[s][this.picked[s]] -= 1; // 비기면 카드 그대로
+      this._emit_summary();
       if (res === 0) this.stats.draws[0] += 1;
       else { const w = res > 0 ? 0 : 1; this.score[w] += 1; this.stats.wins[w] += 1; }
       GameLog.info("SETTLE", { why, round: this.round_index + 1, result: res, score: this.score, left0: this.total_cards(0), left1: this.total_cards(1) });

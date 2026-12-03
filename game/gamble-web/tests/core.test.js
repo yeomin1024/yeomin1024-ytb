@@ -1,4 +1,5 @@
-// VERSION: v0.19.0-web.1 — 2026-12-03 — 새 시험: 가위바위보 카드(4·3·2 무작위·설정) · 선승(설정) · 번갈아 먼저 · 포인트(5곳·설정) · 나중 사람 속임수(표시)·딴짓(포인트 아닌 곳)·표시 2곳까지·시선 끌기(표시 없음·1번) ·
+// VERSION: v0.19.1-web.1 — 2026-12-03 — 비김 카드 그대로 · 포인트 들키면 속임수 ✗ 시험 더함
+// 이전 VERSION: v0.19.0-web.1 — 2026-12-03 — 새 시험: 가위바위보 카드(4·3·2 무작위·설정) · 선승(설정) · 번갈아 먼저 · 포인트(5곳·설정) · 나중 사람 속임수(표시)·딴짓(포인트 아닌 곳)·표시 2곳까지·시선 끌기(표시 없음·1번) ·
 //   먼저 낸 사람 바꿔치기(둘 다 고른 뒤)·밝혀내기(표시된 곳 — 맞으면 무효·다시)·거짓말탐지기(1번·알려만) · AI 난이도
 // 이전 VERSION: v0.18.1-web.1 — 2026-12-02 — 왕/노예 카드 · 칩 · 수단 숨길 곳 시험 (이력은 CHANGELOG)
 // 실행: node game/gamble-web/tests/core.test.js
@@ -35,7 +36,7 @@ const tests = {
     check(m.phase === Phase.FIRST_PICK && m.first === 0 && m.why_not(1, "pick", ROCK) === "not_your_turn", "먼저 내는 사람이 고름 (상대는 기다림)");
     m.pick(ROCK); check(m.phase === Phase.SECOND_PICK && m.actor() === 1, "그다음 다른 사람이 고름");
     m.pick_by(1, SCISSORS); m.swap(-1); m.judge("pass");
-    check(eq(m.score, [1, 0]) && eq(m.hands[0], [2, 3, 3]), "공개 → 이긴 쪽 1점 · 낸 카드는 손에서 빠짐");
+    check(eq(m.score, [1, 0]) && eq(m.hands[0], [2, 3, 3]), "공개 → 이긴 쪽 1점 · 낸 카드는 손에서 빠짐 (승부가 난 판만)");
     m.next(); check(m.first === 1 && m.phase === Phase.FIRST_PICK, "다음 판은 먼저 내는 사람이 바뀜");
   },
   cheat_and_marks() {
@@ -93,13 +94,21 @@ const tests = {
     check(n > 120, `졌고 표시가 있으면 밝혀내기 (${n}/200)`);
     check(new AiBrain("mid").decide_judge(makeRng(3), { marks: [1], can_detector: false, can_expose: true, result_for_me: 1 }) === "pass", "이긴 결과는 무효로 안 함");
   },
+  fixes_191() {
+    const m = mk(20); m.pick(ROCK); m.pick_by(1, ROCK); m.swap(-1); m.judge("pass");
+    check(eq(m.hands[0], [3, 3, 3]) && eq(m.hands[1], [3, 3, 3]) && eq(m.score, [0, 0]), "비기면 카드 개수 그대로");
+    const g = mk(21, { p1: 2 }); g.pick(ROCK); g.act_by(1, "cheat"); g.pick_by(1, PAPER); g.swap(-1); g.judge("spot:2");
+    check(g.point_found[1] && eq(g.hands[1], [3, 3, 3]), "포인트 적중 → 무효 · 카드 그대로 · 들킴 기록");
+    g.next(); g.pick(ROCK);
+    check(g.why_not(1, "cheat") === "point_found" && g.why_not(1, "attention") === "point_found" && g.why_not(1, "bluff", 0) === "", "포인트 들킨 사람은 속임수·시선 끌기 ✗ (딴짓은 됨)");
+  },
   determinism() {
     const ev = (s) => { const m = new GambleMatch(); m.setup(s, new AiBrain("high"), new AiBrain("mid")); m.run_auto(); return JSON.stringify(m.events); };
     check(ev(5) === ev(5) && ev(5) !== ev(6), "같은 시드 = 같은 매치");
   },
   auto_sane() {
     let ok = true, r = 0;
-    for (let s = 1; s <= 200; s++) { const m = new GambleMatch(); m.setup(s, new AiBrain("high"), new AiBrain("low")); m.run_auto(); ok = ok && m.is_over() && (m.end_reason === "WINS" || m.end_reason === "CARDS") && m.round_index < 9 + 20; r += m.round_index + 1; }
+    for (let s = 1; s <= 200; s++) { const m = new GambleMatch(); m.setup(s, new AiBrain("high"), new AiBrain("low")); m.run_auto(); ok = ok && m.is_over() && (m.end_reason === "WINS" || m.end_reason === "CARDS") && m.round_count <= 61; r += m.round_index + 1; }
     check(ok, "AI 대 AI 200판 정상"); console.log(`[TEST] auto avg_rounds=${(r / 200).toFixed(1)}`);
   },
 };

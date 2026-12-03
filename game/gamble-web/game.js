@@ -1,4 +1,6 @@
-// VERSION: v0.21.0-web.1 — 2026-12-03 — 내 손 = 종류별 6장(개수 보임) · 상대 손 장수 표시 · 바꿔치기 = 상대가 고르는 동안 내 손의 다른 카드 클릭(Q·W·E) · 바꿔치기 물음 창 없앰 ·
+// VERSION: v0.22.0-web.1 — 2026-12-03 — 스킬창 하나: 바꿔치기(→ 바위·보·가위 버튼 · 상대가 고르는 동안) · 밝혀내기(표시된 곳마다)·거짓말탐지기·넘어가기(진 판만 — 결과 창 대신) ·
+//   이기거나 비기면 묻지 않음 · 상대 몸의 곳 메모(밝혀내기 결과 자동 · 클릭 = 의심 → 아님 → 포인트 → 지움)
+// 이전 VERSION: v0.21.0-web.1 — 2026-12-03 — 내 손 = 종류별 6장(개수 보임) · 상대 손 장수 표시 · 바꿔치기 = 상대가 고르는 동안 내 손의 다른 카드 클릭(Q·W·E) · 바꿔치기 물음 창 없앰 ·
 //   카드 개수 확인·포인트 옮기기 버튼 없앰 · 1회용 속임수 = 그 턴 임시 포인트(남은 곳 중 하나) 안내 · 준비 = 종류별 장수 한 칸
 // 이전 VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력 칸 · 함께 쓰는 상자 · 행동 버튼 = 차례마다(옮기기·확인 포함)
 // 이전 VERSION: v0.19.1-web.1 — 2026-12-03 — 판 끝 요약에서 상대 포인트·속임수 여부 지움 · 포인트 들킨 뒤 속임수 버튼 막힘 안내 · 비기면 카드 그대로
@@ -33,9 +35,10 @@
     '<b>생명력 5칸</b>(설정) — 지면 1칸 줄고 0칸이면 짐 · 한쪽 손이 비면 생명력 많은 쪽<br>' +
     '한 판 = <b>먼저 내는 사람</b>이 고름 → <b>나중 사람</b>이 고름 · 먼저 내는 사람은 판마다 번갈아<br>' +
     '둘 다 몸의 <b>5곳</b>(설정) 중 한 곳에 <b>속임수 포인트</b>가 숨겨져 있음 (내 포인트는 나만 앎)<br><br>' +
-    '<span class="s">나중에 내는 사람(공격)</span> <b>속임수</b> = 먼저 낸 카드가 보이지만 내 포인트에 <b>표시(!)</b>가 뜸 · <b>딴짓</b> = 포인트가 아닌 곳을 골라 표시 · 표시는 <b>2곳까지</b> · 매치 1번씩: <b>시선 끌기</b>(표시 없이 속임수) · <b>1회용 속임수</b>(카드가 보이고 <b>그 턴만 남은 곳 중 하나에 임시 포인트</b> + 표시 — 그곳을 짚히면 똑같이 무효 · 진짜 포인트는 안 들킴 · 막기·들킴과 상관없이 씀)<br>' +
-    '<span class="k">먼저 내는 사람(방어)</span> 카드 고르기 전 1번씩: <b>속임수 막기</b>(이번 판 상대 속임수·시선 끌기 금지) · <b>블러핑 제한</b>(상대가 나중에 내는 2턴 동안 딴짓 1번만) · <b>바꿔치기</b> = 내가 낸 뒤 <b>상대가 고르는 동안</b> 손의 다른 카드 클릭(판에 1번 · 상대는 공개 때 앎) · 결과 뒤 <b>밝혀내기</b> = 표시된 곳 — 포인트면 <b>무효 · 다시</b> + 그 사람은 속임수 못 씀 · <b>거짓말탐지기</b> = 썼는지만(1번)<br>' +
+    '<span class="s">나중에 내는 사람(공격)</span> <b>속임수</b> = 먼저 낸 카드가 보이지만 내 포인트에 <b>표시(!)</b>가 뜸 · <b>딴짓</b> = 포인트가 아닌 곳을 골라 표시 · 표시는 <b>2곳까지</b> · 매치 1번씩: <b>시선 끌기</b>(표시 없이 속임수) · <b>1회용 속임수</b>(카드가 보이고 <b>그 턴만 남은 곳 중 하나에 임시 포인트</b> + 표시 — 그곳을 짚히면 똑같이 무효 · 진짜 포인트는 안 들킴 · 포인트가 들켜도 씀 · <b>속임수 막기에는 걸림</b>)<br>' +
+    '<span class="k">먼저 내는 사람(방어)</span> 카드 고르기 전 1번씩: <b>속임수 막기</b>(이번 판 상대 속임수·시선 끌기·1회용 금지) · <b>블러핑 제한</b>(상대가 나중에 내는 2턴 동안 딴짓 1번만) · <b>바꿔치기</b> = 내가 낸 뒤 <b>상대가 고르는 동안</b> 스킬창 「바꿔치기 → …」(판에 1번 · 상대는 공개 때 앎) · <b>진 판에만</b> 스킬창에서 <b>밝혀내기</b> = 표시된 곳 — 포인트면 <b>무효 · 다시</b> + 그 사람은 속임수 못 씀 · <b>거짓말탐지기</b> = 썼는지만(1번) · 이기거나 비기면 묻지 않고 넘어감<br>' +
     '<b>둘 다</b> 내 카드 고를 때 1번씩: <b>생명력 2칸 걸기</b>(그 판 진 쪽이 2칸)<br>' +
+    '<b>메모</b> 상대 몸의 곳 클릭 = 의심(?) → 아님(✗) → 포인트(★) → 지움 · 내가 밝혀낸 곳은 저절로 적힘<br>' +
     '<span class="muted">설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 실제 돈과 무관</span>';
   const TOAST_SECONDS = 2.8, TOAST_MAX = 3;
 
@@ -48,9 +51,12 @@
   const AI_ACTIONS = [["cheat", "속임수", "slave"], ["bluff", "딴짓", "slave"], ["attention", "시선 끌기", "slave"], ["oneshot", "1회용 속임수", "slave"],
     ["block", "속임수 막기", "king"], ["bluff_limit", "블러핑 제한", "king"], ["swap", "바꿔치기", "king"], ["expose", "밝혀내기", "king"], ["detector", "거짓말탐지기", "king"],
     ["stake", "생명력 2칸 걸기 (둘 다)", "king"]];
-  let notes = [], lastReveal = {}, lastEnd = {}, resultMode = "";
+  let notes = [], lastReveal = {}, lastEnd = {}, resultMode = "", memo = {}, askToastRound = -1;
+  // 상대 몸 메모: "" 없음 · "q" 의심 · "x" 아님 · "o" 포인트 (클릭할 때마다 다음 것)
+  const MEMO_NEXT = { "": "q", q: "x", x: "o", o: "" }, MEMO_TXT = { q: "?", x: "✗", o: "★" }, MEMO_NAME = { "": "지움", q: "의심", x: "아님", o: "포인트" };
+  const MEMO_COL = { q: "rgb(255,210,80)", x: "rgb(170,170,170)", o: "rgb(110,235,255)" };
   const toasts = [], actionEls = {}, cache = {};
-  const view = { hover_card: -1, hover_spot: -1 };
+  const view = { hover_card: -1, hover_spot: -1, hover_opp: -1 };
 
   // ───────────────────────── 그리기 도우미 ─────────────────────────
   const rgba = (c, a = 1) => `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a})`;
@@ -97,6 +103,8 @@
   const mySwapTime = () => game && game.first === 0 && game.phase === Phase.SECOND_PICK && game.picked[0] >= 0 && !game.swapped;
   const iAmSecondNow = () => game && game.second === 0 && game.phase === Phase.SECOND_PICK;
   function cardAt(p) { for (let i = 0; i < 3; i++) if (inRect(p, handRect(i))) return i; return -1; }
+  function oppSpotAt(p) { if (!game || game.phase === Phase.IDLE) return -1; for (let i = 0; i < game.cfg.spots; i++) { const [x, y] = OPP_SPOTS[i]; if ((p[0] - x) ** 2 + (p[1] - y) ** 2 < 24 * 24) return i; } return -1; }
+  const asking = () => game && game.phase === Phase.REVEALED && game.ask && game.first === 0;
   function spotAt(p) { if (!game || game.second !== 0 || game.phase === Phase.IDLE) return -1; for (let i = 0; i < game.cfg.spots; i++) if (inRect(p, myBoxRect(i))) return i; return -1; }
 
   // ───────────────────────── 테이블 ─────────────────────────
@@ -115,6 +123,8 @@
       if (k) markFx(x, y, k);
       else ring(x, y, 9, "rgba(255,255,255,0.18)", 2);
       text(x, y + (i === 4 ? -12 : 34), game.spot_names[i], 12, k ? "rgb(255,190,140)" : "rgba(255,255,255,0.45)", k ? 700 : 500);
+      const mm = memo[i]; if (mm) { circle(x - 26, y - 20, 12, "rgba(0,0,0,0.75)"); ring(x - 26, y - 20, 12, MEMO_COL[mm], 2); text(x - 26, y - 14, MEMO_TXT[mm], 15, MEMO_COL[mm], 900); }
+      if (view.hover_opp === i) ring(x, y, 20, "rgba(255,255,255,0.5)", 2);
     }
     text(400, 520, `상대 손: ${RPS.CARDS.map((c) => CN[c] + " " + game.hands[1][c]).join(" · ")}`, 13, "rgba(255,255,255,0.6)", 500);
     if (game.stake_by >= 0 && !game.revealed) text(400, 568, `${game.stake_by === 0 ? "내가" : "상대가"} 생명력 2칸 걸기!`, 17, "rgb(255,120,90)", 900);
@@ -164,7 +174,7 @@
   }
   function newMatch() {
     game = new GambleMatch(); game.set_time_limit($("chk-time").checked);
-    notes = []; lastReveal = {}; lastEnd = {}; resultMode = "";
+    notes = []; lastReveal = {}; lastEnd = {}; resultMode = ""; memo = {};
     for (const id of ["result", "help"]) $(id).hidden = true;
     clearToasts(); for (const k of Object.keys(cache)) delete cache[k];
     $("setup").hidden = false;
@@ -200,6 +210,7 @@
   canvas.addEventListener("pointerdown", (e) => {
     if (!game || e.button !== 0 || overlayOpen()) return;
     const p = stagePoint(e); mouse = p;
+    const os = oppSpotAt(p); if (os >= 0) { memo[os] = MEMO_NEXT[memo[os] || ""]; toast(`메모: 상대 ${game.spot_names[os]} = ${MEMO_NAME[memo[os]]}`, "info"); return; }
     const sp = spotAt(p); if (sp >= 0 && iAmSecondNow()) { doAct("bluff", sp); return; }
     const c = cardAt(p); if (c >= 0) handCard(c);
   });
@@ -208,7 +219,8 @@
     const k = e.code;
     if (k === "KeyH" || (k === "Escape" && !$("help").hidden)) { toggleHelp(); return; }
     if (k === "KeyO" || (k === "Escape" && !$("opts").hidden)) { toggleOpts(); return; }
-    if (k === "Enter" || k === "NumpadEnter") { if (!$("setup").hidden) setupStart(); else if (!$("result").hidden) resultDefault(); e.preventDefault(); return; }
+    if (k === "Enter" || k === "NumpadEnter") { if (!$("setup").hidden) setupStart(); else if (!$("result").hidden) resultDefault(); else if (asking()) answer(() => game.judge("pass")); e.preventDefault(); return; }
+    if (asking() && !overlayOpen()) { if (k === "KeyD") answer(() => game.judge("detector")); else if (k.startsWith("Digit")) { const m = game.marks[parseInt(k.slice(5), 10) - 1]; if (m !== undefined) answer(() => game.judge("spot:" + m)); } return; }
     if (!$("result").hidden) { const n = parseInt(k.replace("Digit", ""), 10); if (n >= 1) { const b = document.querySelectorAll("#ask-row button")[n - 1]; if (b && !b.disabled) b.click(); } return; }
     if (overlayOpen()) return;
     const hit = ACTIONS.find((a) => "Key" + a[2] === k); if (hit) { clickAction(hit[0]); return; }
@@ -245,7 +257,12 @@
     if (!game) return;
     for (const ev of game.pop_events()) render(ev);
     if (game.phase === Phase.MATCH_OVER && resultMode !== "match") showResult("match");
-    else if (game.phase === Phase.REVEALED && resultMode !== "turn") showResult("turn");
+    else if (game.phase === Phase.REVEALED) {
+      if (asking()) { // 진 판: 결과 창 대신 스킬창에서 밝혀내기·탐지기·넘어가기
+        if (resultMode !== "ask") { resultMode = "ask"; $("result").hidden = true; }
+        if (askToastRound !== game.round_count) { askToastRound = game.round_count; toast("졌다 — 스킬창에서 밝혀내기·거짓말탐지기 또는 넘어가기(Enter)", "bad"); }
+      } else if (resultMode !== "turn") showResult("turn");
+    }
   }
   function render(ev) {
     const SN = game.spot_names;
@@ -260,7 +277,7 @@
       case "cheat": if (ev.seat === 0) { toast(ev.way === "oneshot" ? `1회용 속임수 — 상대 카드 = ${CN[ev.card]} · 임시 포인트 = ${SN[game.oneshot_spot]} (짚히면 무효)` : ev.way === "attention" ? `시선 끌기 — 표시 없이 엿봄: 상대 카드 = ${CN[ev.card]}` : `속임수 — 상대 카드 = ${CN[ev.card]} · 대신 ${SN[game.point[0]]}에 표시`, "good"); notes.push(`엿본 카드: ${CN[ev.card]}`); } break;
       case "swap": if (ev.seat === 0) { toast(`바꿔치기: ${CN[ev.from]} → ${CN[ev.to]} (상대는 공개 때 앎)`, "good"); notes.push(`바꿔치기: ${CN[ev.from]} → ${CN[ev.to]}`); } else notes.push("상대가 바꿔치기를 했다!"); break;
       case "detector": { const m = ev.by === 0 ? `거짓말탐지기: 상대는 이번 판 속임수를 ${ev.cheated ? "썼다!" : "안 썼다"}` : `상대가 거짓말탐지기를 썼다 — 내 속임수 ${ev.cheated ? "들킴(무효는 아님)" : "안 쓴 게 드러남"}`; toast(m, ev.by === 0 ? "info" : ev.cheated ? "bad" : "info"); notes.push(m); resultMode = ""; break; }
-      case "expose": { const m = ev.by === 0 ? (ev.hit ? `밝혀내기 적중! ${SN[ev.spot]} = 상대 포인트 → 이 결과 무효 · 다시 · 상대는 이제 속임수 못 씀` : `밝혀내기 — ${SN[ev.spot]}는 포인트가 아님 · 결과 그대로`) : (ev.hit ? `들켰다! 상대가 ${SN[ev.spot]}(내 포인트)를 짚음 → 결과 무효 · 다시 · 이제 속임수 못 씀` : `상대가 ${SN[ev.spot]}를 짚음 — 헛짚음`); toast(m, (ev.by === 0) === ev.hit ? "good" : "bad"); notes.push(m); break; }
+      case "expose": { if (ev.by === 0) memo[ev.spot] = ev.hit && !ev.temp ? "o" : "x"; const m = ev.by === 0 ? (ev.hit ? `밝혀내기 적중! ${SN[ev.spot]} = 상대 포인트 → 이 결과 무효 · 다시 · 상대는 이제 속임수 못 씀` : `밝혀내기 — ${SN[ev.spot]}는 포인트가 아님 · 결과 그대로`) : (ev.hit ? `들켰다! 상대가 ${SN[ev.spot]}(내 포인트)를 짚음 → 결과 무효 · 다시 · 이제 속임수 못 씀` : `상대가 ${SN[ev.spot]}를 짚음 — 헛짚음`); toast(m, (ev.by === 0) === ev.hit ? "good" : "bad"); notes.push(m); break; }
       case "judge_pass": if (ev.by === 1) notes.push("상대는 넘어갔다"); break;
       case "round_summary": break; // 상대의 속임수 여부·포인트는 안 알려 줌 (거짓말탐지기로만)
       case "reveal": lastReveal = ev; break;
@@ -286,19 +303,11 @@
       lines.push(`<div class="cards">생명력 나 ${game.hp[0]} : ${game.hp[1]} 상대 ${game.end_reason === "HP" ? "" : "(손이 빔)"}</div>`);
       $("btn-result").textContent = "새 매치 ▶ (Enter)"; defaultFn = newMatch;
     } else {
-      const r = lastReveal.result || 0, cards = lastReveal.cards || [-1, -1], asking = game.ask && game.first === 0;
+      const r = lastReveal.result || 0, cards = lastReveal.cards || [-1, -1];
       title.textContent = game.void_next ? "결과 무효!" : r > 0 ? "이겼다!" : r < 0 ? "졌다" : "비김";
       title.style.color = game.void_next ? "#ffd060" : r > 0 ? "#7dff8a" : r < 0 ? "#ff6b5e" : "#d9d9d9";
       lines.push(`<div class="cards">나 <b>${CN[cards[0]]}</b> &nbsp;vs&nbsp; 상대 <b>${CN[cards[1]]}</b>${lastReveal.swapped ? " · 바꿔치기" : ""}</div>`);
-      if (asking) {
-        lines.push(`<div class="ask"><b>속임수를 밝힐까요?</b> <span class="muted">(상대 표시: ${game.marks.length ? game.marks.map((m) => SN[m]).join(" · ") : "없음"})</span>` +
-          (game.detector_said !== null ? `<div class="ask-sub"><b style="color:${game.detector_said ? "#ff8a6b" : "#7dff8a"}">거짓말탐지기: 이번 판 속임수를 ${game.detector_said ? "썼다" : "안 썼다"}</b></div>` : "") +
-          `<div class="ask-sub">밝혀내기 = 표시된 곳 중 하나 — 상대 포인트면 이 결과 무효·다시 · 거짓말탐지기 = 썼는지만 (${game.left.detector[0]}번 남음)</div></div>`);
-        for (const m of game.marks) buttons.push([`${SN[m]} 밝혀내기`, () => answer(() => game.judge("spot:" + m)), game.why_not(0, "judge", "spot:" + m) !== ""]);
-        buttons.push(["거짓말탐지기", () => answer(() => game.judge("detector")), game.why_not(0, "judge", "detector") !== ""]);
-        buttons.push(["넘어가기", () => answer(() => game.judge("pass")), false, true]);
-        $("btn-result").hidden = true; defaultFn = () => answer(() => game.judge("pass"));
-      } else {
+      {
         lines.push(`<div class="line">생명력 <b>나 ${game.hp[0]} : ${game.hp[1]} 상대</b>${game.stake_by >= 0 ? " · 2칸 걸기 판" : ""}</div>`);
         $("btn-result").textContent = game.void_next ? "다시 하기 ▶ (Enter)" : "다음 판 ▶ (Enter)"; defaultFn = () => { $("result").hidden = true; game.next(); resultMode = ""; drain(); };
       }
@@ -323,6 +332,7 @@
     else if (ph === Phase.FIRST_PICK) { title = "상대가 먼저 고르는 중…"; sub = "상대가 고르면 내 차례 — 그때 속임수·딴짓·시선 끌기"; }
     else if (ph === Phase.SECOND_PICK && !first) { title = "내 차례 — 속임수·딴짓 후 카드를 고르세요"; sub = game.info >= 0 ? `엿본 상대 카드: ${CN[game.info]}` : `속임수 S · 시선 끌기 F · 딴짓 = 내 모습의 곳 클릭(숫자 키) · 표시 ${game.marks.length}/2`; mine = true; }
     else if (ph === Phase.SECOND_PICK) { title = game.swapped ? "바꿔치기 함 — 상대가 고르는 중" : "상대가 고르는 중 — 표시(!)를 보고 바꿔치기"; sub = `상대 표시: ${game.marks.length ? game.marks.map((m) => game.spot_names[m]).join(" · ") : "없음"}${game.swapped ? "" : " · 내 손의 다른 카드 클릭(Q·W·E) = 바꿔치기 (판에 1번)"}`; }
+    else if (ph === Phase.REVEALED && asking()) { const rv = lastReveal.cards || [-1, -1]; title = "졌다 — 스킬창에서 밝혀낼까요?"; sub = `나 ${CN[rv[0]]} vs 상대 ${CN[rv[1]]} · 상대 표시: ${game.marks.length ? game.marks.map((m) => game.spot_names[m]).join(" · ") : "없음"}${game.detector_said !== null ? ` · 탐지기: 속임수 ${game.detector_said ? "썼다" : "안 썼다"}` : ""}`; mine = true; }
     else if (ph === Phase.REVEALED) title = "공개!"; else if (ph === Phase.MATCH_OVER) title = "매치 끝";
     setText("title", title); setText("sub", sub); $("title").classList.toggle("mine", mine);
     const active = (ph === Phase.FIRST_PICK || ph === Phase.SECOND_PICK) && game.actor() === 0;
@@ -341,7 +351,7 @@
         `${game.bluff_limit[0] ? " · 나 블러핑 제한" : ""}${game.bluff_limit[1] ? " · 상대 블러핑 제한" : ""}\n남은 횟수 (나·상대)\n공격  시선 ${two("attention")} · 1회용 ${two("oneshot")}\n방어  막기 ${two("block")} · 제한 ${two("bluff_limit")} · 탐지기 ${two("detector")}\n공용  2칸 ${two("stake")}${game.oneshot_spot >= 0 && game.second === 0 ? `\n이번 턴 임시 포인트: ${game.spot_names[game.oneshot_spot]}` : ""}`);
     }
     setText("act-head", idle ? "내 행동" : first ? "내 행동 — 먼저 냄" : "내 행동 — 나중에 냄");
-    setText("act-hint", first ? "낸 뒤 상대가 고르는 동안 손 카드 = 바꿔치기 · 밝혀내기·탐지기는 결과 창에서" : "상대가 고른 뒤 · 표시는 2곳까지");
+    setText("act-hint", first ? "낸 뒤 상대가 고르는 동안 바꿔치기 · 진 판엔 밝혀내기·탐지기" : "상대가 고른 뒤 · 표시는 2곳까지 · 상대 몸 클릭 = 메모");
     const pickNow = myPickTurn();
     for (const [id, , , desc, side] of ACTIONS) {
       const e = actionEls[id], show = pickNow && (side === "any" || (side === "first") === first);
@@ -351,6 +361,21 @@
       e.btn.disabled = w !== "";
       e.btn.classList.toggle("on", game.cheat_way === id || (id === "stake" && game.stake_by === 0) || (id === "block" && game.blocked && game.first === 0));
       const s = w ? why(w) : desc; if (e.sub.textContent !== s) e.sub.textContent = s;
+    }
+    // 그때그때 생기는 스킬: 바꿔치기(상대가 고르는 동안) · 밝혀내기·거짓말탐지기·넘어가기(진 판)
+    const extra = [];
+    if (mySwapTime()) for (const c of RPS.CARDS) if (c !== game.picked[0] && game.hands[0][c] > 0) extra.push({ id: "swap:" + c, name: `바꿔치기 → ${CN[c]}`, key: "QWE"[c], sub: `내 ${CN[game.picked[0]]} 대신 · 판에 1번`, cls: "king", go: () => handCard(c) });
+    if (asking()) {
+      game.marks.forEach((m, i) => { const w = game.why_not(0, "judge", "spot:" + m); extra.push({ id: "spot:" + m, name: `밝혀내기: ${game.spot_names[m]}`, key: String(i + 1), sub: w ? why(w) : "포인트면 이 결과 무효 · 다시", dis: !!w, cls: "king", go: () => answer(() => game.judge("spot:" + m)) }); });
+      const wd = game.why_not(0, "judge", "detector");
+      extra.push({ id: "detector", name: "거짓말탐지기", key: "D", sub: game.detector_said !== null ? `속임수를 ${game.detector_said ? "썼다!" : "안 썼다"}` : wd ? why(wd) : `썼는지만 · ${game.left.detector[0]}번 남음`, dis: !!wd, cls: "king", go: () => answer(() => game.judge("detector")) });
+      extra.push({ id: "pass", name: "넘어가기", key: "↵", sub: "결과 그대로 (생명력 −" + (game.stake_by >= 0 ? 2 : 1) + ")", cls: "slave", go: () => answer(() => game.judge("pass")) });
+    }
+    const sig = JSON.stringify(extra.map((x) => [x.id, x.sub, !!x.dis]));
+    if (cache.extra !== sig) {
+      cache.extra = sig; const box = $("act-extra"); box.innerHTML = "";
+      for (const x of extra) { const b = document.createElement("button"); b.type = "button"; b.className = "act " + x.cls; b.id = "act-" + x.id.replace(":", "-"); b.disabled = !!x.dis;
+        b.innerHTML = `<span class="name">${esc(x.name)}</span><span class="sub">${esc(x.sub)}</span><span class="key">${x.key}</span>`; b.addEventListener("click", x.go); box.appendChild(b); }
     }
   }
 
@@ -363,6 +388,7 @@
       b.innerHTML = `<span class="name">${name}</span><span class="sub"></span><span class="key">${key}</span>`; b.addEventListener("click", () => clickAction(id));
       list.appendChild(b); actionEls[id] = { btn: b, sub: b.querySelector(".sub") };
     }
+    const ex = document.createElement("div"); ex.id = "act-extra"; ex.style.cssText = "display:flex;flex-direction:column;gap:5px"; list.appendChild(ex);
     $("btn-new").addEventListener("click", () => { $("cfg-level").value = $("opp").value; newMatch(); });
     $("opp").addEventListener("change", () => { $("cfg-level").value = $("opp").value; toast("새 매치부터 적용 — '새 매치'를 누르세요", "info"); });
     $("chk-time").addEventListener("change", () => { if (game) game.set_time_limit($("chk-time").checked); });
@@ -386,14 +412,14 @@
     if (game) {
       clock += dt; updateToasts(dt);
       const ui = overUi || overlayOpen();
-      view.hover_card = !ui && (myPickTurn() || mySwapTime()) ? cardAt(mouse) : -1; view.hover_spot = ui ? -1 : spotAt(mouse);
+      view.hover_card = !ui && (myPickTurn() || mySwapTime()) ? cardAt(mouse) : -1; view.hover_spot = ui ? -1 : spotAt(mouse); view.hover_opp = ui ? -1 : oppSpotAt(mouse);
       if (!paused()) for (let i = 0; i < speed; i++) game.tick(dt);
       drain(); refresh(); drawTable();
     }
     requestAnimationFrame(frame);
   }
-  window.__gm = { get game() { return game; }, newMatch, setupStart, doAct, resultDefault, toggleOpts, get oppAllow() { return oppAllow; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
+  window.__gm = { get game() { return game; }, newMatch, setupStart, doAct, resultDefault, toggleOpts, get oppAllow() { return oppAllow; }, get memo() { return memo; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
   build(); newMatch();
-  GameLog.info("WEB", { event: "ready", version: "v0.21.0-web.1", cfg: CheatRules.CONFIG });
+  GameLog.info("WEB", { event: "ready", version: "v0.22.0-web.1", cfg: CheatRules.CONFIG });
   requestAnimationFrame(frame);
 })();

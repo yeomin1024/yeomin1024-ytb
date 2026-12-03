@@ -1,4 +1,5 @@
-// VERSION: v0.21.0-web.1 — 2026-12-03 — 각자 종류별 6장 · 바꿔치기 = 상대가 고르는 동안(판에 1번) · 카드 개수 확인·포인트 옮기기 없앰 · 1회용 = 그 턴만 남은 곳 중 하나에 임시 포인트(짚히면 무효, 진짜 포인트는 안 들킴)
+// VERSION: v0.22.0-web.1 — 2026-12-03 — 1회용도 막기에 걸림 · 이기거나 비기면 묻지 않고 넘어감 · 지면 물음
+// 이전 VERSION: v0.21.0-web.1 — 2026-12-03 — 각자 종류별 6장 · 바꿔치기 = 상대가 고르는 동안(판에 1번) · 카드 개수 확인·포인트 옮기기 없앰 · 1회용 = 그 턴만 남은 곳 중 하나에 임시 포인트(짚히면 무효, 진짜 포인트는 안 들킴)
 // 이전 VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력·상자·도구 시험 (이력은 CHANGELOG)
 // 실행: node game/gamble-web/tests/core.test.js
 "use strict";
@@ -48,6 +49,12 @@ const tests = {
     const f = mk(21); check(f.why_not(0, "swap", PAPER) === "while_opp_picks", "내기 전엔 못 바꿈");
     const g = mk(22, { hands: [[1, 0, 6], [6, 6, 6]] }); g.pick(ROCK); check(g.why_not(0, "swap", PAPER) === "empty" && g.why_not(0, "swap", ROCK) === "same_card", "손에 없는·같은 카드로는 못 바꿈");
   },
+  ask_only_on_loss() {
+    const w = mk(30); w.pick(ROCK); w.act_by(1, "bluff", 0); w.pick_by(1, SCISSORS); check(!w.ask && eq(w.hp, [5, 4]) && w.phase === Phase.REVEALED, "먼저 낸 사람이 이기면 묻지 않고 넘어감");
+    const d = mk(31); d.pick(ROCK); d.pick_by(1, ROCK); check(!d.ask && eq(d.hp, [5, 5]), "비겨도 묻지 않음");
+    const l = mk(32); l.pick(ROCK); l.pick_by(1, PAPER); check(l.ask && eq(l.hp, [5, 5]), "지면 물음 (판단 전엔 생명력 그대로)");
+    l.judge("pass"); check(eq(l.hp, [4, 5]), "넘어가면 그때 1칸");
+  },
   stake() {
     const m = mk(6); check(m.act("stake").ok && m.stake_by === 0, "2칸 걸기 — 내 고르는 차례");
     m.pick(ROCK); m.pick_by(1, PAPER); m.judge("pass"); check(eq(m.hp, [3, 5]), "건 판에 지면 2칸 (건 사람이 져도)");
@@ -56,7 +63,7 @@ const tests = {
   },
   block_and_limit() {
     const m = mk(8); check(m.act("block").ok, "먼저 낼 때 속임수 막기");
-    m.pick(ROCK); check(m.why_not(1, "cheat") === "blocked" && m.why_not(1, "attention") === "blocked" && m.why_not(1, "oneshot") === "", "막기 → 속임수·시선 끌기 ✗ · 1회용은 됨");
+    m.pick(ROCK); check(m.why_not(1, "cheat") === "blocked" && m.why_not(1, "attention") === "blocked" && m.why_not(1, "oneshot") === "blocked", "막기 → 속임수·시선 끌기·1회용 모두 ✗");
     check(m.why_not(1, "bluff", 0) === "", "딴짓은 막기와 상관없음");
     const l = mk(9); check(l.act("bluff_limit").ok, "블러핑 제한"); l.pick(ROCK);
     check(l.act_by(1, "bluff", 0).ok && l.why_not(1, "bluff", 3) === "bluff_limited", "제한 → 그 턴 딴짓 1번만");

@@ -1,4 +1,7 @@
-// VERSION: v0.21.0-web.1 — 2026-12-03 — 카드 = 각자 종류별 6장(설정) · 바꿔치기 = 상대가 고르는 동안(판에 1번) · 카드 개수 확인·포인트 옮기기 없앰 ·
+// VERSION: v0.22.0-web.1 — 2026-12-03 — 1회용 속임수도 속임수 막기에 걸림 · 먼저 낸 사람이 이긴·비긴 판은 밝혀내기 묻지 않고 넘어감(진 판만 물음) ·
+//   사람이 먼저 낸 판엔 AI 가 4.5~7초 뒤에 냄(바꿔치기 틈) — 사용자 지시 "1회용 속임수도 속임수 막기에 걸리게 해 그리고 바꿔치기 내가 선택하기 전에 사용하도록 하라고 왜 안돼 그리고 밝혀내기 거짓말 탐지기도
+//   스킬이랑 같은 목록에 넣어 이겼으면 물어보지 말고 그냥 넘어가고 졌으면 물어봐서 스킬창에서 쓰도록 해 그리고 밝혀내기로 정보를 얻은 곳은 표시하고 내가 임의로 표시하고 지울수도 있게해"
+// 이전 VERSION: v0.21.0-web.1 — 2026-12-03 — 카드 = 각자 종류별 6장(설정) · 바꿔치기 = 상대가 고르는 동안(판에 1번) · 카드 개수 확인·포인트 옮기기 없앰 ·
 //   1회용 속임수 = 그 턴만 남은 곳 중 하나에 임시 포인트(표시 · 짚히면 적중 → 무효) — 사용자 지시 아래 (2차 "아니 1회용 속임수는 남은 곳중 하나 들어가는거라고")
 // 사용자 지시 2026-12-03 (v0.21.0): "바꿔치기는 카드 선택 중에 할 수 있도록 수정하고 / 카드는 각자 종류별 6개씩 가지고 있는걸로 하자 / 카드 보는 스킬은 없애자 /
 //   그리고 속임수 옮기는거 없애자 / 그리고 1회용 속임수는 1턴만 동안만 5군데에 속임수 포인트가 생기는거고 그것도 똑같이 걸리면 무효야 수정해"
@@ -216,7 +219,8 @@
           if (seat !== this.second) return "not_second";
           if (this.phase !== Phase.SECOND_PICK || this.picked[seat] !== -1) return "second_pick_only";
           if (action !== "bluff" && this.cheated) return "done";
-          if (action === "cheat" || action === "attention") { if (this.blocked) return "blocked"; if (this.point_found[seat]) return "point_found"; }
+          if (action !== "bluff" && this.blocked) return "blocked"; // 1회용도 막기에 걸림 (v0.22)
+          if ((action === "cheat" || action === "attention") && this.point_found[seat]) return "point_found";
           if ((action === "attention" || action === "oneshot") && this.left[action][seat] <= 0) return "no_uses";
           if (action === "cheat" && this.marks.length >= CheatRules.MAX_MARKS && !this.marks.includes(this.point[seat])) return "marks_full";
           if (action === "oneshot" && this.marks.length >= Math.min(CheatRules.MAX_MARKS, this.cfg.spots)) return "marks_full";
@@ -358,7 +362,7 @@
       const steps = [];
       if (this.left.stake[s] > 0 && b.tool(this.rng, "stake", low ? 1.2 : 0.2)) steps.push(["stake"]);
       if (p.cheat) steps.push([p.cheat]); for (const sp of p.bluffs) steps.push(["bluff", sp]);
-      const at = this.rng.randf_range(2.0, 4.0);
+      const at = this.brains[this.first] ? this.rng.randf_range(2.0, 4.0) : this.rng.randf_range(4.5, 7.0); // 사람이 먼저 냈으면 바꿔치기 틈
       return { at, steps: steps.map((st, i) => ({ st, time: 0.3 + (at - 0.6) * (i + 1) / (steps.length + 1) })), i: 0 };
     }
     _ai_tick(s) {
@@ -386,6 +390,9 @@
       this.phase = Phase.REVEALED; this.revealed = true; this.result = res;
       GameLog.info("REVEAL", { round: this.round_index + 1, card0: CARD_NAMES[this.picked[0]], card1: CARD_NAMES[this.picked[1]], result: res, cheated: this.cheated, swapped: this.swapped, stake: this.stake_by });
       this._emit({ type: "reveal", cards: this.picked.slice(), result: res, swapped: this.swapped });
+      // 먼저 낸 사람이 졌을 때만 밝혀내기·탐지기를 물음 — 이기거나 비기면 그냥 넘어감
+      const forFirst = this.first === 0 ? res : -res;
+      if (forFirst >= 0) { GameLog.info("JUDGE", { event: "skip", first: this.first, result_for_first: forFirst }); this._settle(forFirst > 0 ? "first_won" : "draw"); return; }
       this.ask = true;
       this._emit({ type: "judge_ask", first: this.first });
       if (this.brains[this.first]) this._ai_judge(this.first);

@@ -4,7 +4,7 @@
 
 사용자 지시: "내가 올린 에셋으로 도박 게임 진행하는 방 만들어봐" (올린 파일 `the_room.zip` — Sketchfab "The Room" by Delton Hulbert, **CC-BY-4.0: 상업용 가능 · 크레딧 필수**).
 정한 것: 규칙(`core.js` v0.23)은 그대로 — 화면만 3D · 2D 패널(스킬창·내 모습·알림·결과 창)은 3D 위에 그대로 겹침 · 기본 = 3D (설정 '3D 방 (V)' · 키 V · 주소 `?view=2d` · 브라우저에 기억) · 3D 를 못 띄우면(파일로 열기 file:// · 라이브러리·모델 못 받음) 2D 로 저절로 · 상대 = 얼굴 없는 사람(빛나는 눈) — 숨길 곳이 6·7곳이면 모자·테이블 위에 올린 신발이 보임 · 상대가 낸 카드는 공개 전엔 앞면 그림을 아예 안 만듦(정보 새지 않게) · 화면 = 480×300 저해상도 + 디더링(벅샷 룰렛 같은 거친 느낌) · 크레딧은 화면 왼쪽 아래 + 규칙 창 + `assets/room_license.txt`.
-- `assets/room.glb` (새): 원본 텍스처 약 150MB → 512px JPG 4.2MB (gltf-transform) · 재질 specular-glossiness → metal-rough (three.js r160 에서 앞 것이 빠짐) · `assets/room_license.txt` 원본 라이선스 글.
+- `assets/room/` (새): `room.json`(glTF JSON — 버퍼 1.8MB 는 base64 로 안에) + 텍스처 `tex00~34 (.jpg 26 · 투명 있는 .png 9)` — claude.ai 페이지가 .glb·.bin 을 올려 주지 않아 나눔 · 원본 텍스처 약 150MB → 512px JPG 2.4MB (gltf-transform) · 재질 specular-glossiness → metal-rough (three.js r160 에서 앞 것이 빠짐) · `assets/room_license.txt` 원본 라이선스 글.
 - `room3d.js` (새): three.js 0.160.0 (importmap · jsdelivr) · 방 안에 철 테이블·펠트·의자 옮김(부모 회전을 풀어 `worldToLocal`) · 매단 전구(그림자) · 내 손 = 종류별 카드 더미(장수만큼, 8장까지) · 가운데 낸 카드(뒤집기) · 엿본 카드 · 생명력 토큰 · 라이터('물건' 곳) · 상대 몸 곳 7개의 3D 위치를 화면 좌표로 투영(`anchors()`) · 카드 클릭 = 광선(`pick()`).
 - `game.js`: `window.GambleView` 고리(등록 → 붙음/실패) · `use3d()`·`spotXY(i)`(3D 면 투영 좌표, 아니면 `OPP_SPOTS`) · `cardAt` 3D = `pick()` · `drawTable` 3D 면 상대·펠트·손을 그리지 않고 글자(카드 이름·'바꿔치기!'·곳 이름)만 투영 자리에 · `drawHandLabels3d` · 키 V · 설정 체크 `chk-3d` · `__gm.view3d`·`setWant3d` · 규칙 글에 크레딧.
 - `index.html`: `<canvas id="room3d">`(2D 캔버스 아래) · 설정 '3D 방 (V)' · importmap + 3D 불러오기(파일로 열면 건너뜀).

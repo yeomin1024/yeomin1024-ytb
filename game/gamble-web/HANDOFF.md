@@ -78,7 +78,7 @@ game/gamble-web/
   tests/e2e.js        Playwright — 사람처럼 매치 끝까지 + 화면 저장 (file:// — 3D 건너뜀)
   tests/e2e3d.js      Playwright — 3D 방 (로컬 서버 + three 로컬 사본 · swiftshader)
   room3d.js           3D 방 (v0.24) — three.js · window.GambleView.register 로 game.js 에 붙음
-  assets/room.glb     방 모델 "The Room" by Delton Hulbert (CC-BY-4.0 — 크레딧 필수) · room_license.txt
+  assets/room/        방 모델 room.json(glTF JSON — 버퍼 base64) + tex00~34 (.jpg 26 · 투명 있는 .png 9) — "The Room" by Delton Hulbert (CC-BY-4.0 — 크레딧 필수) · room_license.txt
   tools/sim.js        AI 대 AI 난이도 조합별 승률
   CHANGELOG.md  버전마다 사용자 원문 · 정한 것 · 바뀐 함수 · 시험 수
   README.md     실행·시험·밸런스 표 (1~3번 규칙 설명은 v0.19 때 것 — 지금 규칙은 이 파일 1번)
@@ -116,7 +116,7 @@ game/gamble-web/
 - `api.render({game, view, clock, dt, mouse, myPickTurn, canvasSize})` — 매 프레임, game.js `frame()` 이 2D 그리기 **앞**에 부름 · `api.pick([x,y])` → `{card}` (내 카드 더미 광선, 없으면 -1) · `api.anchors()` → `{spots[7], myCard, oppCard, seen, hand[3], handTop[3], handCard[3]}` (1280×800 화면 좌표 — 2D 글자·클릭 자리).
 - 좌표: `world` 묶음이 0.01 배라 **위치는 cm** (`TABLE`·`EYE`·`LOOK`·`SPOTS` 상수). 상대 몸 곳 `SPOTS` 순서 = `CheatRules.SPOT_NAMES_ALL`.
 - 숨김 정보: 상대가 낸 카드는 공개 전 `userData.face = -1`(앞면 텍스처 없음) — 바꾸지 말 것. 상대 포인트 위치는 3D 쪽이 아예 모름.
-- 그리기: 480×300 렌더 타깃 → 후처리 셰이더(ACES·감마·4×4 Bayer 디더·22단계·비네트·잡음). 모델을 바꾸면 gltf-transform(`textureCompress` 512px jpg + spec-gloss → metal-rough).
+- 그리기: 480×300 렌더 타깃 → 후처리 셰이더(ACES·감마·4×4 Bayer 디더·22단계·비네트·잡음). 모델을 바꾸면 gltf-transform(`textureCompress` 512px jpg + spec-gloss → metal-rough) 뒤 위 7번처럼 JSON + jpg 로 나눔.
 - 시험 손잡이 `window.__room3d = {scene, world, camera, opp, oppPick, model, THREE}`.
 
 ---
@@ -129,7 +129,7 @@ game/gamble-web/
 4. 시험: `core.test.js` 고치거나 더함 → `e2e.js` (흐름이 바뀌면) → 화면 몇 장 직접 봄 → `sim.js 1000`.
 5. 문서: `CHANGELOG.md` 맨 위 새 판 (사용자 원문 · 정한 것 · 바뀐 함수 · 밸런스 · 시험 수) · `README.md` VERSION 줄 + 4번 표 · **이 파일 0·1번** · `guides/status.md` 맨 위 버전 줄(v4.N 다음 번호, 앞 줄은 '이전 ') + 1번 표의 게임 줄('**웹판 v… = 기준').
 6. 커밋 → `git fetch` + `git rebase origin/main` → `git push origin HEAD:main` (+ 세션 브랜치).
-7. 페이지 다시 올림: `Artifact` publish — `file_path = game/gamble-web/index.html`, `files = {"core.js": …/core.js, "game.js": …/game.js, "room3d.js": …/room3d.js, "assets/room.glb": {from: …/assets/room.glb, contentType: "model/gltf-binary"}}`, **같은 url** `https://claude.ai/artifact/Hw9MGAT1zeDYszi9d55ZD3` (다른 세션이면 먼저 `Artifact read` 한 번).
+7. 페이지 다시 올림: `Artifact` publish — `file_path = game/gamble-web/index.html`, `files = {"core.js": …/core.js, "game.js": …/game.js, "room3d.js": …/room3d.js, "assets/room/room.json": …, "assets/room/tex00.jpg" … (tex*.jpg·png 35장)}` (페이지는 .glb·.bin 을 안 올려 줘서 glTF JSON + jpg — 모델을 바꾸면 glb → `room.json` 으로 나눠야 함: gltf-transform `NodeIO.writeJSON` → 버퍼를 data URI 로), **같은 url** `https://claude.ai/artifact/Hw9MGAT1zeDYszi9d55ZD3` (다른 세션이면 먼저 `Artifact read` 한 번).
 8. 사용자에게: 바뀐 것 · 정한 것(확인 필요) · 시험 수 · 밸런스 요약.
 
 ### 3-1. 시험에서 알아 둘 것

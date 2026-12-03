@@ -11,7 +11,7 @@ const outDir = process.argv[2] || "/tmp/shots3d";
 const threeDir = process.argv[3];
 if (!threeDir || !fs.existsSync(path.join(threeDir, "build/three.module.js"))) { console.error("[E2E3D] three 폴더가 필요해요 (npm i three@0.160.0 → node_modules/three)"); process.exit(2); }
 fs.mkdirSync(outDir, { recursive: true });
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".glb": "model/gltf-binary", ".css": "text/css; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png", ".css": "text/css; charset=utf-8" };
 const server = http.createServer((req, res) => {
   const f = path.join(ROOT, decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/, "") || "index.html");
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }

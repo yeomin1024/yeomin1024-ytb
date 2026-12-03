@@ -64,8 +64,8 @@ node game/gamble-web/tests/e2e3d.js /tmp/shots3d <three 폴더>
 index.html   화면 뼈대 (점수판 · 지금 할 일 · 설정 · 의심 표시 · 행동 버튼 · 알림 · 결과/준비/규칙 창) + 스타일
 core.js      규칙 — Godot core/{rank_cards,cheat_rules,ai_brain,match}.gd 를 이름·순서 그대로 (브라우저·Node 공용, window.GambleCore)
 game.js      화면 — Godot scenes/{main,table_view}.gd 를 캔버스 + HTML 로 (window.__gm = 시험용 손잡이)
-room3d.js    3D 방 (v0.24 — three.js 0.160 · assets/room.glb · window.GambleView 로 game.js 에 붙음)
-assets/      room.glb ("The Room" by Delton Hulbert, CC-BY-4.0 — 줄인 사본) · room_license.txt
+room3d.js    3D 방 (v0.24 — three.js 0.160 · assets/room/ · window.GambleView 로 game.js 에 붙음)
+assets/      room/room.json + tex*.jpg·png ("The Room" by Delton Hulbert, CC-BY-4.0 — 줄인 사본, glTF JSON · 버퍼 base64) · room_license.txt
 tests/       core.test.js (규칙) · e2e.js (브라우저 2D) · e2e3d.js (브라우저 3D)
 tools/sim.js 밸런스
 ```

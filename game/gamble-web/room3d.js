@@ -1,6 +1,7 @@
 // VERSION: v0.24.0-web.1 — 2026-12-03 — 3D 방 화면 (새 파일): 사용자가 올린 Sketchfab 모델 "The Room"(Delton Hulbert, CC-BY-4.0) 안에서 같은 규칙(core.js v0.23)으로 진행
 //   사용자 지시 2026-12-03: "내가 올린 에셋으로 도박 게임 진행하는 방 만들어봐"
-//   방 = assets/room.glb (콘크리트 벽·천장 단열재·의자·매단 전구·철문 — 원본 텍스처 150MB → 512px JPG 4.2MB, 재질 specular-glossiness → metal-rough)
+//   방 = assets/room/room.json + tex00~34 (.jpg 26 · 투명 있는 .png 9) (콘크리트 벽·천장 단열재·의자·매단 전구·철문 — 원본 텍스처 150MB → 512px JPG, 재질 specular-glossiness → metal-rough ·
+//        glTF JSON 에 버퍼는 base64 로 넣음 — claude.ai 페이지가 .glb·.bin 을 올려 주지 않아서)
 //   코드로 만든 것: 금속 테이블 · 카드(내 손 3묶음 = 장수만큼 쌓임 · 상대 손 뒷면 · 낸 카드 · 엿본 카드) · 생명력 토큰 · 상대(얼굴 없는 사람 — 빛나는 두 눈)
 //     · 상대 몸의 숨길 곳 7곳(라이터·가슴·왼쪽/오른쪽 소매·모자·허리·신발 — 2D 표시·메모는 game.js 가 이 자리에 겹쳐 그림) · 술잔(장식)
 //   화면: 낮은 해상도(480×300)로 그린 뒤 4×4 디더링·색 단계·비네트·노이즈 → 확대 (벅샷 룰렛류 PSX 느낌)
@@ -12,7 +13,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const GV = window.GambleView;
 const { GameLog, RPS } = window.GambleCore;
-const MODEL_URL = "assets/room.glb";
+const MODEL_URL = "assets/room/room.json"; // glTF JSON (GLTFLoader 는 확장자가 아니라 내용으로 판단)
 const W = 1280, H = 800;            // game.js 무대 좌표
 const LOW_W = 480, LOW_H = 300;     // 낮은 해상도 (PSX 느낌)
 const CM = 0.01;                    // 모든 위치는 cm 로 적고 world 묶음이 m 로 줄임

@@ -1,6 +1,7 @@
 # 인수인계 — Gamble Mind 웹판 (가위바위보 속임수 게임)
 
-VERSION: 1.0 — 2026-12-03 — 웹판 **v0.23.0-web.1** 기준 첫 인수인계 (사용자 지시 "일단 지금까지 최종 버전에 대한 인수인계 파일 만들어놔 다른 세션이 봐도 유지보수 할 수 있도록")
+VERSION: 1.1 — 2026-12-03 — 웹판 **v0.24.0-web.1** (3D 방) 반영 — 0·2번 · 2-3 새 절
+이전 VERSION: 1.0 — 2026-12-03 — 웹판 **v0.23.0-web.1** 기준 첫 인수인계 (사용자 지시 "일단 지금까지 최종 버전에 대한 인수인계 파일 만들어놔 다른 세션이 봐도 유지보수 할 수 있도록")
 
 > 새 세션은 **이 파일 하나**만 먼저 읽는다. 버전별 이력·사용자 원문은 `CHANGELOG.md`(길다 — 필요한 판만), 밸런스 표는 `README.md` 4번.
 > 연구·교육용 데모 — 실제 돈·현금화·유료 칩과 관계없음.
@@ -11,11 +12,11 @@ VERSION: 1.0 — 2026-12-03 — 웹판 **v0.23.0-web.1** 기준 첫 인수인계
 
 | 항목 | 값 |
 |---|---|
-| 지금 버전 | **v0.23.0-web.1** (2026-12-03) — `core.js`·`game.js`·`index.html` 맨 위 VERSION 줄 |
+| 지금 버전 | **v0.24.0-web.1** (2026-12-03) — `game.js`·`index.html`·`room3d.js` 맨 위 VERSION 줄 (규칙 `core.js` 는 v0.23.0 그대로) |
 | 바로 하기 (claude.ai 페이지, 비공개) | https://claude.ai/artifact/Hw9MGAT1zeDYszi9d55ZD3 |
 | 고치는 곳 | `game/gamble-web/` **만** — Godot 판 `game/gamble-demo/` 는 v0.11.0 에서 멈춤 (사용자 지시 "godot쪽은 수정하지마") |
-| 실행 | `index.html` 을 브라우저로 열면 끝 (설치·빌드 없음, 외부 라이브러리 없음) |
-| 시험 | 규칙 `node game/gamble-web/tests/core.test.js` (50개) · 브라우저 `node game/gamble-web/tests/e2e.js <화면 폴더>` (확인 15가지) · 밸런스 `node game/gamble-web/tools/sim.js 1000` |
+| 실행 | 2D = `index.html` 을 브라우저로 열면 끝 · **3D 방(기본)** = 로컬 서버(`python -m http.server`)로 열어야 함 — three.js 0.160.0 을 jsdelivr 에서 받음, 파일로 열면 2D 로 저절로 |
+| 시험 | 규칙 `node game/gamble-web/tests/core.test.js` (50개) · 브라우저 `node game/gamble-web/tests/e2e.js <화면 폴더>` (확인 15가지) · 3D `node game/gamble-web/tests/e2e3d.js <화면 폴더> <three 폴더>` (확인 6가지) · 밸런스 `node game/gamble-web/tools/sim.js 1000` |
 | 커밋 | 저장소 규칙대로 **main 에 바로** (+ 세션 브랜치가 있으면 거기도) |
 
 ---
@@ -74,7 +75,10 @@ game/gamble-web/
   core.js      규칙 전부 (UMD: 브라우저 window.GambleCore · Node require) — 화면 코드 없음
   game.js      화면 (캔버스 1280×800 + HTML 패널) · 입력 · 알림 · 결과 창. 규칙 판단은 core.why_not 만 씀
   tests/core.test.js  규칙 시험 (Node, 화면 없음)
-  tests/e2e.js        Playwright — 사람처럼 매치 끝까지 + 화면 저장
+  tests/e2e.js        Playwright — 사람처럼 매치 끝까지 + 화면 저장 (file:// — 3D 건너뜀)
+  tests/e2e3d.js      Playwright — 3D 방 (로컬 서버 + three 로컬 사본 · swiftshader)
+  room3d.js           3D 방 (v0.24) — three.js · window.GambleView.register 로 game.js 에 붙음
+  assets/room.glb     방 모델 "The Room" by Delton Hulbert (CC-BY-4.0 — 크레딧 필수) · room_license.txt
   tools/sim.js        AI 대 AI 난이도 조합별 승률
   CHANGELOG.md  버전마다 사용자 원문 · 정한 것 · 바뀐 함수 · 시험 수
   README.md     실행·시험·밸런스 표 (1~3번 규칙 설명은 v0.19 때 것 — 지금 규칙은 이 파일 1번)
@@ -107,6 +111,14 @@ game/gamble-web/
 - `drain()` — 이벤트 → `render(ev)`(알림·notes·메모) → 결과 창/진 판 스킬창 결정. `refresh()` — 매 프레임 패널 글·버튼 켜기·끄기 + `#act-extra`(진 판의 밝혀내기·탐지기·넘어가기).
 - 시험 손잡이 `window.__gm` (game · memo · oppAllow · setSpeed · …) — e2e 가 씀.
 
+### 2-3. 3D 방 (v0.24 — `room3d.js`)
+- 붙는 순서: `index.html` importmap(three@0.160.0) → `import("./room3d.js")` → `GambleView.register(loader)` → game.js 가 3D 를 원하면(`want3d` — `?view=2d`·localStorage `gamble.view3d`·설정 체크) loader 호출 → `attach(api)` / 실패면 `fail(why)` → 2D. file:// 이면 index.html 이 바로 `fail`.
+- `api.render({game, view, clock, dt, mouse, myPickTurn, canvasSize})` — 매 프레임, game.js `frame()` 이 2D 그리기 **앞**에 부름 · `api.pick([x,y])` → `{card}` (내 카드 더미 광선, 없으면 -1) · `api.anchors()` → `{spots[7], myCard, oppCard, seen, hand[3], handTop[3], handCard[3]}` (1280×800 화면 좌표 — 2D 글자·클릭 자리).
+- 좌표: `world` 묶음이 0.01 배라 **위치는 cm** (`TABLE`·`EYE`·`LOOK`·`SPOTS` 상수). 상대 몸 곳 `SPOTS` 순서 = `CheatRules.SPOT_NAMES_ALL`.
+- 숨김 정보: 상대가 낸 카드는 공개 전 `userData.face = -1`(앞면 텍스처 없음) — 바꾸지 말 것. 상대 포인트 위치는 3D 쪽이 아예 모름.
+- 그리기: 480×300 렌더 타깃 → 후처리 셰이더(ACES·감마·4×4 Bayer 디더·22단계·비네트·잡음). 모델을 바꾸면 gltf-transform(`textureCompress` 512px jpg + spec-gloss → metal-rough).
+- 시험 손잡이 `window.__room3d = {scene, world, camera, opp, oppPick, model, THREE}`.
+
 ---
 
 ## 3. 고칠 때 순서 (지금까지 매번 이렇게 함)
@@ -117,7 +129,7 @@ game/gamble-web/
 4. 시험: `core.test.js` 고치거나 더함 → `e2e.js` (흐름이 바뀌면) → 화면 몇 장 직접 봄 → `sim.js 1000`.
 5. 문서: `CHANGELOG.md` 맨 위 새 판 (사용자 원문 · 정한 것 · 바뀐 함수 · 밸런스 · 시험 수) · `README.md` VERSION 줄 + 4번 표 · **이 파일 0·1번** · `guides/status.md` 맨 위 버전 줄(v4.N 다음 번호, 앞 줄은 '이전 ') + 1번 표의 게임 줄('**웹판 v… = 기준').
 6. 커밋 → `git fetch` + `git rebase origin/main` → `git push origin HEAD:main` (+ 세션 브랜치).
-7. 페이지 다시 올림: `Artifact` publish — `file_path = game/gamble-web/index.html`, `files = {"core.js": …/core.js, "game.js": …/game.js}`, **같은 url** `https://claude.ai/artifact/Hw9MGAT1zeDYszi9d55ZD3` (다른 세션이면 먼저 `Artifact read` 한 번).
+7. 페이지 다시 올림: `Artifact` publish — `file_path = game/gamble-web/index.html`, `files = {"core.js": …/core.js, "game.js": …/game.js, "room3d.js": …/room3d.js, "assets/room.glb": {from: …/assets/room.glb, contentType: "model/gltf-binary"}}`, **같은 url** `https://claude.ai/artifact/Hw9MGAT1zeDYszi9d55ZD3` (다른 세션이면 먼저 `Artifact read` 한 번).
 8. 사용자에게: 바뀐 것 · 정한 것(확인 필요) · 시험 수 · 밸런스 요약.
 
 ### 3-1. 시험에서 알아 둘 것

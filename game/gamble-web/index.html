@@ -1,6 +1,6 @@
 <title>Gamble Mind</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- VERSION: v0.21.0-web.1 — 2026-12-03 — 준비 = 각자 종류별 장수 한 칸(기본 6) · 이전 v0.20.0-web.1 — 2026-12-03 — 준비 = 상자 카드 개수 7·6·5 · 생명력 칸(선승 칸 대신) · 점수 칸 = 생명력 하트 · 이전 v0.19.0-web.1 — 2026-12-03 — 가위바위보 판: 준비 = 카드 개수 3칸·선승·곳 수·AI 난이도 · 설정의 상대 고르기 → 난이도 · 결과 창 버튼은 game.js 가 만듦(바꿔치기·밝혀내기) · 걸기 창 지움 · 이전 v0.18.1-web.1 — 2026-12-02 — (화면 뼈대는 그대로 · 규칙 글은 game.js) · 이전 v0.18.0-web.1 — 2026-12-02 — 준비·판 걸기 창에 수단 숨길 곳(물건·몸·팔 소매) · 결과 창 = 물건 확인·몸 수색·팔 소매 확인·탐지기 · 이전 v0.17.0-web.1 — 2026-12-02 — 미니게임 창 없앰 · 결과 창 버튼 = 협력자·왼쪽·오른쪽·탐지기·넘어가기 · 준비에 반사경 처음 자리 · 이전 v0.16.0-web.1 — 2026-12-01 — 새 구조: 준비 = 시작 칩(최소 6) · 판 걸기 창 · 미니게임 창(타이밍·순서) · 결과 창 = 밝혀내기(반사경·협력자)·거짓말탐지기·넘어가기 · 의심 게이지 막대 · 이전 v0.15.0-web.1 — 2026-11-30 — 결과 창 '속임수를 밝힐까요?' 예·아니오 줄 · 결과 창 높이 = 내용만큼 · 이전 v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
+<!-- VERSION: v0.24.0-web.1 — 2026-12-03 — 3D 방(room3d.js · assets/room.glb 'The Room' CC-BY-4.0) 캔버스 #room3d + 설정 '3D 방 (V)' + three.js 0.160.0 importmap(jsdelivr) · file:// 면 3D 시도 안 함 · 이전 v0.21.0-web.1 — 2026-12-03 — 준비 = 각자 종류별 장수 한 칸(기본 6) · 이전 v0.20.0-web.1 — 2026-12-03 — 준비 = 상자 카드 개수 7·6·5 · 생명력 칸(선승 칸 대신) · 점수 칸 = 생명력 하트 · 이전 v0.19.0-web.1 — 2026-12-03 — 가위바위보 판: 준비 = 카드 개수 3칸·선승·곳 수·AI 난이도 · 설정의 상대 고르기 → 난이도 · 결과 창 버튼은 game.js 가 만듦(바꿔치기·밝혀내기) · 걸기 창 지움 · 이전 v0.18.1-web.1 — 2026-12-02 — (화면 뼈대는 그대로 · 규칙 글은 game.js) · 이전 v0.18.0-web.1 — 2026-12-02 — 준비·판 걸기 창에 수단 숨길 곳(물건·몸·팔 소매) · 결과 창 = 물건 확인·몸 수색·팔 소매 확인·탐지기 · 이전 v0.17.0-web.1 — 2026-12-02 — 미니게임 창 없앰 · 결과 창 버튼 = 협력자·왼쪽·오른쪽·탐지기·넘어가기 · 준비에 반사경 처음 자리 · 이전 v0.16.0-web.1 — 2026-12-01 — 새 구조: 준비 = 시작 칩(최소 6) · 판 걸기 창 · 미니게임 창(타이밍·순서) · 결과 창 = 밝혀내기(반사경·협력자)·거짓말탐지기·넘어가기 · 의심 게이지 막대 · 이전 v0.15.0-web.1 — 2026-11-30 — 결과 창 '속임수를 밝힐까요?' 예·아니오 줄 · 결과 창 높이 = 내용만큼 · 이전 v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -34,6 +34,8 @@
   #frame { position: relative; }
   #stage { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; user-select: none; -webkit-user-select: none; touch-action: none; }
   #table { position: absolute; inset: 0; width: 1280px; height: 800px; border-radius: 14px; }
+  #room3d { position: absolute; inset: 0; width: 1280px; height: 800px; border-radius: 14px; image-rendering: pixelated; background: #020203; }
+  #room3d[hidden] { display: none; }
   #spot { position: absolute; inset: 0; pointer-events: none; border-radius: 14px; }
   .panel { position: absolute; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-sizing: border-box; }
   #score { left: 8px; top: 6px; width: 316px; height: 128px; padding: 8px 14px; font-size: 15px; line-height: 1.45; }
@@ -156,6 +158,7 @@
 
 <div id="frame">
   <div id="stage">
+    <canvas id="room3d" width="1280" height="800" aria-label="3D 방 — 카드 테이블" hidden></canvas>
     <canvas id="table" width="1280" height="800" aria-label="카드 테이블"></canvas>
     <div id="spot" hidden></div>
     <div class="panel" id="score" aria-live="polite"></div>
@@ -168,6 +171,7 @@
       </select>
       <button id="btn-new" type="button">새 매치</button>
       <label><input id="chk-spot" type="checkbox"> 시야 제한</label>
+      <label title="사용자가 올린 방 모델로 3D 화면 · 끄면 2D 테이블"><input id="chk-3d" type="checkbox"> 3D 방 (V)</label>
       <button id="btn-help" type="button">규칙 (H)</button>
       <label title="끄면 내 차례·내 판단은 내가 고를 때까지 기다림"><input id="chk-time" type="checkbox"> 턴 시간 제한 30초</label>
       <button id="btn-opts" type="button" title="상대(AI)가 할 수 있는 행동을 하나씩 켜고 끔">상대 행동 (O)</button>
@@ -223,3 +227,9 @@
 
 <script src="core.js"></script>
 <script src="game.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module">
+  // 3D 방: file:// 로 열면 브라우저가 모듈을 막으므로 시도하지 않고 2D 테이블로 (로컬 서버·claude.ai 페이지에선 3D)
+  if (location.protocol === "file:") window.GambleView.fail("file:// 로 열림 — 3D 방은 로컬 서버나 claude.ai 페이지에서");
+  else import("./room3d.js").catch((e) => window.GambleView.fail("room3d.js 로드 실패: " + (e && e.message || e)));
+</script>

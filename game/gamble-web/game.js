@@ -1,4 +1,7 @@
-// VERSION: v0.23.0-web.1 — 2026-12-03 — 바꿔치기 = 막기·블러핑 제한과 같은 목록·같은 때(R → 진짜 카드 클릭 → 보여 줄 카드 클릭) · 따로 뜨던 바꿔치기 버튼 없앰 ·
+// VERSION: v0.24.0-web.1 — 2026-12-03 — 3D 방 화면 연결 (사용자 지시 "내가 올린 에셋으로 도박 게임 진행하는 방 만들어봐"): room3d.js(모델 'The Room' CC-BY-4.0)가 붙으면
+//   방·테이블·상대·카드는 3D, 2D 캔버스는 투명하게 상대 곳 표시·메모(3D 몸 위치에 투영)·'내 모습'·글자만 · 손 카드 클릭 = 3D pick · 상대 곳 클릭 = 투영 위치 ·
+//   설정 '3D 방 (V)' 켜기·끄기(기억) · 3D 로드 실패·file:// 면 2D 그대로 · 규칙(core.js)은 안 바뀜
+// 이전 VERSION: v0.23.0-web.1 — 2026-12-03 — 바꿔치기 = 막기·블러핑 제한과 같은 목록·같은 때(R → 진짜 카드 클릭 → 보여 줄 카드 클릭) · 따로 뜨던 바꿔치기 버튼 없앰 ·
 //   내 모습에 상대가 밝혀내기로 확인한 곳(✗ 헛짚음 · ★ 들킴) · 손 다시 받음·비김 소비 알림
 // 이전 VERSION: v0.22.0-web.1 — 2026-12-03 — 스킬창 하나: 바꿔치기(→ 바위·보·가위 버튼 · 상대가 고르는 동안) · 밝혀내기(표시된 곳마다)·거짓말탐지기·넘어가기(진 판만 — 결과 창 대신) ·
 //   이기거나 비기면 묻지 않음 · 상대 몸의 곳 메모(밝혀내기 결과 자동 · 클릭 = 의심 → 아님 → 포인트 → 지움)
@@ -42,7 +45,8 @@
     '<span class="k">먼저 내는 사람(방어)</span> 카드 고르기 전 1번씩: <b>속임수 막기</b>(이번 판 상대 속임수·시선 끌기·1회용 금지) · <b>블러핑 제한</b>(상대가 나중에 내는 2턴 동안 딴짓 1번만) · <b>바꿔치기</b>(매치 1번) = 진짜로 낼 카드를 먼저 정하고 보여 줄 카드를 냄 — 상대 속임수엔 보여 준 카드가 보이고 공개 때 진짜로 바뀜 · <b>진 판에만</b> 스킬창에서 <b>밝혀내기</b> = 표시된 곳 — 포인트면 <b>무효 · 다시</b> + 그 사람은 속임수 못 씀 · <b>거짓말탐지기</b> = 썼는지만(1번) · 이기거나 비기면 묻지 않고 넘어감<br>' +
     '<b>둘 다</b> 내 카드 고를 때 1번씩: <b>생명력 2칸 걸기</b>(그 판 진 쪽이 2칸)<br>' +
     '<b>메모</b> 상대 몸의 곳 클릭 = 의심(?) → 아님(✗) → 포인트(★) → 지움 · 내가 밝혀낸 곳은 저절로 적힘<br>' +
-    '<span class="muted">설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 실제 돈과 무관</span>';
+    '<span class="muted">설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 실제 돈과 무관</span><br>' +
+    '<span class="muted">3D 방 모델: <a href="https://sketchfab.com/3d-models/the-room-b7e2af229435406782cd0103a22e53ce" target="_blank" rel="noopener">"The Room"</a> by <a href="https://sketchfab.com/brewed-e" target="_blank" rel="noopener">Delton Hulbert</a> — <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> (텍스처 크기·재질 형식만 바꿈) · 설정 \'3D 방 (V)\' 로 2D 테이블과 바꿈</span>';
   const TOAST_SECONDS = 2.8, TOAST_MAX = 3;
 
   const $ = (id) => document.getElementById(id);
@@ -60,6 +64,30 @@
   const MEMO_COL = { q: "rgb(255,210,80)", x: "rgb(170,170,170)", o: "rgb(110,235,255)" };
   const toasts = [], actionEls = {}, cache = {};
   const view = { hover_card: -1, hover_spot: -1, hover_opp: -1 };
+
+  // ───────────────────────── 3D 방 (room3d.js) ─────────────────────────
+  // room3d.js(모듈)가 register(불러오기 함수) → 원하면 바로 불러옴 → attach(api). 실패·file:// 면 2D 화면 그대로.
+  const VIEW_KEY = "gamble.view3d";
+  let view3d = null, view3dState = "off", load3d = null, anchors3d = null;
+  let want3d = !/[?&]view=2d/.test(location.search);
+  try { if (localStorage.getItem(VIEW_KEY) === "0") want3d = false; } catch (e) { /* 기억 못 해도 켬 */ }
+  const use3d = () => want3d && view3d !== null;
+  // 상대 몸 곳 자리: 3D 면 3D 몸 위치를 화면에 투영한 곳 (그리기·클릭 판정 모두)
+  const spotXY = (i) => (use3d() && anchors3d ? anchors3d.spots[i] : OPP_SPOTS[i]);
+  function start3d() { if (load3d && view3dState === "off") { view3dState = "loading"; GameLog.info("VIEW", { mode: "3d", event: "loading" }); load3d(); } }
+  function setWant3d(on) {
+    want3d = !!on; try { localStorage.setItem(VIEW_KEY, want3d ? "1" : "0"); } catch (e) { /* 이번 창에선 그대로 */ }
+    if (want3d) start3d();
+    if ($("chk-3d")) $("chk-3d").checked = want3d;
+    GameLog.info("VIEW", { mode: want3d ? "3d" : "2d", state: view3dState });
+    toast(want3d ? (view3d ? "3D 방" : view3dState === "fail" ? "3D 방을 못 열어요 — 2D 로 진행" : "3D 방 불러오는 중…") : "2D 테이블", "info");
+  }
+  window.GambleView = {
+    get wanted() { return want3d; },
+    register(fn) { load3d = fn; if (want3d) start3d(); },
+    attach(api) { view3d = api; view3dState = "on"; GameLog.info("VIEW", { mode: "3d", event: "attached" }); },
+    fail(why) { view3dState = "fail"; GameLog.warn("VIEW", { mode: "2d", event: "3d_failed", why, next: "로컬 서버(예: python3 -m http.server)나 claude.ai 페이지로 열기 · 네트워크(cdn.jsdelivr.net) 확인" }); if (want3d && !/^file/.test(why)) toast("3D 방을 못 열어 2D 테이블로 진행해요", "info"); },
+  };
 
   // ───────────────────────── 그리기 도우미 ─────────────────────────
   const rgba = (c, a = 1) => `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a})`;
@@ -105,24 +133,28 @@
   // 바꿔치기 때: 내가 먼저 냈고 상대가 고르는 중
   let swapMode = false, myChecked = {}; // 바꿔치기: 진짜 카드 고르는 중 · 상대가 밝혀내기로 확인한 내 곳
   const iAmSecondNow = () => game && game.second === 0 && game.phase === Phase.SECOND_PICK;
-  function cardAt(p) { for (let i = 0; i < 3; i++) if (inRect(p, handRect(i))) return i; return -1; }
-  function oppSpotAt(p) { if (!game || game.phase === Phase.IDLE) return -1; for (let i = 0; i < game.cfg.spots; i++) { const [x, y] = OPP_SPOTS[i]; if ((p[0] - x) ** 2 + (p[1] - y) ** 2 < 24 * 24) return i; } return -1; }
+  function cardAt(p) { if (use3d()) { const c = view3d.pick(p).card; return c >= 0 && game.hands[0][c] > 0 ? c : -1; } for (let i = 0; i < 3; i++) if (inRect(p, handRect(i))) return i; return -1; }
+  function oppSpotAt(p) { if (!game || game.phase === Phase.IDLE) return -1; for (let i = 0; i < game.cfg.spots; i++) { const [x, y] = spotXY(i); if ((p[0] - x) ** 2 + (p[1] - y) ** 2 < 24 * 24) return i; } return -1; }
   const asking = () => game && game.phase === Phase.REVEALED && game.ask && game.first === 0;
   function spotAt(p) { if (!game || game.second !== 0 || game.phase === Phase.IDLE) return -1; for (let i = 0; i < game.cfg.spots; i++) if (inRect(p, myBoxRect(i))) return i; return -1; }
 
   // ───────────────────────── 테이블 ─────────────────────────
   function drawTable() {
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
-    rect(0, 0, W, H, "#0f0d12");
+    const in3d = use3d(); // 3D 방이면 배경·상대·카드는 3D 가 그림 — 여기선 투명 위에 표시·글자만
+    if (in3d) ctx.clearRect(0, 0, W, H); else rect(0, 0, W, H, "#0f0d12");
+    if (in3d) text(14 + 150, H - 10, "방 모델: \"The Room\" by Delton Hulbert (CC-BY-4.0)", 10, "rgba(255,255,255,0.35)", 400);
     if (!game || game.phase === Phase.IDLE) return;
-    circle(640, 40, 300, rgba([0.15, 0.11, 0.09], 0.55));
-    drawOpponent();
-    poly([[190, 440], [1090, 440], [1280, 800], [0, 800]], rgba(C_FELT)); line(190, 440, 1090, 440, rgba(C_WOOD), 10);
-    rect(505 - 26, 462 - 34, 52, 18, rgba(C_SUIT)); circle(505, 462, 22, rgba(C_SKIN)); rect(775 - 26, 462 - 34, 52, 18, rgba(C_SUIT)); circle(775, 462, 22, rgba(C_SKIN));
-    if (game.cfg.spots > 0) { ctx.save(); ctx.translate(OPP_SPOTS[0][0], OPP_SPOTS[0][1]); rect(-17, -10, 34, 46, "rgb(184,184,191)"); poly([[-17, -10], [17, -10], [13, -36], [-21, -36]], "rgb(204,204,214)"); ctx.restore(); }
+    if (!in3d) {
+      circle(640, 40, 300, rgba([0.15, 0.11, 0.09], 0.55));
+      drawOpponent();
+      poly([[190, 440], [1090, 440], [1280, 800], [0, 800]], rgba(C_FELT)); line(190, 440, 1090, 440, rgba(C_WOOD), 10);
+      rect(505 - 26, 462 - 34, 52, 18, rgba(C_SUIT)); circle(505, 462, 22, rgba(C_SKIN)); rect(775 - 26, 462 - 34, 52, 18, rgba(C_SUIT)); circle(775, 462, 22, rgba(C_SKIN));
+      if (game.cfg.spots > 0) { ctx.save(); ctx.translate(OPP_SPOTS[0][0], OPP_SPOTS[0][1]); rect(-17, -10, 34, 46, "rgb(184,184,191)"); poly([[-17, -10], [17, -10], [13, -36], [-21, -36]], "rgb(204,204,214)"); ctx.restore(); }
+    }
     // 상대 몸의 곳들 (상대가 나중에 낼 판엔 표시가 뜰 수 있음)
     for (let i = 0; i < game.cfg.spots; i++) {
-      const [x, y] = OPP_SPOTS[i], k = game.second === 1 ? markK(i) : 0;
+      const [x, y] = spotXY(i), k = game.second === 1 ? markK(i) : 0;
       if (k) markFx(x, y, k);
       else ring(x, y, 9, "rgba(255,255,255,0.18)", 2);
       text(x, y + (i === 4 ? -12 : 34), game.spot_names[i], 12, k ? "rgb(255,190,140)" : "rgba(255,255,255,0.45)", k ? 700 : 500);
@@ -132,12 +164,19 @@
     text(400, 520, `상대 손: ${RPS.CARDS.map((c) => CN[c] + " " + game.hands[1][c]).join(" · ")}`, 13, "rgba(255,255,255,0.6)", 500);
     if (game.stake_by >= 0 && !game.revealed) text(400, 568, `${game.stake_by === 0 ? "내가" : "상대가"} 생명력 2칸 걸기!`, 17, "rgb(255,120,90)", 900);
     if (game.blocked && !game.revealed) text(400, 594, `${game.first === 0 ? "내" : "상대"} 속임수 막기`, 15, "rgb(255,215,110)", 700);
-    // 가운데 카드
-    if (game.picked[1] >= 0) drawCard(cardRect(OPP_CARD, [76, 104]), game.picked[1], game.revealed, false);
-    if (game.picked[0] >= 0) { const r = cardRect(MY_CARD, [76, 104]); drawCard(r, game.picked[0], true, false); if (!game.revealed) text(r[0] + r[2] + 50, r[1] + 56, "← 내 카드", 13, "rgba(255,255,255,0.6)", 500); }
-    if (game.second === 0 && game.info >= 0 && !game.revealed) { const r = cardRect(SEEN_CARD, [64, 88]); rect(r[0] - 4, r[1] - 4, r[2] + 8, r[3] + 8, "rgba(77,230,255,0.35)"); drawCard(r, game.info, true, false); text(r[0] + 32, r[1] - 8, "엿본 카드", 14, "rgb(128,242,255)"); }
-    if (game.swapped && game.revealed) text(game.first === 0 ? MY_CARD[0] - 110 : OPP_CARD[0] - 110, game.first === 0 ? MY_CARD[1] : OPP_CARD[1], "바꿔치기!", 15, "rgb(255,204,102)");
-    drawMyBox(); drawHand();
+    // 가운데 카드 (3D 면 카드는 3D, 여기선 이름 글자만 — 상대 카드는 공개 뒤에만)
+    const A = in3d ? anchors3d : null, myC = A ? A.myCard : MY_CARD, opC = A ? A.oppCard : OPP_CARD;
+    if (!in3d) {
+      if (game.picked[1] >= 0) drawCard(cardRect(OPP_CARD, [76, 104]), game.picked[1], game.revealed, false);
+      if (game.picked[0] >= 0) { const r = cardRect(MY_CARD, [76, 104]); drawCard(r, game.picked[0], true, false); if (!game.revealed) text(r[0] + r[2] + 50, r[1] + 56, "← 내 카드", 13, "rgba(255,255,255,0.6)", 500); }
+      if (game.second === 0 && game.info >= 0 && !game.revealed) { const r = cardRect(SEEN_CARD, [64, 88]); rect(r[0] - 4, r[1] - 4, r[2] + 8, r[3] + 8, "rgba(77,230,255,0.35)"); drawCard(r, game.info, true, false); text(r[0] + 32, r[1] - 8, "엿본 카드", 14, "rgb(128,242,255)"); }
+    } else {
+      if (game.picked[0] >= 0) text(myC[0] + 70, myC[1] + 8, `← 내 카드 ${CN[game.picked[0]]}`, 14, "rgba(255,255,255,0.8)", 700);
+      if (game.picked[1] >= 0 && game.revealed) text(opC[0] + 70, opC[1] + 4, `← 상대 ${CN[game.picked[1]]}`, 14, "rgba(255,255,255,0.8)", 700);
+      if (game.second === 0 && game.info >= 0 && !game.revealed) text(A.seen[0], A.seen[1], `엿본 카드 · ${CN[game.info]}`, 14, "rgb(128,242,255)");
+    }
+    if (game.swapped && game.revealed) text(game.first === 0 ? myC[0] - 110 : opC[0] - 110, game.first === 0 ? myC[1] : opC[1], "바꿔치기!", 15, "rgb(255,204,102)");
+    drawMyBox(); if (in3d) drawHandLabels3d(A); else drawHand();
   }
   function drawOpponent() {
     poly([[470, 300], [810, 300], [870, 470], [410, 470]], rgba(C_SUIT)); poly([[605, 300], [675, 300], [640, 368]], rgba(C_SHIRT));
@@ -170,6 +209,18 @@
       drawCard(r, i, true, can && view.hover_card === i, `${CN[i]} ×${n}`);
       if (swapMode && can) text(r[0] + r[2] / 2, r[1] - 8, "진짜로 낼 카드?", 13, "rgb(255,204,102)", 700);
       else if (real === i) text(r[0] + r[2] / 2, r[1] - 8, "★ 진짜 카드", 13, "rgb(255,204,102)", 900);
+    }
+  }
+
+  // 3D 손 3묶음 아래 이름·장수 (낮은 해상도 카드 글자 대신 선명하게) · 바꿔치기 안내는 묶음 위
+  function drawHandLabels3d(A) {
+    const can = myPickTurn(), real = game.first === 0 && !game.revealed ? game.swap_to : -1;
+    for (let i = 0; i < 3; i++) {
+      const n = game.hands[0][i], [x, y] = A.hand[i], top = A.handTop[i], hov = can && view.hover_card === i;
+      text(x, y + 22, n > 0 ? `${CN[i]} ×${n}` : `${CN[i]} 0`, hov ? 18 : 16, n <= 0 ? "rgba(255,255,255,0.35)" : hov ? "rgb(255,217,77)" : "rgb(235,230,215)", n > 0 ? 800 : 500);
+      if (n <= 0) continue;
+      if (swapMode && can) text(top[0], top[1] - 30, "진짜로 낼 카드?", 13, "rgb(255,204,102)", 700);
+      else if (real === i) text(top[0], top[1] - 30, "★ 진짜 카드", 13, "rgb(255,204,102)", 900);
     }
   }
 
@@ -224,6 +275,7 @@
     const k = e.code;
     if (k === "KeyH" || (k === "Escape" && !$("help").hidden)) { toggleHelp(); return; }
     if (k === "KeyO" || (k === "Escape" && !$("opts").hidden)) { toggleOpts(); return; }
+    if (k === "KeyV" && !(e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))) { setWant3d(!want3d); return; } // 화면 전환은 창이 떠 있어도 됨 (입력칸에 칠 때만 막음)
     if (k === "Enter" || k === "NumpadEnter") { if (!$("setup").hidden) setupStart(); else if (!$("result").hidden) resultDefault(); else if (asking()) answer(() => game.judge("pass")); e.preventDefault(); return; }
     if (asking() && !overlayOpen()) { if (k === "KeyD") answer(() => game.judge("detector")); else if (k.startsWith("Digit")) { const m = game.marks[parseInt(k.slice(5), 10) - 1]; if (m !== undefined) answer(() => game.judge("spot:" + m)); } return; }
     if (!$("result").hidden) { const n = parseInt(k.replace("Digit", ""), 10); if (n >= 1) { const b = document.querySelectorAll("#ask-row button")[n - 1]; if (b && !b.disabled) b.click(); } return; }
@@ -406,6 +458,7 @@
     buildOpts();
     $("btn-start").addEventListener("click", setupStart);
     $("btn-result").addEventListener("click", resultDefault);
+    $("chk-3d").checked = want3d; $("chk-3d").addEventListener("change", (e) => setWant3d(e.target.checked));
     window.addEventListener("resize", fit); fit();
   }
   function fit() {
@@ -422,12 +475,16 @@
       const ui = overUi || overlayOpen();
       view.hover_card = !ui && myPickTurn() ? cardAt(mouse) : -1; view.hover_spot = ui ? -1 : spotAt(mouse); view.hover_opp = ui ? -1 : oppSpotAt(mouse);
       if (!paused()) for (let i = 0; i < speed; i++) game.tick(dt);
-      drain(); refresh(); drawTable();
+      drain(); refresh();
+      setHidden("room3d", !use3d());
+      if (use3d()) { view3d.render({ game, view, clock, dt, mouse: overUi ? [640, 400] : mouse, myPickTurn: myPickTurn(), canvasSize: [canvas.width, canvas.height] }); anchors3d = view3d.anchors(); }
+      drawTable();
     }
     requestAnimationFrame(frame);
   }
-  window.__gm = { get game() { return game; }, newMatch, setupStart, doAct, resultDefault, toggleOpts, get oppAllow() { return oppAllow; }, get memo() { return memo; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
+  function setHidden(id, h) { if (cache["hid:" + id] !== h) { cache["hid:" + id] = h; $(id).hidden = h; } }
+  window.__gm = { get view3d() { return { state: view3dState, on: use3d(), api: view3d, anchors: anchors3d }; }, setWant3d, get game() { return game; }, newMatch, setupStart, doAct, resultDefault, toggleOpts, get oppAllow() { return oppAllow; }, get memo() { return memo; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
   build(); newMatch();
-  GameLog.info("WEB", { event: "ready", version: "v0.23.0-web.1", cfg: CheatRules.CONFIG });
+  GameLog.info("WEB", { event: "ready", version: "v0.24.0-web.1", view: want3d ? "3d(wanted)" : "2d", cfg: CheatRules.CONFIG });
   requestAnimationFrame(frame);
 })();

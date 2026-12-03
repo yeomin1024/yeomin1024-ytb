@@ -1,6 +1,7 @@
 # Gamble Mind (웹판) — Godot 데모를 브라우저로
 
-VERSION: v0.23.0-web.1 — 2026-12-03 (비김 카드 소비 · 손이 비면 1장씩 · 내 모습에 상대가 확인한 곳 · 바꿔치기 = 고르기 전 · CHANGELOG)
+VERSION: v0.24.0-web.1 — 2026-12-03 (3D 방 — 사용자가 올린 모델 "The Room"(CC-BY-4.0) 안에서 같은 게임 · V 로 2D ↔ 3D · CHANGELOG)
+이전 v0.23.0-web.1 — 2026-12-03 (비김 카드 소비 · 손이 비면 1장씩 · 내 모습에 상대가 확인한 곳 · 바꿔치기 = 고르기 전 · CHANGELOG)
 이전 v0.22.0-web.1 — 2026-12-03 (1회용도 막기에 걸림 · 바꿔치기·밝혀내기·거짓말탐지기를 스킬창에 · 진 판만 물음 · 상대 몸 메모 · CHANGELOG)
 이전 v0.21.0-web.1 — 2026-12-03 (각자 종류별 6장 · 바꿔치기 = 상대가 고르는 동안 · 카드 개수 확인·포인트 옮기기 없앰 · 1회용 속임수 = 그 턴 남은 곳 하나에 임시 포인트 · CHANGELOG)
 이전 v0.20.0-web.1 — 2026-12-03 (생명력 5칸 · 2칸 걸기 · 함께 쓰는 카드 상자 7·6·5 · 속임수 막기·블러핑 제한 · 포인트 옮기기·1회용 속임수 · 카드 개수 확인 · CHANGELOG)
@@ -26,6 +27,8 @@ VERSION: v0.23.0-web.1 — 2026-12-03 (비김 카드 소비 · 손이 비면 1�
 > 사용자 지시 (2026-11-27): "일단 웹 게임 기반으로 똑같이 만들어볼 수 있어? 그럼 이 환경에서 실행해볼 수 있잖아" — Godot 는 이 클라우드 환경에서 받을 수 없지만 브라우저(Chromium)는 있어서, 웹판은 여기서 직접 눌러 보며 확인할 수 있음.
 
 ## 1. 해 보기
+- **3D 방 (v0.24)**: 기본 화면. 내 PC 에서 3D 로 보려면 파일을 더블 클릭하지 말고 로컬 서버로 — `game/gamble-web` 에서 `python -m http.server 8000` → `http://localhost:8000` (파일로 열면 2D 로 저절로). 설정 '3D 방 (V)' · 키 V · 주소 `?view=2d`.
+- **크레딧 (꼭 남김)**: 방 모델 "The Room" by Delton Hulbert — Sketchfab, CC-BY-4.0 (`assets/room_license.txt`). 화면 왼쪽 아래·규칙 창에 표시 — 상용판에도 크레딧을 남겨야 함.
 - **바로 하기 (claude.ai 페이지)**: https://claude.ai/artifact/Hw9MGAT1zeDYszi9d55ZD3 — 고치면 `Artifact` 로 같은 주소에 다시 올림 (`index.html` + `core.js` · `game.js`)
 - `index.html` 을 브라우저로 열면 끝 (설치 없음). ⚠️ **v0.12.0 부터 웹판만 고침** (Godot 판은 v0.11.0 에서 멈춤).
 - **v0.19.0 — 지금 규칙** (사용자 지시 2026-12-03, CHANGELOG 에 원문):
@@ -50,6 +53,10 @@ node game/gamble-web/tests/e2e.js /tmp/shots
 ```
 - `core.test.js`: 규칙 시험 12묶음 (37개 확인) — 규칙만, 화면 없이. (Godot `tests/run_tests.gd` 는 v0.11.0 시험에서 멈춤)
 - `sim.js`: AI 대 AI 밸런스 (Godot `tools/simulate.gd` 와 같은 조합).
+```bash
+node game/gamble-web/tests/e2e3d.js /tmp/shots3d <three 폴더>
+```
+- `e2e3d.js` (v0.24): 3D 방 — 로컬 서버로 열고 three.js 는 로컬 사본(`npm i three@0.160.0` → `node_modules/three`)으로 돌림 · 3D 붙음 · 3D 카드 클릭 · 투영된 상대 곳 메모 · 상대 카드 공개 전 앞면 없음 · V 전환 · 매치 끝 · 오류 0.
 - `e2e.js`: Playwright 로 사람처럼 — 준비 설정(5·3·1장 · 3승 · 6곳 · 상)이 적용되는지 → 새 매치 기본 → 먼저 낼 때 카드 → 바꿔치기 창 → 결과 창(탐지기 → 다시 물음) · 나중에 낼 때 버튼 2 · 곳 클릭 딴짓 + 속임수 → 표시 2곳·엿본 카드·세 번째 표시 막힘 · 시선 끌기(표시 없음) · 먼저 내는 사람 번갈아 · 매치 끝 · 오류 0 · 폰 너비.
 
 ## 3. 구조
@@ -57,7 +64,9 @@ node game/gamble-web/tests/e2e.js /tmp/shots
 index.html   화면 뼈대 (점수판 · 지금 할 일 · 설정 · 의심 표시 · 행동 버튼 · 알림 · 결과/준비/규칙 창) + 스타일
 core.js      규칙 — Godot core/{rank_cards,cheat_rules,ai_brain,match}.gd 를 이름·순서 그대로 (브라우저·Node 공용, window.GambleCore)
 game.js      화면 — Godot scenes/{main,table_view}.gd 를 캔버스 + HTML 로 (window.__gm = 시험용 손잡이)
-tests/       core.test.js (규칙) · e2e.js (브라우저)
+room3d.js    3D 방 (v0.24 — three.js 0.160 · assets/room.glb · window.GambleView 로 game.js 에 붙음)
+assets/      room.glb ("The Room" by Delton Hulbert, CC-BY-4.0 — 줄인 사본) · room_license.txt
+tests/       core.test.js (규칙) · e2e.js (브라우저 2D) · e2e3d.js (브라우저 3D)
 tools/sim.js 밸런스
 ```
 - 규칙은 **웹판 `core.js` 만** 고침 (v0.12.0 부터 — 사용자 지시 "godot쪽은 수정하지마"). Godot 판에 옮기라는 지시가 있을 때만 `core/*.gd` 도.

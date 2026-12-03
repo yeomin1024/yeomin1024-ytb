@@ -29,7 +29,7 @@ const { chromium } = require("playwright"); const path = require("path"); const 
   checks.cfg = JSON.stringify(s.hands) === "[[4,4,4],[4,4,4]]" && s.cfg.hp === 3 && JSON.stringify(s.hp) === "[3,3]" && s.cfg.spots === 6 && s.cfg.ai_level === "high";
   console.log(`[E2E] cfg hands=${JSON.stringify(s.hands)} hp=${s.cfg.hp} spots=${s.cfg.spots} level=${s.cfg.ai_level} ok=${checks.cfg}`);
   await page.click("#btn-new"); await page.waitForTimeout(200);
-  await page.fill("#cfg-per", "6"); await page.evaluate(() => { window.__gm.oppAllow.block = false; }); // 속임수 시험이 AI 막기에 걸리지 않게 (매치 시작 전에) await page.fill("#cfg-hp", "5"); await page.fill("#cfg-spots", "5"); await page.selectOption("#cfg-level", "mid");
+  await page.fill("#cfg-per", "6"); await page.evaluate(() => { window.__gm.oppAllow.block = false; window.__gm.oppAllow.bluff_limit = false; }); // 속임수·표시 2곳 시험이 AI 막기·블러핑 제한에 걸리지 않게 (매치 시작 전에) await page.fill("#cfg-hp", "5"); await page.fill("#cfg-spots", "5"); await page.selectOption("#cfg-level", "mid");
   await page.click("#btn-start"); await page.waitForTimeout(300);
   await page.evaluate(() => window.__gm.setSpeed(3));
   let swapCheck = -1; let firstDone = false, secondDone = false, attDone = false, steps = 0; const t0 = Date.now(); let firsts = [];

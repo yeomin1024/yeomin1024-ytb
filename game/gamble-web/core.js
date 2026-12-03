@@ -1,4 +1,8 @@
-// VERSION: v0.22.0-web.1 — 2026-12-03 — 1회용 속임수도 속임수 막기에 걸림 · 먼저 낸 사람이 이긴·비긴 판은 밝혀내기 묻지 않고 넘어감(진 판만 물음) ·
+// VERSION: v0.23.0-web.1 — 2026-12-03 — 비김 = 손에 한 종류가 0장인 사람은 카드 소비 · 손이 비면 종류별 1장씩 다시 받음(매치는 생명력으로만 끝남) ·
+//   바꿔치기 = 먼저 낼 때 카드 고르기 전(막기·블러핑 제한과 같은 때 · 매치 1번) — 진짜 카드를 먼저 정하고 보여 줄 카드를 냄, 공개 때 바뀜
+//   사용자 지시 "한 종류가 없고 비겼을 때는 비겨도 카드 소비하도록 해 그리고 카드 다 소비되면 다시 종류별로 1장씩 주고 그리고 내 부위도 밝혀내기로 확인된 곳 표시하고
+//   바꿔치기도 블러핑 제한, 속임수 막기랑 같은 타이밍에 하도록 해 왜 따로 목록에 하는거야 수정해"
+// 이전 VERSION: v0.22.0-web.1 — 2026-12-03 — 1회용 속임수도 속임수 막기에 걸림 · 먼저 낸 사람이 이긴·비긴 판은 밝혀내기 묻지 않고 넘어감(진 판만 물음) ·
 //   사람이 먼저 낸 판엔 AI 가 4.5~7초 뒤에 냄(바꿔치기 틈) — 사용자 지시 "1회용 속임수도 속임수 막기에 걸리게 해 그리고 바꿔치기 내가 선택하기 전에 사용하도록 하라고 왜 안돼 그리고 밝혀내기 거짓말 탐지기도
 //   스킬이랑 같은 목록에 넣어 이겼으면 물어보지 말고 그냥 넘어가고 졌으면 물어봐서 스킬창에서 쓰도록 해 그리고 밝혀내기로 정보를 얻은 곳은 표시하고 내가 임의로 표시하고 지울수도 있게해"
 // 이전 VERSION: v0.21.0-web.1 — 2026-12-03 — 카드 = 각자 종류별 6장(설정) · 바꿔치기 = 상대가 고르는 동안(판에 1번) · 카드 개수 확인·포인트 옮기기 없앰 ·
@@ -63,7 +67,7 @@
     MAX_MARKS: 2, TURN_SECONDS: 30.0, BLUFF_LIMIT_TURNS: 2,
     SPOT_NAMES_ALL, LEVELS: { low: "하", mid: "중", high: "상" },
     // 한 번씩 쓰는 도구 (매치 동안) — 쪽: first 먼저 내는 사람(방어) · second 나중 사람(공격) · any 둘 다(자기 고르는 차례)
-    ONCE: { attention: "second", oneshot: "second", block: "first", bluff_limit: "first", detector: "first", stake: "any" },
+    ONCE: { attention: "second", oneshot: "second", block: "first", bluff_limit: "first", swap: "first", detector: "first", stake: "any" },
     NAMES: { cheat: "속임수", bluff: "딴짓", attention: "시선 끌기", oneshot: "1회용 속임수", block: "속임수 막기", bluff_limit: "블러핑 제한",
       swap: "바꿔치기", expose: "밝혀내기", detector: "거짓말탐지기", stake: "생명력 2칸 걸기" },
     normalize(cfg) {
@@ -105,7 +109,8 @@
     choose(rng, avail, known, opp) {
       const r1 = rng.randf(), r2 = rng.randf();
       if (known !== undefined && known >= 0) { const w = RPS.beats(known); if (avail.includes(w)) return w; if (avail.includes(known)) return known; }
-      if (r1 < this.smart && opp) { let most = 0; for (const c of RPS.CARDS) if (opp[c] > opp[most]) most = c; const w = RPS.beats(most); if (avail.includes(w)) return w; }
+      // 상대 손이 2장 넘게 치우쳤을 때만 그 종류를 노림 (치우침이 작으면 무작위 — 같은 AI 끼리 비김만 이어지지 않게, v0.23)
+      if (r1 < this.smart && opp && Math.max(...opp) - Math.min(...opp) >= 2) { let most = 0; for (const c of RPS.CARDS) if (opp[c] > opp[most]) most = c; const w = RPS.beats(most); if (avail.includes(w)) return w; }
       return avail[Math.min(avail.length - 1, Math.floor(r2 * avail.length))];
     }
     tool(rng, key, w = 1) { const r = rng.randf(); return this.allowed(key) && r < this.tools * w; }
@@ -118,12 +123,6 @@
       const room = CheatRules.MAX_MARKS - (plan.cheat === "cheat" || plan.cheat === "oneshot" ? 1 : 0);
       if (ctx.can_bluff && this.allowed("bluff") && r2 < this.bluff && room > 0) plan.bluffs.push(pick({ randf: () => r4 }, ctx.free_spots));
       return plan;
-    }
-    decide_swap(rng, ctx) {
-      const r = rng.randf();
-      if (!this.allowed("swap") || !ctx.can || ctx.marks.length === 0 || r >= this.swap) return -1;
-      const to = RPS.beats(RPS.beats(ctx.mine));
-      return ctx.avail.includes(to) && to !== ctx.mine ? to : -1;
     }
     decide_judge(rng, ctx) {
       const r1 = rng.randf(), r2 = rng.randf(), r3 = rng.randf();
@@ -141,7 +140,7 @@
   // ───────────────────────── 매치 ─────────────────────────
   const SIM_DT = 0.05, AUTO_GUARD = 500000;
   const Phase = { IDLE: 0, FIRST_PICK: 1, SECOND_PICK: 2, SWAP_ASK: 3 /* v0.21 부터 안 씀 */, REVEALED: 4, MATCH_OVER: 5 };
-  const STAT_KEYS = ["cheats", "oneshots", "attentions", "bluffs", "blocks", "bluff_limits", "stakes", "info", "swaps", "exposes", "expose_hits", "detectors", "voids", "wins", "draws"];
+  const STAT_KEYS = ["cheats", "oneshots", "attentions", "bluffs", "blocks", "bluff_limits", "stakes", "info", "swaps", "exposes", "expose_hits", "detectors", "refills", "voids", "wins", "draws"];
 
   class GambleMatch {
     constructor() {
@@ -158,7 +157,7 @@
       this._reset_round();
     }
     _reset_round() {
-      this.picked = [-1, -1]; this.revealed = false; this.swapped = false;
+      this.picked = [-1, -1]; this.revealed = false; this.swapped = false; this.swap_to = -1; this.shown = -1;
       this.marks = []; this.mark_t = {};
       this.cheated = false; this.cheat_way = ""; this.info = -1;
       this.blocked = false; this.stake_by = -1;
@@ -184,7 +183,6 @@
     actor() { return this.phase === Phase.FIRST_PICK ? this.first : this.phase === Phase.SECOND_PICK ? this.second : -1; }
     set_time_limit(on) { this.time_limit = !!on; return { ok: true }; }
     time_left() { return this.time_limit ? Math.max(CheatRules.TURN_SECONDS - this.t, 0) : Infinity; }
-    can_swap(s = this.first) { return this.cfg.swap_limit === 0 || this.swap_used[s] < this.cfg.swap_limit; }
     can_expose(s = this.first) { return this.cfg.expose_limit === 0 || this.expose_used[s] < this.cfg.expose_limit; }
     // 블러핑 제한: 당한 사람이 '나중에 내는' 차례 2번 동안 딴짓 합쳐 1번
     bluffs_allowed(s) { const b = this.bluff_limit[s]; return b ? Math.max(0, 1 - b.used) : CheatRules.MAX_MARKS; }
@@ -193,7 +191,6 @@
       if (this.phase !== Phase.FIRST_PICK && this.phase !== Phase.SECOND_PICK) return;
       this.t += dt;
       const a = this.actor();
-      if (this.phase === Phase.SECOND_PICK && this.brains[this.first]) this._ai_watch(this.first);
       if (this.brains[a]) this._ai_tick(a);
       else if (this.time_limit && this.t >= CheatRules.TURN_SECONDS) { const c = RPS.CARDS.find((x) => this.hands[a][x] > 0); this._emit({ type: "timeout", seat: a }); this.pick_by(a, c); }
     }
@@ -204,6 +201,7 @@
         case "pick":
           if (!myPick) return "not_your_turn";
           if (!(this.hands[seat][arg] > 0)) return "empty";
+          if (seat === this.first && arg === this.swap_to) return "same_as_swap";
           return "";
         case "stake":
           if (!myPick) return "my_pick_only";
@@ -233,12 +231,13 @@
             if (this.marks.length >= CheatRules.MAX_MARKS) return "marks_full";
           }
           return "";
-        case "swap": // 먼저 낸 사람 · 상대가 고르는 동안 · 판에 1번 · 손의 다른 카드
-          if (seat !== this.first || this.phase !== Phase.SECOND_PICK || this.picked[seat] < 0) return "while_opp_picks";
-          if (this.swapped) return "done";
-          if (!this.can_swap(seat)) return "no_uses";
-          if (arg === this.picked[seat] || !(arg >= 0 && arg < 3)) return "same_card";
-          if (!(this.hands[seat][arg] > 0)) return "empty";
+        case "swap": // 먼저 낼 때 카드 고르기 전 (막기·블러핑 제한과 같은 때) · 매치 1번 · arg = 진짜로 낼 카드
+          if (seat !== this.first || this.phase !== Phase.FIRST_PICK || this.picked[seat] !== -1) return "first_pick_only";
+          if (this.left.swap[seat] <= 0) return "no_uses";
+          if (this.swap_to >= 0) return "done";
+          if (arg === undefined) return this._avail_list(seat).length >= 2 ? "" : "one_type";
+          if (!(arg >= 0 && arg < 3) || !(this.hands[seat][arg] > 0)) return "empty";
+          if (this._avail_list(seat).length < 2) return "one_type"; // 보여 줄 다른 카드가 있어야 함
           return "";
         case "judge":
           if (seat !== this.first || !this.ask) return "after_result";
@@ -295,12 +294,13 @@
       GameLog.info("MARK", { seat, spot: this.spot_names[spot], why, marks: this.marks.length });
       this._emit({ type: "mark", seat, spot });
     }
+    // 바꿔치기 걸기: 진짜로 낼 카드를 정함 → 다음에 고르는 카드는 '보여 줄 카드'(상대 속임수엔 이것이 보임) → 공개 때 진짜 카드로
     swap_by(seat, card) {
       const w = this.why_not(seat, "swap", card);
       if (w) return this._refuse("swap", seat, w);
-      const from = this.picked[seat]; this.picked[seat] = card; this.swapped = true; this.swap_used[seat] += 1; this.stats.swaps[seat] += 1;
-      GameLog.info("SWAP", { seat, from: CARD_NAMES[from], to: CARD_NAMES[card], marks: this.marks.length, opp_saw: this.info >= 0 ? CARD_NAMES[this.info] : "-" });
-      this._emit({ type: "swap", seat, from, to: card });
+      this.swap_to = card; this.left.swap[seat] -= 1; this.swap_used[seat] += 1; this.stats.swaps[seat] += 1;
+      GameLog.info("SWAP", { seat, event: "set", real: CARD_NAMES[card] });
+      this._emit({ type: "swap_set", seat, to: card });
       return { ok: true };
     }
     judge_by(seat, choice, how) {
@@ -329,9 +329,9 @@
     _begin_round(replay = false) {
       this.round_count += 1;
       if (this.round_count > 80) { this._finish_by_hp(); return; }
-      if (!replay) { this.round_index += 1; if (!this.cards_left(0) || !this.cards_left(1)) { this._finish_by_hp(); return; } }
+      if (!replay) this.round_index += 1;
       this.first = (this.round_index + this.start_first) % 2; this.second = 1 - this.first;
-      this._reset_round(); this.bluffs_done = 0; this.oneshot_spot = -1; this.swap_seen = 0;
+      this._reset_round(); this.bluffs_done = 0; this.oneshot_spot = -1;
       const bl = this.bluff_limit[this.second];
       if (bl) { bl.turns += 1; if (bl.turns > CheatRules.BLUFF_LIMIT_TURNS) { this.bluff_limit[this.second] = null; GameLog.info("TOOL", { event: "bluff_limit_end", seat: this.second }); } }
       GameLog.info("ROUND", { event: "start", round: this.round_index + 1, first: this.first, replay, hp: this.hp, hands: this._hand_str() });
@@ -354,7 +354,8 @@
       const b = this.brains[s], low = this.hp[0] <= 2 || this.hp[1] <= 2;
       if (ph === Phase.FIRST_PICK) {
         return { at: this.rng.randf_range(1.0, 3.0), stake: this.left.stake[s] > 0 && b.tool(this.rng, "stake", low ? 1.5 : 0.3),
-          block: this.left.block[s] > 0 && b.tool(this.rng, "block", low ? 1.5 : 0.4), bluff_limit: this.left.bluff_limit[s] > 0 && b.tool(this.rng, "bluff_limit", 0.5) };
+          block: this.left.block[s] > 0 && b.tool(this.rng, "block", low ? 1.5 : 0.4), bluff_limit: this.left.bluff_limit[s] > 0 && b.tool(this.rng, "bluff_limit", 0.5),
+          swap: this.left.swap[s] > 0 && b.tool(this.rng, "swap", low ? 1.5 : 0.4) };
       }
       const free = []; for (let i = 0; i < this.cfg.spots; i++) if (i !== this.point[s]) free.push(i);
       const p = b.second_plan(this.rng, { can_cheat: this.why_not(s, "cheat") === "", can_attention: this.why_not(s, "attention") === "", can_oneshot: this.why_not(s, "oneshot") === "",
@@ -362,7 +363,7 @@
       const steps = [];
       if (this.left.stake[s] > 0 && b.tool(this.rng, "stake", low ? 1.2 : 0.2)) steps.push(["stake"]);
       if (p.cheat) steps.push([p.cheat]); for (const sp of p.bluffs) steps.push(["bluff", sp]);
-      const at = this.brains[this.first] ? this.rng.randf_range(2.0, 4.0) : this.rng.randf_range(4.5, 7.0); // 사람이 먼저 냈으면 바꿔치기 틈
+      const at = this.rng.randf_range(2.0, 4.0);
       return { at, steps: steps.map((st, i) => ({ st, time: 0.3 + (at - 0.6) * (i + 1) / (steps.length + 1) })), i: 0 };
     }
     _ai_tick(s) {
@@ -370,22 +371,21 @@
       if (this.phase === Phase.FIRST_PICK) {
         if (this.t >= p.at) {
           for (const k of ["stake", "block", "bluff_limit"]) if (p[k] && this.why_not(s, k) === "") this.act_by(s, k);
-          this.pick_by(s, b.choose(this.rng, this._avail_list(s), undefined, this.hands[1 - s]));
+          const av = this._avail_list(s);
+          if (p.swap && this.why_not(s, "swap") === "") { const real = b.choose(this.rng, av, undefined, this.hands[1 - s]); this.swap_by(s, real); this.pick_by(s, pick(this.rng, av.filter((c) => c !== real))); }
+          else this.pick_by(s, b.choose(this.rng, av, undefined, this.hands[1 - s]));
         }
         return;
       }
       while (p.steps && p.i < p.steps.length && this.t >= p.steps[p.i].time) { const [k, arg] = p.steps[p.i++].st; if (this.why_not(s, k, arg) === "") this.act_by(s, k, arg); }
       if (this.t >= p.at) this.pick_by(s, b.choose(this.rng, this._avail_list(s), this.cheated ? this.info : undefined, this.hands[1 - s]));
     }
-    // 먼저 낸 AI: 상대가 고르는 동안 새 표시가 뜰 때마다 바꿔치기를 한 번씩 따져 봄
-    _ai_watch(f) {
-      if (this.swapped || this.marks.length <= this.swap_seen) return;
-      this.swap_seen = this.marks.length;
-      const opts = RPS.CARDS.filter((c) => this.why_not(f, "swap", c) === "");
-      const c = this.brains[f].decide_swap(this.rng, { can: this.can_swap(f), marks: this.marks, mine: this.picked[f], avail: opts });
-      if (c >= 0) this.swap_by(f, c);
-    }
     _reveal() {
+      if (this.swap_to >= 0) { // 미리 건 바꿔치기: 보여 준 카드 → 진짜 카드
+        const f = this.first, from = this.picked[f]; this.shown = from; this.picked[f] = this.swap_to; this.swapped = true;
+        GameLog.info("SWAP", { seat: f, event: "reveal", shown: CARD_NAMES[from], real: CARD_NAMES[this.swap_to], opp_saw: this.info >= 0 ? CARD_NAMES[this.info] : "-" });
+        this._emit({ type: "swap", seat: f, from, to: this.swap_to });
+      }
       const res = RPS.resolve(this.picked[0], this.picked[1]);
       this.phase = Phase.REVEALED; this.revealed = true; this.result = res;
       GameLog.info("REVEAL", { round: this.round_index + 1, card0: CARD_NAMES[this.picked[0]], card1: CARD_NAMES[this.picked[1]], result: res, cheated: this.cheated, swapped: this.swapped, stake: this.stake_by });
@@ -404,19 +404,19 @@
         this.judge_by(f, this.why_not(f, "judge", c) === "" ? c : "pass", "ai");
       }
     }
-    // 결과 확정: 진 쪽 생명력 −1 (2칸 걸기면 −2) · 비기면 카드 그대로
+    // 결과 확정: 진 쪽 생명력 −1 (2칸 걸기면 −2) · 승부가 나면 둘 다 카드 소비 · 비기면 손에 0장인 종류가 있는 사람만 소비 · 손이 비면 종류별 1장씩
     _settle(why) {
-      const res = this.result;
-      if (res !== 0) for (let s = 0; s < 2; s++) this.hands[s][this.picked[s]] -= 1;
+      const res = this.result, spent = [false, false];
+      for (let s = 0; s < 2; s++) if (res !== 0 || this.hands[s].some((n) => n === 0)) { this.hands[s][this.picked[s]] -= 1; spent[s] = true; }
       let dmg = 0, loser = -1;
       if (res === 0) this.stats.draws[0] += 1;
       else { const w = res > 0 ? 0 : 1; loser = 1 - w; dmg = this.stake_by >= 0 ? 2 : 1; this.hp[loser] = Math.max(0, this.hp[loser] - dmg); this.stats.wins[w] += 1; }
-      GameLog.info("SETTLE", { why, round: this.round_index + 1, result: res, loser, dmg, hp: this.hp, hands: this._hand_str() });
-      this._emit({ type: "round_end", result: res, loser, dmg, hp: this.hp.slice() });
+      GameLog.info("SETTLE", { why, round: this.round_index + 1, result: res, loser, dmg, hp: this.hp, spent, hands: this._hand_str() });
+      this._emit({ type: "round_end", result: res, loser, dmg, hp: this.hp.slice(), spent });
+      for (let s = 0; s < 2; s++) if (!this.cards_left(s)) { this.hands[s] = [1, 1, 1]; this.stats.refills[s] += 1; GameLog.info("REFILL", { seat: s, hands: this._hand_str() }); this._emit({ type: "refill", seat: s }); }
       if (this.hp[0] <= 0 || this.hp[1] <= 0) this._end_match(this.hp[0] <= 0 ? 1 : 0, "HP");
-      else if (!this.cards_left(0) || !this.cards_left(1)) this._finish_by_hp();
     }
-    _finish_by_hp() { const w = this.hp[0] > this.hp[1] ? 0 : this.hp[1] > this.hp[0] ? 1 : 2; this._end_match(w, "BOX"); }
+    _finish_by_hp() { const w = this.hp[0] > this.hp[1] ? 0 : this.hp[1] > this.hp[0] ? 1 : 2; this._end_match(w, "CAP"); } // 안전장치(80판)만
     _end_match(w, reason) {
       this.winner = w; this.end_reason = reason; this.phase = Phase.MATCH_OVER;
       GameLog.info("MATCH", { event: "end", winner: w, reason, hp: this.hp, rounds: this.round_index + 1 });

@@ -1,4 +1,5 @@
-// VERSION: v0.22.0-web.1 — 2026-12-03 — 1회용도 막기에 걸림 · 이기거나 비기면 묻지 않고 넘어감 · 지면 물음
+// VERSION: v0.23.0-web.1 — 2026-12-03 — 바꿔치기 = 고르기 전 미리 걸기(매치 1번) · 0장 종류가 있으면 비겨도 소비 · 손이 비면 1장씩
+// 이전 VERSION: v0.22.0-web.1 — 2026-12-03 — 1회용도 막기에 걸림 · 이기거나 비기면 묻지 않고 넘어감 · 지면 물음
 // 이전 VERSION: v0.21.0-web.1 — 2026-12-03 — 각자 종류별 6장 · 바꿔치기 = 상대가 고르는 동안(판에 1번) · 카드 개수 확인·포인트 옮기기 없앰 · 1회용 = 그 턴만 남은 곳 중 하나에 임시 포인트(짚히면 무효, 진짜 포인트는 안 들킴)
 // 이전 VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력·상자·도구 시험 (이력은 CHANGELOG)
 // 실행: node game/gamble-web/tests/core.test.js
@@ -37,17 +38,21 @@ const tests = {
     const e = mk(3, { hands: [[0, 6, 6], [6, 6, 6]] }); check(e.why_not(0, "pick", ROCK) === "empty" && e.pick(ROCK).ok === false, "내 손에 없는 종류는 못 냄");
     const k = mk(4, { cfg: { hp: 2 } }); play(k, ROCK, SCISSORS); k.next(); play(k, ROCK, SCISSORS);
     check(k.is_over() && k.winner === 0 && k.end_reason === "HP", "생명력 0 이면 매치 끝");
-    const b = mk(5, { hands: [[1, 0, 0], [0, 6, 6]] }); play(b, ROCK, PAPER); check(b.is_over() && b.end_reason === "BOX" && b.winner === 1, "한쪽 손이 비면 생명력 많은 쪽");
   },
-  swap_while_opp_picks() {
-    const m = mk(20); m.pick(ROCK);
-    check(m.why_not(0, "swap", PAPER) === "" && m.phase === Phase.SECOND_PICK, "내가 낸 뒤 상대가 고르는 동안 바꿔치기 가능");
-    m.act_by(1, "cheat"); check(m.info === ROCK, "상대 속임수는 그때 카드(바위)를 봄");
-    check(m.swap(PAPER).ok && m.picked[0] === PAPER && m.why_not(0, "swap", SCISSORS) === "done", "보로 바꿈 · 판에 1번");
-    check(m.swap(ROCK).ok === false && m.info === ROCK, "엿본 카드는 바뀌기 전 것 그대로");
-    m.pick_by(1, PAPER); check(m.phase === Phase.REVEALED && m.swapped, "상대가 내면 바로 공개 (물음 창 없음)");
-    const f = mk(21); check(f.why_not(0, "swap", PAPER) === "while_opp_picks", "내기 전엔 못 바꿈");
-    const g = mk(22, { hands: [[1, 0, 6], [6, 6, 6]] }); g.pick(ROCK); check(g.why_not(0, "swap", PAPER) === "empty" && g.why_not(0, "swap", ROCK) === "same_card", "손에 없는·같은 카드로는 못 바꿈");
+  swap_before_pick() {
+    const m = mk(20); check(m.why_not(0, "swap", PAPER) === "", "먼저 낼 때 카드 고르기 전에 바꿔치기 (막기·제한과 같은 때)");
+    check(m.swap(PAPER).ok && m.swap_to === PAPER && m.why_not(0, "pick", PAPER) === "same_as_swap", "진짜 카드 = 보 · 보여 줄 카드는 다른 것");
+    m.pick(ROCK); m.act_by(1, "cheat"); check(m.info === ROCK, "상대 속임수엔 보여 준 카드(바위)가 보임");
+    m.pick_by(1, PAPER); check(m.picked[0] === PAPER && m.swapped && m.shown === ROCK, "공개 때 진짜 카드(보)로 바뀜");
+    check(m.left.swap[0] === 0 && eq(m.hands[0], [6, 6, 6]), "매치 1번 · 비김(0장 종류 없음) → 카드 그대로");
+    const f = mk(21); f.pick(ROCK); check(f.why_not(0, "swap", PAPER) === "first_pick_only", "고른 뒤엔 못 검");
+    const g = mk(22, { hands: [[3, 0, 0], [6, 6, 6]] }); check(g.why_not(0, "swap", ROCK) === "one_type", "한 종류만 남으면 못 검");
+  },
+  draw_and_refill() {
+    const d = mk(40, { hands: [[2, 0, 3], [6, 6, 6]] }); d.pick(ROCK); d.pick_by(1, ROCK);
+    check(eq(d.hands, [[1, 0, 3], [6, 6, 6]]), "비김: 0장 종류가 있는 사람만 카드 소비");
+    const r = mk(41, { hands: [[1, 0, 0], [1, 1, 1]] }); r.pick(ROCK); r.pick_by(1, SCISSORS);
+    check(eq(r.hands[0], [1, 1, 1]) && !r.is_over() && r.stats.refills[0] === 1, "손이 비면 종류별 1장씩 다시 · 매치 계속");
   },
   ask_only_on_loss() {
     const w = mk(30); w.pick(ROCK); w.act_by(1, "bluff", 0); w.pick_by(1, SCISSORS); check(!w.ask && eq(w.hp, [5, 4]) && w.phase === Phase.REVEALED, "먼저 낸 사람이 이기면 묻지 않고 넘어감");
@@ -101,7 +106,7 @@ const tests = {
   },
   auto_sane() {
     let ok = true;
-    for (let s = 0; s < 200; s++) { const m = new GambleMatch(); m.setup(s, new AiBrain(["low", "mid", "high"][s % 3]), new AiBrain("mid")); m.run_auto(); if (!m.is_over() || m.hands.flat().some((x) => x < 0) || m.round_count > 81) ok = false; }
+    for (let s = 0; s < 200; s++) { const m = new GambleMatch(); m.setup(s, new AiBrain(["low", "mid", "high"][s % 3]), new AiBrain("mid")); m.run_auto(); if (!m.is_over() || m.hands.flat().some((x) => x < 0) || m.round_count > 81 || m.end_reason !== "HP") ok = false; }
     check(ok, "AI 끼리 200매치 모두 끝남 · 상자 음수 없음");
   },
 };

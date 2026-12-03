@@ -1,4 +1,5 @@
-// VERSION: v0.22.0-web.1 — 2026-12-03 — 바꿔치기 = 스킬창 버튼 · 진 판만 스킬창 밝혀내기·탐지기(결과 창 없음) · 이긴 판은 묻지 않음 · 상대 몸 메모 클릭
+// VERSION: v0.23.0-web.1 — 2026-12-03 — 바꿔치기 = 먼저 낼 때 고르기 전 버튼(R) → 진짜 카드 → 보여 줄 카드 · 공개 때 바뀜
+// 이전 VERSION: v0.22.0-web.1 — 2026-12-03 — 바꿔치기 = 스킬창 버튼 · 진 판만 스킬창 밝혀내기·탐지기(결과 창 없음) · 이긴 판은 묻지 않음 · 상대 몸 메모 클릭
 // 이전 VERSION: v0.21.0-web.1 — 2026-12-03 — 각자 종류별 장수 설정 · 바꿔치기 = 상대가 고르는 동안 손 카드 키(물음 창 없음) · 확인·옮기기 버튼 없음
 // 이전 VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력·상자 설정 · 먼저 낼 때 카드 개수 확인·2칸 걸기·속임수 막기 버튼 · 나중에 낼 때 버튼 6개 · 끝 = 생명력 0 또는 상자 빔
 // 이전 VERSION: v0.19.0-web.1 — 2026-12-03 — 가위바위보 판으로 다시 씀: 준비 설정(개수·선승·곳·난이도) → 매치 끝까지 사람처럼 · 먼저: 카드 → 바꿔치기 창 → 결과 창(밝혀내기·탐지기) · 나중: 딴짓(곳 클릭) → 속임수 → 카드 · 시선 끌기 · 오류 0 · 폰 너비
@@ -31,7 +32,7 @@ const { chromium } = require("playwright"); const path = require("path"); const 
   await page.fill("#cfg-per", "6"); await page.evaluate(() => { window.__gm.oppAllow.block = false; }); // 속임수 시험이 AI 막기에 걸리지 않게 (매치 시작 전에) await page.fill("#cfg-hp", "5"); await page.fill("#cfg-spots", "5"); await page.selectOption("#cfg-level", "mid");
   await page.click("#btn-start"); await page.waitForTimeout(300);
   await page.evaluate(() => window.__gm.setSpeed(3));
-  let firstDone = false, secondDone = false, attDone = false, steps = 0; const t0 = Date.now(); let firsts = [];
+  let swapCheck = -1; let firstDone = false, secondDone = false, attDone = false, steps = 0; const t0 = Date.now(); let firsts = [];
   while (Date.now() - t0 < 240000) {
     s = await st(); if (s.over) break; steps++;
     if (s.phase === P.FP && !firsts.includes(s.first) && s.first !== undefined) firsts.push(s.first);
@@ -43,6 +44,7 @@ const { chromium } = require("playwright"); const path = require("path"); const 
       }
       await page.keyboard.press("Enter"); await page.waitForTimeout(150); continue;
     }
+    if (swapCheck >= 0 && s.phase >= P.REV) { checks.swap_reveal = s.picked0 === swapCheck; console.log(`[E2E] swap at reveal picked=${s.picked0} ok=${checks.swap_reveal}`); swapCheck = -1; }
     if (s.resultVis) {
       if (s.phase === P.REV && s.first === 0 && !checks.no_ask_on_win && s.result > 0) { checks.no_ask_on_win = !s.ask && s.btns.length === 0; console.log(`[E2E] won as first → no ask ok=${checks.no_ask_on_win}`); }
       await page.keyboard.press("Enter"); await page.waitForTimeout(120); continue;
@@ -52,16 +54,19 @@ const { chromium } = require("playwright"); const path = require("path"); const 
       checks.memo = mm === "x"; console.log(`[E2E] memo on 가슴 after 2 clicks=${mm} ok=${checks.memo}`); }
     if (s.phase === P.FP && s.first === 0) {
       if (!firstDone) {
-        checks.first_buttons = s.actions.join(",") === "block,bluff_limit,stake"; console.log(`[E2E] first buttons=${s.actions} ok=${checks.first_buttons}`);
+        checks.first_buttons = s.actions.join(",") === "block,bluff_limit,swap,stake"; console.log(`[E2E] first buttons=${s.actions} ok=${checks.first_buttons}`);
         await page.click("#act-stake"); await page.click("#act-block"); await page.waitForTimeout(150);
         const s2 = await st(); checks.first_tools = s2.stake === 0 && s2.blocked; console.log(`[E2E] stake+block stake=${s2.stake} blocked=${s2.blocked} ok=${checks.first_tools}`);
-        await shot("02_first_pick"); firstDone = true;
+        // 바꿔치기: 버튼 → 진짜 카드 → 보여 줄 카드
+        const av = (await st()).avail, realC = av.findIndex((n) => n > 0), showC = av.findIndex((n, i) => n > 0 && i !== realC);
+        await page.click("#act-swap"); await clickStage(...HAND[realC]); await page.waitForTimeout(120);
+        const sw = await page.evaluate(() => window.__gm.game.swap_to); await shot("02_first_pick");
+        await clickStage(...HAND[showC]); await page.waitForTimeout(150);
+        const shownNow = await page.evaluate(() => window.__gm.game.picked[0]);
+        checks.swap = sw === realC && shownNow === showC; console.log(`[E2E] swap set real=${realC} shown=${showC} → swap_to=${sw} picked=${shownNow} ok=${checks.swap}`);
+        swapCheck = realC; firstDone = true; continue;
       }
       await pickCard(await st()); continue; }
-    if (s.phase === P.SP && s.first === 0 && !checks.swap && !s.swapped && s.picked0 >= 0) {
-      await page.evaluate(() => window.__gm.setSpeed(1)); const to = [0, 1, 2].find((c) => c !== s.picked0 && s.avail[c] > 0);
-      await page.click(`#act-swap-${to}`); await page.waitForTimeout(120); const s2 = await st();
-      checks.swap = s2.swapped && s2.picked0 === to; console.log(`[E2E] swap while opp picks ${s.picked0}→${to} ok=${checks.swap}`); await shot("04_swap"); await page.evaluate(() => window.__gm.setSpeed(3)); continue; }
     if (s.phase === P.SP && s.second === 0) {
       if (!checks.second_buttons) { checks.second_buttons = s.actions.join(",") === "cheat,oneshot,attention,stake"; console.log(`[E2E] second buttons=${s.actions} ok=${checks.second_buttons}`); }
       if (!secondDone) {

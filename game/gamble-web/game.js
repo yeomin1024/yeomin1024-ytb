@@ -1,5 +1,6 @@
-// VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력 칸(나·상대) · 카드 = 함께 쓰는 상자(종류만 고름 · 개수 '?' — 카드 개수 확인 때만 보임) · 행동 버튼 = 차례마다
-//   나중: 속임수·1회용 속임수·시선 끌기·포인트 옮기기(M 뒤 내 모습 곳 클릭) · 먼저: 속임수 막기·블러핑 제한 · 둘 다: 생명력 2칸 걸기·카드 개수 확인 · 준비 = 생명력·상자 개수 7·6·5
+// VERSION: v0.21.0-web.1 — 2026-12-03 — 내 손 = 종류별 6장(개수 보임) · 상대 손 장수 표시 · 바꿔치기 = 상대가 고르는 동안 내 손의 다른 카드 클릭(Q·W·E) · 바꿔치기 물음 창 없앰 ·
+//   카드 개수 확인·포인트 옮기기 버튼 없앰 · 1회용 속임수 = 그 턴 임시 포인트(남은 곳 중 하나) 안내 · 준비 = 종류별 장수 한 칸
+// 이전 VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력 칸 · 함께 쓰는 상자 · 행동 버튼 = 차례마다(옮기기·확인 포함)
 // 이전 VERSION: v0.19.1-web.1 — 2026-12-03 — 판 끝 요약에서 상대 포인트·속임수 여부 지움 · 포인트 들킨 뒤 속임수 버튼 막힘 안내 · 비기면 카드 그대로
 // 이전 VERSION: v0.19.0-web.1 — 2026-12-03 — 가위바위보 판 화면: 준비(카드 개수·선승·숨길 곳 수·AI 난이도) · 손패 3묶음(장수) · 상대 몸의 숨길 곳 표시점 + 표시(!) 연출 ·
 //   나중에 낼 때 버튼 = 속임수·시선 끌기 + '내 모습' 곳 클릭 = 딴짓 · 먼저 낼 때 = 바꿔치기 물음 창 · 결과 창 = 표시된 곳 밝혀내기·거짓말탐지기·넘어가기 · 상대 행동 켜기·끄기
@@ -21,22 +22,20 @@
   // [id, 이름, 키, 설명, 쪽: second 나중에 낼 때 · first 먼저 낼 때 · any 내가 고를 때]
   const ACTIONS = [
     ["cheat", "속임수", "S", "먼저 낸 카드가 보임 · 내 포인트에 표시", "second"],
-    ["oneshot", "1회용 속임수", "G", "카드가 보임 · 표시는 포인트 아닌 곳 · 1번", "second"],
+    ["oneshot", "1회용 속임수", "G", "카드 보임 · 남은 곳 하나에 임시 포인트 · 1번", "second"],
     ["attention", "시선 끌기", "F", "표시 없이 속임수 · 1번", "second"],
-    ["move", "포인트 옮기기", "M", "누른 뒤 내 모습의 곳 클릭 · 1번", "second"],
     ["block", "속임수 막기", "B", "이번 판 상대 속임수 금지 · 1번", "first"],
     ["bluff_limit", "블러핑 제한", "L", "상대 2턴 동안 딴짓 1번만 · 1번", "first"],
     ["stake", "생명력 2칸 걸기", "X", "이번 판 진 쪽이 2칸 · 1번", "any"],
-    ["peek", "카드 개수 확인", "C", "상자 종류별 개수 · 1번", "any"],
   ];
   const RULES_HTML =
-    '<h3>판</h3>둘이 함께 쓰는 <b>카드 상자</b> — 가위·바위·보 종류별 <b>7·6·5장</b>을 무작위로(설정) · 개수는 안 보임 · <b>종류만 골라</b> 꺼냄 · 다 떨어진 종류는 못 고름<br>' +
-    '<b>생명력 5칸</b>(설정) — 지면 1칸 줄고 0칸이면 짐 · 상자가 비면 생명력 많은 쪽 · 비기거나 무효면 카드는 상자로 · 바위 &gt; 가위 &gt; 보 &gt; 바위<br>' +
+    '<h3>판</h3>각자 가위·바위·보 <b>종류별 6장</b>(설정) · 내 손과 상대 손 장수는 보임 · 낸 카드는 승부가 난 판만 빠지고 비기거나 무효면 그대로 · 바위 &gt; 가위 &gt; 보 &gt; 바위<br>' +
+    '<b>생명력 5칸</b>(설정) — 지면 1칸 줄고 0칸이면 짐 · 한쪽 손이 비면 생명력 많은 쪽<br>' +
     '한 판 = <b>먼저 내는 사람</b>이 고름 → <b>나중 사람</b>이 고름 · 먼저 내는 사람은 판마다 번갈아<br>' +
     '둘 다 몸의 <b>5곳</b>(설정) 중 한 곳에 <b>속임수 포인트</b>가 숨겨져 있음 (내 포인트는 나만 앎)<br><br>' +
-    '<span class="s">나중에 내는 사람(공격)</span> <b>속임수</b> = 먼저 낸 카드가 보이지만 내 포인트에 <b>표시(!)</b>가 뜸 · <b>딴짓</b> = 포인트가 아닌 곳을 골라 표시 · 표시는 <b>2곳까지</b> · 매치 1번씩: <b>시선 끌기</b>(표시 없이 속임수) · <b>1회용 속임수</b>(카드가 보이고 표시는 포인트 아닌 곳 — 막기·들킴과 상관없음) · <b>포인트 옮기기</b>(들킨 것도 풀림)<br>' +
-    '<span class="k">먼저 내는 사람(방어)</span> 카드 고르기 전 1번씩: <b>속임수 막기</b>(이번 판 상대 속임수·시선 끌기 금지) · <b>블러핑 제한</b>(상대가 나중에 내는 2턴 동안 딴짓 1번만) · <b>바꿔치기</b> = 둘 다 고른 뒤 물어봄 · 결과 뒤 <b>밝혀내기</b> = 표시된 곳 — 포인트면 <b>무효 · 다시</b> + 그 사람은 속임수 못 씀 · <b>거짓말탐지기</b> = 썼는지만(1번)<br>' +
-    '<b>둘 다</b> 내 카드 고를 때 1번씩: <b>생명력 2칸 걸기</b>(그 판 진 쪽이 2칸) · <b>카드 개수 확인</b>(상자 종류별 개수)<br>' +
+    '<span class="s">나중에 내는 사람(공격)</span> <b>속임수</b> = 먼저 낸 카드가 보이지만 내 포인트에 <b>표시(!)</b>가 뜸 · <b>딴짓</b> = 포인트가 아닌 곳을 골라 표시 · 표시는 <b>2곳까지</b> · 매치 1번씩: <b>시선 끌기</b>(표시 없이 속임수) · <b>1회용 속임수</b>(카드가 보이고 <b>그 턴만 남은 곳 중 하나에 임시 포인트</b> + 표시 — 그곳을 짚히면 똑같이 무효 · 진짜 포인트는 안 들킴 · 막기·들킴과 상관없이 씀)<br>' +
+    '<span class="k">먼저 내는 사람(방어)</span> 카드 고르기 전 1번씩: <b>속임수 막기</b>(이번 판 상대 속임수·시선 끌기 금지) · <b>블러핑 제한</b>(상대가 나중에 내는 2턴 동안 딴짓 1번만) · <b>바꿔치기</b> = 내가 낸 뒤 <b>상대가 고르는 동안</b> 손의 다른 카드 클릭(판에 1번 · 상대는 공개 때 앎) · 결과 뒤 <b>밝혀내기</b> = 표시된 곳 — 포인트면 <b>무효 · 다시</b> + 그 사람은 속임수 못 씀 · <b>거짓말탐지기</b> = 썼는지만(1번)<br>' +
+    '<b>둘 다</b> 내 카드 고를 때 1번씩: <b>생명력 2칸 걸기</b>(그 판 진 쪽이 2칸)<br>' +
     '<span class="muted">설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 실제 돈과 무관</span>';
   const TOAST_SECONDS = 2.8, TOAST_MAX = 3;
 
@@ -46,10 +45,10 @@
   const ALLOW_KEY = "gamble.oppAllow20";
   let oppAllow = {};
   try { oppAllow = JSON.parse(localStorage.getItem(ALLOW_KEY) || "{}") || {}; } catch (e) { oppAllow = {}; }
-  const AI_ACTIONS = [["cheat", "속임수", "slave"], ["bluff", "딴짓", "slave"], ["attention", "시선 끌기", "slave"], ["oneshot", "1회용 속임수", "slave"], ["move", "포인트 옮기기", "slave"],
+  const AI_ACTIONS = [["cheat", "속임수", "slave"], ["bluff", "딴짓", "slave"], ["attention", "시선 끌기", "slave"], ["oneshot", "1회용 속임수", "slave"],
     ["block", "속임수 막기", "king"], ["bluff_limit", "블러핑 제한", "king"], ["swap", "바꿔치기", "king"], ["expose", "밝혀내기", "king"], ["detector", "거짓말탐지기", "king"],
-    ["stake", "생명력 2칸 걸기 (둘 다)", "king"], ["peek", "카드 개수 확인 (둘 다)", "king"]];
-  let notes = [], lastReveal = {}, lastEnd = {}, resultMode = "", moveMode = false, myPeek = null;
+    ["stake", "생명력 2칸 걸기 (둘 다)", "king"]];
+  let notes = [], lastReveal = {}, lastEnd = {}, resultMode = "";
   const toasts = [], actionEls = {}, cache = {};
   const view = { hover_card: -1, hover_spot: -1 };
 
@@ -94,6 +93,8 @@
 
   // ───────────────────────── 화면 상태 ─────────────────────────
   const myPickTurn = () => game && game.actor() === 0 && (game.phase === Phase.FIRST_PICK || game.phase === Phase.SECOND_PICK) && game.picked[0] === -1;
+  // 바꿔치기 때: 내가 먼저 냈고 상대가 고르는 중
+  const mySwapTime = () => game && game.first === 0 && game.phase === Phase.SECOND_PICK && game.picked[0] >= 0 && !game.swapped;
   const iAmSecondNow = () => game && game.second === 0 && game.phase === Phase.SECOND_PICK;
   function cardAt(p) { for (let i = 0; i < 3; i++) if (inRect(p, handRect(i))) return i; return -1; }
   function spotAt(p) { if (!game || game.second !== 0 || game.phase === Phase.IDLE) return -1; for (let i = 0; i < game.cfg.spots; i++) if (inRect(p, myBoxRect(i))) return i; return -1; }
@@ -115,7 +116,7 @@
       else ring(x, y, 9, "rgba(255,255,255,0.18)", 2);
       text(x, y + (i === 4 ? -12 : 34), game.spot_names[i], 12, k ? "rgb(255,190,140)" : "rgba(255,255,255,0.45)", k ? 700 : 500);
     }
-    text(400, 520, `상자 남은 카드 ${game.box_total()}장`, 13, "rgba(255,255,255,0.55)", 500);
+    text(400, 520, `상대 손: ${RPS.CARDS.map((c) => CN[c] + " " + game.hands[1][c]).join(" · ")}`, 13, "rgba(255,255,255,0.6)", 500);
     if (game.stake_by >= 0 && !game.revealed) text(400, 568, `${game.stake_by === 0 ? "내가" : "상대가"} 생명력 2칸 걸기!`, 17, "rgb(255,120,90)", 900);
     if (game.blocked && !game.revealed) text(400, 594, `${game.first === 0 ? "내" : "상대"} 속임수 막기`, 15, "rgb(255,215,110)", 700);
     // 가운데 카드
@@ -136,32 +137,34 @@
   }
   // 내 모습: 내 곳들 — 내 포인트 표시(나만) · 표시가 뜬 곳 · 나중에 낼 때 클릭 = 딴짓
   function drawMyBox() {
-    text(MY_BOX[0] + 170, MY_BOX[1] - 10, moveMode ? "포인트를 옮길 곳을 클릭" : game.second === 0 ? "내 모습 — 곳 클릭 = 딴짓 (포인트 말고)" : "내 모습 (내 포인트는 나만 앎)", 13, moveMode ? "rgb(128,242,255)" : "rgba(255,255,255,0.6)", 500);
+    text(MY_BOX[0] + 170, MY_BOX[1] - 10, game.second === 0 ? "내 모습 — 곳 클릭 = 딴짓 (포인트 말고)" : "내 모습 (내 포인트는 나만 앎)", 13, "rgba(255,255,255,0.6)", 500);
     for (let i = 0; i < game.cfg.spots; i++) {
-      const r = myBoxRect(i), pt = game.point[0] === i, k = game.second === 0 ? markK(i) : 0, hov = view.hover_spot === i && iAmSecondNow() && game.why_not(0, moveMode ? "move" : "bluff", i) === "";
+      const r = myBoxRect(i), pt = game.point[0] === i, k = game.second === 0 ? markK(i) : 0, hov = view.hover_spot === i && iAmSecondNow() && game.why_not(0, "bluff", i) === "";
       rect(r[0], r[1], r[2], r[3], pt ? "rgba(77,200,230,0.18)" : "rgba(255,255,255,0.06)");
       if (hov) srect(r[0], r[1], r[2], r[3], "rgba(255,230,115,0.9)", 2);
       if (k) markFx(r[0] + r[2] / 2, r[1] + r[3] / 2 + 6, k * 0.7);
       text(r[0] + r[2] / 2, r[1] + 26, game.spot_names[i], 13, pt ? "rgb(128,242,255)" : "rgba(255,255,255,0.75)", 700);
-      text(r[0] + r[2] / 2, r[1] + 46, pt ? "포인트" : `${i + 1}`, 11, pt ? "rgb(128,242,255)" : "rgba(255,255,255,0.4)", 500);
+      const tmp = game.second === 0 && game.oneshot_spot === i;
+      text(r[0] + r[2] / 2, r[1] + 46, pt ? "포인트" : tmp ? "임시 포인트" : `${i + 1}`, 11, pt || tmp ? "rgb(128,242,255)" : "rgba(255,255,255,0.4)", 500);
     }
   }
   function drawHand() {
-    const can = myPickTurn();
+    const can = myPickTurn(), sw = mySwapTime();
     for (let i = 0; i < 3; i++) {
-      const r = handRect(i), seen = myPeek ? myPeek.box[i] : -1;
-      drawCard(r, i, true, can && view.hover_card === i, CN[i]);
-      text(r[0] + r[2] / 2, r[1] - 8, seen >= 0 ? `확인 때 ${seen}장` : "? 장", 12, seen >= 0 ? "rgb(128,242,255)" : "rgba(255,255,255,0.45)", 500);
+      const n = game.hands[0][i], r = handRect(i);
+      if (n <= 0) { srect(r[0], r[1], r[2], r[3], "rgba(255,255,255,0.15)", 2); text(r[0] + r[2] / 2, r[1] + 70, `${CN[i]} 0`, 14, "rgba(255,255,255,0.35)", 500); continue; }
+      drawCard(r, i, true, (can || (sw && i !== game.picked[0])) && view.hover_card === i, `${CN[i]} ×${n}`);
+      if (sw && i !== game.picked[0]) text(r[0] + r[2] / 2, r[1] - 8, "바꾸기", 13, "rgb(255,204,102)", 700);
     }
   }
 
   // ───────────────────────── 매치 ─────────────────────────
   function readCfg() {
-    return CheatRules.normalize({ counts: [0, 1, 2].map((i) => parseInt($("cnt" + i).value, 10)), hp: parseInt($("cfg-hp").value, 10), spots: parseInt($("cfg-spots").value, 10), ai_level: $("cfg-level").value });
+    return CheatRules.normalize({ per_type: parseInt($("cfg-per").value, 10), hp: parseInt($("cfg-hp").value, 10), spots: parseInt($("cfg-spots").value, 10), ai_level: $("cfg-level").value });
   }
   function newMatch() {
     game = new GambleMatch(); game.set_time_limit($("chk-time").checked);
-    notes = []; lastReveal = {}; lastEnd = {}; resultMode = ""; moveMode = false; myPeek = null;
+    notes = []; lastReveal = {}; lastEnd = {}; resultMode = "";
     for (const id of ["result", "help"]) $(id).hidden = true;
     clearToasts(); for (const k of Object.keys(cache)) delete cache[k];
     $("setup").hidden = false;
@@ -169,7 +172,7 @@
   function setupStart() {
     if (!game || game.phase !== Phase.IDLE) return;
     const cfg = readCfg();
-    $("cnt0").value = cfg.counts[0]; $("cnt1").value = cfg.counts[1]; $("cnt2").value = cfg.counts[2]; $("cfg-hp").value = cfg.hp; $("cfg-spots").value = cfg.spots; $("opp").value = cfg.ai_level;
+    $("cfg-per").value = cfg.per_type; $("cfg-hp").value = cfg.hp; $("cfg-spots").value = cfg.spots; $("opp").value = cfg.ai_level;
     const brain = new AiBrain(cfg.ai_level); applyAllow(brain);
     game.setup(Math.floor(Date.now() % 1000000), null, brain, cfg);
     $("setup").hidden = true; game.start(); drain();
@@ -197,8 +200,8 @@
   canvas.addEventListener("pointerdown", (e) => {
     if (!game || e.button !== 0 || overlayOpen()) return;
     const p = stagePoint(e); mouse = p;
-    const sp = spotAt(p); if (sp >= 0 && iAmSecondNow()) { if (moveMode) { moveMode = false; doAct("move", sp); } else doAct("bluff", sp); return; }
-    if (myPickTurn()) { const c = cardAt(p); if (c >= 0) { const r = game.pick(c); if (!r.ok) toast("지금은 못 내요 — " + why(r.why), "info"); drain(); } }
+    const sp = spotAt(p); if (sp >= 0 && iAmSecondNow()) { doAct("bluff", sp); return; }
+    const c = cardAt(p); if (c >= 0) handCard(c);
   });
   window.addEventListener("keydown", (e) => {
     if (!game || e.repeat) return;
@@ -210,12 +213,16 @@
     if (overlayOpen()) return;
     const hit = ACTIONS.find((a) => "Key" + a[2] === k); if (hit) { clickAction(hit[0]); return; }
     else if (k.startsWith("Digit") && iAmSecondNow()) doAct("bluff", parseInt(k.slice(5), 10) - 1);
-    else if (myPickTurn() && ["KeyQ", "KeyW", "KeyE"].includes(k)) { const c = { KeyQ: 0, KeyW: 1, KeyE: 2 }[k]; const r = game.pick(c); if (!r.ok) toast("지금은 못 내요 — " + why(r.why), "info"); drain(); }
+    else if (["KeyQ", "KeyW", "KeyE"].includes(k)) handCard({ KeyQ: 0, KeyW: 1, KeyE: 2 }[k]);
   });
-  function clickAction(id) {
-    if (id === "move") { if (!game) return; const w = game.why_not(0, "move", (game.point[0] + 1) % game.cfg.spots); if (w && w !== "bad_spot") { toast("지금은 못 해요 — " + why(w), "info"); return; } moveMode = !moveMode; if (moveMode) toast("내 모습에서 새 포인트 자리를 클릭", "info"); return; }
-    doAct(id);
+  // 손의 카드: 내 고르는 차례면 내기 · 상대가 고르는 동안(내가 먼저 냄)이면 바꿔치기
+  function handCard(c) {
+    if (!game || paused()) return;
+    if (myPickTurn()) { const r = game.pick(c); if (!r.ok) toast("지금은 못 내요 — " + why(r.why), "info"); }
+    else if (mySwapTime() && c !== game.picked[0]) { const r = game.swap(c); if (!r.ok) toast("못 바꿔요 — " + why(r.why), "info"); }
+    drain();
   }
+  function clickAction(id) { doAct(id); }
   function doAct(kind, arg) {
     if (!game || paused()) return;
     const r = game.act(kind, arg);
@@ -223,7 +230,7 @@
     drain();
   }
   function why(code) {
-    return ({ not_your_turn: "내 차례가 아님", empty: "다 떨어짐", blocked: "상대가 속임수 막기를 씀", bluff_limited: "블러핑 제한 — 2턴 동안 딴짓 1번만", my_pick_only: "내 카드 고를 때만", first_pick_only: "먼저 낼 때 카드 고르기 전에만", marked: "표시가 뜬 뒤엔 못 옮김", not_second: "나중에 낼 때만", second_pick_only: "상대가 먼저 낸 뒤 내가 고를 때만", done: "이번 판에 이미 함",
+    return ({ not_your_turn: "내 차례가 아님", empty: "다 떨어짐", blocked: "상대가 속임수 막기를 씀", bluff_limited: "블러핑 제한 — 2턴 동안 딴짓 1번만", my_pick_only: "내 카드 고를 때만", first_pick_only: "먼저 낼 때 카드 고르기 전에만", while_opp_picks: "내가 낸 뒤 상대가 고르는 동안만", same_card: "같은 카드", not_second: "나중에 낼 때만", second_pick_only: "상대가 먼저 낸 뒤 내가 고를 때만", done: "이번 판에 이미 함",
       no_uses: "다 씀", point_found: "포인트가 들켜서 속임수 못 씀", marks_full: "표시는 2곳까지", point_here: "포인트인 곳 — 딴짓은 다른 곳", bad_spot: "없는 곳", not_now: "지금은 아님", bad_card: "그 카드로 못 바꿈",
       after_result: "결과를 본 뒤에", not_marked: "표시가 안 된 곳" })[code] || code;
   }
@@ -238,23 +245,20 @@
     if (!game) return;
     for (const ev of game.pop_events()) render(ev);
     if (game.phase === Phase.MATCH_OVER && resultMode !== "match") showResult("match");
-    else if (game.phase === Phase.SWAP_ASK && game.first === 0 && resultMode !== "swap") showResult("swap");
     else if (game.phase === Phase.REVEALED && resultMode !== "turn") showResult("turn");
   }
   function render(ev) {
     const SN = game.spot_names;
     switch (ev.type) {
-      case "round_start": notes = []; resultMode = ""; moveMode = false; toast(`${ev.round + 1}판${ev.replay ? " (다시)" : ""} — ${ev.first === 0 ? "내가 먼저 냄" : "상대가 먼저 냄 → 그다음 내가 (속임수 가능)"}`, ev.replay ? "warn" : "info"); break;
+      case "round_start": notes = []; resultMode = ""; toast(`${ev.round + 1}판${ev.replay ? " (다시)" : ""} — ${ev.first === 0 ? "내가 먼저 냄" : "상대가 먼저 냄 → 그다음 내가 (속임수 가능)"}`, ev.replay ? "warn" : "info"); break;
       case "mark": if (ev.seat === 1) { toast(`상대 ${SN[ev.spot]}에 표시(!)가 떴다`, "warn"); notes.push(`본 표시: ${SN[ev.spot]}`); } break;
       case "empty": if (ev.seat === 0) toast(`${CN[ev.card]} — 다 떨어짐! 다른 종류를 고르세요`, "bad"); break;
-      case "peek": if (ev.seat === 0) { myPeek = { box: ev.box, round: ev.round }; toast(`상자: ${RPS.CARDS.map((c) => CN[c] + " " + ev.box[c]).join(" · ")}`, "good"); notes.push(`카드 개수 확인: ${RPS.CARDS.map((c) => CN[c] + " " + ev.box[c]).join(" · ")}`); } else toast("상대가 카드 개수를 확인했다", "warn"); break;
       case "stake": toast(`${ev.seat === 0 ? "생명력 2칸 걸기 — 이번 판 진 쪽이 2칸" : "상대가 생명력 2칸을 걸었다!"}`, "warn"); break;
       case "block": toast(ev.seat === 0 ? "속임수 막기 — 이번 판 상대는 속임수 못 씀" : "상대가 속임수 막기 — 이번 판 속임수·시선 끌기 ✗ (1회용은 됨)", ev.seat === 0 ? "good" : "warn"); break;
       case "bluff_limit": toast(ev.seat === 0 ? "블러핑 제한 — 상대는 2턴 동안 딴짓 1번만" : "상대가 블러핑 제한 — 내가 나중에 내는 2턴 동안 딴짓 1번만", ev.seat === 0 ? "good" : "warn"); break;
-      case "move": if (ev.seat === 0) toast(`포인트를 ${SN[game.point[0]]}(으)로 옮겼다${game.point_found[0] ? "" : " · 다시 속임수 가능"}`, "good"); else { toast("상대가 포인트를 옮겼다", "warn"); notes.push("상대가 포인트를 옮겼다"); } break;
       case "round_end": if (ev.loser >= 0) notes.push(`${ev.loser === 0 ? "내" : "상대"} 생명력 −${ev.dmg}`); break;
-      case "cheat": if (ev.seat === 0) { toast(ev.way === "oneshot" ? `1회용 속임수 — 상대 카드 = ${CN[ev.card]} · 표시는 포인트 아닌 곳` : ev.way === "attention" ? `시선 끌기 — 표시 없이 엿봄: 상대 카드 = ${CN[ev.card]}` : `속임수 — 상대 카드 = ${CN[ev.card]} · 대신 ${SN[game.point[0]]}에 표시`, "good"); notes.push(`엿본 카드: ${CN[ev.card]}`); } break;
-      case "swap": if (ev.seat === 0) notes.push(`바꿔치기: ${CN[ev.from]} → ${CN[ev.to]}`); else notes.push("상대가 바꿔치기를 했다!"); break;
+      case "cheat": if (ev.seat === 0) { toast(ev.way === "oneshot" ? `1회용 속임수 — 상대 카드 = ${CN[ev.card]} · 임시 포인트 = ${SN[game.oneshot_spot]} (짚히면 무효)` : ev.way === "attention" ? `시선 끌기 — 표시 없이 엿봄: 상대 카드 = ${CN[ev.card]}` : `속임수 — 상대 카드 = ${CN[ev.card]} · 대신 ${SN[game.point[0]]}에 표시`, "good"); notes.push(`엿본 카드: ${CN[ev.card]}`); } break;
+      case "swap": if (ev.seat === 0) { toast(`바꿔치기: ${CN[ev.from]} → ${CN[ev.to]} (상대는 공개 때 앎)`, "good"); notes.push(`바꿔치기: ${CN[ev.from]} → ${CN[ev.to]}`); } else notes.push("상대가 바꿔치기를 했다!"); break;
       case "detector": { const m = ev.by === 0 ? `거짓말탐지기: 상대는 이번 판 속임수를 ${ev.cheated ? "썼다!" : "안 썼다"}` : `상대가 거짓말탐지기를 썼다 — 내 속임수 ${ev.cheated ? "들킴(무효는 아님)" : "안 쓴 게 드러남"}`; toast(m, ev.by === 0 ? "info" : ev.cheated ? "bad" : "info"); notes.push(m); resultMode = ""; break; }
       case "expose": { const m = ev.by === 0 ? (ev.hit ? `밝혀내기 적중! ${SN[ev.spot]} = 상대 포인트 → 이 결과 무효 · 다시 · 상대는 이제 속임수 못 씀` : `밝혀내기 — ${SN[ev.spot]}는 포인트가 아님 · 결과 그대로`) : (ev.hit ? `들켰다! 상대가 ${SN[ev.spot]}(내 포인트)를 짚음 → 결과 무효 · 다시 · 이제 속임수 못 씀` : `상대가 ${SN[ev.spot]}를 짚음 — 헛짚음`); toast(m, (ev.by === 0) === ev.hit ? "good" : "bad"); notes.push(m); break; }
       case "judge_pass": if (ev.by === 1) notes.push("상대는 넘어갔다"); break;
@@ -279,16 +283,8 @@
     if (mode === "match") {
       const w = lastEnd.winner !== undefined ? lastEnd.winner : game.winner;
       title.textContent = w === 0 ? "매치 승리!" : w === 1 ? "매치 패배" : "무승부"; title.style.color = w === 0 ? "#7dff8a" : w === 1 ? "#ff6b5e" : "#fff";
-      lines.push(`<div class="cards">생명력 나 ${game.hp[0]} : ${game.hp[1]} 상대 ${game.end_reason === "HP" ? "" : "(상자가 빔)"}</div>`);
+      lines.push(`<div class="cards">생명력 나 ${game.hp[0]} : ${game.hp[1]} 상대 ${game.end_reason === "HP" ? "" : "(손이 빔)"}</div>`);
       $("btn-result").textContent = "새 매치 ▶ (Enter)"; defaultFn = newMatch;
-    } else if (mode === "swap") {
-      title.textContent = "바꿔치기 할까요?"; title.style.color = "#ffd060";
-      lines.push(`<div class="cards">내 카드 <b>${CN[game.picked[0]]}</b> · 상대도 골랐다</div>`);
-      lines.push(`<div class="line muted">상자에 남은 종류로만 바꿀 수 있어요</div>`);
-      lines.push(`<div class="line">이번 판 상대 표시: ${game.marks.length ? game.marks.map((m) => SN[m]).join(" · ") : "없음"} — 표시가 있으면 상대가 내 카드를 봤을 수도</div>`);
-      for (const c of RPS.CARDS) if (game.why_not(0, "swap", c) === "") buttons.push([`${CN[c]}(으)로 바꾸기`, () => answer(() => game.swap(c))]);
-      buttons.push(["그대로", () => answer(() => game.swap(-1)), false, true]);
-      $("btn-result").hidden = true; defaultFn = () => answer(() => game.swap(-1));
     } else {
       const r = lastReveal.result || 0, cards = lastReveal.cards || [-1, -1], asking = game.ask && game.first === 0;
       title.textContent = game.void_next ? "결과 무효!" : r > 0 ? "이겼다!" : r < 0 ? "졌다" : "비김";
@@ -319,15 +315,14 @@
   function refresh() {
     const ph = game.phase, idle = ph === Phase.IDLE, first = game.first === 0;
     const hearts = (n) => "♥".repeat(n) + "♡".repeat(Math.max(0, game.cfg.hp - n));
-    setHTML("score", `<div class="opp">${idle ? "준비" : `${game.round_index + 1}판 · 상자 ${game.box_total()}장`} · AI ${CheatRules.LEVELS[game.cfg.ai_level]}</div>` +
+    setHTML("score", `<div class="opp">${idle ? "준비" : `${game.round_index + 1}판 · 내 손 ${game.cards_left(0)}장`} · AI ${CheatRules.LEVELS[game.cfg.ai_level]}</div>` +
       `<div class="hp">나 <b class="hp-me">${hearts(game.hp[0])}</b></div><div class="hp">상대 <b class="hp-opp">${hearts(game.hp[1])}</b></div><div>${idle ? "" : first ? '<span class="role-king">내가 먼저 냄</span>' : '<span class="role-slave">내가 나중에 냄</span>'}</div>`);
     let title = "", sub = "", mine = false;
     if (idle) title = "설정을 정하고 시작하세요";
-    else if (ph === Phase.FIRST_PICK && first) { title = "내가 먼저 — 카드를 고르세요"; sub = "Q 바위 · W 보 · E 가위 (또는 클릭) · 고르기 전에 막기·제한·걸기·확인"; mine = true; }
+    else if (ph === Phase.FIRST_PICK && first) { title = "내가 먼저 — 카드를 고르세요"; sub = "Q 바위 · W 보 · E 가위 (또는 클릭) · 고르기 전에 막기·제한·걸기 · 낸 뒤 상대가 고르는 동안 바꿔치기"; mine = true; }
     else if (ph === Phase.FIRST_PICK) { title = "상대가 먼저 고르는 중…"; sub = "상대가 고르면 내 차례 — 그때 속임수·딴짓·시선 끌기"; }
     else if (ph === Phase.SECOND_PICK && !first) { title = "내 차례 — 속임수·딴짓 후 카드를 고르세요"; sub = game.info >= 0 ? `엿본 상대 카드: ${CN[game.info]}` : `속임수 S · 시선 끌기 F · 딴짓 = 내 모습의 곳 클릭(숫자 키) · 표시 ${game.marks.length}/2`; mine = true; }
-    else if (ph === Phase.SECOND_PICK) { title = "상대가 고르는 중 — 표시(!)를 보세요"; sub = `상대 표시: ${game.marks.length ? game.marks.map((m) => game.spot_names[m]).join(" · ") : "없음"}`; }
-    else if (ph === Phase.SWAP_ASK) title = first ? "바꿔치기 할까요?" : "상대가 바꿔치기를 고민 중…";
+    else if (ph === Phase.SECOND_PICK) { title = game.swapped ? "바꿔치기 함 — 상대가 고르는 중" : "상대가 고르는 중 — 표시(!)를 보고 바꿔치기"; sub = `상대 표시: ${game.marks.length ? game.marks.map((m) => game.spot_names[m]).join(" · ") : "없음"}${game.swapped ? "" : " · 내 손의 다른 카드 클릭(Q·W·E) = 바꿔치기 (판에 1번)"}`; }
     else if (ph === Phase.REVEALED) title = "공개!"; else if (ph === Phase.MATCH_OVER) title = "매치 끝";
     setText("title", title); setText("sub", sub); $("title").classList.toggle("mine", mine);
     const active = (ph === Phase.FIRST_PICK || ph === Phase.SECOND_PICK) && game.actor() === 0;
@@ -343,25 +338,25 @@
       setText("lamp-label", `이번 판 표시: ${game.marks.length ? game.marks.map((m) => game.spot_names[m]).join(" · ") : "없음"}`);
       const L = game.left, two = (k) => `${L[k][0]}·${L[k][1]}`;
       setText("sus-lines", `내 포인트: ${game.spot_names[game.point[0]]} (나만 앎)${game.point_found[0] ? " · 들킴(속임수 ✗)" : ""}${game.point_found[1] ? " · 상대 포인트 밝힘" : ""}` +
-        `${game.bluff_limit[0] ? " · 나 블러핑 제한" : ""}${game.bluff_limit[1] ? " · 상대 블러핑 제한" : ""}\n남은 횟수 (나·상대)\n공격  시선 ${two("attention")} · 1회용 ${two("oneshot")} · 옮기기 ${two("move")}\n방어  막기 ${two("block")} · 제한 ${two("bluff_limit")} · 탐지기 ${two("detector")}\n공용  2칸 ${two("stake")} · 확인 ${two("peek")}`);
+        `${game.bluff_limit[0] ? " · 나 블러핑 제한" : ""}${game.bluff_limit[1] ? " · 상대 블러핑 제한" : ""}\n남은 횟수 (나·상대)\n공격  시선 ${two("attention")} · 1회용 ${two("oneshot")}\n방어  막기 ${two("block")} · 제한 ${two("bluff_limit")} · 탐지기 ${two("detector")}\n공용  2칸 ${two("stake")}${game.oneshot_spot >= 0 && game.second === 0 ? `\n이번 턴 임시 포인트: ${game.spot_names[game.oneshot_spot]}` : ""}`);
     }
     setText("act-head", idle ? "내 행동" : first ? "내 행동 — 먼저 냄" : "내 행동 — 나중에 냄");
-    setText("act-hint", first ? "바꿔치기·밝혀내기·탐지기는 물어볼 때 창에서" : "상대가 고른 뒤 · 표시는 2곳까지");
+    setText("act-hint", first ? "낸 뒤 상대가 고르는 동안 손 카드 = 바꿔치기 · 밝혀내기·탐지기는 결과 창에서" : "상대가 고른 뒤 · 표시는 2곳까지");
     const pickNow = myPickTurn();
     for (const [id, , , desc, side] of ACTIONS) {
       const e = actionEls[id], show = pickNow && (side === "any" || (side === "first") === first);
       if (e.btn.hidden === show) e.btn.hidden = !show;
       if (!show) continue;
-      let w = game.why_not(0, id, id === "move" ? (game.point[0] + 1) % game.cfg.spots : undefined); if (w === "bad_spot") w = "";
+      const w = game.why_not(0, id);
       e.btn.disabled = w !== "";
-      e.btn.classList.toggle("on", game.cheat_way === id || (id === "move" && moveMode) || (id === "stake" && game.stake_by === 0) || (id === "block" && game.blocked && game.first === 0));
+      e.btn.classList.toggle("on", game.cheat_way === id || (id === "stake" && game.stake_by === 0) || (id === "block" && game.blocked && game.first === 0));
       const s = w ? why(w) : desc; if (e.sub.textContent !== s) e.sub.textContent = s;
     }
   }
 
   function build() {
     $("rules-setup").innerHTML = RULES_HTML; $("rules-help").innerHTML = RULES_HTML;
-    $("setup-note").textContent = "키: 카드 Q·W·E · 속임수 S · 1회용 G · 시선 끌기 F · 옮기기 M · 막기 B · 제한 L · 2칸 X · 확인 C · 딴짓 1~7 · 창 버튼 1~ · Enter";
+    $("setup-note").textContent = "키: 카드·바꿔치기 Q·W·E · 속임수 S · 1회용 G · 시선 끌기 F · 막기 B · 제한 L · 2칸 X · 딴짓 1~7 · 창 버튼 1~ · Enter";
     const list = $("act-list");
     for (const [id, name, key, , side] of ACTIONS) {
       const b = document.createElement("button"); b.type = "button"; b.className = "act " + (side === "first" ? "king" : "slave"); b.id = "act-" + id; b.hidden = true;
@@ -391,7 +386,7 @@
     if (game) {
       clock += dt; updateToasts(dt);
       const ui = overUi || overlayOpen();
-      view.hover_card = !ui && myPickTurn() ? cardAt(mouse) : -1; view.hover_spot = ui ? -1 : spotAt(mouse);
+      view.hover_card = !ui && (myPickTurn() || mySwapTime()) ? cardAt(mouse) : -1; view.hover_spot = ui ? -1 : spotAt(mouse);
       if (!paused()) for (let i = 0; i < speed; i++) game.tick(dt);
       drain(); refresh(); drawTable();
     }
@@ -399,6 +394,6 @@
   }
   window.__gm = { get game() { return game; }, newMatch, setupStart, doAct, resultDefault, toggleOpts, get oppAllow() { return oppAllow; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
   build(); newMatch();
-  GameLog.info("WEB", { event: "ready", version: "v0.20.0-web.1", cfg: CheatRules.CONFIG });
+  GameLog.info("WEB", { event: "ready", version: "v0.21.0-web.1", cfg: CheatRules.CONFIG });
   requestAnimationFrame(frame);
 })();

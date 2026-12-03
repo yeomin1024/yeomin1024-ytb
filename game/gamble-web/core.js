@@ -1,6 +1,10 @@
-// VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력 5칸(설정) · 지면 1칸 · 2칸 걸기(자리마다 1번) · 카드 = 함께 쓰는 상자(종류별 7·6·5장 무작위 · 설정 · 개수 비공개) ·
-//   방어(먼저 내는 사람) 속임수 막기 1번 · 블러핑 제한 1번(2턴 동안 1번만) + 바꿔치기·밝혀내기·거짓말탐지기 · 공격(나중 사람) 포인트 옮기기 1번 · 1회용 속임수 1번 + 속임수·딴짓·시선 끌기 ·
-//   공용 카드 개수 확인 1번 — 사용자 지시 아래 · Godot 판은 v0.11.0 그대로
+// VERSION: v0.21.0-web.1 — 2026-12-03 — 카드 = 각자 종류별 6장(설정) · 바꿔치기 = 상대가 고르는 동안(판에 1번) · 카드 개수 확인·포인트 옮기기 없앰 ·
+//   1회용 속임수 = 그 턴만 남은 곳 중 하나에 임시 포인트(표시 · 짚히면 적중 → 무효) — 사용자 지시 아래 (2차 "아니 1회용 속임수는 남은 곳중 하나 들어가는거라고")
+// 사용자 지시 2026-12-03 (v0.21.0): "바꿔치기는 카드 선택 중에 할 수 있도록 수정하고 / 카드는 각자 종류별 6개씩 가지고 있는걸로 하자 / 카드 보는 스킬은 없애자 /
+//   그리고 속임수 옮기는거 없애자 / 그리고 1회용 속임수는 1턴만 동안만 5군데에 속임수 포인트가 생기는거고 그것도 똑같이 걸리면 무효야 수정해"
+// 정한 것(v0.21): 바꿔치기 = 먼저 낸 사람이 '상대가 고르는 동안' 손의 다른 카드로 · 판에 1번 · 상대는 공개 때 앎 · 1회용 적중은 진짜 포인트를 들킨 것으로 치지 않음 ·
+//   1회용 임시 포인트 = 진짜 포인트·이미 표시된 곳을 뺀 남은 곳 중 무작위 · 막기·들킴과 상관없이 씀(그대로) · 한쪽 손이 비면 생명력 많은 쪽
+// 이전 VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력 5칸 · 2칸 걸기 · 함께 쓰는 상자 7·6·5 · 막기·블러핑 제한 · 옮기기·1회용 · 카드 개수 확인
 // 이전 VERSION: v0.19.1-web.1 — 2026-12-03 — 가위바위보 9판 4선승 · 각자 손패 (이력은 CHANGELOG.md)
 //
 // 사용자 지시 2026-12-03 (v0.20.0): "-9판 5선승으로 하지말고 생명력 칸을 5칸(수정가능하도록)씩하고 이기면 상대 한칸 없어지게 하자 / 상대, 나 각각 딱 한번 생명력 2칸 걸기 사용할 있게하자 /
@@ -52,18 +56,16 @@
   const clampf = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const SPOT_NAMES_ALL = ["물건", "가슴", "왼쪽 소매", "오른쪽 소매", "모자", "허리", "신발"];
   const CheatRules = {
-    CONFIG: { counts: [7, 6, 5], hp: 5, spots: 5, ai_level: "mid", swap_limit: 0, expose_limit: 0 },
+    CONFIG: { per_type: 6, hp: 5, spots: 5, ai_level: "mid", swap_limit: 0, expose_limit: 0 },
     MAX_MARKS: 2, TURN_SECONDS: 30.0, BLUFF_LIMIT_TURNS: 2,
     SPOT_NAMES_ALL, LEVELS: { low: "하", mid: "중", high: "상" },
     // 한 번씩 쓰는 도구 (매치 동안) — 쪽: first 먼저 내는 사람(방어) · second 나중 사람(공격) · any 둘 다(자기 고르는 차례)
-    ONCE: { attention: "second", oneshot: "second", move: "second", block: "first", bluff_limit: "first", detector: "first", peek: "any", stake: "any" },
-    NAMES: { cheat: "속임수", bluff: "딴짓", attention: "시선 끌기", oneshot: "1회용 속임수", move: "포인트 옮기기", block: "속임수 막기", bluff_limit: "블러핑 제한",
-      swap: "바꿔치기", expose: "밝혀내기", detector: "거짓말탐지기", peek: "카드 개수 확인", stake: "생명력 2칸 걸기" },
+    ONCE: { attention: "second", oneshot: "second", block: "first", bluff_limit: "first", detector: "first", stake: "any" },
+    NAMES: { cheat: "속임수", bluff: "딴짓", attention: "시선 끌기", oneshot: "1회용 속임수", block: "속임수 막기", bluff_limit: "블러핑 제한",
+      swap: "바꿔치기", expose: "밝혀내기", detector: "거짓말탐지기", stake: "생명력 2칸 걸기" },
     normalize(cfg) {
       const d = CheatRules.CONFIG, c = Object.assign({}, d, cfg || {});
-      let counts = Array.isArray(c.counts) ? c.counts.map((x) => Math.round(Number(x))) : d.counts;
-      if (counts.length !== 3 || counts.some((x) => !(x >= 1 && x <= 30))) counts = d.counts.slice();
-      return { counts, hp: Math.round(clampf(Number(c.hp) || d.hp, 1, 20)), spots: Math.round(clampf(Number(c.spots) || d.spots, 2, SPOT_NAMES_ALL.length)),
+      return { per_type: Math.round(clampf(Number(c.per_type) || d.per_type, 1, 30)), hp: Math.round(clampf(Number(c.hp) || d.hp, 1, 20)), spots: Math.round(clampf(Number(c.spots) || d.spots, 2, SPOT_NAMES_ALL.length)),
         ai_level: CheatRules.LEVELS[c.ai_level] ? c.ai_level : d.ai_level, swap_limit: Math.max(0, Math.round(Number(c.swap_limit) || 0)), expose_limit: Math.max(0, Math.round(Number(c.expose_limit) || 0)) };
     },
   };
@@ -93,14 +95,14 @@
   };
   class AiBrain {
     constructor(level = "mid") { this.allow = {}; this.configure(level); }
-    configure(level) { this.level = LEVEL_AI[level] ? level : "mid"; Object.assign(this, LEVEL_AI[this.level]); this.display_name = "AI-" + CheatRules.LEVELS[this.level]; this.hits = {}; this.known_box = null; }
+    configure(level) { this.level = LEVEL_AI[level] ? level : "mid"; Object.assign(this, LEVEL_AI[this.level]); this.display_name = "AI-" + CheatRules.LEVELS[this.level]; this.hits = {}; }
     allowed(key) { return this.allow[key] !== false; }
     set_allowed(key, on) { this.allow[key] = !!on; GameLog.info("AI", { event: "allow", key, on: !!on }); }
-    // 카드 고르기 (상자에서 종류) — 늘 난수 둘. avail = 지금 고를 수 있는 종류(모르면 셋 다)
-    choose(rng, avail, known) {
+    // 카드 고르기 — 늘 난수 둘. avail = 내 손에 있는 종류 · opp = 상대 손 장수(보임)
+    choose(rng, avail, known, opp) {
       const r1 = rng.randf(), r2 = rng.randf();
       if (known !== undefined && known >= 0) { const w = RPS.beats(known); if (avail.includes(w)) return w; if (avail.includes(known)) return known; }
-      if (r1 < this.smart && this.known_box) { let best = avail[0]; for (const c of avail) if (this.known_box[c] > this.known_box[best]) best = c; return best; }
+      if (r1 < this.smart && opp) { let most = 0; for (const c of RPS.CARDS) if (opp[c] > opp[most]) most = c; const w = RPS.beats(most); if (avail.includes(w)) return w; }
       return avail[Math.min(avail.length - 1, Math.floor(r2 * avail.length))];
     }
     tool(rng, key, w = 1) { const r = rng.randf(); return this.allowed(key) && r < this.tools * w; }
@@ -135,14 +137,14 @@
 
   // ───────────────────────── 매치 ─────────────────────────
   const SIM_DT = 0.05, AUTO_GUARD = 500000;
-  const Phase = { IDLE: 0, FIRST_PICK: 1, SECOND_PICK: 2, SWAP_ASK: 3, REVEALED: 4, MATCH_OVER: 5 };
-  const STAT_KEYS = ["cheats", "oneshots", "attentions", "bluffs", "moves", "blocks", "bluff_limits", "stakes", "peeks", "info", "swaps", "exposes", "expose_hits", "detectors", "voids", "wins", "draws"];
+  const Phase = { IDLE: 0, FIRST_PICK: 1, SECOND_PICK: 2, SWAP_ASK: 3 /* v0.21 부터 안 씀 */, REVEALED: 4, MATCH_OVER: 5 };
+  const STAT_KEYS = ["cheats", "oneshots", "attentions", "bluffs", "blocks", "bluff_limits", "stakes", "info", "swaps", "exposes", "expose_hits", "detectors", "voids", "wins", "draws"];
 
   class GambleMatch {
     constructor() {
       this.rng = makeRng(0); this.seed_value = 0; this.brains = [null, null];
       this.cfg = CheatRules.normalize({});
-      this.box = [0, 0, 0]; this.point = [0, 0]; this.spot_names = [];
+      this.hands = [[0, 0, 0], [0, 0, 0]]; this.point = [0, 0]; this.spot_names = [];
       this.hp = [0, 0]; this.round_index = -1; this.first = 0; this.second = 1; this.start_first = 0; this.round_count = 0;
       this.phase = Phase.IDLE; this.winner = -1; this.end_reason = ""; this.t = 0; this.time_limit = false;
       this.left = {}; for (const k of Object.keys(CheatRules.ONCE)) this.left[k] = [1, 1];
@@ -164,20 +166,19 @@
       this.seed_value = seed; this.rng = makeRng(seed); this.brains = [brain0, brain1];
       this.cfg = CheatRules.normalize(cfg);
       this.spot_names = SPOT_NAMES_ALL.slice(0, this.cfg.spots);
-      const order = [0, 1, 2]; for (let i = 2; i > 0; i--) { const j = Math.floor(this.rng.randf() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-      order.forEach((card, i) => { this.box[card] = this.cfg.counts[i]; });
+      this.hands = [[0, 0, 0], [0, 0, 0]].map(() => [this.cfg.per_type, this.cfg.per_type, this.cfg.per_type]);
       for (let s = 0; s < 2; s++) this.point[s] = Math.floor(this.rng.randf() * this.cfg.spots);
       this.hp = [this.cfg.hp, this.cfg.hp];
       this.start_first = this.rng.randf() < 0.5 ? 0 : 1;
-      GameLog.info("MATCH", { event: "setup", seed, seat0: this._name(0), seat1: this._name(1), cfg: this.cfg, box: this._box_str(), start_first: this.start_first, point0: this.spot_names[this.point[0]], point1: this.spot_names[this.point[1]] });
+      GameLog.info("MATCH", { event: "setup", seed, seat0: this._name(0), seat1: this._name(1), cfg: this.cfg, hands: this._hand_str(), start_first: this.start_first, point0: this.spot_names[this.point[0]], point1: this.spot_names[this.point[1]] });
     }
     start() { this._begin_round(); }
     is_over() { return this.phase === Phase.MATCH_OVER; }
     pop_events() { const out = this.events.slice(this._cursor); this._cursor = this.events.length; return out; }
-    box_total() { return this.box[0] + this.box[1] + this.box[2]; }
-    // 지금 고를 수 있는 개수 (상자 − 이번 판 이미 고른 것)
-    avail(c) { return this.box[c] - (this.picked[0] === c ? 1 : 0) - (this.picked[1] === c ? 1 : 0); }
-    actor() { return this.phase === Phase.FIRST_PICK || this.phase === Phase.SWAP_ASK ? this.first : this.phase === Phase.SECOND_PICK ? this.second : -1; }
+    cards_left(s) { return this.hands[s][0] + this.hands[s][1] + this.hands[s][2]; }
+    // 내 손에 있는 그 종류 장수 (낸 카드는 판이 끝나 승부가 나야 빠짐)
+    avail(c, s = this.actor()) { return s >= 0 ? this.hands[s][c] : 0; }
+    actor() { return this.phase === Phase.FIRST_PICK ? this.first : this.phase === Phase.SECOND_PICK ? this.second : -1; }
     set_time_limit(on) { this.time_limit = !!on; return { ok: true }; }
     time_left() { return this.time_limit ? Math.max(CheatRules.TURN_SECONDS - this.t, 0) : Infinity; }
     can_swap(s = this.first) { return this.cfg.swap_limit === 0 || this.swap_used[s] < this.cfg.swap_limit; }
@@ -189,8 +190,9 @@
       if (this.phase !== Phase.FIRST_PICK && this.phase !== Phase.SECOND_PICK) return;
       this.t += dt;
       const a = this.actor();
+      if (this.phase === Phase.SECOND_PICK && this.brains[this.first]) this._ai_watch(this.first);
       if (this.brains[a]) this._ai_tick(a);
-      else if (this.time_limit && this.t >= CheatRules.TURN_SECONDS) { const c = RPS.CARDS.find((x) => this.avail(x) > 0); this._emit({ type: "timeout", seat: a }); this.pick_by(a, c); }
+      else if (this.time_limit && this.t >= CheatRules.TURN_SECONDS) { const c = RPS.CARDS.find((x) => this.hands[a][x] > 0); this._emit({ type: "timeout", seat: a }); this.pick_by(a, c); }
     }
 
     why_not(seat, action, arg) {
@@ -198,9 +200,9 @@
       switch (action) {
         case "pick":
           if (!myPick) return "not_your_turn";
-          if (!(this.avail(arg) > 0)) return "empty";
+          if (!(this.hands[seat][arg] > 0)) return "empty";
           return "";
-        case "peek": case "stake":
+        case "stake":
           if (!myPick) return "my_pick_only";
           if (this.left[action][seat] <= 0) return "no_uses";
           if (action === "stake" && this.stake_by >= 0) return "done";
@@ -210,12 +212,6 @@
           if (this.left[action][seat] <= 0) return "no_uses";
           if (action === "block" && this.blocked) return "done";
           return "";
-        case "move":
-          if (seat !== this.second || this.phase !== Phase.SECOND_PICK || this.picked[seat] !== -1) return "second_pick_only";
-          if (this.left.move[seat] <= 0) return "no_uses";
-          if (!(arg >= 0 && arg < this.cfg.spots) || arg === this.point[seat]) return "bad_spot";
-          if (this.marks.includes(this.point[seat])) return "marked"; // 표시가 뜬 뒤엔 못 옮김
-          return "";
         case "cheat": case "attention": case "oneshot": case "bluff":
           if (seat !== this.second) return "not_second";
           if (this.phase !== Phase.SECOND_PICK || this.picked[seat] !== -1) return "second_pick_only";
@@ -223,7 +219,7 @@
           if (action === "cheat" || action === "attention") { if (this.blocked) return "blocked"; if (this.point_found[seat]) return "point_found"; }
           if ((action === "attention" || action === "oneshot") && this.left[action][seat] <= 0) return "no_uses";
           if (action === "cheat" && this.marks.length >= CheatRules.MAX_MARKS && !this.marks.includes(this.point[seat])) return "marks_full";
-          if (action === "oneshot" && this.marks.length >= CheatRules.MAX_MARKS) return "marks_full";
+          if (action === "oneshot" && this.marks.length >= Math.min(CheatRules.MAX_MARKS, this.cfg.spots)) return "marks_full";
           if (action === "bluff") {
             if (this.bluffs_done >= this.bluffs_allowed(seat)) return "bluff_limited";
             if (arg === undefined) return this.marks.length >= CheatRules.MAX_MARKS ? "marks_full" : "";
@@ -233,10 +229,12 @@
             if (this.marks.length >= CheatRules.MAX_MARKS) return "marks_full";
           }
           return "";
-        case "swap":
-          if (seat !== this.first || this.phase !== Phase.SWAP_ASK) return "not_now";
-          if (arg !== -1 && !this.can_swap(seat)) return "no_uses";
-          if (arg !== -1 && !(arg !== this.picked[seat] && this.box[arg] - (this.picked[this.second] === arg ? 1 : 0) > 0)) return "empty";
+        case "swap": // 먼저 낸 사람 · 상대가 고르는 동안 · 판에 1번 · 손의 다른 카드
+          if (seat !== this.first || this.phase !== Phase.SECOND_PICK || this.picked[seat] < 0) return "while_opp_picks";
+          if (this.swapped) return "done";
+          if (!this.can_swap(seat)) return "no_uses";
+          if (arg === this.picked[seat] || !(arg >= 0 && arg < 3)) return "same_card";
+          if (!(this.hands[seat][arg] > 0)) return "empty";
           return "";
         case "judge":
           if (seat !== this.first || !this.ask) return "after_result";
@@ -259,7 +257,7 @@
       this.picked[seat] = card;
       GameLog.info("PICK", { seat, role: seat === this.first ? "first" : "second", card: CARD_NAMES[card], cheated: this.cheated, marks: this.marks.map((m) => this.spot_names[m]), stake: this.stake_by, blocked: this.blocked });
       this._emit({ type: "pick", seat });
-      if (this.phase === Phase.FIRST_PICK) this._start_phase(Phase.SECOND_PICK); else this._start_swap_ask();
+      if (this.phase === Phase.FIRST_PICK) this._start_phase(Phase.SECOND_PICK); else this._reveal();
       return { ok: true };
     }
     act_by(seat, kind, arg) {
@@ -267,14 +265,10 @@
       if (w) return this._refuse(kind, seat, w);
       const N = CheatRules.NAMES;
       switch (kind) {
-        case "peek": this.left.peek[seat] -= 1; this.stats.peeks[seat] += 1; if (this.brains[seat]) this.brains[seat].known_box = this.box.slice();
-          GameLog.info("TOOL", { seat, kind, box: this._box_str() }); this._emit({ type: "peek", seat, box: this.box.slice() }); return { ok: true, box: this.box.slice() };
         case "stake": this.left.stake[seat] -= 1; this.stake_by = seat; this.stats.stakes[seat] += 1; GameLog.info("TOOL", { seat, kind, round: this.round_index + 1 }); this._emit({ type: "stake", seat }); return { ok: true };
         case "block": this.left.block[seat] -= 1; this.blocked = true; this.stats.blocks[seat] += 1; GameLog.info("TOOL", { seat, kind }); this._emit({ type: "block", seat }); return { ok: true };
         case "bluff_limit": this.left.bluff_limit[seat] -= 1; this.bluff_limit[1 - seat] = { turns: 1, used: 0 }; this.stats.bluff_limits[seat] += 1;
           GameLog.info("TOOL", { seat, kind, turns: CheatRules.BLUFF_LIMIT_TURNS, target: 1 - seat }); this._emit({ type: "bluff_limit", seat }); return { ok: true };
-        case "move": { const from = this.point[seat]; this.left.move[seat] -= 1; this.point[seat] = arg; this.point_found[seat] = false; this.stats.moves[seat] += 1;
-          GameLog.info("TOOL", { seat, kind, from: this.spot_names[from], to: this.spot_names[arg] }); this._emit({ type: "move", seat }); return { ok: true }; }
         case "bluff": this._mark(seat, arg, "bluff"); this.bluffs_done += 1; this.stats.bluffs[seat] += 1;
           if (this.bluff_limit[seat]) this.bluff_limit[seat].used += 1; return { ok: true, spot: arg };
       }
@@ -282,8 +276,10 @@
       if (kind === "attention") { this.left.attention[seat] -= 1; this.stats.attentions[seat] += 1; }
       else if (kind === "oneshot") {
         this.left.oneshot[seat] -= 1; this.stats.oneshots[seat] += 1;
+        // 이 턴만: 남은 곳(진짜 포인트·표시된 곳 말고) 중 하나에 임시 포인트 + 표시 — 그곳을 짚히면 적중(무효)
         const free = []; for (let i = 0; i < this.cfg.spots; i++) if (i !== this.point[seat] && !this.marks.includes(i)) free.push(i);
-        if (free.length) { this.oneshot_spot = pick(this.rng, free); this._mark(seat, this.oneshot_spot, "oneshot"); }
+        this.oneshot_spot = free.length ? pick(this.rng, free) : this.point[seat];
+        this._mark(seat, this.oneshot_spot, "oneshot");
       } else { this._mark(seat, this.point[seat], "cheat"); this.stats.cheats[seat] += 1; }
       GameLog.info("CHEAT", { seat, way: kind, saw: CARD_NAMES[this.info], point: this.spot_names[this.point[seat]], marks: this.marks.map((m) => this.spot_names[m]) });
       this._emit({ type: "cheat", seat, way: kind, card: this.info });
@@ -298,10 +294,9 @@
     swap_by(seat, card) {
       const w = this.why_not(seat, "swap", card);
       if (w) return this._refuse("swap", seat, w);
-      if (card !== -1) { const from = this.picked[seat]; this.picked[seat] = card; this.swapped = true; this.swap_used[seat] += 1; this.stats.swaps[seat] += 1;
-        GameLog.info("SWAP", { seat, from: CARD_NAMES[from], to: CARD_NAMES[card] }); this._emit({ type: "swap", seat, from, to: card }); }
-      else this._emit({ type: "swap_no", seat });
-      this._reveal();
+      const from = this.picked[seat]; this.picked[seat] = card; this.swapped = true; this.swap_used[seat] += 1; this.stats.swaps[seat] += 1;
+      GameLog.info("SWAP", { seat, from: CARD_NAMES[from], to: CARD_NAMES[card], marks: this.marks.length, opp_saw: this.info >= 0 ? CARD_NAMES[this.info] : "-" });
+      this._emit({ type: "swap", seat, from, to: card });
       return { ok: true };
     }
     judge_by(seat, choice, how) {
@@ -317,12 +312,12 @@
       }
       this.ask = false;
       if (choice === "pass") { this._emit({ type: "judge_pass", by: seat }); this._settle("pass"); return { ok: true }; }
-      const sp = Number(choice.slice(5)), hit = sp === this.point[s];
+      const sp = Number(choice.slice(5)), temp = sp === this.oneshot_spot, hit = temp || sp === this.point[s]; // 1회용 임시 포인트도 적중
       this.expose_used[seat] += 1; this.stats.exposes[seat] += 1; if (hit) this.stats.expose_hits[seat] += 1;
-      if (this.brains[seat] && hit) this.brains[seat].hits[sp] = true;
-      GameLog.info("EXPOSE", { by: seat, how, spot: this.spot_names[sp], hit, point: this.spot_names[this.point[s]] });
-      this._emit({ type: "expose", by: seat, spot: sp, hit });
-      if (hit) { this.stats.voids[s] += 1; this.void_next = true; this.point_found[s] = true; this._emit({ type: "round_void", spot: sp }); }
+      if (this.brains[seat] && hit && !temp) this.brains[seat].hits[sp] = true;
+      GameLog.info("EXPOSE", { by: seat, how, spot: this.spot_names[sp], hit, temp, point: this.spot_names[this.point[s]] });
+      this._emit({ type: "expose", by: seat, spot: sp, hit, temp });
+      if (hit) { this.stats.voids[s] += 1; this.void_next = true; if (!temp) this.point_found[s] = true; this._emit({ type: "round_void", spot: sp }); }
       else this._settle("miss");
       return { ok: true, hit };
     }
@@ -330,12 +325,12 @@
     _begin_round(replay = false) {
       this.round_count += 1;
       if (this.round_count > 80) { this._finish_by_hp(); return; }
-      if (!replay) { this.round_index += 1; if (this.box_total() < 2) { this._finish_by_hp(); return; } }
+      if (!replay) { this.round_index += 1; if (!this.cards_left(0) || !this.cards_left(1)) { this._finish_by_hp(); return; } }
       this.first = (this.round_index + this.start_first) % 2; this.second = 1 - this.first;
-      this._reset_round(); this.bluffs_done = 0; this.oneshot_spot = undefined;
+      this._reset_round(); this.bluffs_done = 0; this.oneshot_spot = -1; this.swap_seen = 0;
       const bl = this.bluff_limit[this.second];
       if (bl) { bl.turns += 1; if (bl.turns > CheatRules.BLUFF_LIMIT_TURNS) { this.bluff_limit[this.second] = null; GameLog.info("TOOL", { event: "bluff_limit_end", seat: this.second }); } }
-      GameLog.info("ROUND", { event: "start", round: this.round_index + 1, first: this.first, replay, hp: this.hp, box: this._box_str() });
+      GameLog.info("ROUND", { event: "start", round: this.round_index + 1, first: this.first, replay, hp: this.hp, hands: this._hand_str() });
       this._emit({ type: "round_start", first: this.first, replay });
       this._start_phase(Phase.FIRST_PICK);
     }
@@ -350,19 +345,17 @@
       const a = this.actor();
       this.plan[a] = this.brains[a] ? this._make_plan(a, ph) : {};
     }
-    _avail_list() { return RPS.CARDS.filter((c) => this.avail(c) > 0); }
+    _avail_list(s) { return RPS.CARDS.filter((c) => this.hands[s][c] > 0); }
     _make_plan(s, ph) {
       const b = this.brains[s], low = this.hp[0] <= 2 || this.hp[1] <= 2;
       if (ph === Phase.FIRST_PICK) {
-        return { at: this.rng.randf_range(1.0, 3.0), peek: this.left.peek[s] > 0 && b.tool(this.rng, "peek"), stake: this.left.stake[s] > 0 && b.tool(this.rng, "stake", low ? 1.5 : 0.3),
+        return { at: this.rng.randf_range(1.0, 3.0), stake: this.left.stake[s] > 0 && b.tool(this.rng, "stake", low ? 1.5 : 0.3),
           block: this.left.block[s] > 0 && b.tool(this.rng, "block", low ? 1.5 : 0.4), bluff_limit: this.left.bluff_limit[s] > 0 && b.tool(this.rng, "bluff_limit", 0.5) };
       }
       const free = []; for (let i = 0; i < this.cfg.spots; i++) if (i !== this.point[s]) free.push(i);
       const p = b.second_plan(this.rng, { can_cheat: this.why_not(s, "cheat") === "", can_attention: this.why_not(s, "attention") === "", can_oneshot: this.why_not(s, "oneshot") === "",
         can_bluff: this.bluffs_allowed(s) > 0, important: low, free_spots: free });
       const steps = [];
-      if (this.left.move[s] > 0 && (this.point_found[s] || b.tool(this.rng, "move", 0.2))) steps.push(["move", pick(this.rng, free)]);
-      if (this.left.peek[s] > 0 && b.tool(this.rng, "peek", 0.5)) steps.push(["peek"]);
       if (this.left.stake[s] > 0 && b.tool(this.rng, "stake", low ? 1.2 : 0.2)) steps.push(["stake"]);
       if (p.cheat) steps.push([p.cheat]); for (const sp of p.bluffs) steps.push(["bluff", sp]);
       const at = this.rng.randf_range(2.0, 4.0);
@@ -372,21 +365,21 @@
       const p = this.plan[s], b = this.brains[s];
       if (this.phase === Phase.FIRST_PICK) {
         if (this.t >= p.at) {
-          for (const k of ["peek", "stake", "block", "bluff_limit"]) if (p[k] && this.why_not(s, k) === "") this.act_by(s, k);
-          this.pick_by(s, b.choose(this.rng, this._avail_list()));
+          for (const k of ["stake", "block", "bluff_limit"]) if (p[k] && this.why_not(s, k) === "") this.act_by(s, k);
+          this.pick_by(s, b.choose(this.rng, this._avail_list(s), undefined, this.hands[1 - s]));
         }
         return;
       }
       while (p.steps && p.i < p.steps.length && this.t >= p.steps[p.i].time) { const [k, arg] = p.steps[p.i++].st; if (this.why_not(s, k, arg) === "") this.act_by(s, k, arg); }
-      if (this.t >= p.at) this.pick_by(s, b.choose(this.rng, this._avail_list(), this.cheated ? this.info : undefined));
+      if (this.t >= p.at) this.pick_by(s, b.choose(this.rng, this._avail_list(s), this.cheated ? this.info : undefined, this.hands[1 - s]));
     }
-    _start_swap_ask() {
-      this.phase = Phase.SWAP_ASK; this.t = 0;
-      const f = this.first;
+    // 먼저 낸 AI: 상대가 고르는 동안 새 표시가 뜰 때마다 바꿔치기를 한 번씩 따져 봄
+    _ai_watch(f) {
+      if (this.swapped || this.marks.length <= this.swap_seen) return;
+      this.swap_seen = this.marks.length;
       const opts = RPS.CARDS.filter((c) => this.why_not(f, "swap", c) === "");
-      this._emit({ type: "swap_ask", first: f });
-      if (this.brains[f]) this.swap_by(f, this.brains[f].decide_swap(this.rng, { can: this.can_swap(f), marks: this.marks, mine: this.picked[f], avail: opts }));
-      else if (!opts.length) this.swap_by(f, -1);
+      const c = this.brains[f].decide_swap(this.rng, { can: this.can_swap(f), marks: this.marks, mine: this.picked[f], avail: opts });
+      if (c >= 0) this.swap_by(f, c);
     }
     _reveal() {
       const res = RPS.resolve(this.picked[0], this.picked[1]);
@@ -407,14 +400,14 @@
     // 결과 확정: 진 쪽 생명력 −1 (2칸 걸기면 −2) · 비기면 카드 그대로
     _settle(why) {
       const res = this.result;
-      if (res !== 0) for (let s = 0; s < 2; s++) this.box[this.picked[s]] -= 1;
+      if (res !== 0) for (let s = 0; s < 2; s++) this.hands[s][this.picked[s]] -= 1;
       let dmg = 0, loser = -1;
       if (res === 0) this.stats.draws[0] += 1;
       else { const w = res > 0 ? 0 : 1; loser = 1 - w; dmg = this.stake_by >= 0 ? 2 : 1; this.hp[loser] = Math.max(0, this.hp[loser] - dmg); this.stats.wins[w] += 1; }
-      GameLog.info("SETTLE", { why, round: this.round_index + 1, result: res, loser, dmg, hp: this.hp, box_left: this.box_total() });
+      GameLog.info("SETTLE", { why, round: this.round_index + 1, result: res, loser, dmg, hp: this.hp, hands: this._hand_str() });
       this._emit({ type: "round_end", result: res, loser, dmg, hp: this.hp.slice() });
       if (this.hp[0] <= 0 || this.hp[1] <= 0) this._end_match(this.hp[0] <= 0 ? 1 : 0, "HP");
-      else if (this.box_total() < 2) this._finish_by_hp();
+      else if (!this.cards_left(0) || !this.cards_left(1)) this._finish_by_hp();
     }
     _finish_by_hp() { const w = this.hp[0] > this.hp[1] ? 0 : this.hp[1] > this.hp[0] ? 1 : 2; this._end_match(w, "BOX"); }
     _end_match(w, reason) {
@@ -426,7 +419,7 @@
       this.start(); let g = 0;
       while (this.phase !== Phase.MATCH_OVER && g++ < AUTO_GUARD) { if (this.phase === Phase.REVEALED) this.next(); else this.tick(SIM_DT); }
     }
-    _box_str() { return RPS.CARDS.map((c) => CARD_NAMES[c] + this.box[c]).join(" "); }
+    _hand_str() { return this.hands.map((h) => RPS.CARDS.map((c) => CARD_NAMES[c] + h[c]).join(" ")).join(" | "); }
     _emit(ev) { ev.round = this.round_index; this.events.push(ev); }
     _refuse(action, seat, why) { GameLog.warn("REFUSE", { action, seat, why }); return { ok: false, why }; }
     _name(seat) { return this.brains[seat] ? this.brains[seat].display_name : "human"; }

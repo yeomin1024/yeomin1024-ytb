@@ -1,5 +1,12 @@
 # CHANGELOG — Gamble Mind (웹판)
 
+## v0.24.1-web.1 — 2026-12-03 — claude.ai 페이지에서 3D 방이 안 뜨고 2D 로만 나오던 것 고침 (웹판만)
+
+사용자: "링크 열었는데 2D로만 나와".
+원인: claude.ai 페이지의 보안 정책 `connect-src` 에 `data:` 가 없음 → `room.json` 안의 base64 버퍼(data: 주소)를 GLTFLoader 가 fetch 로 읽다가 막힘 → 3D 실패 → 2D. 이 환경의 시험 서버엔 보안 정책이 없어 못 잡았음.
+- `room3d.js` `loadRoom()` (새): `room.json` 을 같은 출처에서 읽고 base64 버퍼를 직접 풀어 `blob:` 주소(허용됨)로 바꾼 뒤 `GLTFLoader.parseAsync`.
+- `tests/e2e3d.js`: 페이지를 claude.ai 와 같은 보안 정책(CSP 헤더)으로 엶 — 옛 코드는 이 시험에서 `view3d=fail` 로 재현됨, 고친 코드는 확인 6가지 통과 · 오류 0.
+
 ## v0.24.0-web.1 — 2026-12-03 — 3D 방 (사용자가 올린 모델 "The Room") 안에서 같은 게임 · 2D 화면은 그대로 (V 로 바꿈) (웹판만)
 
 사용자 지시: "내가 올린 에셋으로 도박 게임 진행하는 방 만들어봐" (올린 파일 `the_room.zip` — Sketchfab "The Room" by Delton Hulbert, **CC-BY-4.0: 상업용 가능 · 크레딧 필수**).

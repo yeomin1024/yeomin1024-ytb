@@ -1,4 +1,5 @@
-// VERSION: v0.24.0-web.1 — 2026-12-03 — 3D 방 시험 (새 파일): 로컬 서버로 열고 CDN(three.js) 요청은 로컬 사본으로 돌림
+// VERSION: v0.24.1-web.1 — 2026-12-03 — 페이지를 claude.ai 페이지와 같은 보안 정책(CSP)으로 엶 — data: 읽기 막힘 같은 실패를 여기서 잡게
+// 이전 VERSION: v0.24.0-web.1 — 2026-12-03 — 3D 방 시험 (새 파일): 로컬 서버로 열고 CDN(three.js) 요청은 로컬 사본으로 돌림
 //   확인: 3D 붙음 · 곳 7개(모자·신발 보임) · 3D 손 묶음을 화면에서 클릭해 카드 냄 · 3D 몸에 투영된 상대 곳 클릭 = 메모 · 상대 카드 공개 전 앞면 그림 없음 ·
 //         V 로 2D ↔ 3D · 한 매치 끝까지(생명력) · 오류 0 · 장면 사진
 // 사용: node game/gamble-web/tests/e2e3d.js <사진 폴더> <three 폴더(npm i three@0.160.0 → node_modules/three)>
@@ -11,11 +12,16 @@ const outDir = process.argv[2] || "/tmp/shots3d";
 const threeDir = process.argv[3];
 if (!threeDir || !fs.existsSync(path.join(threeDir, "build/three.module.js"))) { console.error("[E2E3D] three 폴더가 필요해요 (npm i three@0.160.0 → node_modules/three)"); process.exit(2); }
 fs.mkdirSync(outDir, { recursive: true });
+// claude.ai 페이지의 보안 정책 (2026-12-03 확인한 것 — connect-src 에 data: 없음)
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net/npm/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+  "img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob: https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:";
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png", ".css": "text/css; charset=utf-8" };
 const server = http.createServer((req, res) => {
   const f = path.join(ROOT, decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/, "") || "index.html");
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
+  const head = { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" };
+  if (path.extname(f) === ".html") head["Content-Security-Policy"] = CSP;
+  res.writeHead(200, head); fs.createReadStream(f).pipe(res);
 });
 (async () => {
   await new Promise((r) => server.listen(0, r));

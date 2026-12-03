@@ -12,7 +12,7 @@ VERSION: 1.1 — 2026-12-03 — 웹판 **v0.24.0-web.1** (3D 방) 반영 — 0·
 
 | 항목 | 값 |
 |---|---|
-| 지금 버전 | **v0.24.0-web.1** (2026-12-03) — `game.js`·`index.html`·`room3d.js` 맨 위 VERSION 줄 (규칙 `core.js` 는 v0.23.0 그대로) |
+| 지금 버전 | **v0.24.1-web.1** (2026-12-03) — `game.js`·`index.html`·`room3d.js` 맨 위 VERSION 줄 (규칙 `core.js` 는 v0.23.0 그대로) |
 | 바로 하기 (claude.ai 페이지, 비공개) | https://claude.ai/artifact/Hw9MGAT1zeDYszi9d55ZD3 |
 | 고치는 곳 | `game/gamble-web/` **만** — Godot 판 `game/gamble-demo/` 는 v0.11.0 에서 멈춤 (사용자 지시 "godot쪽은 수정하지마") |
 | 실행 | 2D = `index.html` 을 브라우저로 열면 끝 · **3D 방(기본)** = 로컬 서버(`python -m http.server`)로 열어야 함 — three.js 0.160.0 을 jsdelivr 에서 받음, 파일로 열면 2D 로 저절로 |
@@ -117,6 +117,7 @@ game/gamble-web/
 - 좌표: `world` 묶음이 0.01 배라 **위치는 cm** (`TABLE`·`EYE`·`LOOK`·`SPOTS` 상수). 상대 몸 곳 `SPOTS` 순서 = `CheatRules.SPOT_NAMES_ALL`.
 - 숨김 정보: 상대가 낸 카드는 공개 전 `userData.face = -1`(앞면 텍스처 없음) — 바꾸지 말 것. 상대 포인트 위치는 3D 쪽이 아예 모름.
 - 그리기: 480×300 렌더 타깃 → 후처리 셰이더(ACES·감마·4×4 Bayer 디더·22단계·비네트·잡음). 모델을 바꾸면 gltf-transform(`textureCompress` 512px jpg + spec-gloss → metal-rough) 뒤 위 7번처럼 JSON + jpg 로 나눔.
+- **claude.ai 페이지 보안 정책**: `connect-src 'self' blob:` (data: ✗) · 스크립트는 `cdn.jsdelivr.net/npm/` 등만 · .glb·.bin 은 못 올림 → 모델은 glTF JSON + 그림 파일, 버퍼는 `loadRoom()` 이 base64 → `blob:` 로 바꿔 넘김 (v0.24.1 — data: 를 GLTFLoader 에 그대로 주면 막혀 2D 로만 뜸). `e2e3d.js` 가 같은 정책 헤더로 엶.
 - 시험 손잡이 `window.__room3d = {scene, world, camera, opp, oppPick, model, THREE}`.
 
 ---

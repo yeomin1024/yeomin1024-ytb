@@ -1,4 +1,6 @@
-// VERSION: v0.24.0-web.1 — 2026-12-03 — 3D 방 화면 (새 파일): 사용자가 올린 Sketchfab 모델 "The Room"(Delton Hulbert, CC-BY-4.0) 안에서 같은 규칙(core.js v0.23)으로 진행
+// VERSION: v0.24.1-web.1 — 2026-12-03 — 모델 버퍼(base64)를 직접 풀어 blob: 주소로 넘김 — claude.ai 페이지 보안 정책(connect-src)이 data: 읽기를 막아
+//   GLTFLoader 가 실패 → 2D 로만 뜨던 것 (사용자: "링크 열었는데 2D로만 나와")
+// 이전 VERSION: v0.24.0-web.1 — 2026-12-03 — 3D 방 화면 (새 파일): 사용자가 올린 Sketchfab 모델 "The Room"(Delton Hulbert, CC-BY-4.0) 안에서 같은 규칙(core.js v0.23)으로 진행
 //   사용자 지시 2026-12-03: "내가 올린 에셋으로 도박 게임 진행하는 방 만들어봐"
 //   방 = assets/room/room.json + tex00~34 (.jpg 26 · 투명 있는 .png 9) (콘크리트 벽·천장 단열재·의자·매단 전구·철문 — 원본 텍스처 150MB → 512px JPG, 재질 specular-glossiness → metal-rough ·
 //        glTF JSON 에 버퍼는 base64 로 넣음 — claude.ai 페이지가 .glb·.bin 을 올려 주지 않아서)
@@ -187,6 +189,24 @@ function buildPost() {
 }
 
 // ───────────────────────── 시작 ─────────────────────────
+// 방 모델 읽기: room.json(같은 출처 fetch) → base64 버퍼를 직접 풀어 blob: 주소로 바꿈 → GLTFLoader.parse
+//   (GLTFLoader 에 data: 주소를 주면 fetch 로 읽는데, claude.ai 페이지의 connect-src 엔 data: 가 없어 막힘 — blob: 은 허용)
+async function loadRoom() {
+  const res = await fetch(MODEL_URL);
+  if (!res.ok) throw new Error(`모델 ${MODEL_URL} HTTP ${res.status}`);
+  const json = await res.json(), blobs = [];
+  for (const b of json.buffers || []) {
+    const m = /^data:[^;,]*;base64,/.exec(b.uri || "");
+    if (!m) continue;
+    const bin = atob(b.uri.slice(m[0].length)), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    b.uri = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" })); blobs.push(b.uri);
+  }
+  const base = new URL(MODEL_URL, location.href).href.replace(/[^/]*$/, "");
+  try { return await new GLTFLoader().parseAsync(JSON.stringify(json), base); }
+  finally { for (const u of blobs) URL.revokeObjectURL(u); }
+}
+
 async function init() {
   const t0 = performance.now();
   const canvas = document.getElementById("room3d");
@@ -200,7 +220,7 @@ async function init() {
   world = new THREE.Group(); world.scale.setScalar(CM); scene.add(world);
   camera = new THREE.PerspectiveCamera(60, W / H, 0.05, 30);
 
-  const gltf = await new GLTFLoader().loadAsync(MODEL_URL);
+  const gltf = await loadRoom();
   let meshes = 0;
   gltf.scene.traverse((o) => {
     if (!o.isMesh) return; meshes++;

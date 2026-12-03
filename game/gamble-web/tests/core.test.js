@@ -1,118 +1,95 @@
-// VERSION: v0.19.1-web.1 — 2026-12-03 — 비김 카드 그대로 · 포인트 들키면 속임수 ✗ 시험 더함
-// 이전 VERSION: v0.19.0-web.1 — 2026-12-03 — 새 시험: 가위바위보 카드(4·3·2 무작위·설정) · 선승(설정) · 번갈아 먼저 · 포인트(5곳·설정) · 나중 사람 속임수(표시)·딴짓(포인트 아닌 곳)·표시 2곳까지·시선 끌기(표시 없음·1번) ·
-//   먼저 낸 사람 바꿔치기(둘 다 고른 뒤)·밝혀내기(표시된 곳 — 맞으면 무효·다시)·거짓말탐지기(1번·알려만) · AI 난이도
-// 이전 VERSION: v0.18.1-web.1 — 2026-12-02 — 왕/노예 카드 · 칩 · 수단 숨길 곳 시험 (이력은 CHANGELOG)
+// VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력(5칸·설정·지면 1칸) · 2칸 걸기(1번) · 함께 쓰는 상자(7·6·5 무작위·종류만 고름·다 떨어짐) ·
+//   속임수 막기 · 블러핑 제한(2턴 동안 1번) · 포인트 옮기기(들킴 풀림) · 1회용 속임수(포인트 아닌 곳 표시 · 막기·들킴 무시) · 카드 개수 확인 + 이전 규칙(번갈아·표시 2곳·밝혀내기·탐지기)
+// 이전 VERSION: v0.19.1-web.1 — 2026-12-03 — 손패·9판 4선승 시험 (이력은 CHANGELOG)
 // 실행: node game/gamble-web/tests/core.test.js
 "use strict";
-const { GameLog, RPS, CheatRules, AiBrain, GambleMatch, Phase, makeRng } = require("../core.js");
+const { GameLog, RPS, CheatRules, AiBrain, GambleMatch, Phase } = require("../core.js");
 GameLog.level = GameLog.Level.ERROR;
 let P = 0, F = 0;
 const check = (c, m) => { if (c) P++; else { F++; console.error("  FAIL: " + m); } };
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const first = (m, t) => m.events.find((e) => e.type === t) || null;
+const has = (m, t) => m.events.some((e) => e.type === t);
 const { ROCK, PAPER, SCISSORS } = RPS.Card;
-const inert = () => { const b = new AiBrain("low"); for (const k of ["cheat", "bluff", "attention", "swap", "expose", "detector"]) b.allow[k] = false; return b; };
-// 사람(0) 대 AI(1) · 사람이 먼저(first0) 또는 나중 · 손패를 정해 줌
+const inert = () => { const b = new AiBrain("low"); for (const k of ["cheat", "bluff", "attention", "oneshot", "move", "block", "bluff_limit", "stake", "peek", "swap", "expose", "detector"]) b.allow[k] = false; return b; };
+// 사람(0) 대 AI(1) · 상자를 정해 줌
 const mk = (seed, opt = {}) => {
   const m = new GambleMatch(); m.setup(seed, null, opt.ai || inert(), opt.cfg);
-  m.start_first = opt.humanFirst === false ? 1 : 0; m.hands = [[3, 3, 3], [3, 3, 3]]; m.point = [opt.p0 ?? 1, opt.p1 ?? 2];
+  m.start_first = opt.humanFirst === false ? 1 : 0; m.box = opt.box || [6, 6, 6]; m.point = [opt.p0 ?? 1, opt.p1 ?? 2];
   m.start(); if (m.brains[m.actor()]) m.plan[m.actor()].at = 99; return m;
 };
+// 내가 먼저 · 한 판 끝까지: 내 카드 a, 상대 b
+const play = (m, a, b) => { if (m.first === 0) { m.pick(a); m.pick_by(1, b); m.swap(-1); m.judge("pass"); } else { m.pick_by(1, b); m.pick(a); m.judge_by(1, "pass"); } };
 const tests = {
-  rules() {
-    check(RPS.resolve(ROCK, SCISSORS) === 1 && RPS.resolve(SCISSORS, PAPER) === 1 && RPS.resolve(PAPER, ROCK) === 1 && RPS.resolve(ROCK, ROCK) === 0, "바위 > 가위 > 보 > 바위");
-    check(eq(CheatRules.CONFIG.counts, [4, 3, 2]) && CheatRules.CONFIG.wins === 4 && CheatRules.CONFIG.spots === 5 && CheatRules.MAX_MARKS === 2, "기본: 4·3·2장 · 4선승 · 5곳 · 표시 2곳까지");
+  config() {
+    const c = CheatRules.CONFIG; check(eq(c.counts, [7, 6, 5]) && c.hp === 5 && c.spots === 5 && CheatRules.MAX_MARKS === 2, "기본: 상자 7·6·5 · 생명력 5 · 5곳 · 표시 2곳");
+    const seen = new Set(); for (let s = 0; s < 60; s++) { const m = new GambleMatch(); m.setup(s, null, inert()); seen.add(m.box.join()); if (!eq(m.box.slice().sort(), [5, 6, 7])) seen.add("bad"); }
+    check(!seen.has("bad") && seen.size === 6, `종류별 7·6·5장 무작위 (${seen.size}/6)`);
+    const m = new GambleMatch(); m.setup(1, null, inert(), { counts: [3, 2, 1], hp: 3, spots: 6 }); check(eq(m.box.slice().sort(), [1, 2, 3]) && eq(m.hp, [3, 3]) && m.spot_names.length === 6, "개수·생명력·곳 수 설정");
+    const bad = CheatRules.normalize({ counts: [0, 3], hp: 99 }); check(eq(bad.counts, [7, 6, 5]) && bad.hp === 20, "잘못된 설정은 고침");
   },
-  setup_random() {
-    const seen = new Set(); let ok = true;
-    for (let s = 0; s < 60; s++) { const m = new GambleMatch(); m.setup(s, null, inert()); for (const h of m.hands) { if (eq(h.slice().sort(), [2, 3, 4]) === false) ok = false; seen.add(h.join()); } if (!(m.point[0] >= 0 && m.point[0] < 5)) ok = false; }
-    check(ok && seen.size === 6, `가위·바위·보에 4·3·2장 무작위 (조합 ${seen.size}/6) · 포인트 5곳 중 하나`);
-    const m = new GambleMatch(); m.setup(1, null, inert(), { counts: [5, 2, 1], wins: 3, spots: 7, ai_level: "high" });
-    check(eq(m.hands[0].slice().sort(), [1, 2, 5]) && m.cfg.wins === 3 && m.spot_names.length === 7 && m.cfg.ai_level === "high", "개수·선승·곳 수·난이도 설정");
-    const bad = CheatRules.normalize({ counts: [0, 3], wins: 99, spots: 1 }); check(eq(bad.counts, [4, 3, 2]) && bad.wins === 9 && bad.spots === 2, "잘못된 설정은 고침");
-  },
-  order() {
+  hp_and_box() {
     const m = mk(2);
-    check(m.phase === Phase.FIRST_PICK && m.first === 0 && m.why_not(1, "pick", ROCK) === "not_your_turn", "먼저 내는 사람이 고름 (상대는 기다림)");
-    m.pick(ROCK); check(m.phase === Phase.SECOND_PICK && m.actor() === 1, "그다음 다른 사람이 고름");
+    m.pick(ROCK); check(m.avail(ROCK) === 5, "고른 카드는 이번 판 동안 상자에서 빠진 셈");
     m.pick_by(1, SCISSORS); m.swap(-1); m.judge("pass");
-    check(eq(m.score, [1, 0]) && eq(m.hands[0], [2, 3, 3]), "공개 → 이긴 쪽 1점 · 낸 카드는 손에서 빠짐 (승부가 난 판만)");
-    m.next(); check(m.first === 1 && m.phase === Phase.FIRST_PICK, "다음 판은 먼저 내는 사람이 바뀜");
+    check(eq(m.hp, [5, 4]) && eq(m.box, [5, 6, 5]), "진 쪽 생명력 1칸 · 낸 카드는 상자에서 빠짐");
+    m.next(); check(m.first === 1, "먼저 내는 사람 번갈아");
+    m.pick_by(1, PAPER); m.pick(PAPER); m.judge_by(1, "pass"); check(eq(m.hp, [5, 4]) && eq(m.box, [5, 6, 5]), "비기면 생명력·상자 그대로");
+    const e = mk(3, { box: [1, 5, 5] }); e.pick(ROCK); check(e.why_not(1, "pick", ROCK) === "empty" && e.pick_by(1, ROCK).ok === false && has(e, "empty"), "다 떨어진 종류는 못 고름 (상대가 마지막 장을 가져감)");
+    const k = mk(4, { cfg: { hp: 2 } }); play(k, ROCK, SCISSORS); k.next(); play(k, ROCK, SCISSORS);
+    check(k.is_over() && k.winner === 0 && k.end_reason === "HP", "생명력 0 이면 매치 끝");
+    const b = mk(5, { box: [1, 1, 0] }); play(b, ROCK, PAPER); check(b.is_over() && b.end_reason === "BOX" && b.winner === 1, "상자가 비면 생명력 많은 쪽");
   },
-  cheat_and_marks() {
-    const m = mk(3, { humanFirst: false, p0: 1 }); m.pick_by(1, PAPER);
-    check(m.why_not(1, "cheat") === "not_second" && m.why_not(0, "cheat") === "", "속임수는 나중 사람만");
-    const r = m.act("cheat"); check(r.ok && r.card === PAPER && eq(m.marks, [1]), "속임수 → 먼저 낸 카드가 보임 · 내 포인트에 표시");
-    check(m.why_not(0, "bluff", 1) !== "" && m.why_not(0, "bluff", 3) === "", "딴짓은 포인트가 아닌 곳만");
-    m.act("bluff", 3); check(eq(m.marks, [1, 3]) && m.why_not(0, "bluff", 4) === "marks_full", "표시는 2곳까지");
-    check(m.why_not(0, "attention") === "done", "속임수는 한 번");
-    const m2 = mk(4, { humanFirst: false, p0: 0 }); m2.pick_by(1, ROCK);
-    m2.act("bluff", 2); m2.act("bluff", 4); check(m2.why_not(0, "cheat") === "marks_full" && m2.why_not(0, "attention") === "", "딴짓 2곳이면 표시 속임수 ✗ · 시선 끌기는 됨");
-    const r2 = m2.act("attention"); check(r2.card === ROCK && eq(m2.marks, [2, 4]) && m2.attention_left[0] === 0, "시선 끌기 = 표시 없이 속임수");
-    m2.pick(PAPER); m2.next && 0; // 바꿔치기 물음은 AI
-    const m3 = mk(5, { humanFirst: false }); m3.attention_left[0] = 0; m3.pick_by(1, ROCK); check(m3.why_not(0, "attention") === "no_uses", "시선 끌기는 매치 1번");
+  stake() {
+    const m = mk(6); check(m.act("stake").ok && m.stake_by === 0, "2칸 걸기 — 내 고르는 차례");
+    m.pick(ROCK); m.pick_by(1, PAPER); m.swap(-1); m.judge("pass"); check(eq(m.hp, [3, 5]), "건 판에 지면 2칸 (건 사람이 져도)");
+    m.next(); m.pick_by(1, ROCK); check(m.why_not(0, "stake") === "no_uses", "매치에 1번");
+    const o = mk(7); check(o.why_not(0, "stake") === "" && o.why_not(1, "stake") === "my_pick_only", "자기 고르는 차례에만");
   },
-  swap() {
-    const m = mk(6); m.pick(ROCK); m.pick_by(1, PAPER);
-    check(m.phase === Phase.SWAP_ASK && m.why_not(0, "swap", SCISSORS) === "" && m.why_not(1, "swap", ROCK) === "not_now", "둘 다 고른 뒤 먼저 낸 사람에게 바꿔치기 물음");
-    m.swap(SCISSORS); check(m.picked[0] === SCISSORS && m.result === 1 && m.phase === Phase.REVEALED, "바꾼 카드로 공개 (가위 > 보)");
-    m.judge("pass"); check(eq(m.hands[0], [3, 3, 2]), "바꾼 카드가 손에서 빠짐");
-    const m2 = mk(7); m2.pick(ROCK); m2.pick_by(1, PAPER); m2.swap(-1); check(m2.picked[0] === ROCK && m2.result === -1, "안 바꾸면 그대로");
+  block_and_limit() {
+    const m = mk(8); check(m.act("block").ok, "먼저 낼 때 속임수 막기");
+    m.pick(ROCK); check(m.why_not(1, "cheat") === "blocked" && m.why_not(1, "attention") === "blocked" && m.why_not(1, "oneshot") === "", "막기 → 속임수·시선 끌기 ✗ · 1회용은 됨");
+    check(m.why_not(1, "bluff", 0) === "", "딴짓은 막기와 상관없음");
+    const l = mk(9); check(l.act("bluff_limit").ok, "블러핑 제한"); l.pick(ROCK);
+    check(l.act_by(1, "bluff", 0).ok && l.why_not(1, "bluff", 3) === "bluff_limited", "제한 → 그 턴 딴짓 1번만");
+    l.pick_by(1, ROCK); l.swap(-1); l.judge("pass"); l.next(); l.pick_by(1, ROCK); l.pick(PAPER); l.judge_by(1, "pass"); l.next();
+    l.pick(ROCK); check(l.why_not(1, "bluff", 0) === "bluff_limited", "상대가 나중에 내는 둘째 턴에도 (2턴 동안 1번 — 이미 씀)");
+    l.pick_by(1, PAPER); l.swap(-1); l.judge("pass"); l.next(); l.pick_by(1, ROCK); l.pick(ROCK); l.judge_by(1, "pass"); l.next(); l.pick(ROCK);
+    check(l.why_not(1, "bluff", 0) === "" && l.bluff_limit[1] === null, "셋째 턴부터 풀림");
+    check(l.why_not(0, "bluff_limit") !== "", "제한은 매치에 1번");
   },
-  expose() {
-    const ai = new AiBrain("low"); ai.allow.bluff = false; ai.allow.attention = false; ai.allow.swap = false;
-    const m = mk(8, { p1: 2 }); m.pick(ROCK); m.act_by(1, "cheat"); m.act_by(1, "bluff", 4); m.pick_by(1, PAPER); m.swap(-1);
-    check(m.ask && m.why_not(0, "judge", "spot:2") === "" && m.why_not(0, "judge", "spot:0") === "not_marked", "결과 뒤 표시된 곳만 고를 수 있음");
-    const r = m.judge("spot:2"); check(r.hit && m.void_next && eq(m.score, [0, 0]), "포인트 적중 → 결과 무효");
-    m.next(); check(m.phase === Phase.FIRST_PICK && m.round_index === 0 && eq(m.hands[0], [3, 3, 3]) && m.first === 0, "같은 판 다시 (카드는 손에)");
-    const m2 = mk(9, { p1: 2 }); m2.pick(ROCK); m2.act_by(1, "cheat"); m2.act_by(1, "bluff", 4); m2.pick_by(1, PAPER); m2.swap(-1);
-    const r2 = m2.judge("spot:4"); check(!r2.hit && eq(m2.score, [0, 1]), "딴짓한 곳을 고르면 헛짚음 · 결과 그대로");
+  attack_tools() {
+    const m = mk(10, { humanFirst: false, p0: 1 }); m.brains[1] = null; // 상대 판단을 손으로
+    m.pick_by(1, PAPER); check(m.act("move", 1).ok === false && m.act("move", 3).ok && m.point[0] === 3, "포인트 옮기기 (같은 곳 ✗)");
+    check(m.why_not(0, "move", 4) === "no_uses", "옮기기 매치 1번");
+    const r = m.act("oneshot"); check(r.ok && r.card === PAPER && m.marks.length === 1 && m.marks[0] !== 3, "1회용 속임수 — 카드 보임 · 표시는 포인트 아닌 곳");
+    check(m.why_not(0, "cheat") === "done", "한 판에 속임수 하나");
+    m.pick(SCISSORS); m.swap_by(1, -1); m.judge_by(1, "spot:" + m.marks[0], "test"); check(!m.void_next && m.point_found[0] === false, "1회용 표시를 짚으면 헛짚음");
+    // 들킨 뒤 옮기면 다시 속임수
+    const f = mk(11, { humanFirst: false, p0: 1 }); f.brains[1] = null; f.pick_by(1, ROCK); f.act("cheat"); f.pick(PAPER); f.swap_by(1, -1); f.judge_by(1, "spot:1", "test");
+    check(f.point_found[0] && f.void_next, "포인트 들킴"); f.next(); f.pick_by(1, ROCK); f.pick(ROCK); f.swap_by(1, -1); f.judge_by(1, "pass"); f.next(); f.pick(ROCK); f.pick_by(1, ROCK); f.swap(-1); f.judge("pass"); f.next(); f.pick_by(1, ROCK);
+    check(f.why_not(0, "cheat") === "point_found" && f.why_not(0, "oneshot") === "", "들키면 속임수 ✗ · 1회용은 됨");
+    f.act("move", 4); check(!f.point_found[0] && f.why_not(0, "cheat") === "", "옮기면 들킴 풀림");
   },
-  detector() {
-    const m = mk(10, { p1: 2 }); m.pick(ROCK); m.act_by(1, "attention"); m.pick_by(1, PAPER); m.swap(-1);
-    const r = m.judge("detector"); check(r.cheated === true && m.ask && m.marks.length === 0, "거짓말탐지기 → 썼다 (시선 끌기여도) · 다시 판단");
-    check(m.why_not(0, "judge", "detector") === "no_uses", "매치 1번");
-    m.judge("pass"); check(eq(m.score, [0, 1]), "넘어가면 결과 그대로 (무효 없음)");
-    const m2 = mk(11); m2.pick(ROCK); m2.pick_by(1, PAPER); m2.swap(-1); check(m2.judge("detector").cheated === false, "안 썼으면 안 썼다");
+  peek() {
+    const m = mk(12, { box: [3, 2, 1] }); const r = m.act("peek"); check(r.ok && eq(r.box, [3, 2, 1]) && m.why_not(0, "peek") === "no_uses", "카드 개수 확인 1번");
   },
-  match_end() {
-    const m = mk(12, { cfg: { wins: 2 } });
-    for (let i = 0; i < 6 && !m.is_over(); i++) {
-      if (m.first === 0) { m.pick(ROCK); m.pick_by(1, SCISSORS); m.swap(-1); m.judge("pass"); }
-      else { m.plan[1].at = 99; m.pick_by(1, SCISSORS); m.pick(ROCK); }
-      if (!m.is_over() && m.phase === Phase.REVEALED) m.next(); if (m.brains[m.actor()]) m.plan[m.actor()].at = 99;
-    }
-    check(m.is_over() && m.winner === 0 && m.end_reason === "WINS" && m.score[0] === 2, "2선승 → 끝");
-  },
-  ai_levels() {
-    const low = new AiBrain("low"), high = new AiBrain("high");
-    check(high.cheat > low.cheat && high.attention > low.attention && high.smart > low.smart && high.memory && !low.memory, "상 > 하 (속임수·시선 끌기·카드 고르기·기억)");
-    const r = makeRng(1); check(high.choose(r, [1, 1, 1], ROCK) === PAPER, "상대 카드를 알면 이기는 카드");
-    let sw = 0, other = 0; for (let i = 0; i < 200; i++) { const c = high.decide_swap(makeRng(i), { can: true, marks: [1], mine: ROCK, hand: [1, 1, 1] }); if (c === SCISSORS) sw++; else if (c !== -1) other++; }
-    check(sw > 140 && other === 0 && high.decide_swap(makeRng(1), { can: true, marks: [], mine: ROCK, hand: [1, 1, 1] }) === -1, `표시를 보면 바꿔치기 — 상대가 보를 냈다고 보고 가위로 (${sw}/200) · 표시 없으면 안 바꿈`);
-    let n = 0; for (let i = 0; i < 200; i++) if (high.decide_judge(makeRng(i), { marks: [1], can_detector: false, can_expose: true, result_for_me: -1 }) === "spot:1") n++;
-    check(n > 120, `졌고 표시가 있으면 밝혀내기 (${n}/200)`);
-    check(new AiBrain("mid").decide_judge(makeRng(3), { marks: [1], can_detector: false, can_expose: true, result_for_me: 1 }) === "pass", "이긴 결과는 무효로 안 함");
-  },
-  fixes_191() {
-    const m = mk(20); m.pick(ROCK); m.pick_by(1, ROCK); m.swap(-1); m.judge("pass");
-    check(eq(m.hands[0], [3, 3, 3]) && eq(m.hands[1], [3, 3, 3]) && eq(m.score, [0, 0]), "비기면 카드 개수 그대로");
-    const g = mk(21, { p1: 2 }); g.pick(ROCK); g.act_by(1, "cheat"); g.pick_by(1, PAPER); g.swap(-1); g.judge("spot:2");
-    check(g.point_found[1] && eq(g.hands[1], [3, 3, 3]), "포인트 적중 → 무효 · 카드 그대로 · 들킴 기록");
-    g.next(); g.pick(ROCK);
-    check(g.why_not(1, "cheat") === "point_found" && g.why_not(1, "attention") === "point_found" && g.why_not(1, "bluff", 0) === "", "포인트 들킨 사람은 속임수·시선 끌기 ✗ (딴짓은 됨)");
+  marks_expose_detector() {
+    const m = mk(13, { humanFirst: false, p0: 1 }); m.pick_by(1, ROCK);
+    m.act("bluff", 0); m.act("cheat"); check(m.marks.length === 2 && m.why_not(0, "bluff", 3) === "marks_full", "표시 2곳까지");
+    m.pick(PAPER); check(m.ask === false || m.phase === Phase.REVEALED, "공개");
+    const d = mk(14, { p1: 2 }); d.pick(ROCK); d.act_by(1, "cheat"); d.pick_by(1, PAPER); d.swap(-1);
+    const r = d.judge("detector"); check(r.ok && r.cheated && d.ask, "탐지기 = 썼는지만 · 다시 판단");
+    d.judge("spot:2"); check(d.void_next && d.point_found[1] && eq(d.hp, [5, 5]), "밝혀내기 적중 → 무효(생명력 그대로)");
   },
   determinism() {
-    const ev = (s) => { const m = new GambleMatch(); m.setup(s, new AiBrain("high"), new AiBrain("mid")); m.run_auto(); return JSON.stringify(m.events); };
-    check(ev(5) === ev(5) && ev(5) !== ev(6), "같은 시드 = 같은 매치");
+    const run = () => { const m = new GambleMatch(); m.setup(77, new AiBrain("mid"), new AiBrain("high")); m.run_auto(); return JSON.stringify([m.winner, m.hp, m.box, m.stats]); };
+    check(run() === run(), "같은 시드 = 같은 결과");
   },
   auto_sane() {
-    let ok = true, r = 0;
-    for (let s = 1; s <= 200; s++) { const m = new GambleMatch(); m.setup(s, new AiBrain("high"), new AiBrain("low")); m.run_auto(); ok = ok && m.is_over() && (m.end_reason === "WINS" || m.end_reason === "CARDS") && m.round_count <= 61; r += m.round_index + 1; }
-    check(ok, "AI 대 AI 200판 정상"); console.log(`[TEST] auto avg_rounds=${(r / 200).toFixed(1)}`);
+    let ok = true;
+    for (let s = 0; s < 200; s++) { const m = new GambleMatch(); m.setup(s, new AiBrain(["low", "mid", "high"][s % 3]), new AiBrain("mid")); m.run_auto(); if (!m.is_over() || m.box.some((x) => x < 0) || m.round_count > 81) ok = false; }
+    check(ok, "AI 끼리 200매치 모두 끝남 · 상자 음수 없음");
   },
 };
-const t0 = Date.now();
-for (const [name, fn] of Object.entries(tests)) { const b = F; try { fn(); } catch (e) { F++; console.error(`  FAIL: ${name} threw ${e.stack}`); } console.log(`[TEST] name=${name} result=${F === b ? "PASS" : "FAIL"}`); }
-console.log(`[TEST] checks_passed=${P} checks_failed=${F} ms=${Date.now() - t0}`);
-process.exit(F > 0 ? 1 : 0);
+for (const [n, f] of Object.entries(tests)) { const p = P, q = F; f(); console.log(`[TEST] ${n} pass=${P - p} fail=${F - q}`); }
+console.log(`[TEST] total pass=${P} fail=${F}`); process.exit(F ? 1 : 0);

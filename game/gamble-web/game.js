@@ -1,528 +1,353 @@
-// VERSION: v0.18.1-web.1 — 2026-12-02 — 노예 버튼(속임수·딴짓)은 왕이 낸 뒤 내 차례에 · 거짓말탐지기 = 결과 창에 '썼다/안 썼다'만 보여 주고 다시 판단 (탐지기 버튼만 꺼짐)
-// 이전 VERSION: v0.18.0-web.1 — 2026-12-02 — 수단 숨길 곳(물건·몸·팔 소매 — 준비·판 걸기 창) · 노예 버튼 = 속임수 사용하기 + 딴짓 3곳 · 티 연출(상대: 라이터 들썩·번쩍 / 가슴 불룩·반짝 / 소매 꿈틀·번쩍 · 나: 내 세 곳 아이콘이 같이 흔들림) ·
-//   결과 창 = 물건 확인·몸 수색·팔 소매 확인·거짓말탐지기·넘어가기 · 왼쪽/오른쪽 물건·협력자·시선 끌기·손으로 감싸기 없앰
-// 이전 VERSION: v0.17.0-web.1 — 2026-12-02 — 게이지·미니게임 창 없앰 · 노예 물건 왼쪽·오른쪽 둘(반사경 넣기·빼기·옮기기 · 만지는 척) · 상대 물건 둘(만진 쪽에 손·'만졌다!') ·
-//   결과 창 = 협력자·왼쪽 물건·오른쪽 물건 밝혀내기·거짓말탐지기·넘어가기 · 준비에 반사경 처음 자리 · 의심 칸 = 이번 턴 본 것·남은 도구
-// 이전 VERSION: v0.16.0-web.1 — 2026-12-01 — 새 구조 화면: 칩 매치·판 걸기·미니게임·의심 게이지 (그 전 이력은 CHANGELOG)
-// 규칙은 core.js(GambleCore) 에만. 시험용으로 window.__gm 에 지금 매치를 보여 줌. 연구·교육용 데모 — 실제 돈과 관계없음 (칩은 게임 점수).
+// VERSION: v0.19.0-web.1 — 2026-12-03 — 가위바위보 판 화면: 준비(카드 개수·선승·숨길 곳 수·AI 난이도) · 손패 3묶음(장수) · 상대 몸의 숨길 곳 표시점 + 표시(!) 연출 ·
+//   나중에 낼 때 버튼 = 속임수·시선 끌기 + '내 모습' 곳 클릭 = 딴짓 · 먼저 낼 때 = 바꿔치기 물음 창 · 결과 창 = 표시된 곳 밝혀내기·거짓말탐지기·넘어가기 · 상대 행동 켜기·끄기
+// 이전 VERSION: v0.18.1-web.1 — 2026-12-02 — 왕/노예·칩 화면 (그 전 이력은 CHANGELOG)
+// 규칙은 core.js(GambleCore) 에만. 시험용으로 window.__gm 에 지금 매치를 보여 줌. 연구·교육용 데모 — 실제 돈과 관계없음.
 (function () {
   "use strict";
-  const { GameLog, RankCards, CheatRules, AiBrain, GambleMatch, Phase } = window.GambleCore;
-  const W = 1280, H = 800;
+  const { GameLog, RPS, CheatRules, AiBrain, GambleMatch, Phase } = window.GambleCore;
+  const W = 1280, H = 800, MAX_DT = 0.1;
   const FONT = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "WenQuanYi Zen Hei", sans-serif';
-  const MAX_DT = 0.1;
-  const SN = CheatRules.SPOT_NAMES;
-
-  // ───────────────────────── 좌표 ─────────────────────────
-  const HAND_Y = 728, HAND_CARD = [92, 128], HAND_GAP = 106;
-  const HEAD = [640, 196], HEAD_R = 62, EYE_L = [615, 190], EYE_R = [665, 190];
-  const OPP_CARD = [640, 350], MY_CARD = [640, 560], SEEN_CARD = [760, 350];
-  const MY_SPOTS = { obj: [945, 590], body: [1050, 590], sleeve: [1155, 590] }; // 내 세 곳 (노예일 때 — 상대 눈에 보이는 티를 같이 보여 줌)
-  const OPP_OBJ = [905, 515], OPP_CHEST = [640, 395], OPP_CUFF = [775, 448];      // 상대 물건(라이터) · 가슴 · 오른팔 소매 끝 (상대가 노예일 때)
-  const TELL_SHORT = { obj: "들썩!", body: "불룩!", sleeve: "꿈틀!" };
-  const C_SKIN = [0.86, 0.72, 0.60], C_HAIR = [0.16, 0.12, 0.10], C_SUIT = [0.13, 0.14, 0.20], C_SHIRT = [0.85, 0.84, 0.80];
-  const C_FELT = [0.11, 0.33, 0.22], C_WOOD = [0.36, 0.22, 0.12];
-
-  // 행동 버튼: [id, 역할, 이름, 단축키, 짧은 설명]
+  const CN = RPS.CARD_NAMES;
+  // 상대 몸의 숨길 곳 위치 (곳 이름 순서 = CheatRules.SPOT_NAMES_ALL)
+  const OPP_SPOTS = [[862, 500], [600, 390], [505, 440], [775, 440], [640, 118], [690, 455], [1000, 455]];
+  const MY_BOX = [920, 520]; // '내 모습' 칸 (왼쪽 위)
+  const HAND_SLOTS = [[520, 728], [640, 728], [760, 728]], HAND_CARD = [100, 132];
+  const OPP_CARD = [640, 330], MY_CARD = [640, 560], SEEN_CARD = [760, 330];
+  const C_SKIN = [0.86, 0.72, 0.60], C_HAIR = [0.16, 0.12, 0.10], C_SUIT = [0.13, 0.14, 0.20], C_SHIRT = [0.85, 0.84, 0.80], C_FELT = [0.11, 0.33, 0.22], C_WOOD = [0.36, 0.22, 0.12];
+  const CARD_COL = { 0: "rgb(120,110,100)", 1: "rgb(60,120,190)", 2: "rgb(200,70,70)" };
   const ACTIONS = [
-    ["fake", "king", "바꿔치기", "X", "엿보면 가짜 카드가 보임 · 매치 1번"],
-    ["cover", "king", "가리기", "C", "엿보기가 안 통함 · 매치 1번"],
-    ["cheat", "slave", "속임수 사용하기", "S", ""],
-    ["bluff_obj", "slave", "딴짓 — 물건", "1", ""],
-    ["bluff_body", "slave", "딴짓 — 몸", "2", ""],
-    ["bluff_sleeve", "slave", "딴짓 — 팔 소매", "3", ""],
+    ["cheat", "속임수", "S", "먼저 낸 카드가 보임 · 내 포인트에 표시"],
+    ["attention", "시선 끌기", "F", "표시 없이 속임수 · 매치 1번"],
   ];
-  const OPP_NAMES = { cheater: "손버릇 나쁜 딜러", watcher: "눈이 매서운 노인", gambler: "대담한 도박꾼" };
   const RULES_HTML =
-    '<h3>매치</h3>칩을 걸고 하는 매치 — 시작 칩 <b>최소 6개</b>(상대도 같은 수). 판마다 걸 칩을 정하고, 이긴 쪽이 <b>건 칩 × 1</b>(왕 측) · <b>× 2</b>(노예 측)를 가져감. <b>상대 칩이 다 떨어지면 끝</b><br>' +
-    '카드: 왕 &gt; 시민 &gt; 암살자 &gt; 왕 · 한 턴 = <span class="k">왕</span>이 고름 → <span class="s">노예</span>가 고름 → 공개<br><br>' +
-    '<span class="k">왕 — 카드를 고르는 중</span> 바꿔치기(엿봐도 가짜 카드) · 가리기(엿보기 안 통함) — <b>매치에 각각 1번</b> · 상대의 <b>티</b>(물건 들썩 · 가슴 불룩 · 소매 꿈틀)를 보세요<br>' +
-    '<span class="k">왕 — 결과를 본 뒤 (판단)</span> 밝혀내기 — <b>물건 확인 / 몸 수색 / 팔 소매 확인</b> 중 하나(각각 매치 1번): 속임수 수단이 그곳에 있으면 걸림(압수 + <b>그 결과 무효</b> — 왕이 이긴 결과면 그대로) · <b>거짓말탐지기</b>(매치 1번)는 그 턴에 <b>속임수를 썼는지만</b> 알려 주고 다시 판단으로<br>' +
-    '<span class="s">노예</span> 속임수 수단을 <b>물건 · 몸 · 팔 소매</b> 중 한 곳에 숨김(준비 화면 · 판 걸기 때 바꿈) · <b>왕이 카드를 낸 뒤</b> 내 차례에 <b>속임수 사용하기</b> = 왕 카드가 보이지만 <b>숨긴 곳이 티가 남</b> · <b>딴짓하기</b> = 수단이 없는 곳 하나를 골라 똑같이 티를 냄(블러핑) · 각각 턴마다 1번 · 그다음 내 카드를 냄<br>' +
-    '<span class="muted">설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 칩은 게임 점수이며 실제 돈과 무관</span>';
+    '<h3>판</h3>가위·바위·보 카드 — 종류별 <b>4·3·2장</b>을 무작위로(설정에서 바꿈) · <b>먼저 4승</b>(설정) · 비기면 점수 없이 카드만 씀 · 바위 &gt; 가위 &gt; 보 &gt; 바위<br>' +
+    '한 판 = <b>먼저 내는 사람</b>이 고름 → <b>나중 사람</b>이 고름 · 먼저 내는 사람은 판마다 번갈아<br>' +
+    '둘 다 몸의 <b>5곳</b>(설정) 중 한 곳에 <b>속임수 포인트</b>가 숨겨져 있음 (내 포인트는 나만 앎)<br><br>' +
+    '<span class="s">나중에 내는 사람</span> <b>속임수</b> = 먼저 낸 카드가 보이지만 내 포인트에 <b>표시(!)</b>가 뜸 · <b>딴짓</b> = 포인트가 아닌 곳을 골라 표시를 띄움 · 표시는 <b>2곳까지</b> · <b>시선 끌기</b> = 표시 없이 속임수(매치 1번)<br>' +
+    '<span class="k">먼저 내는 사람</span> <b>바꿔치기</b> = 둘 다 고른 뒤 물어봄 → 손의 다른 카드로 바꿈 · 결과를 본 뒤 <b>밝혀내기</b> = 표시된 곳 중 하나 — 포인트면 <b>그 결과 무효 · 다시</b> · <b>거짓말탐지기</b> = 속임수를 썼는지만(매치 1번)<br>' +
+    '<span class="muted">설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 실제 돈과 무관</span>';
   const TOAST_SECONDS = 2.8, TOAST_MAX = 3;
 
-  // ───────────────────────── 상태 ─────────────────────────
   const $ = (id) => document.getElementById(id);
   const canvas = $("table"), ctx = canvas.getContext("2d");
-  let game = null, opponentKind = "cheater";
-  const ALLOW_KEY = "gamble.oppAllow18";
+  let game = null, mouse = [640, 400], overUi = false, clock = 0, speed = 1;
+  const ALLOW_KEY = "gamble.oppAllow19";
   let oppAllow = {};
   try { oppAllow = JSON.parse(localStorage.getItem(ALLOW_KEY) || "{}") || {}; } catch (e) { oppAllow = {}; }
-  let mouse = [640, 400], lastGameMouse = [640, 400], overUi = false, clock = 0, speed = 1;
-  const view = { hover_index: -1 };
-  let turnNotes = [], lastReveal = {}, lastRoundEnd = {}, lastMatchEnd = {}, resultMode = "";
+  const AI_ACTIONS = [["cheat", "속임수", "slave"], ["bluff", "딴짓", "slave"], ["attention", "시선 끌기", "slave"], ["swap", "바꿔치기", "king"], ["expose", "밝혀내기", "king"], ["detector", "거짓말탐지기", "king"]];
+  let notes = [], lastReveal = {}, lastEnd = {}, resultMode = "";
   const toasts = [], actionEls = {}, cache = {};
+  const view = { hover_card: -1, hover_spot: -1 };
 
   // ───────────────────────── 그리기 도우미 ─────────────────────────
   const rgba = (c, a = 1) => `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a})`;
   const dk = (c, x) => [c[0] * (1 - x), c[1] * (1 - x), c[2] * (1 - x)];
-  function circle(x, y, r, style) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = style; ctx.fill(); }
-  function ring(x, y, r, a0, a1, style, w) { ctx.beginPath(); ctx.arc(x, y, r, a0, a1); ctx.strokeStyle = style; ctx.lineWidth = w; ctx.stroke(); }
-  function poly(pts, style) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) ctx.lineTo(p[0], p[1]); ctx.closePath(); ctx.fillStyle = style; ctx.fill(); }
-  function line(x0, y0, x1, y1, style, w) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.strokeStyle = style; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.stroke(); }
-  function rect(x, y, w, h, style) { ctx.fillStyle = style; ctx.fillRect(x, y, w, h); }
-  function srect(x, y, w, h, style, lw) { ctx.strokeStyle = style; ctx.lineWidth = lw; ctx.strokeRect(x, y, w, h); }
-  function text(x, y, s, size, style, weight = 700) {
+  function circle(x, y, r, st) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = st; ctx.fill(); }
+  function ring(x, y, r, st, w) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.strokeStyle = st; ctx.lineWidth = w; ctx.stroke(); }
+  function poly(pts, st) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) ctx.lineTo(p[0], p[1]); ctx.closePath(); ctx.fillStyle = st; ctx.fill(); }
+  function line(x0, y0, x1, y1, st, w) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.strokeStyle = st; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.stroke(); }
+  function rect(x, y, w, h, st) { ctx.fillStyle = st; ctx.fillRect(x, y, w, h); }
+  function srect(x, y, w, h, st, lw) { ctx.strokeStyle = st; ctx.lineWidth = lw; ctx.strokeRect(x, y, w, h); }
+  function ellipse(x, y, rx, ry, st) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = st; ctx.fill(); }
+  function text(x, y, s, size, st, weight = 700) {
     ctx.font = `${weight} ${size}px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = "rgba(0,0,0,0.8)"; ctx.strokeText(s, x, y);
-    ctx.fillStyle = style; ctx.fillText(s, x, y);
+    ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = "rgba(0,0,0,0.8)"; ctx.strokeText(s, x, y); ctx.fillStyle = st; ctx.fillText(s, x, y);
   }
-  function ellipse(x, y, rx, ry, style) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = style; ctx.fill(); }
-  function cap(x, y, r, a0, a1, style) { const pts = []; for (let i = 0; i <= 20; i++) { const a = a0 + (a1 - a0) * i / 20; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); } poly(pts, style); }
+  function cap(x, y, r, a0, a1, st) { const pts = []; for (let i = 0; i <= 20; i++) { const a = a0 + (a1 - a0) * i / 20; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); } poly(pts, st); }
   const inRect = (p, r) => p[0] >= r[0] && p[0] <= r[0] + r[2] && p[1] >= r[1] && p[1] <= r[1] + r[3];
-
-  // ───────────────────────── 화면 상태 도우미 ─────────────────────────
-  const meKing = () => game.king === 0;
-  const myCardTurn = () => (game.phase === Phase.KING_TURN || game.phase === Phase.SLAVE_TURN) && game.why_not(0, "commit") === "";
-  const slaveShown = (seat) => game.slave === seat && game.phase !== Phase.BET && game.phase !== Phase.IDLE && game.phase !== Phase.MATCH_OVER;
-  function handRect(i, n) {
-    const cx = 640 + (i - (n - 1) / 2) * HAND_GAP, lift = i === view.hover_index ? 16 : 0;
-    return [cx - HAND_CARD[0] / 2, HAND_Y - HAND_CARD[1] / 2 - lift, HAND_CARD[0], HAND_CARD[1]];
+  // 표시 세기: 뜬 순간 1 → 1.2초 뒤 0.45 로 남음 (그 판 동안)
+  const markK = (sp) => { if (!game.marks.includes(sp)) return 0; const a = game.phase === Phase.SECOND_PICK ? game.t - (game.mark_t[sp] || 0) : 9; return a < 1.2 ? 1 - a / 1.2 * 0.55 : 0.45; };
+  function markFx(x, y, k) {
+    const pulse = 0.5 + 0.5 * Math.sin(clock * 9);
+    ring(x, y, 22 + 10 * k + 4 * pulse, `rgba(255,140,60,${0.5 + 0.5 * k})`, 4);
+    const r = 8 + 10 * k; line(x - r, y - 24, x + r, y - 24, "rgba(255,255,220,0.8)", 2); line(x, y - 24 - r, x, y - 24 + r, "rgba(255,255,220,0.8)", 2);
+    circle(x + 24, y - 24, 13, "rgb(255,200,60)"); text(x + 24, y - 17, "!", 20, "rgb(70,30,0)", 900);
   }
-  function cardAt(p) { const n = game.hands[0].length; for (let i = 0; i < n; i++) if (inRect(p, handRect(i, n))) return i; return -1; }
-  // 티 세기 0~1: 낸 순간 1 → 1.5초 동안 줄고 그 뒤 0.35 로 남음 (그 턴 동안)
-  const tellK = (sp) => { if (!game.tells.includes(sp) || game.revealed) return 0; const a = game.t - (game.tell_t[sp] || 0); return a < 1.5 ? 1 - a / 1.5 * 0.65 : 0.35; };
-  function glint(x, y, k) {
-    const r = 6 + 10 * k, a = 0.5 + 0.5 * k;
-    line(x - r, y, x + r, y, `rgba(255,255,230,${a})`, 3); line(x, y - r, x, y + r, `rgba(255,255,230,${a})`, 3);
-    circle(x, y, 3 + 3 * k, `rgba(255,255,255,${a})`);
+  function drawCard(r, card, faceUp, hl, label) {
+    const [x, y, w, h] = r;
+    if (hl) rect(x - 5, y - 5, w + 10, h + 10, "rgba(255,217,77,0.8)");
+    rect(x, y, w, h, faceUp ? "rgb(250,245,230)" : "rgb(140,26,31)"); srect(x, y, w, h, "rgb(20,20,20)", 2);
+    if (!faceUp || card < 0) { srect(x + 6, y + 6, w - 12, h - 12, "rgb(204,64,64)", 2); return; }
+    const cx = x + w / 2, cy = y + h * 0.42, s = w * 0.22;
+    if (card === 0) circle(cx, cy, s, CARD_COL[0]);
+    else if (card === 1) { rect(cx - s, cy - s, s * 2, s * 2, CARD_COL[1]); }
+    else { line(cx - s, cy - s, cx + s, cy + s, CARD_COL[2], 6); line(cx + s, cy - s, cx - s, cy + s, CARD_COL[2], 6); }
+    ctx.font = `700 ${Math.round(w * 0.2)}px ${FONT}`; ctx.textAlign = "center"; ctx.fillStyle = "rgb(26,26,26)"; ctx.fillText(label || CN[card], cx, y + h - h * 0.1);
   }
+  const cardRect = (c, sz) => [c[0] - sz[0] / 2, c[1] - sz[1] / 2, sz[0], sz[1]];
+  const handRect = (i) => { const c = HAND_SLOTS[i], lift = view.hover_card === i ? 14 : 0; return [c[0] - HAND_CARD[0] / 2, c[1] - HAND_CARD[1] / 2 - lift, HAND_CARD[0], HAND_CARD[1]]; };
+  const myBoxRect = (i) => [MY_BOX[0] + (i % 4) * 88, MY_BOX[1] + Math.floor(i / 4) * 64, 82, 58];
 
-  // ───────────────────────── 테이블 그리기 ─────────────────────────
+  // ───────────────────────── 화면 상태 ─────────────────────────
+  const myPickTurn = () => game && game.why_not(0, "pick", RPS.CARDS.find((c) => game.hands[0][c] > 0)) === "";
+  const iAmSecondNow = () => game && game.second === 0 && game.phase === Phase.SECOND_PICK;
+  function cardAt(p) { for (let i = 0; i < 3; i++) if (game.hands[0][i] > 0 && inRect(p, handRect(i))) return i; return -1; }
+  function spotAt(p) { if (!game || game.second !== 0 || game.phase === Phase.IDLE) return -1; for (let i = 0; i < game.cfg.spots; i++) if (inRect(p, myBoxRect(i))) return i; return -1; }
+
+  // ───────────────────────── 테이블 ─────────────────────────
   function drawTable() {
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     rect(0, 0, W, H, "#0f0d12");
-    if (!game) return;
+    if (!game || game.phase === Phase.IDLE) return;
     circle(640, 40, 300, rgba([0.15, 0.11, 0.09], 0.55));
     drawOpponent();
-    poly([[190, 440], [1090, 440], [1280, 800], [0, 800]], rgba(C_FELT));
-    line(190, 440, 1090, 440, rgba(C_WOOD), 10);
-    drawOpponentHands();
-    if (game.committed[1] !== -1) { const r = cardRect(OPP_CARD, [70, 100]); drawCard(r, game.committed[1], game.revealed, false); defenseMarks(r, 1); }
-    if (game.committed[0] !== -1) { const r = cardRect(MY_CARD, [70, 100]); drawCard(r, game.committed[0], true, false); defenseMarks(r, 0); if (!game.revealed) text(r[0] + r[2] + 52, r[1] + r[3] / 2 + 5, "← 내 카드", 13, "rgba(255,255,255,0.6)", 500); }
-    if (game.slave === 0 && game.info.card >= 0 && !game.revealed) {
-      const r = cardRect(SEEN_CARD, [62, 88]);
-      rect(r[0] - 4, r[1] - 4, r[2] + 8, r[3] + 8, "rgba(77,230,255,0.35)"); drawCard(r, game.info.card, true, false);
-      text(r[0] + r[2] / 2, r[1] - 8, "엿본 카드", 14, "rgb(128,242,255)");
+    poly([[190, 440], [1090, 440], [1280, 800], [0, 800]], rgba(C_FELT)); line(190, 440, 1090, 440, rgba(C_WOOD), 10);
+    rect(505 - 26, 462 - 34, 52, 18, rgba(C_SUIT)); circle(505, 462, 22, rgba(C_SKIN)); rect(775 - 26, 462 - 34, 52, 18, rgba(C_SUIT)); circle(775, 462, 22, rgba(C_SKIN));
+    if (game.cfg.spots > 0) { ctx.save(); ctx.translate(OPP_SPOTS[0][0], OPP_SPOTS[0][1]); rect(-17, -10, 34, 46, "rgb(184,184,191)"); poly([[-17, -10], [17, -10], [13, -36], [-21, -36]], "rgb(204,204,214)"); ctx.restore(); }
+    // 상대 몸의 곳들 (상대가 나중에 낼 판엔 표시가 뜰 수 있음)
+    for (let i = 0; i < game.cfg.spots; i++) {
+      const [x, y] = OPP_SPOTS[i], k = game.second === 1 ? markK(i) : 0;
+      if (k) markFx(x, y, k);
+      else ring(x, y, 9, "rgba(255,255,255,0.18)", 2);
+      text(x, y + (i === 4 ? -12 : 34), game.spot_names[i], 12, k ? "rgb(255,190,140)" : "rgba(255,255,255,0.45)", k ? 700 : 500);
     }
-    if (game.king === 0 && game.phase === Phase.KING_TURN && game.committed[0] === -1) drawKingPrep();
-    if (slaveShown(0)) drawMyItems();
-    drawHand();
+    text(400, 520, `상대 남은 카드 ${game.total_cards(1)}장`, 13, "rgba(255,255,255,0.55)", 500);
+    // 가운데 카드
+    if (game.picked[1] >= 0) drawCard(cardRect(OPP_CARD, [76, 104]), game.picked[1], game.revealed, false);
+    if (game.picked[0] >= 0) { const r = cardRect(MY_CARD, [76, 104]); drawCard(r, game.picked[0], true, false); if (!game.revealed) text(r[0] + r[2] + 50, r[1] + 56, "← 내 카드", 13, "rgba(255,255,255,0.6)", 500); }
+    if (game.second === 0 && game.info >= 0 && !game.revealed) { const r = cardRect(SEEN_CARD, [64, 88]); rect(r[0] - 4, r[1] - 4, r[2] + 8, r[3] + 8, "rgba(77,230,255,0.35)"); drawCard(r, game.info, true, false); text(r[0] + 32, r[1] - 8, "엿본 카드", 14, "rgb(128,242,255)"); }
+    if (game.swapped && game.revealed) text(game.first === 0 ? MY_CARD[0] - 110 : OPP_CARD[0] - 110, game.first === 0 ? MY_CARD[1] : OPP_CARD[1], "바꿔치기!", 15, "rgb(255,204,102)");
+    drawMyBox(); drawHand();
   }
-  const cardRect = (c, sz) => [c[0] - sz[0] / 2, c[1] - sz[1] / 2, sz[0], sz[1]];
   function drawOpponent() {
-    poly([[470, 300], [810, 300], [870, 470], [410, 470]], rgba(C_SUIT));
-    poly([[605, 300], [675, 300], [640, 368]], rgba(C_SHIRT));
+    poly([[470, 300], [810, 300], [870, 470], [410, 470]], rgba(C_SUIT)); poly([[605, 300], [675, 300], [640, 368]], rgba(C_SHIRT));
     rect(618, 240, 44, 66, rgba(dk(C_SKIN, 0.12)));
-    const h = HEAD;
-    circle(h[0], h[1], HEAD_R, rgba(C_SKIN));
-    cap(h[0], h[1], HEAD_R + 4, Math.PI * 1.12, Math.PI * 1.88, rgba(C_HAIR));
+    circle(640, 196, 62, rgba(C_SKIN)); cap(640, 196, 66, Math.PI * 1.12, Math.PI * 1.88, rgba(C_HAIR));
     const look = Math.sin(clock * 0.7) * 3;
-    for (const e of [EYE_L, EYE_R]) { ellipse(e[0], e[1], 13, 9, "rgb(247,247,242)"); circle(e[0] + look, e[1] + 1.5, 5.5, "rgb(31,23,18)"); }
-    line(EYE_L[0] - 14, EYE_L[1] - 17, EYE_L[0] + 12, EYE_L[1] - 17, rgba(C_HAIR), 4);
-    line(EYE_R[0] - 12, EYE_R[1] - 17, EYE_R[0] + 14, EYE_R[1] - 17, rgba(C_HAIR), 4);
-    line(h[0] - 16, h[1] + 36, h[0] + 16, h[1] + 36, "rgb(115,51,51)", 3);
-    if (game.slave === 1) drawChestTell();
+    for (const e of [[615, 190], [665, 190]]) { ellipse(e[0], e[1], 13, 9, "rgb(247,247,242)"); circle(e[0] + look, e[1] + 1.5, 5.5, "rgb(31,23,18)"); }
+    line(626, 232, 654, 232, "rgb(115,51,51)", 3);
+    if (game.cfg.spots > 4) { rect(590, 124, 100, 14, rgba(C_HAIR)); rect(606, 92, 68, 34, rgba(C_HAIR)); } // 모자
   }
-  // 몸 티: 가슴께가 불룩하게 움찔 + 반짝
-  function drawChestTell() {
-    const k = tellK("body"); if (!k) return;
-    const wob = Math.sin(clock * 26) * 4 * k, c = OPP_CHEST;
-    ellipse(c[0] - 38 + wob, c[1], 30 + 10 * k, 22 + 8 * k, rgba(dk(C_SUIT, -0.6)));
-    ring(c[0] - 38 + wob, c[1], 34 + 10 * k, Math.PI * 1.1, Math.PI * 1.9, "rgba(255,255,255,0.25)", 2);
-    glint(c[0] - 50 + wob, c[1] - 12, k);
-    text(c[0] - 38, c[1] - 40, TELL_SHORT.body, 16 + 6 * k, `rgba(255,178,128,${0.6 + 0.4 * k})`);
-  }
-  // 상대 손·물건 (상대가 노예일 때): 라이터 하나 · 오른손 소매 — 티가 나면 들썩·꿈틀 + 번쩍
-  function drawOpponentHands() {
-    const opp = slaveShown(1), ks = opp ? tellK("sleeve") : 0, ko = opp ? tellK("obj") : 0;
-    rect(505 - 26, 462 - 34, 52, 18, rgba(C_SUIT)); circle(505, 462, 22, rgba(C_SKIN));
-    const tw = Math.sin(clock * 30) * 6 * ks;                 // 소매 꿈틀
-    rect(775 - 28 + tw, 462 - 38, 56, 22, rgba(ks ? dk(C_SUIT, -0.5) : C_SUIT)); circle(775 + tw, 462, 22, rgba(C_SKIN));
-    if (ks) { glint(OPP_CUFF[0] - 18 + tw, OPP_CUFF[1] - 6, ks); text(OPP_CUFF[0] + 46, OPP_CUFF[1] - 26, TELL_SHORT.sleeve, 16 + 6 * ko * 0 + 6 * ks, `rgba(255,178,128,${0.6 + 0.4 * ks})`); }
-    if (opp) {
-      ctx.save(); ctx.translate(OPP_OBJ[0], OPP_OBJ[1] + 20); ctx.rotate(Math.sin(clock * 28) * 0.18 * ko); ctx.translate(0, -20 - 10 * ko * Math.abs(Math.sin(clock * 14)));
-      drawItem([0, 0], "lighter", 0.9); ctx.restore();
-      if (ko) { glint(OPP_OBJ[0] + 4, OPP_OBJ[1] - 30, ko); text(OPP_OBJ[0], OPP_OBJ[1] - 58, TELL_SHORT.obj, 16 + 6 * ko, `rgba(255,178,128,${0.6 + 0.4 * ko})`); }
-      else text(OPP_OBJ[0], OPP_OBJ[1] + 52, "상대 물건", 12, "rgba(255,255,255,0.45)", 500);
+  // 내 모습: 내 곳들 — 내 포인트 표시(나만) · 표시가 뜬 곳 · 나중에 낼 때 클릭 = 딴짓
+  function drawMyBox() {
+    text(MY_BOX[0] + 170, MY_BOX[1] - 10, game.second === 0 ? "내 모습 — 곳 클릭 = 딴짓 (포인트 말고)" : "내 모습 (내 포인트는 나만 앎)", 13, "rgba(255,255,255,0.6)", 500);
+    for (let i = 0; i < game.cfg.spots; i++) {
+      const r = myBoxRect(i), pt = game.point[0] === i, k = game.second === 0 ? markK(i) : 0, hov = view.hover_spot === i && iAmSecondNow() && game.why_not(0, "bluff", i) === "";
+      rect(r[0], r[1], r[2], r[3], pt ? "rgba(77,200,230,0.18)" : "rgba(255,255,255,0.06)");
+      if (hov) srect(r[0], r[1], r[2], r[3], "rgba(255,230,115,0.9)", 2);
+      if (k) markFx(r[0] + r[2] / 2, r[1] + r[3] / 2 + 6, k * 0.7);
+      text(r[0] + r[2] / 2, r[1] + 26, game.spot_names[i], 13, pt ? "rgb(128,242,255)" : "rgba(255,255,255,0.75)", 700);
+      text(r[0] + r[2] / 2, r[1] + 46, pt ? "포인트" : `${i + 1}`, 11, pt ? "rgb(128,242,255)" : "rgba(255,255,255,0.4)", 500);
     }
-    let n = game.hands[1].length; if (game.committed[1] !== -1) n -= 1;
-    for (let i = 0; i < n; i++) drawCard([452 + i * 14, 400 - i * 2, 34, 50], -1, false, false);
-  }
-  function drawItem(c, look, sc) {
-    ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(sc, sc);
-    if (look === "lighter") { rect(-17, -10, 34, 48, "rgb(184,184,191)"); srect(-17, -10, 34, 48, "rgb(77,77,82)", 2); poly([[-17, -10], [17, -10], [13, -40], [-21, -40]], "rgb(204,204,214)"); rect(-13, -36, 22, 22, "rgba(191,224,255,0.6)"); }
-    else { rect(-26, -14, 52, 40, "rgb(191,173,102)"); srect(-26, -14, 52, 40, "rgb(89,77,38)", 2); rect(-22, -10, 44, 10, "rgba(230,217,153,0.7)"); }
-    ctx.restore();
-  }
-  // 내 세 곳 (노예일 때): 물건 · 몸 · 팔 소매 — 수단 숨긴 곳 표시(나만) · 티가 나면 상대 눈에 보이는 것처럼 흔들림
-  function drawMyItems() {
-    text(1050, 520, "내 모습 (상대가 보는 티)", 13, "rgba(255,255,255,0.55)", 500);
-    for (const sp of CheatRules.SPOTS) {
-      const c = MY_SPOTS[sp], k = tellK(sp), has = game.tool_at[0] === sp, wob = Math.sin(clock * 28) * 5 * k;
-      rect(c[0] - 40, c[1] - 40, 80, 70, has ? "rgba(77,200,230,0.16)" : "rgba(255,255,255,0.06)");
-      ctx.save(); ctx.translate(c[0] + wob, c[1] - 6);
-      if (sp === "obj") drawItem([0, 0], "lighter", 0.7);
-      else if (sp === "body") { poly([[-22, -20], [22, -20], [26, 22], [-26, 22]], rgba(C_SUIT)); poly([[-6, -20], [6, -20], [0, -6]], rgba(C_SHIRT)); }
-      else { rect(-24, -10, 40, 18, rgba(C_SUIT)); circle(20, -1, 10, rgba(C_SKIN)); }
-      ctx.restore();
-      if (k) { glint(c[0] + 18 + wob, c[1] - 26, k); text(c[0], c[1] - 46, TELL_SHORT[sp], 14, `rgba(255,178,128,${0.6 + 0.4 * k})`); }
-      text(c[0], c[1] + 46, SN[sp] + (has ? " · 수단" : ""), 13, has ? "rgb(128,242,255)" : "rgba(255,255,255,0.6)", has ? 700 : 500);
-    }
-    if (game.tool_lost[0]) text(1050, 660, "수단 압수됨 — 이제 딴짓만", 13, "rgba(255,255,255,0.5)", 500);
-    else if (!game.tool_at[0]) text(1050, 660, "수단을 안 넣음 — 딴짓만", 13, "rgba(255,255,255,0.5)", 500);
-  }
-  function drawKingPrep() {
-    const on = ["fake", "cover"].filter((k) => game.defense[k]).map((k) => CheatRules.ACTION_NAMES[k]);
-    if (on.length) text(640, 600, on.join(" · ") + " 준비됨 — 이제 카드를 고르세요", 16, "rgb(255,204,102)");
-    else text(640, 600, "카드를 클릭해 내세요 · 고르는 동안 방어(바꿔치기·가리기)", 14, "rgba(255,255,255,0.55)", 500);
-  }
-  function defenseMarks(r, seat) {
-    if (seat !== game.king) return;
-    const cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2, mine = seat === 0;
-    if (game.defense.cover) { circle(cx, cy, 20, "rgb(179,26,26)"); ring(cx, cy, 15, 0, Math.PI * 2, "rgba(255,255,255,0.9)", 3); }
-    if (mine && game.defense.fake && !game.revealed) text(cx, r[1] - 8, "바꿔치기", 13, "rgb(255,204,102)");
   }
   function drawHand() {
-    const n = game.hands[0].length, can = myCardTurn();
-    const skip = game.committed[0] !== -1 ? game.hands[0].indexOf(game.committed[0]) : -1;
-    for (let i = 0; i < n; i++) { if (i === skip) continue; drawCard(handRect(i, n), game.hands[0][i], true, can && i === view.hover_index); }
-  }
-  function drawCard(r, card, faceUp, hl) {
-    const [x, y, w, h] = r;
-    if (hl) rect(x - 5, y - 5, w + 10, h + 10, "rgba(255,217,77,0.8)");
-    rect(x, y, w, h, faceUp ? "rgb(250,245,230)" : "rgb(140,26,31)");
-    srect(x, y, w, h, "rgb(20,20,20)", 2);
-    if (!faceUp || card < 0) { srect(x + 6, y + 6, w - 12, h - 12, "rgb(204,64,64)", 2); return; }
-    const col = card === RankCards.Card.KING ? "rgb(217,166,38)" : card === RankCards.Card.ASSASSIN ? "rgb(115,20,26)" : "rgb(89,115,153)";
-    circle(x + w / 2, y + h / 2 - h * 0.1, w * 0.22, col);
-    ctx.font = `700 ${Math.round(w * 0.2)}px ${FONT}`; ctx.textAlign = "center"; ctx.fillStyle = "rgb(26,26,26)";
-    ctx.fillText(RankCards.CARD_NAMES[card], x + w / 2, y + h - h * 0.12);
+    const can = myPickTurn();
+    for (let i = 0; i < 3; i++) {
+      const n = game.hands[0][i], r = handRect(i);
+      if (n <= 0) { srect(r[0], r[1], r[2], r[3], "rgba(255,255,255,0.15)", 2); text(r[0] + r[2] / 2, r[1] + 70, `${CN[i]} 0`, 14, "rgba(255,255,255,0.35)", 500); continue; }
+      drawCard(r, i, true, can && view.hover_card === i, `${CN[i]} ×${n}`);
+    }
   }
 
   // ───────────────────────── 매치 ─────────────────────────
+  function readCfg() {
+    return CheatRules.normalize({ counts: [0, 1, 2].map((i) => parseInt($("cnt" + i).value, 10)), wins: parseInt($("cfg-wins").value, 10), spots: parseInt($("cfg-spots").value, 10), ai_level: $("cfg-level").value });
+  }
   function newMatch() {
-    const brain = new AiBrain(); brain.configure(opponentKind);
-    game = new GambleMatch();
-    game.set_time_limit($("chk-time").checked);
-    applyAllow(brain);
-    game._pending_brain = brain;
-    turnNotes = []; lastReveal = {}; lastRoundEnd = {}; lastMatchEnd = {}; resultMode = "";
-    for (const id of ["result", "help", "bet"]) $(id).hidden = true;
+    game = new GambleMatch(); game.set_time_limit($("chk-time").checked);
+    notes = []; lastReveal = {}; lastEnd = {}; resultMode = "";
+    for (const id of ["result", "help"]) $(id).hidden = true;
     clearToasts(); for (const k of Object.keys(cache)) delete cache[k];
     $("setup").hidden = false;
   }
   function setupStart() {
     if (!game || game.phase !== Phase.IDLE) return;
-    const want = parseInt($("start-chips").value, 10);
-    const chips = Math.max(CheatRules.START_CHIPS_MIN, Math.min(CheatRules.START_CHIPS_MAX, Number.isFinite(want) ? want : CheatRules.START_CHIPS));
-    if (want !== chips) toast(`시작 칩은 ${CheatRules.START_CHIPS_MIN}~${CheatRules.START_CHIPS_MAX}개 — ${chips}개로 시작`, "info");
-    $("start-chips").value = chips;
-    game.setup(Math.floor(Date.now() % 1000000), null, game._pending_brain, chips, $("tool0").value);
-    $("setup").hidden = true;
-    game.start(); drain();
+    const cfg = readCfg();
+    $("cnt0").value = cfg.counts[0]; $("cnt1").value = cfg.counts[1]; $("cnt2").value = cfg.counts[2]; $("cfg-wins").value = cfg.wins; $("cfg-spots").value = cfg.spots; $("opp").value = cfg.ai_level;
+    const brain = new AiBrain(cfg.ai_level); applyAllow(brain);
+    game.setup(Math.floor(Date.now() % 1000000), null, brain, cfg);
+    $("setup").hidden = true; game.start(); drain();
   }
-  function showBet() {
-    const max = game.max_bet(), cur = Math.min(Math.max(CheatRules.MIN_BET, parseInt($("bet-n").value, 10) || CheatRules.AI_BET), max);
-    $("bet-n").max = max; $("bet-n").value = cur;
-    $("bet-info").innerHTML = `${game.round_index + 1}판 — 당신은 <b>${meKing() ? "왕 (방어)" : "노예 (공격)"}</b><br>칩 나 <b>${game.chips[0]}</b> : <b>${game.chips[1]}</b> 상대 · 걸 수 있는 칩 1~${max}개<br>` +
-      `이기면 ${meKing() ? "건 칩 × 1" : "건 칩 × 2"} 를 가져오고, 지면 상대가 ${meKing() ? "× 2" : "× 1"} 를 가져가요`;
-    $("bet-tool-row").hidden = meKing();
-    if (!meKing()) { $("bet-tool").value = game.tool_at[0]; $("bet-tool").disabled = game.tool_lost[0]; }
-    $("bet").hidden = false;
-  }
-  function placeBet() {
-    if (!game || game.phase !== Phase.BET) return;
-    if (!meKing() && !game.tool_lost[0]) game.set_tool(0, $("bet-tool").value);
-    const r = game.set_bet(parseInt($("bet-n").value, 10));
-    if (!r.ok) { toast("걸 수 없어요 — " + r.why, "info"); return; }
-    $("bet").hidden = true; drain();
-  }
-  function stepBet(d) { const max = game.max_bet(); $("bet-n").value = Math.max(1, Math.min(max, (parseInt($("bet-n").value, 10) || 1) + d)); }
+  function applyAllow(b) { for (const [k] of AI_ACTIONS) b.allow[k] = oppAllow[k] !== false; }
   function toggleHelp() { $("help").hidden = !$("help").hidden; }
   function toggleOpts() { $("opts").hidden = !$("opts").hidden; if (!$("opts").hidden) syncOpts(); }
   function buildOpts() {
-    const groups = { both: $("opts-both"), slave: $("opts-slave"), king: $("opts-king") };
-    for (const [key, label, side] of CheatRules.AI_ACTIONS) {
-      const lab = document.createElement("label");
-      lab.innerHTML = `<input type="checkbox" data-key="${key}"> ${label}`;
-      lab.querySelector("input").addEventListener("change", (e) => setAllow(key, e.target.checked));
-      groups[side].appendChild(lab);
+    const groups = { slave: $("opts-slave"), king: $("opts-king") };
+    for (const [key, label, side] of AI_ACTIONS) {
+      const lab = document.createElement("label"); lab.innerHTML = `<input type="checkbox" data-key="${key}"> ${label}`;
+      lab.querySelector("input").addEventListener("change", (e) => setAllow(key, e.target.checked)); groups[side].appendChild(lab);
     }
   }
   function syncOpts() { for (const el of document.querySelectorAll("#opts input[data-key]")) el.checked = oppAllow[el.dataset.key] !== false; }
-  function saveAllow() { try { localStorage.setItem(ALLOW_KEY, JSON.stringify(oppAllow)); } catch (e) { /* 저장 못 해도 이번 창에선 그대로 */ } }
-  function applyAllow(brain) {
-    for (const [key] of CheatRules.AI_ACTIONS) brain.allow[key] = oppAllow[key] !== false;
-    GameLog.info("AI", { event: "allow_applied", off: CheatRules.AI_ACTIONS.filter(([k]) => oppAllow[k] === false).map(([k]) => k).join(",") || "none" });
-  }
-  const aiBrain = () => (game && (game.brains[1] || game._pending_brain));
-  function setAllow(key, on) {
-    oppAllow[key] = on; saveAllow();
-    if (aiBrain()) aiBrain().set_allowed(key, on);
-    toast(`상대 행동 '${(CheatRules.AI_ACTIONS.find((a) => a[0] === key) || [key, key])[1]}' ${on ? "켬" : "끔"}`, "info");
-  }
-  function setAllAllow(on) {
-    for (const [key] of CheatRules.AI_ACTIONS) { oppAllow[key] = on; if (aiBrain()) aiBrain().set_allowed(key, on); }
-    saveAllow(); syncOpts(); toast(on ? "상대 행동 모두 켬" : "상대 행동 모두 끔", "info");
-  }
-  function resultBtn() {
-    if (!game) return;
-    if (game.phase === Phase.MATCH_OVER) { newMatch(); return; }
-    if (game.phase === Phase.REVEALED) {
-      if (game.ask && meKing()) { answer("pass"); return; }
-      $("result").hidden = true; game.next(); drain();
-    }
-  }
-  function answer(choice) {
-    if (!game || !game.ask || !meKing() || paused()) return;
-    const r = game.answer_expose(choice);
-    GameLog.info("VIEW", { event: "expose_answer", choice, ok: r.ok, hit: !!r.hit });
-    if (!r.ok) toast("지금은 못 해요 — " + shortWhy("expose", r.why), "info");
-    resultMode = ""; drain();
-  }
-  const overlayOpen = () => ["setup", "help", "result", "opts", "bet"].some((id) => !$(id).hidden);
-  const paused = () => !$("help").hidden || !$("opts").hidden; // 규칙·상대 행동 창을 보는 동안 시간 멈춤
+  function saveAllow() { try { localStorage.setItem(ALLOW_KEY, JSON.stringify(oppAllow)); } catch (e) { /* 이번 창에서만 */ } }
+  function setAllow(key, on) { oppAllow[key] = on; saveAllow(); if (game && game.brains[1]) game.brains[1].set_allowed(key, on); toast(`상대 행동 '${AI_ACTIONS.find((a) => a[0] === key)[1]}' ${on ? "켬" : "끔"}`, "info"); }
+  function setAllAllow(on) { for (const [k] of AI_ACTIONS) { oppAllow[k] = on; if (game && game.brains[1]) game.brains[1].set_allowed(k, on); } saveAllow(); syncOpts(); }
+  const overlayOpen = () => ["setup", "help", "result", "opts"].some((id) => !$(id).hidden);
+  const paused = () => !$("help").hidden || !$("opts").hidden;
 
   // ───────────────────────── 입력 ─────────────────────────
   function stagePoint(e) { const r = $("stage").getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
   window.addEventListener("pointermove", (e) => { mouse = stagePoint(e); overUi = !!(e.target && e.target.closest && e.target.closest(".ui")); });
   canvas.addEventListener("pointerdown", (e) => {
     if (!game || e.button !== 0 || overlayOpen()) return;
-    const p = stagePoint(e); mouse = p; overUi = false; lastGameMouse = p;
-    if (myCardTurn()) { const idx = cardAt(p); if (idx >= 0) { const r = game.commit(game.hands[0][idx]); if (!r.ok) toast("지금은 못 내요 — " + shortWhy("commit", r.why), "info"); drain(); } }
+    const p = stagePoint(e); mouse = p;
+    const sp = spotAt(p); if (sp >= 0 && iAmSecondNow()) { doAct("bluff", sp); return; }
+    if (myPickTurn()) { const c = cardAt(p); if (c >= 0) { const r = game.pick(c); if (!r.ok) toast("지금은 못 내요 — " + why(r.why), "info"); drain(); } }
   });
   window.addEventListener("keydown", (e) => {
     if (!game || e.repeat) return;
     const k = e.code;
     if (k === "KeyH" || (k === "Escape" && !$("help").hidden)) { toggleHelp(); return; }
     if (k === "KeyO" || (k === "Escape" && !$("opts").hidden)) { toggleOpts(); return; }
-    if (k === "Enter" || k === "NumpadEnter" || k === "KeyN") {
-      if (!$("setup").hidden) setupStart(); else if (!$("bet").hidden) placeBet(); else if (!$("result").hidden) resultBtn();
-      e.preventDefault(); return;
-    }
-    if (!$("result").hidden && game.ask && meKing()) { const c = { Digit1: "obj", Digit2: "body", Digit3: "sleeve", Digit4: "detector" }[k]; if (c) answer(c); return; }
+    if (k === "Enter" || k === "NumpadEnter") { if (!$("setup").hidden) setupStart(); else if (!$("result").hidden) resultDefault(); e.preventDefault(); return; }
+    if (!$("result").hidden) { const n = parseInt(k.replace("Digit", ""), 10); if (n >= 1) { const b = document.querySelectorAll("#ask-row button")[n - 1]; if (b && !b.disabled) b.click(); } return; }
     if (overlayOpen()) return;
-    const map = { KeyX: "fake", KeyC: "cover", KeyS: "cheat", Digit1: "bluff_obj", Digit2: "bluff_body", Digit3: "bluff_sleeve" };
-    if (map[k]) act(map[k]);
+    if (k === "KeyS") doAct("cheat"); else if (k === "KeyF") doAct("attention");
+    else if (k.startsWith("Digit") && iAmSecondNow()) doAct("bluff", parseInt(k.slice(5), 10) - 1);
+    else if (myPickTurn() && ["KeyQ", "KeyW", "KeyE"].includes(k)) { const c = { KeyQ: 0, KeyW: 1, KeyE: 2 }[k]; const r = game.pick(c); if (!r.ok) toast("지금은 못 내요 — " + why(r.why), "info"); drain(); }
   });
-  function act(id) {
+  function doAct(kind, arg) {
     if (!game || paused()) return;
-    if (CheatRules.KING_DEFENSES.includes(id)) { const r = game.defend(id); if (!r.ok) toast("지금은 못 해요 — " + shortWhy(id, r.why), "info"); drain(); return; }
-    const r = game.act(id);
-    if (!r.ok) toast("지금은 못 해요 — " + shortWhy(id, r.why), "info");
+    const r = game.act(kind, arg);
+    if (!r.ok) toast("지금은 못 해요 — " + why(r.why), "info");
     drain();
   }
-  function shortWhy(id, code) {
-    const m = {
-      not_slave: "노예일 때만", not_king: "왕일 때만", king_choosing_only: "상대(왕)가 고르는 중에만", choosing_only: "카드를 고르는 중에만",
-      done: "이번 턴에 이미 함", tool_lost: "수단 압수됨", no_tool: "수단을 안 넣음 (판 걸기 때 넣기)", tool_here: "수단이 있는 곳 — 딴짓은 다른 곳",
-      no_uses: "매치에 1번 — 이미 씀", after_result: "결과를 본 뒤에", not_your_turn: "내 차례가 아님", after_king_commit: "왕이 낸 뒤 내 차례에",
-    };
-    return m[code] !== undefined ? m[code] : code;
+  function why(code) {
+    return ({ not_your_turn: "내 차례가 아님", no_card: "그 카드가 없음", not_second: "나중에 낼 때만", second_pick_only: "상대가 먼저 낸 뒤 내가 고를 때만", done: "이번 판에 이미 함",
+      no_uses: "다 씀", marks_full: "표시는 2곳까지", point_here: "포인트인 곳 — 딴짓은 다른 곳", bad_spot: "없는 곳", not_now: "지금은 아님", bad_card: "그 카드로 못 바꿈",
+      after_result: "결과를 본 뒤에", not_marked: "표시가 안 된 곳" })[code] || code;
   }
 
   // ───────────────────────── 알림 ─────────────────────────
-  function toast(msg, kind = "info") {
-    const el = document.createElement("div"); el.className = "toast " + kind; el.textContent = msg;
-    $("toasts").prepend(el); toasts.push({ el, age: 0 });
-    while (toasts.length > TOAST_MAX) toasts.shift().el.remove();
-  }
-  function updateToasts(dt) {
-    for (let i = toasts.length - 1; i >= 0; i--) {
-      const t = toasts[i]; t.age += dt; const left = TOAST_SECONDS - t.age;
-      if (left <= 0) { t.el.remove(); toasts.splice(i, 1); continue; }
-      t.el.style.opacity = String(Math.max(0, Math.min(1, left / 0.5)));
-    }
-  }
+  function toast(msg, kind = "info") { const el = document.createElement("div"); el.className = "toast " + kind; el.textContent = msg; $("toasts").prepend(el); toasts.push({ el, age: 0 }); while (toasts.length > TOAST_MAX) toasts.shift().el.remove(); }
+  function updateToasts(dt) { for (let i = toasts.length - 1; i >= 0; i--) { const t = toasts[i]; t.age += dt; const left = TOAST_SECONDS - t.age; if (left <= 0) { t.el.remove(); toasts.splice(i, 1); continue; } t.el.style.opacity = String(Math.max(0, Math.min(1, left / 0.5))); } }
   function clearToasts() { for (const t of toasts) t.el.remove(); toasts.length = 0; }
 
-  // ───────────────────────── 이벤트 → 알림·결과 ─────────────────────────
+  // ───────────────────────── 이벤트 ─────────────────────────
   function drain() {
     if (!game) return;
     for (const ev of game.pop_events()) render(ev);
     if (game.phase === Phase.MATCH_OVER && resultMode !== "match") showResult("match");
-    else if (game.phase === Phase.REVEALED && resultMode === "") showResult("turn");
-    else if (game.phase === Phase.BET && $("bet").hidden && !game.brains[0]) showBet();
+    else if (game.phase === Phase.SWAP_ASK && game.first === 0 && resultMode !== "swap") showResult("swap");
+    else if (game.phase === Phase.REVEALED && resultMode !== "turn") showResult("turn");
   }
   function render(ev) {
-    const me = ev.seat === 0, name = (k) => CheatRules.ACTION_NAMES[k];
+    const SN = game.spot_names;
     switch (ev.type) {
-      case "round_start": toast(`${ev.round + 1}판 — 당신은 ${ev.king === 0 ? "왕 (방어)" : "노예 (공격)"}`, "info"); break;
-      case "turn_start": turnNotes = []; lastReveal = {}; lastRoundEnd = {}; resultMode = ""; if (ev.replay) toast("이번 턴 무효 — 둘 다 다시 고르세요", "warn"); break;
-      case "defense": if (me) toast(`${name(ev.kind)} 준비`, "good"); break;
-      case "tell":
-        if (me) toast(ev.kind === "cheat" ? `속임수 사용 — 왕 카드를 엿봄 · 대신 ${SN[ev.spot]}에 티가 났다` : `딴짓 — ${SN[ev.spot]}에 티를 냈다 (블러핑)`, ev.kind === "cheat" ? "good" : "info");
-        else { toast(CheatRules.TELL_TEXT[ev.spot], "warn"); turnNotes.push("본 티: " + CheatRules.TELL_TEXT[ev.spot]); }
-        break;
-      case "info": if (me) { const c = RankCards.CARD_NAMES[ev.card]; toast(`엿봤다: 상대 카드 = ${c}`, "good"); turnNotes.push(`엿본 카드: ${c}`); } break;
-      case "info_blocked": if (me) { const msg = "상대가 가렸다 — 엿보기가 안 통함"; toast(msg, "warn"); turnNotes.push(msg); } break;
-      case "timeout": toast(`${me ? "내" : "상대"} 시간 초과 — 아무 카드나 냈다`, me ? "bad" : "info"); break;
-      case "expose": renderExpose(ev); break;
-      case "detector": {
-        const msg = ev.by === 0 ? `거짓말탐지기: 상대는 이번 턴 속임수를 ${ev.cheated ? "썼다!" : "안 썼다"} — 이제 판단하세요` : `상대가 거짓말탐지기를 썼다 — ${ev.cheated ? "속임수를 쓴 게 드러남" : "속임수 안 쓴 게 드러남"}`;
-        toast(msg, ev.by === 0 ? (ev.cheated ? "good" : "info") : (ev.cheated ? "bad" : "info")); turnNotes.push(msg); break;
-      }
-      case "expose_pass": if (ev.by !== 0) turnNotes.push("상대는 결과를 보고 넘어갔다"); break;
-      case "turn_summary": noteSummary(ev); break;
+      case "round_start": notes = []; resultMode = ""; toast(`${ev.round + 1}판${ev.replay ? " (다시)" : ""} — ${ev.first === 0 ? "내가 먼저 냄" : "상대가 먼저 냄 → 그다음 내가 (속임수 가능)"}`, ev.replay ? "warn" : "info"); break;
+      case "mark": if (ev.seat === 1) { toast(`상대 ${SN[ev.spot]}에 표시(!)가 떴다`, "warn"); notes.push(`본 표시: ${SN[ev.spot]}`); } break;
+      case "cheat": if (ev.seat === 0) { toast(ev.way === "attention" ? `시선 끌기 — 표시 없이 엿봄: 상대 카드 = ${CN[ev.card]}` : `속임수 — 상대 카드 = ${CN[ev.card]} · 대신 ${SN[game.point[0]]}에 표시`, "good"); notes.push(`엿본 카드: ${CN[ev.card]}`); } break;
+      case "swap": if (ev.seat === 0) notes.push(`바꿔치기: ${CN[ev.from]} → ${CN[ev.to]}`); else notes.push("상대가 바꿔치기를 했다!"); break;
+      case "detector": { const m = ev.by === 0 ? `거짓말탐지기: 상대는 이번 판 속임수를 ${ev.cheated ? "썼다!" : "안 썼다"}` : `상대가 거짓말탐지기를 썼다 — 내 속임수 ${ev.cheated ? "들킴(무효는 아님)" : "안 쓴 게 드러남"}`; toast(m, ev.by === 0 ? "info" : ev.cheated ? "bad" : "info"); notes.push(m); resultMode = ""; break; }
+      case "expose": { const m = ev.by === 0 ? (ev.hit ? `밝혀내기 적중! ${SN[ev.spot]} = 상대 포인트 → 이 결과 무효 · 다시` : `밝혀내기 — ${SN[ev.spot]}는 포인트가 아님 · 결과 그대로`) : (ev.hit ? `들켰다! 상대가 ${SN[ev.spot]}(내 포인트)를 짚음 → 결과 무효 · 다시` : `상대가 ${SN[ev.spot]}를 짚음 — 헛짚음`); toast(m, (ev.by === 0) === ev.hit ? "good" : "bad"); notes.push(m); break; }
+      case "judge_pass": if (ev.by === 1) notes.push("상대는 넘어갔다"); break;
+      case "round_summary": if (ev.second === 1) { if (ev.cheated) notes.push(`상대는 속임수를 썼다 (${ev.way === "attention" ? "시선 끌기 — 표시 없이" : "포인트 " + SN[ev.point]})`); else notes.push("상대는 속임수를 안 썼다"); } break;
       case "reveal": lastReveal = ev; break;
-      case "round_end": lastRoundEnd = ev; break;
-      case "match_end": lastMatchEnd = ev; break;
+      case "match_end": lastEnd = ev; break;
+      case "timeout": toast("시간 초과 — 아무 카드나 냈다", "bad"); break;
     }
-  }
-  const EXPOSE_NAME = { obj: "물건 확인", body: "몸 수색", sleeve: "팔 소매 확인", detector: "거짓말탐지기" };
-  function renderExpose(ev) {
-    const what = EXPOSE_NAME[ev.choice];
-    const lost = `수단 발견(${SN[ev.where] || "?"}) — 압수`;
-    let msg, tone;
-    if (ev.by === 0) { msg = ev.hit ? `${what} 적중! ${lost}${ev.king_won ? " · 이긴 결과는 그대로" : " · 이 결과 무효"}` : `${what} — 헛짚음 · 결과 그대로`; tone = ev.hit ? "good" : "bad"; }
-    else { msg = ev.hit ? `들켰다! 상대의 ${what} — ${lost}${ev.king_won ? " · 상대가 이긴 결과는 그대로" : " · 이 결과 무효"}` : `상대 ${what} 헛짚음 — 결과 그대로`; tone = ev.hit ? "bad" : "good"; }
-    toast(msg, tone); turnNotes.push(msg);
-  }
-  function noteSummary(ev) {
-    if (ev.slave === 0) return; // 내가 노예면 내가 한 걸 앎
-    const where = ev.tool_at ? SN[ev.tool_at] : "";
-    if (ev.cheated) turnNotes.push(`상대는 속임수를 썼다 — 수단은 ${where || "?"}에${ev.info.card >= 0 ? " · 카드를 봤다" : ev.info.blocked ? " · 내 가리기에 막혔다" : ""}`);
-    const fake = ev.tells.filter((sp) => sp !== ev.tool_at || !ev.cheated).map((sp) => SN[sp]);
-    if (fake.length) turnNotes.push(`딴짓(블러핑)이었던 티: ${fake.join("·")}`);
-    if (!ev.cheated && !ev.tells.length) turnNotes.push("상대는 이번 턴 아무것도 안 했다");
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function setButtons(list) {
+    const row = $("ask-row"); row.innerHTML = "";
+    list.forEach(([label, fn, dis, sub], i) => { const b = document.createElement("button"); b.type = "button"; b.className = "big-btn ask-btn" + (sub ? " sub-btn" : ""); b.textContent = `${label} (${i + 1})`; b.disabled = !!dis; b.addEventListener("click", fn); row.appendChild(b); });
+    row.hidden = list.length === 0;
+  }
+  let defaultFn = null;
+  function resultDefault() { if (defaultFn) defaultFn(); }
   function showResult(mode) {
     resultMode = mode; clearToasts();
-    const title = $("result-title"), lines = [];
-    let asking = false;
+    const title = $("result-title"), lines = [], SN = game.spot_names;
+    let buttons = []; defaultFn = null; $("btn-result").hidden = false;
     if (mode === "match") {
-      const w = lastMatchEnd.winner !== undefined ? lastMatchEnd.winner : game.winner, reason = lastMatchEnd.reason || game.end_reason;
-      title.textContent = w === 0 ? "매치 승리!" : w === 1 ? "매치 패배" : "무승부";
-      title.style.color = w === 0 ? "#7dff8a" : w === 1 ? "#ff6b5e" : "#fff";
-      lines.push(`<div class="cards">칩 나 ${game.chips[0]} : ${game.chips[1]} 상대 ${reason === "CHIPS" ? "(상대 칩 소진)" : `(${CheatRules.MAX_ROUNDS}판 끝)`}</div>`);
-      lines.push(`<div class="line">${game.round_index + 1}판 · 들킨 횟수 — 나 ${game.strikes[0]}번 · 상대 ${game.strikes[1]}번</div>`);
-      $("btn-result").textContent = "새 매치 ▶";
+      const w = lastEnd.winner !== undefined ? lastEnd.winner : game.winner;
+      title.textContent = w === 0 ? "매치 승리!" : w === 1 ? "매치 패배" : "무승부"; title.style.color = w === 0 ? "#7dff8a" : w === 1 ? "#ff6b5e" : "#fff";
+      lines.push(`<div class="cards">나 ${game.score[0]} : ${game.score[1]} 상대 ${game.end_reason === "WINS" ? `(먼저 ${game.cfg.wins}승)` : "(카드 끝)"}</div>`);
+      $("btn-result").textContent = "새 매치 ▶ (Enter)"; defaultFn = newMatch;
+    } else if (mode === "swap") {
+      title.textContent = "바꿔치기 할까요?"; title.style.color = "#ffd060";
+      lines.push(`<div class="cards">내 카드 <b>${CN[game.picked[0]]}</b> · 상대도 골랐다</div>`);
+      lines.push(`<div class="line">이번 판 상대 표시: ${game.marks.length ? game.marks.map((m) => SN[m]).join(" · ") : "없음"} — 표시가 있으면 상대가 내 카드를 봤을 수도</div>`);
+      for (const c of RPS.CARDS) if (c !== game.picked[0] && game.hands[0][c] > 0) buttons.push([`${CN[c]}(으)로 바꾸기`, () => answer(() => game.swap(c))]);
+      buttons.push(["그대로", () => answer(() => game.swap(-1)), false, true]);
+      $("btn-result").hidden = true; defaultFn = () => answer(() => game.swap(-1));
     } else {
-      const r = lastReveal.result || 0, cards = lastReveal.cards || [-1, -1], nm = (c) => (c < 0 ? "?" : RankCards.CARD_NAMES[c]);
-      asking = game.ask && meKing();
+      const r = lastReveal.result || 0, cards = lastReveal.cards || [-1, -1], asking = game.ask && game.first === 0;
       title.textContent = game.void_next ? "결과 무효!" : r > 0 ? "이겼다!" : r < 0 ? "졌다" : "비김";
-      title.style.color = game.void_next ? (meKing() ? "#7dff8a" : "#ff6b5e") : r > 0 ? "#7dff8a" : r < 0 ? "#ff6b5e" : "#d9d9d9";
-      lines.push(`<div class="cards">나 <b>${nm(cards[0])}</b> &nbsp;vs&nbsp; 상대 <b>${nm(cards[1])}</b></div>`);
-      if (game.void_next) lines.push('<div class="line">속임수가 밝혀져 이 결과는 무효 — 칩 없이 같은 턴을 다시 (낸 카드는 손으로)</div>');
-      else if (asking) {
-        const w = r > 0 ? 0 : 1, amt = r !== 0 ? Math.min(game.bet * RankCards.WIN_POINTS[game.sides[w]], game.chips[1 - w]) : 0;
-        lines.push(`<div class="line">${r !== 0 ? `이 결과면 ${w === 0 ? "내가" : "상대가"} 칩 +${amt}` : "비김 — 같은 판, 남은 카드로 다음 턴"} · 고르면 확정</div>`);
-        const seen = game.tells.map((sp) => SN[sp]);
-        const L = (k) => game.exp_left[k][0];
-        lines.push(`<div class="ask"><b>속임수를 밝힐까요?</b> <span class="muted">(이번 턴 티: ${seen.length ? seen.join(" · ") : "못 봄"} — 하나는 딴짓일 수도)</span>` +
-          (game.detector_said !== null ? `<div class="ask-sub"><b style="color:${game.detector_said ? "#ff8a6b" : "#7dff8a"}">거짓말탐지기: 이번 턴 속임수를 ${game.detector_said ? "썼다" : "안 썼다"}</b></div>` : "") +
-          `<div class="ask-sub">물건 확인 · 몸 수색 · 팔 소매 확인 = 수단이 그곳에 있으면 걸림 (남은 횟수 ${L("obj")}·${L("body")}·${L("sleeve")}) · 거짓말탐지기 = 그 턴 속임수를 썼는지만 알려 줌 (${L("detector")}번)<br>` +
-          `걸리면 ${r > 0 ? "압수만 (<b>이긴 결과는 그대로</b>)" : "압수 + <b>이 결과 무효</b>(같은 턴 다시)"}</div></div>`);
-      } else if (lastRoundEnd.winner !== undefined) {
-        lines.push(`<div class="line">${lastRoundEnd.winner === 0 ? "내가" : "상대가"} 칩 +${lastRoundEnd.amount} (건 ${game.bet} × ${lastRoundEnd.mult}) → 칩 <b>${lastRoundEnd.chips[0]} : ${lastRoundEnd.chips[1]}</b></div>`);
-      } else lines.push('<div class="line">같은 판, 남은 카드로 다음 턴</div>');
-      for (const n of turnNotes) lines.push(`<div class="line">${esc(n)}</div>`);
-      $("btn-result").textContent = game.void_next ? "다시 고르기 ▶" : game.round_over ? "다음 판 ▶" : "다음 턴 ▶";
+      title.style.color = game.void_next ? "#ffd060" : r > 0 ? "#7dff8a" : r < 0 ? "#ff6b5e" : "#d9d9d9";
+      lines.push(`<div class="cards">나 <b>${CN[cards[0]]}</b> &nbsp;vs&nbsp; 상대 <b>${CN[cards[1]]}</b>${lastReveal.swapped ? " · 바꿔치기" : ""}</div>`);
+      if (asking) {
+        lines.push(`<div class="ask"><b>속임수를 밝힐까요?</b> <span class="muted">(상대 표시: ${game.marks.length ? game.marks.map((m) => SN[m]).join(" · ") : "없음"})</span>` +
+          (game.detector_said !== null ? `<div class="ask-sub"><b style="color:${game.detector_said ? "#ff8a6b" : "#7dff8a"}">거짓말탐지기: 이번 판 속임수를 ${game.detector_said ? "썼다" : "안 썼다"}</b></div>` : "") +
+          `<div class="ask-sub">밝혀내기 = 표시된 곳 중 하나 — 상대 포인트면 이 결과 무효·다시 · 거짓말탐지기 = 썼는지만 (${game.detector_left[0]}번 남음)</div></div>`);
+        for (const m of game.marks) buttons.push([`${SN[m]} 밝혀내기`, () => answer(() => game.judge("spot:" + m)), game.why_not(0, "judge", "spot:" + m) !== ""]);
+        buttons.push(["거짓말탐지기", () => answer(() => game.judge("detector")), game.why_not(0, "judge", "detector") !== ""]);
+        buttons.push(["넘어가기", () => answer(() => game.judge("pass")), false, true]);
+        $("btn-result").hidden = true; defaultFn = () => answer(() => game.judge("pass"));
+      } else {
+        lines.push(`<div class="line">점수 <b>나 ${game.score[0]} : ${game.score[1]} 상대</b> (먼저 ${game.cfg.wins}승)</div>`);
+        $("btn-result").textContent = game.void_next ? "다시 하기 ▶ (Enter)" : "다음 판 ▶ (Enter)"; defaultFn = () => { $("result").hidden = true; game.next(); resultMode = ""; drain(); };
+      }
+      for (const n of notes) lines.push(`<div class="line">${esc(n)}</div>`);
     }
-    $("ask-row").hidden = !asking; $("btn-result").hidden = asking;
-    if (asking) for (const k of CheatRules.EXPOSE_KINDS) $("btn-exp-" + k).disabled = game.why_not(0, "expose", k) !== "";
-    $("result-lines").innerHTML = lines.join("");
-    $("result").hidden = false;
+    setButtons(buttons);
+    $("result-lines").innerHTML = lines.join(""); $("result").hidden = false;
   }
+  function answer(fn) { const r = fn(); if (r && !r.ok) toast("못 해요 — " + why(r.why), "info"); resultMode = ""; drain(); }
 
-  // ───────────────────────── 매 프레임 표시 ─────────────────────────
+  // ───────────────────────── 매 프레임 ─────────────────────────
   function setText(id, s) { if (cache[id] !== s) { cache[id] = s; $(id).textContent = s; } }
   function setHTML(id, s) { if (cache["h:" + id] !== s) { cache["h:" + id] = s; $(id).innerHTML = s; } }
   function refresh() {
-    const ph = game.phase, king = meKing();
-    const role = ph === Phase.IDLE ? "-" : king ? '<span class="role-king">왕 (방어)</span>' : '<span class="role-slave">노예 (공격)</span>';
-    setHTML("score", `<div class="opp">${ph === Phase.IDLE ? "준비" : `${game.round_index + 1}판`} · 상대: ${OPP_NAMES[opponentKind]}</div>` +
-      `<div class="big">칩 ${game.chips[0]} : ${game.chips[1]}</div><div>당신: ${role}${game.bet ? ` · 이번 판 <b>${game.bet}</b>칩` : ""}</div>`);
-    let title = "", sub = "", myMove = false;
-    if (ph === Phase.IDLE) title = "시작 칩과 수단 숨길 곳을 정하고 시작하세요";
-    else if (ph === Phase.BET) title = "이번 판에 걸 칩을 정하세요";
-    else if (ph === Phase.KING_TURN && king) { title = "내 차례 — 카드를 골라 내세요"; sub = "고르는 동안 바꿔치기(X)·가리기(C) · 상대의 티(물건·몸·소매)를 보세요"; myMove = true; }
-    else if (ph === Phase.KING_TURN) { title = "상대(왕)가 고르는 중…"; sub = "왕이 내면 내 차례 — 그때 속임수·딴짓"; }
-    else if (ph === Phase.SLAVE_TURN && king) { title = "상대가 고르는 중 — 티를 보세요"; sub = "결과를 본 뒤 물건 확인·몸 수색·팔 소매 확인 · 거짓말탐지기(썼는지만)"; }
-    else if (ph === Phase.SLAVE_TURN) { title = "내 차례 — 속임수·딴짓 후 카드를 내세요"; sub = game.info.card >= 0 ? `엿본 상대 카드: ${RankCards.CARD_NAMES[game.info.card]}` : game.info.blocked ? "상대가 가려서 못 봤다" : `속임수 S (${game.tool_at[0] ? SN[game.tool_at[0]] + "에 티" : "수단 없음"}) · 딴짓 1 물건 · 2 몸 · 3 소매`; myMove = true; }
-    else if (ph === Phase.REVEALED && game.ask && king) { title = "결과를 봤다 — 속임수를 밝힐까요?"; sub = "1 물건 확인 · 2 몸 수색 · 3 팔 소매 확인 · 4 거짓말탐지기 · Enter 넘어가기"; myMove = true; }
-    else if (ph === Phase.REVEALED) title = "공개!";
-    else if (ph === Phase.MATCH_OVER) title = "매치 끝";
-    setText("title", title); setText("sub", sub);
-    $("title").classList.toggle("mine", myMove);
-    const active = ph === Phase.KING_TURN || ph === Phase.SLAVE_TURN, untimed = !game.time_limit && active;
-    const left = active && game.time_limit ? game.time_left() : 1, total = active && game.time_limit ? game.limit : 1;
-    $("timer-fill").style.width = (active ? Math.max(0, Math.min(1, left / total)) * 100 : 0) + "%";
-    const fill = myMove && !untimed ? (left < 5 ? "hurry" : "mine") : myMove ? "mine" : "theirs";
-    if (cache.fill !== fill) { cache.fill = fill; $("timer-fill").className = fill; }
-    setText("timer-text", untimed ? "제한 없음" : active ? left.toFixed(1) + "초" : "");
-    refreshSuspect(ph, king);
-    refreshActions(ph, king);
-  }
-  function refreshSuspect(ph, king) {
+    const ph = game.phase, idle = ph === Phase.IDLE, first = game.first === 0;
+    setHTML("score", `<div class="opp">${idle ? "준비" : `${game.round_index + 1}판 · 먼저 ${game.cfg.wins}승`} · AI ${CheatRules.LEVELS[game.cfg.ai_level]}</div>` +
+      `<div class="big">나 ${game.score[0]} : ${game.score[1]} 상대</div><div>${idle ? "" : first ? '<span class="role-king">내가 먼저 냄</span>' : '<span class="role-slave">내가 나중에 냄</span>'}</div>`);
+    let title = "", sub = "", mine = false;
+    if (idle) title = "설정을 정하고 시작하세요";
+    else if (ph === Phase.FIRST_PICK && first) { title = "내가 먼저 — 카드를 고르세요"; sub = "Q 바위 · W 보 · E 가위 (또는 클릭) · 둘 다 고른 뒤 바꿔치기를 물어봐요"; mine = true; }
+    else if (ph === Phase.FIRST_PICK) { title = "상대가 먼저 고르는 중…"; sub = "상대가 고르면 내 차례 — 그때 속임수·딴짓·시선 끌기"; }
+    else if (ph === Phase.SECOND_PICK && !first) { title = "내 차례 — 속임수·딴짓 후 카드를 고르세요"; sub = game.info >= 0 ? `엿본 상대 카드: ${CN[game.info]}` : `속임수 S · 시선 끌기 F · 딴짓 = 내 모습의 곳 클릭(숫자 키) · 표시 ${game.marks.length}/2`; mine = true; }
+    else if (ph === Phase.SECOND_PICK) { title = "상대가 고르는 중 — 표시(!)를 보세요"; sub = `상대 표시: ${game.marks.length ? game.marks.map((m) => game.spot_names[m]).join(" · ") : "없음"}`; }
+    else if (ph === Phase.SWAP_ASK) title = first ? "바꿔치기 할까요?" : "상대가 바꿔치기를 고민 중…";
+    else if (ph === Phase.REVEALED) title = "공개!"; else if (ph === Phase.MATCH_OVER) title = "매치 끝";
+    setText("title", title); setText("sub", sub); $("title").classList.toggle("mine", mine);
+    const active = (ph === Phase.FIRST_PICK || ph === Phase.SECOND_PICK) && game.actor() === 0;
+    $("timer-fill").style.width = (active ? (game.time_limit ? Math.max(0, game.time_left() / CheatRules.TURN_SECONDS) : 1) * 100 : 0) + "%";
+    if (cache.fill !== (active ? "mine" : "theirs")) { cache.fill = active ? "mine" : "theirs"; $("timer-fill").className = cache.fill; }
+    setText("timer-text", active ? (game.time_limit ? game.time_left().toFixed(1) + "초" : "제한 없음") : "");
+    // 의심 칸 → 상황
     $("call-bar").hidden = true;
-    if (ph === Phase.IDLE) { setText("sus-title", "속임수 상황"); setText("lamp-label", ""); setText("sus-lines", ""); return; }
-    const k = game.king;
-    setText("sus-title", king ? "상대(노예)의 티" : "내 속임수 상태");
-    $("sus-title").style.color = king ? "var(--king)" : "var(--slave)";
-    const lamp = game.tells.length ? "on" : ""; if (cache.lamp !== lamp) { cache.lamp = lamp; $("lamp").className = lamp; }
-    const seen = game.tells.map((sp) => SN[sp]);
-    setText("lamp-label", `${king ? "이번 턴 티" : "상대가 본 티"}: ${seen.length ? seen.join(" · ") : "없음"}`);
-    const mine = !king ? `수단: ${game.tool_lost[0] ? "압수됨" : game.tool_at[0] ? SN[game.tool_at[0]] + "에 숨김" : "안 넣음"}\n` : "";
-    const L = (x) => game.exp_left[x][k];
-    setText("sus-lines", `${mine}왕 결과 뒤: 물건 ${L("obj")} · 몸 ${L("body")} · 소매 ${L("sleeve")} · 탐지기 ${L("detector")}\n왕 방어: 바꿔치기 ${game.def_left.fake[k]} · 가리기 ${game.def_left.cover[k]}`);
-  }
-  function subText(id, desc) {
-    if (CheatRules.KING_DEFENSES.includes(id)) return game.defense[id] ? "준비됨" : desc;
-    if (id === "cheat") return `상대 카드가 보임 · ${SN[game.tool_at[0]] || "?"}에 티가 남`;
-    if (id.startsWith("bluff_")) return `${SN[id.slice(6)]}에 티만 냄 (블러핑)`;
-    return desc;
-  }
-  function refreshActions(ph, king) {
-    const role = king ? "king" : "slave";
-    setText("act-head", ph === Phase.IDLE || ph === Phase.BET ? "내 행동" : king ? "내 행동 — 왕 (방어)" : "내 행동 — 노예 (공격)");
-    $("act-head").style.color = ph === Phase.IDLE ? "" : king ? "var(--king)" : "var(--slave)";
-    setText("act-hint", king ? "카드를 고르는 동안 · 매치에 각각 1번" : "왕이 낸 뒤 내 차례 · 속임수 1번 · 딴짓 한 곳 → 그다음 카드");
-    for (const [id, r, , , desc] of ACTIONS) {
-      const e = actionEls[id], show = r === role && ph === (r === "king" ? Phase.KING_TURN : Phase.SLAVE_TURN);
+    if (idle) { setText("sus-title", "상황"); setText("lamp-label", ""); setText("sus-lines", ""); }
+    else {
+      setText("sus-title", "속임수 상황"); $("sus-title").style.color = first ? "var(--king)" : "var(--slave)";
+      const lamp = game.marks.length ? "on" : ""; if (cache.lamp !== lamp) { cache.lamp = lamp; $("lamp").className = lamp; }
+      setText("lamp-label", `이번 판 표시: ${game.marks.length ? game.marks.map((m) => game.spot_names[m]).join(" · ") : "없음"}`);
+      setText("sus-lines", `내 포인트: ${game.spot_names[game.point[0]]} (나만 앎)\n시선 끌기: 나 ${game.attention_left[0]} · 상대 ${game.attention_left[1]}\n거짓말탐지기: 나 ${game.detector_left[0]} · 상대 ${game.detector_left[1]}`);
+    }
+    setText("act-head", idle ? "내 행동" : first ? "내 행동 — 먼저 냄" : "내 행동 — 나중에 냄");
+    setText("act-hint", first ? "바꿔치기·밝혀내기·탐지기는 물어볼 때 창에서" : "상대가 고른 뒤 · 표시는 2곳까지");
+    for (const [id, , , desc] of ACTIONS) {
+      const e = actionEls[id], show = !idle && game.second === 0 && ph === Phase.SECOND_PICK;
       if (e.btn.hidden === show) e.btn.hidden = !show;
       if (!show) continue;
-      const why = game.why_not(0, id);
-      e.btn.disabled = why !== "";
-      e.btn.classList.toggle("on", !!game.defense[id] || (id === "cheat" && game.cheated) || (id.startsWith("bluff_") && game.done[id]));
-      const sub = why === "" ? subText(id, desc) : shortWhy(id, why);
-      if (e.sub.textContent !== sub) e.sub.textContent = sub;
+      const w = game.why_not(0, id); e.btn.disabled = w !== "";
+      e.btn.classList.toggle("on", game.cheat_way === id);
+      const s = w ? why(w) : id === "attention" ? `${desc} (${game.attention_left[0]}번 남음)` : desc; if (e.sub.textContent !== s) e.sub.textContent = s;
     }
   }
 
-  // ───────────────────────── 시작 ─────────────────────────
   function build() {
     $("rules-setup").innerHTML = RULES_HTML; $("rules-help").innerHTML = RULES_HTML;
-    $("setup-note").textContent = `칩은 게임 점수예요 (실제 돈과 무관) · 키: 왕 X·C / 노예 S(속임수)·1·2·3(딴짓) · 결과 1~4·Enter`;
-    $("start-chips").min = CheatRules.START_CHIPS_MIN; $("start-chips").max = CheatRules.START_CHIPS_MAX; $("start-chips").value = CheatRules.START_CHIPS;
+    $("setup-note").textContent = "키: 카드 Q·W·E · 속임수 S · 시선 끌기 F · 딴짓 1~7 · 창의 버튼 1~ · Enter";
     const list = $("act-list");
-    for (const [id, role, name, key] of ACTIONS) {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "act " + role; b.id = "act-" + id; b.hidden = true;
-      b.innerHTML = `<span class="name">${name}</span><span class="sub"></span><span class="key">${key}</span>`;
-      b.addEventListener("click", () => act(id));
+    for (const [id, name, key] of ACTIONS) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "act slave"; b.id = "act-" + id; b.hidden = true;
+      b.innerHTML = `<span class="name">${name}</span><span class="sub"></span><span class="key">${key}</span>`; b.addEventListener("click", () => doAct(id));
       list.appendChild(b); actionEls[id] = { btn: b, sub: b.querySelector(".sub") };
     }
-    $("btn-new").addEventListener("click", () => { opponentKind = $("opp").value; newMatch(); });
-    $("chk-time").addEventListener("change", () => { if (!game) return; game.set_time_limit($("chk-time").checked); toast($("chk-time").checked ? "턴 시간 제한 켬 — 차례마다 30초" : "턴 시간 제한 끔", "info"); });
+    $("btn-new").addEventListener("click", () => { $("cfg-level").value = $("opp").value; newMatch(); });
+    $("opp").addEventListener("change", () => { $("cfg-level").value = $("opp").value; toast("새 매치부터 적용 — '새 매치'를 누르세요", "info"); });
+    $("chk-time").addEventListener("change", () => { if (game) game.set_time_limit($("chk-time").checked); });
     $("btn-help").addEventListener("click", toggleHelp); $("btn-help-close").addEventListener("click", toggleHelp);
     $("btn-opts").addEventListener("click", toggleOpts); $("btn-opts-close").addEventListener("click", toggleOpts);
     $("btn-opts-all").addEventListener("click", () => setAllAllow(true)); $("btn-opts-none").addEventListener("click", () => setAllAllow(false));
     buildOpts();
     $("btn-start").addEventListener("click", setupStart);
-    $("btn-result").addEventListener("click", resultBtn);
-    for (const k of [...CheatRules.EXPOSE_KINDS, "pass"]) $("btn-exp-" + k).addEventListener("click", () => answer(k));
-    $("btn-bet").addEventListener("click", placeBet);
-    $("bet-minus").addEventListener("click", () => stepBet(-1)); $("bet-plus").addEventListener("click", () => stepBet(1));
-    $("bet-max").addEventListener("click", () => { $("bet-n").value = game.max_bet(); });
+    $("btn-result").addEventListener("click", resultDefault);
     window.addEventListener("resize", fit); fit();
   }
   function fit() {
-    const availW = Math.max(200, window.innerWidth - 32), availH = Math.max(150, window.innerHeight - 24);
-    const s = Math.min(availW / W, availH / H);
+    const s = Math.min(Math.max(200, window.innerWidth - 32) / W, Math.max(150, window.innerHeight - 24) / H);
     $("stage").style.transform = `scale(${s})`; $("frame").style.width = W * s + "px"; $("frame").style.height = H * s + "px";
     const dpr = Math.min(window.devicePixelRatio || 1, 2), want = Math.round(W * s * dpr);
     if (canvas.width !== want) { canvas.width = want; canvas.height = Math.round(H * s * dpr); }
@@ -533,19 +358,14 @@
     if (game) {
       clock += dt; updateToasts(dt);
       const ui = overUi || overlayOpen();
-      if (!ui) lastGameMouse = mouse;
-      view.hover_index = myCardTurn() && !ui ? cardAt(mouse) : -1;
+      view.hover_card = !ui && myPickTurn() ? cardAt(mouse) : -1; view.hover_spot = ui ? -1 : spotAt(mouse);
       if (!paused()) for (let i = 0; i < speed; i++) game.tick(dt);
-      drain();
-      const spot = $("spot"); spot.hidden = !$("chk-spot").checked || !$("setup").hidden;
-      if (!spot.hidden) spot.style.background = `radial-gradient(circle at ${lastGameMouse[0]}px ${lastGameMouse[1]}px, rgba(0,0,0,0) 115px, rgba(0,0,0,0.62) 210px)`;
-      refresh(); drawTable();
+      drain(); refresh(); drawTable();
     }
     requestAnimationFrame(frame);
   }
-  window.__gm = { get game() { return game; }, get view() { return view; }, newMatch, setupStart, placeBet, act, answer, toggleOpts,
-    get oppAllow() { return oppAllow; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
+  window.__gm = { get game() { return game; }, newMatch, setupStart, doAct, resultDefault, toggleOpts, get oppAllow() { return oppAllow; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
   build(); newMatch();
-  GameLog.info("WEB", { event: "ready", version: "v0.18.1-web.1", start_chips: CheatRules.START_CHIPS, min_chips: CheatRules.START_CHIPS_MIN });
+  GameLog.info("WEB", { event: "ready", version: "v0.19.0-web.1", cfg: CheatRules.CONFIG });
   requestAnimationFrame(frame);
 })();

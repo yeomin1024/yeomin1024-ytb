@@ -1,6 +1,6 @@
 <title>Gamble Mind</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- VERSION: v0.18.1-web.1 — 2026-12-02 — (화면 뼈대는 그대로 · 규칙 글은 game.js) · 이전 v0.18.0-web.1 — 2026-12-02 — 준비·판 걸기 창에 수단 숨길 곳(물건·몸·팔 소매) · 결과 창 = 물건 확인·몸 수색·팔 소매 확인·탐지기 · 이전 v0.17.0-web.1 — 2026-12-02 — 미니게임 창 없앰 · 결과 창 버튼 = 협력자·왼쪽·오른쪽·탐지기·넘어가기 · 준비에 반사경 처음 자리 · 이전 v0.16.0-web.1 — 2026-12-01 — 새 구조: 준비 = 시작 칩(최소 6) · 판 걸기 창 · 미니게임 창(타이밍·순서) · 결과 창 = 밝혀내기(반사경·협력자)·거짓말탐지기·넘어가기 · 의심 게이지 막대 · 이전 v0.15.0-web.1 — 2026-11-30 — 결과 창 '속임수를 밝힐까요?' 예·아니오 줄 · 결과 창 높이 = 내용만큼 · 이전 v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
+<!-- VERSION: v0.19.0-web.1 — 2026-12-03 — 가위바위보 판: 준비 = 카드 개수 3칸·선승·곳 수·AI 난이도 · 설정의 상대 고르기 → 난이도 · 결과 창 버튼은 game.js 가 만듦(바꿔치기·밝혀내기) · 걸기 창 지움 · 이전 v0.18.1-web.1 — 2026-12-02 — (화면 뼈대는 그대로 · 규칙 글은 game.js) · 이전 v0.18.0-web.1 — 2026-12-02 — 준비·판 걸기 창에 수단 숨길 곳(물건·몸·팔 소매) · 결과 창 = 물건 확인·몸 수색·팔 소매 확인·탐지기 · 이전 v0.17.0-web.1 — 2026-12-02 — 미니게임 창 없앰 · 결과 창 버튼 = 협력자·왼쪽·오른쪽·탐지기·넘어가기 · 준비에 반사경 처음 자리 · 이전 v0.16.0-web.1 — 2026-12-01 — 새 구조: 준비 = 시작 칩(최소 6) · 판 걸기 창 · 미니게임 창(타이밍·순서) · 결과 창 = 밝혀내기(반사경·협력자)·거짓말탐지기·넘어가기 · 의심 게이지 막대 · 이전 v0.15.0-web.1 — 2026-11-30 — 결과 창 '속임수를 밝힐까요?' 예·아니오 줄 · 결과 창 높이 = 내용만큼 · 이전 v0.14.0-web.1 — 2026-11-30 — 준비 화면: 책상 물건 3자리 → 손에 들 물건 하나 · 이전 v0.10.0-web.1 — 2026-11-29 — 설정 '상대 행동 (O)' 버튼 + 상대 AI 행동 켜기·끄기 창 · 이전 v0.9.0-web.1 — 의심 칸 = '협력자 의심' 불(가능성 % 없앰) · 켜고 끄는 버튼 모양(.act.on) · 이전 v0.8.2-web.1 '턴 시간 제한' 체크 · v0.8.0-web.1 Godot 데모를 웹으로 — 연구·교육용, 실제 돈과 무관 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -130,7 +130,8 @@
   .rules h3 { font-size: 17px; margin: 0 0 2px; }
   #setup .objs-title { color: #ffe080; font-size: 16px; font-weight: 700; margin-top: 10px; }
   #setup .objs { display: flex; justify-content: center; margin-top: 6px; }
-  #setup .objs label { font-size: 13px; color: var(--muted); display: grid; gap: 4px; width: 340px; }
+  #setup .objs label { font-size: 13px; color: var(--muted); display: grid; gap: 4px; width: 260px; }
+  #setup .objs input[type=number] { width: 100%; }
   #setup input[type=number], #bet input[type=number] { font: 700 22px var(--font-body); color: var(--text); background: #1d1b24; border: 1px solid var(--line); border-radius: 8px; height: 44px; padding: 0 10px; width: 100%; box-sizing: border-box; text-align: center; }
   #setup select { font: 500 16px var(--font-body); color: var(--text); background: #1d1b24; border: 1px solid var(--line); border-radius: 8px; height: 40px; padding: 0 8px; }
   #setup .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
@@ -158,10 +159,10 @@
     <div class="panel" id="score" aria-live="polite"></div>
     <div class="panel" id="banner"><div id="title"></div><div id="sub"></div><div id="timer"><div id="timer-fill"></div></div><div id="timer-text"></div></div>
     <div class="panel ui" id="settings">
-      <select id="opp" aria-label="상대 고르기">
-        <option value="cheater">손버릇 나쁜 딜러</option>
-        <option value="watcher">눈이 매서운 노인</option>
-        <option value="gambler">대담한 도박꾼</option>
+      <select id="opp" aria-label="AI 난이도">
+        <option value="low">AI 난이도 — 하</option>
+        <option value="mid" selected>AI 난이도 — 중</option>
+        <option value="high">AI 난이도 — 상</option>
       </select>
       <button id="btn-new" type="button">새 매치</button>
       <label><input id="chk-spot" type="checkbox"> 시야 제한</label>
@@ -184,33 +185,28 @@
     <div class="overlay ui" id="result" hidden>
       <h2 id="result-title"></h2>
       <div id="result-lines"></div>
-      <div id="ask-row" hidden><button class="big-btn ask-btn" id="btn-exp-obj" type="button">물건 확인 (1)</button><button class="big-btn ask-btn" id="btn-exp-body" type="button">몸 수색 (2)</button><button class="big-btn ask-btn" id="btn-exp-sleeve" type="button">팔 소매 확인 (3)</button><button class="big-btn ask-btn" id="btn-exp-detector" type="button">거짓말탐지기 (4)</button><button class="big-btn sub-btn ask-btn" id="btn-exp-pass" type="button">넘어가기 (Enter)</button></div>
+      <div id="ask-row" hidden></div>
       <button class="big-btn" id="btn-result" type="button">다음 ▶</button>
     </div>
     <div class="overlay ui" id="setup">
       <h2>게임 준비</h2>
       <div class="rules" id="rules-setup"></div>
-      <div class="objs-title">이번 매치에 가져올 칩 — 최소 6개 (상대도 같은 수) · 상대 칩이 다 떨어지면 이김</div>
+      <div class="objs-title">설정 — 카드 개수는 가위·바위·보에 무작위로 나눠 줌 (상대도 같은 개수)</div>
       <div class="objs">
-        <label>시작 칩<input id="start-chips" type="number" min="6" max="200" step="1" value="20"></label>
-        <label style="margin-left:14px">속임수 수단 숨길 곳 (내가 노예일 때 · 판마다 바꿀 수 있음)<select id="tool0"><option value="obj">물건</option><option value="body">몸</option><option value="sleeve" selected>팔 소매</option><option value="">안 넣음</option></select></label>
+        <label>카드 개수 (3가지)<span style="display:flex;gap:6px"><input id="cnt0" type="number" min="1" max="9" value="4"><input id="cnt1" type="number" min="1" max="9" value="3"><input id="cnt2" type="number" min="1" max="9" value="2"></span></label>
+        <label style="margin-left:10px;width:120px">선승<input id="cfg-wins" type="number" min="1" max="27" value="4"></label>
+        <label style="margin-left:10px;width:120px">숨길 곳 수<input id="cfg-spots" type="number" min="2" max="7" value="5"></label>
+        <label style="margin-left:10px;width:150px">AI 난이도<select id="cfg-level"><option value="low">하</option><option value="mid" selected>중</option><option value="high">상</option></select></label>
       </div>
       <div class="note" id="setup-note"></div>
       <div class="row"><button class="big-btn" id="btn-start" type="button">시작 ▶</button></div>
-    </div>
-    <div class="overlay ui" id="bet" hidden>
-      <h2>이번 판 걸기</h2>
-      <div id="bet-info"></div>
-      <div class="row"><button class="big-btn sub-btn" id="bet-minus" type="button">−</button><input id="bet-n" type="number" min="1" step="1" value="3" aria-label="걸 칩 수" style="width:110px"><button class="big-btn sub-btn" id="bet-plus" type="button">+</button><button class="big-btn sub-btn" id="bet-max" type="button">전부</button></div>
-      <div class="row" id="bet-tool-row"><label style="font-size:15px">수단 숨길 곳 <select id="bet-tool" style="font:500 16px var(--font-body);height:40px;border-radius:8px;background:#1d1b24;color:var(--text);border:1px solid var(--line)"><option value="obj">물건</option><option value="body">몸</option><option value="sleeve">팔 소매</option><option value="">안 넣음</option></select></label></div>
-      <div class="row"><button class="big-btn" id="btn-bet" type="button">걸기 ▶ (Enter)</button></div>
     </div>
     <div class="overlay ui" id="opts" hidden>
       <h2>상대 행동 켜기·끄기 <span style="font: 500 15px var(--font-body); color: var(--muted)">(보는 동안 시간 멈춤 · 바로 적용 · 다음 매치에도 그대로)</span></h2>
       <div class="opts-cols">
         <div><div class="opts-group" id="opts-both" hidden></div>
-          <div class="opts-head s">상대가 노예일 때</div><div class="opts-group" id="opts-slave"></div></div>
-        <div><div class="opts-head k">상대가 왕일 때</div><div class="opts-group" id="opts-king"></div>
+          <div class="opts-head s">상대가 나중에 낼 때</div><div class="opts-group" id="opts-slave"></div></div>
+        <div><div class="opts-head k">상대가 먼저 낼 때</div><div class="opts-group" id="opts-king"></div>
           <div class="opts-note">끈 행동은 상대 AI 가 하지 않아요. 시험하고 싶은 행동만 남겨 두세요. 사람(나)의 행동엔 영향 없음.</div></div>
       </div>
       <div class="row opts-row"><button class="big-btn sub-btn" id="btn-opts-all" type="button">모두 켜기</button><button class="big-btn sub-btn" id="btn-opts-none" type="button">모두 끄기</button><button class="big-btn" id="btn-opts-close" type="button">닫기</button></div>

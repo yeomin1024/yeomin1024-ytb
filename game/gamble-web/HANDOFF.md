@@ -1,6 +1,7 @@
 # 인수인계 — Gamble Mind 웹판 (가위바위보 속임수 게임)
 
-VERSION: 1.1 — 2026-12-03 — 웹판 **v0.24.0-web.1** (3D 방) 반영 — 0·2번 · 2-3 새 절
+VERSION: 1.2 — 2026-12-04 — 웹판 **v0.25.0-web.1** 게임 모드(친치로링·포커) 반영 — 0번 · 1-1 새 절 · 5번
+이전 VERSION: 1.1 — 2026-12-03 — 웹판 **v0.24.0-web.1** (3D 방) 반영 — 0·2번 · 2-3 새 절
 이전 VERSION: 1.0 — 2026-12-03 — 웹판 **v0.23.0-web.1** 기준 첫 인수인계 (사용자 지시 "일단 지금까지 최종 버전에 대한 인수인계 파일 만들어놔 다른 세션이 봐도 유지보수 할 수 있도록")
 
 > 새 세션은 **이 파일 하나**만 먼저 읽는다. 버전별 이력·사용자 원문은 `CHANGELOG.md`(길다 — 필요한 판만), 밸런스 표는 `README.md` 4번.
@@ -12,11 +13,11 @@ VERSION: 1.1 — 2026-12-03 — 웹판 **v0.24.0-web.1** (3D 방) 반영 — 0·
 
 | 항목 | 값 |
 |---|---|
-| 지금 버전 | **v0.24.1-web.1** (2026-12-03) — `game.js`·`index.html`·`room3d.js` 맨 위 VERSION 줄 (규칙 `core.js` 는 v0.23.0 그대로) |
+| 지금 버전 | **v0.25.0-web.1** (2026-12-04) — 준비 화면 게임 고르기: 가위바위보·친치로링·포커 (1-1) · `core.js`·`game.js`·`index.html` 맨 위 VERSION 줄 · `room3d.js` 는 v0.24.1 그대로 |
 | 바로 하기 (claude.ai 페이지, 비공개) | https://claude.ai/artifact/Hw9MGAT1zeDYszi9d55ZD3 |
 | 고치는 곳 | `game/gamble-web/` **만** — Godot 판 `game/gamble-demo/` 는 v0.11.0 에서 멈춤 (사용자 지시 "godot쪽은 수정하지마") |
 | 실행 | 2D = `index.html` 을 브라우저로 열면 끝 · **3D 방(기본)** = 로컬 서버(`python -m http.server`)로 열어야 함 — three.js 0.160.0 을 jsdelivr 에서 받음, 파일로 열면 2D 로 저절로 |
-| 시험 | 규칙 `node game/gamble-web/tests/core.test.js` (50개) · 브라우저 `node game/gamble-web/tests/e2e.js <화면 폴더>` (확인 15가지) · 3D `node game/gamble-web/tests/e2e3d.js <화면 폴더> <three 폴더>` (확인 6가지) · 밸런스 `node game/gamble-web/tools/sim.js 1000` |
+| 시험 | 규칙 `node game/gamble-web/tests/core.test.js` (69개) · 브라우저 `node game/gamble-web/tests/e2e.js <화면 폴더>` (확인 15가지) · 3D `node game/gamble-web/tests/e2e3d.js <화면 폴더> <three 폴더>` (확인 6가지) · 밸런스 `node game/gamble-web/tools/sim.js 1000` |
 | 커밋 | 저장소 규칙대로 **main 에 바로** (+ 세션 브랜치가 있으면 거기도) |
 
 ---
@@ -62,6 +63,13 @@ VERSION: 1.1 — 2026-12-03 — 웹판 **v0.24.0-web.1** (3D 방) 반영 — 0·
 **화면 메모**
 - 상대 몸의 곳 클릭 = 메모 순환: 의심(?) → 아님(✗) → 포인트(★) → 지움. 내가 밝혀낸 곳은 저절로 (적중 ★ · 헛짚음·임시 ✗).
 - '내 모습' 칸: 내 포인트(나만) · 상대가 밝혀내기로 확인한 곳 (✗ 상대가 확인 · ★ 포인트 · 들킴) · 1회용 임시 포인트.
+
+### 1-1. 게임 모드 (v0.25 — 준비 화면 `cfg-mode`, `cfg.mode` = rps·chinchiro·poker)
+- 위 규칙은 가위바위보. 친치로링·포커도 **속임수 틀(포인트·표시·딴짓·시선·1회용·막기·제한·밝혀내기·탐지기·2칸 걸기·선후 번갈아·생명력)은 같음** — 바뀌는 건 '한 판에 내는 것'과 바꿔치기 효과뿐. 장수·소비·다시 받기는 가위바위보만. **3D 방은 가위바위보만**(`use3d()`) — 두 모드는 2D 테이블.
+- **친치로링**: 주사위 3개 · 3번까지(Space 굴리기 · C 멈춤) · 눈 없음이면 다시 굴려야 함 · 히후미 바로 끝 · 순위 핀조로 > 아라시 > 시고로 > 눈 6…1 > 눈 없음 > 히후미. 속임수 = 먼저 굴린 결과 · 바꿔치기(R → 스킬창에서 가짜 결과) = 엿보는 상대에게 '눈 1' 또는 '시고로'로 보임(진짜는 그대로).
+- **포커**: 5장 · 카드 클릭 = 바꿀 표시 → Space 내기(교환 1번) · 나중 사람만 C 다이(비김). 속임수 = 먼저 낸 패 5장 · 바꿔치기(R) = 소매 카드 1장 → 공개 때 가장 좋아지게 한 장 바꿈.
+- 코드: core.js `Chinchiro`·`Poker` 객체(같은 꼴: begin_round · pick_why · apply(true = 확정) · swap_why · on_swap · swap_label · info_of · reveal · timeout_arg · ai_swap_arg · ai_play · label · hand_str) → `GambleMatch` 은 `this.mode !== "rps"` 일 때 `MODES[mode]` 를 부름. 판 상태 = `m.ms`. 낸 것 = 객체(`picked[s]` — 친치로링 {dice,rank,name} · 포커 {cards, fold}) · 이름 `m.label(v)` · `swap_to` 는 문자열("weak"·"strong"·"sleeve") — 비교는 `!== -1`. game.js `drawCenterMode`·`drawHand`·`modeAct`·`MODE_DESC`.
+- 새 게임을 더할 때: 같은 꼴 객체를 만들어 `MODES`·`MODE_NAMES` 에 넣고 game.js 그리기·스킬창만 더함.
 
 **AI 난이도 하·중·상** (준비 화면 · 오른쪽 위 칸) — 설정 '상대 행동 (O)' 에서 AI 스킬을 하나씩 끌 수 있음 (10가지 — 속임수·딴짓·시선 끌기·1회용·막기·제한·바꿔치기·밝혀내기·탐지기·2칸 걸기, 브라우저 `localStorage` 키 `gamble.oppAllow20`).
 
@@ -149,6 +157,7 @@ game/gamble-web/
 - Godot 판은 건드리지 않음. 비밀값·개인정보 없음(이 게임은 외부 호출 없음).
 
 ## 5. 열린 것 (사용자 확인 기다림)
+- (v0.25) 친치로링 히후미 2배·아라시 3배 같은 배수 없음(모두 −1) · 포커 다이 = 비김(생명력 그대로) · 포커 베팅 없음(2칸 걸기만) · 두 모드는 3D 방 없음(2D) · 두 모드 밸런스 sim 안 함(사용자 지시) — `tools/sim.js` 는 가위바위보만.
 - 바꿔치기 **매치 1번** — Claude 가 정함(미리 거는 방식이라 판마다면 속임수가 쓸모없음). 사용자가 횟수를 바꾸면 `CheatRules.ONCE.swap` 를 지우고 `left.swap` 대신 판마다 1번(`swap_to` 로 충분)으로.
 - 비김 소비 = 사람마다 따짐 (둘 중 한 명만 0장 종류가 있어도 둘 다 소비로 바꿀 수 있음 — `_settle` 의 `spent` 조건).
 - 1회용 속임수는 포인트가 들킨 뒤에도 씀 (막기에는 걸림 — v0.22).

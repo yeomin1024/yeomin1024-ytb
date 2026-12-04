@@ -1,6 +1,7 @@
 # Gamble Mind (웹판) — Godot 데모를 브라우저로
 
-VERSION: v0.24.1-web.1 — 2026-12-03 (claude.ai 페이지에서 3D 가 안 뜨던 것 — 보안 정책이 data: 읽기를 막음 → blob: 로 · CHANGELOG)
+VERSION: v0.25.0-web.1 — 2026-12-04 (게임 고르기: 가위바위보·친치로링·포커 — 규칙은 HANDOFF.md 1-1 · CHANGELOG)
+이전 v0.24.1-web.1 — 2026-12-03 (claude.ai 페이지에서 3D 가 안 뜨던 것 — 보안 정책이 data: 읽기를 막음 → blob: 로 · CHANGELOG)
 이전 v0.24.0-web.1 — 2026-12-03 (3D 방 — 사용자가 올린 모델 "The Room"(CC-BY-4.0) 안에서 같은 게임 · V 로 2D ↔ 3D · CHANGELOG)
 이전 v0.23.0-web.1 — 2026-12-03 (비김 카드 소비 · 손이 비면 1장씩 · 내 모습에 상대가 확인한 곳 · 바꿔치기 = 고르기 전 · CHANGELOG)
 이전 v0.22.0-web.1 — 2026-12-03 (1회용도 막기에 걸림 · 바꿔치기·밝혀내기·거짓말탐지기를 스킬창에 · 진 판만 물음 · 상대 몸 메모 · CHANGELOG)

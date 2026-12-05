@@ -1,4 +1,5 @@
-// VERSION: v0.23.0-web.1 — 2026-12-03 — 바꿔치기 = 먼저 낼 때 고르기 전 버튼(R) → 진짜 카드 → 보여 줄 카드 · 공개 때 바뀜
+// VERSION: v0.26.0-web.1 — 2026-12-05 — 스킬 버튼 목록에 돋보기(먼저)·포인트 리셋·탐지 차단(나중) 추가
+// 이전 VERSION: v0.23.0-web.1 — 2026-12-03 — 바꿔치기 = 먼저 낼 때 고르기 전 버튼(R) → 진짜 카드 → 보여 줄 카드 · 공개 때 바뀜
 // 이전 VERSION: v0.22.0-web.1 — 2026-12-03 — 바꿔치기 = 스킬창 버튼 · 진 판만 스킬창 밝혀내기·탐지기(결과 창 없음) · 이긴 판은 묻지 않음 · 상대 몸 메모 클릭
 // 이전 VERSION: v0.21.0-web.1 — 2026-12-03 — 각자 종류별 장수 설정 · 바꿔치기 = 상대가 고르는 동안 손 카드 키(물음 창 없음) · 확인·옮기기 버튼 없음
 // 이전 VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력·상자 설정 · 먼저 낼 때 카드 개수 확인·2칸 걸기·속임수 막기 버튼 · 나중에 낼 때 버튼 6개 · 끝 = 생명력 0 또는 상자 빔
@@ -29,7 +30,7 @@ const { chromium } = require("playwright"); const path = require("path"); const 
   checks.cfg = JSON.stringify(s.hands) === "[[4,4,4],[4,4,4]]" && s.cfg.hp === 3 && JSON.stringify(s.hp) === "[3,3]" && s.cfg.spots === 6 && s.cfg.ai_level === "high";
   console.log(`[E2E] cfg hands=${JSON.stringify(s.hands)} hp=${s.cfg.hp} spots=${s.cfg.spots} level=${s.cfg.ai_level} ok=${checks.cfg}`);
   await page.click("#btn-new"); await page.waitForTimeout(200);
-  await page.fill("#cfg-per", "6"); await page.evaluate(() => { window.__gm.oppAllow.block = false; window.__gm.oppAllow.bluff_limit = false; }); // 속임수·표시 2곳 시험이 AI 막기·블러핑 제한에 걸리지 않게 (매치 시작 전에) await page.fill("#cfg-hp", "5"); await page.fill("#cfg-spots", "5"); await page.selectOption("#cfg-level", "mid");
+  await page.fill("#cfg-per", "6"); await page.evaluate(() => { window.__gm.oppAllow.block = false; window.__gm.oppAllow.bluff_limit = false; window.__gm.oppAllow.magnify = false; }); // 속임수·표시 2곳 시험이 AI 막기·블러핑 제한에 걸리지 않게 (매치 시작 전에) await page.fill("#cfg-hp", "5"); await page.fill("#cfg-spots", "5"); await page.selectOption("#cfg-level", "mid");
   await page.click("#btn-start"); await page.waitForTimeout(300);
   await page.evaluate(() => window.__gm.setSpeed(3));
   let swapCheck = -1; let firstDone = false, secondDone = false, attDone = false, steps = 0; const t0 = Date.now(); let firsts = [];
@@ -54,7 +55,7 @@ const { chromium } = require("playwright"); const path = require("path"); const 
       checks.memo = mm === "x"; console.log(`[E2E] memo on 가슴 after 2 clicks=${mm} ok=${checks.memo}`); }
     if (s.phase === P.FP && s.first === 0) {
       if (!firstDone) {
-        checks.first_buttons = s.actions.join(",") === "block,bluff_limit,swap,stake"; console.log(`[E2E] first buttons=${s.actions} ok=${checks.first_buttons}`);
+        checks.first_buttons = s.actions.join(",") === "block,bluff_limit,swap,magnify,stake"; console.log(`[E2E] first buttons=${s.actions} ok=${checks.first_buttons}`);
         await page.click("#act-stake"); await page.click("#act-block"); await page.waitForTimeout(150);
         const s2 = await st(); checks.first_tools = s2.stake === 0 && s2.blocked; console.log(`[E2E] stake+block stake=${s2.stake} blocked=${s2.blocked} ok=${checks.first_tools}`);
         // 바꿔치기: 버튼 → 진짜 카드 → 보여 줄 카드
@@ -68,7 +69,7 @@ const { chromium } = require("playwright"); const path = require("path"); const 
       }
       await pickCard(await st()); continue; }
     if (s.phase === P.SP && s.second === 0) {
-      if (!checks.second_buttons) { checks.second_buttons = s.actions.join(",") === "cheat,oneshot,attention,stake"; console.log(`[E2E] second buttons=${s.actions} ok=${checks.second_buttons}`); }
+      if (!checks.second_buttons) { checks.second_buttons = s.actions.join(",") === "cheat,oneshot,attention,reset,expose_block,stake"; console.log(`[E2E] second buttons=${s.actions} ok=${checks.second_buttons}`); }
       if (!secondDone) {
         await page.evaluate(() => window.__gm.setSpeed(1));
         const free = [0, 1, 2, 3, 4].find((i) => i !== s.point);

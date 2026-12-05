@@ -1,11 +1,12 @@
-// VERSION: v0.25.0-web.1 — 2026-12-04 — 친치로링·포커 모드 시험 (족보 · 속임수로 보이는 것 · 바꿔치기 · 다이 · AI 끼리 끝남)
+// VERSION: v0.26.0-web.1 — 2026-12-05 — 블라인드 다이스(친치로링 대신) · 포인트 리셋 · 탐지 차단 · 돋보기 시험
+// 이전 VERSION: v0.25.0-web.1 — 2026-12-04 — 친치로링·포커 모드 시험 (족보 · 속임수로 보이는 것 · 바꿔치기 · 다이 · AI 끼리 끝남)
 // 이전 VERSION: v0.23.0-web.1 — 2026-12-03 — 바꿔치기 = 고르기 전 미리 걸기(매치 1번) · 0장 종류가 있으면 비겨도 소비 · 손이 비면 1장씩
 // 이전 VERSION: v0.22.0-web.1 — 2026-12-03 — 1회용도 막기에 걸림 · 이기거나 비기면 묻지 않고 넘어감 · 지면 물음
 // 이전 VERSION: v0.21.0-web.1 — 2026-12-03 — 각자 종류별 6장 · 바꿔치기 = 상대가 고르는 동안(판에 1번) · 카드 개수 확인·포인트 옮기기 없앰 · 1회용 = 그 턴만 남은 곳 중 하나에 임시 포인트(짚히면 무효, 진짜 포인트는 안 들킴)
 // 이전 VERSION: v0.20.0-web.1 — 2026-12-03 — 생명력·상자·도구 시험 (이력은 CHANGELOG)
 // 실행: node game/gamble-web/tests/core.test.js
 "use strict";
-const { GameLog, RPS, Chinchiro, Poker, CheatRules, AiBrain, GambleMatch, Phase } = require("../core.js");
+const { GameLog, RPS, BlindDice, Poker, CheatRules, AiBrain, GambleMatch, Phase } = require("../core.js");
 GameLog.level = GameLog.Level.ERROR;
 let P = 0, F = 0;
 const check = (c, m) => { if (c) P++; else { F++; console.error("  FAIL: " + m); } };
@@ -27,7 +28,7 @@ const tests = {
     const m = new GambleMatch(); m.setup(1, null, inert()); check(eq(m.hands, [[6, 6, 6], [6, 6, 6]]), "각자 가위·바위·보 6장씩");
     const n = new GambleMatch(); n.setup(1, null, inert(), { per_type: 3, hp: 3, spots: 6 }); check(eq(n.hands[1], [3, 3, 3]) && eq(n.hp, [3, 3]) && n.spot_names.length === 6, "장수·생명력·곳 수 설정");
     check(CheatRules.normalize({ per_type: 99, hp: 99 }).per_type === 30, "잘못된 설정은 고침");
-    check(CheatRules.ONCE.peek === undefined && CheatRules.ONCE.move === undefined, "카드 개수 확인·포인트 옮기기 없음");
+    check(CheatRules.ONCE.reset === "second" && CheatRules.ONCE.magnify === "first" && CheatRules.ONCE.peek === undefined && CheatRules.ONCE.move === undefined, "카드 개수 확인·포인트 옮기기 없음");
   },
   hp_and_hands() {
     const m = mk(2);
@@ -110,23 +111,45 @@ const tests = {
     for (let s = 0; s < 200; s++) { const m = new GambleMatch(); m.setup(s, new AiBrain(["low", "mid", "high"][s % 3]), new AiBrain("mid")); m.run_auto(); if (!m.is_over() || m.hands.flat().some((x) => x < 0) || m.round_count > 81 || m.end_reason !== "HP") ok = false; }
     check(ok, "AI 끼리 200매치 모두 끝남 · 상자 음수 없음");
   },
-  chinchiro_eval() {
-    const n = (d) => Chinchiro.eval(d).name;
-    check(n([1, 1, 1]) === "핀조로" && n([3, 3, 3]) === "아라시 3" && n([6, 4, 5]) === "시고로" && n([3, 1, 2]) === "히후미" && n([2, 5, 2]) === "눈 5" && n([1, 4, 6]) === "눈 없음", "친치로링 족보 이름");
-    const r = (d) => Chinchiro.eval(d).rank;
-    check(r([1, 1, 1]) > r([6, 6, 6]) && r([2, 2, 2]) > r([4, 5, 6]) && r([4, 5, 6]) > r([1, 1, 6]) && r([1, 1, 6]) > r([6, 6, 1]) && r([6, 6, 1]) > r([1, 4, 6]) && r([1, 4, 6]) > r([1, 2, 3]), "친치로링 순위");
+  dice_eval() {
+    const r = (d) => BlindDice.eval(d).rank;
+    check(BlindDice.eval([3, 3]).name === "더블 3" && BlindDice.eval([2, 5]).name === "합 7", "블라인드 다이스 이름");
+    check(r([1, 1]) > r([6, 5]) && r([4, 4]) > r([2, 2]) && r([6, 5]) > r([4, 6]) && r([2, 5]) === r([3, 4]), "더블 > 합 · 큰 더블 · 큰 합 · 같은 합 = 비김");
   },
-  chinchiro_flow() {
-    const m = mk(5, { cfg: { mode: "chinchiro" } });
-    check(m.mode === "chinchiro" && m.why_not(0, "pick", "keep") === "roll_first", "굴리기 전엔 멈춤 ✗");
-    m.ms.dice[0] = [1, 4, 6]; m.ms.tries[0] = 1; check(m.why_not(0, "pick", "keep") === "must_roll", "눈 없음이면 다시 굴려야 함");
-    m.ms.dice[0] = [3, 3, 5]; check(m.pick("keep").ok && m.picked[0].name === "눈 5" && m.phase === Phase.SECOND_PICK, "멈춤 = 확정 → 상대 차례");
-    check(m.act_by(1, "cheat").ok && m.info.name === "눈 5", "속임수 = 먼저 굴린 결과가 보임");
-    let k = 0; while (m.picked[1] === -1 && k++ < 5) m.pick_by(1, m.why_not(1, "pick", "keep") === "" ? "keep" : "roll");
-    check(m.picked[1] !== -1 && m.ms.tries[1] <= 3, "3번 안에 확정");
-    const w = mk(6, { cfg: { mode: "chinchiro" } }); w.swap("strong"); w.ms.dice[0] = [2, 2, 1]; w.ms.tries[0] = 1; w.pick("keep"); w.act_by(1, "cheat");
-    check(w.info.name === "시고로" && w.picked[0].name === "눈 1", "바꿔치기 = 엿보는 상대에겐 가짜 결과");
-    w.ms.dice[1] = [5, 5, 3]; w.ms.tries[1] = 1; w.pick_by(1, "keep"); check(w.swapped && w.result < 0, "공개 때 진짜 결과로 비교");
+  dice_flow() {
+    const m = mk(5, { cfg: { mode: "dice" } });
+    check(m.mode === "dice" && m.why_not(0, "pick", "keep") === "bad_arg", "블라인드 다이스는 굴리기만");
+    check(m.pick("roll").ok && m.picked[0].dice.length === 2 && m.phase === Phase.SECOND_PICK, "굴림 = 바로 확정 → 상대 차례");
+    check(m.act_by(1, "cheat").ok && m.info.rank === m.picked[0].rank, "속임수 = 먼저 굴린 결과가 보임");
+    const w = mk(6, { cfg: { mode: "dice" } }); w.swap("strong"); w.pick("roll"); w.act_by(1, "cheat");
+    check(w.info.name === "더블 6", "바꿔치기 = 엿보는 상대에겐 가짜 결과");
+    w.pick_by(1, "roll"); check(w.revealed && w.swapped, "둘 다 굴리면 동시 공개");
+    const e = []; for (const x of m.pop_events()) e.push(x.type); check(!m.events.some((x) => x.type === "roll" && x.dice), "굴린 눈은 공개 전 이벤트에 없음");
+  },
+  reset_skill() {
+    const m = mk(11, { humanFirst: false }); m.pick_by(1, ROCK); m.point_found[0] = true;
+    check(m.why_not(0, "cheat") === "point_found", "들킨 상태면 속임수 ✗");
+    const old = m.point[0]; check(m.act("reset").ok && m.point[0] !== old && !m.point_found[0], "리셋 = 다른 곳으로 · 들킴 풀림");
+    check(m.why_not(0, "cheat") === "" && m.why_not(0, "reset") === "no_uses", "리셋 뒤 속임수 됨 · 매치 1번");
+    const n = mk(12, { humanFirst: false }); n.pick_by(1, ROCK); n.act("cheat"); check(n.why_not(0, "reset") === "after_cheat", "속임수 쓴 뒤엔 리셋 ✗");
+    const f = mk(13); check(f.why_not(0, "reset") === "not_second", "리셋은 나중에 낼 때만");
+  },
+  expose_block_skill() {
+    const m = mk(14, { humanFirst: true }); m.pick(ROCK); m.act_by(1, "cheat"); check(m.act_by(1, "expose_block").ok, "탐지 차단 씀");
+    m.pick_by(1, PAPER); check(m.ask && m.why_not(0, "judge", "spot:" + m.point[1]) === "expose_blocked" && m.why_not(0, "judge", "detector") === "", "차단 판엔 밝혀내기 ✗ · 탐지기는 됨");
+    m.judge("pass"); m.next(); check(!m.expose_blocked, "다음 판엔 풀림");
+  },
+  magnify_skill() {
+    const m = mk(15, { humanFirst: true, p1: 2 }); check(m.act("magnify", 2).ok && m.magnify.spot === 2, "돋보기 = 상대 몸 한 곳");
+    m.pick(ROCK); m.act_by(1, "cheat");
+    const hit = m.events.find((x) => x.type === "magnify_hit"); check(hit && hit.real && hit.by === 0, "그곳에 진짜 속임수 표시 → 바로 앎");
+    const n = mk(16, { humanFirst: true, p1: 2 }); n.act("magnify", 3); n.pick(ROCK); n.act_by(1, "bluff", 3);
+    const h2 = n.events.find((x) => x.type === "magnify_hit"); check(h2 && !h2.real, "딴짓이면 딴짓이라고 앎");
+    check(n.why_not(0, "magnify") !== "", "판에 한 번");
+    // AI 먼저 낼 때: 돋보기로 진짜를 봤으면 그곳을 짚음
+    const a = mk(17, { humanFirst: false, p0: 1, ai: new AiBrain("high") }); a.brains[1].allow = {}; a.left.magnify[1] = 1; a.act_by(1, "magnify", 1); a.pick_by(1, ROCK);
+    a.act("cheat"); a.pick(PAPER);
+    check(a.void_next && a.point_found[0], "AI 가 돋보기로 본 포인트를 밝혀냄 → 무효");
   },
   poker_eval() {
     const c = (r, s) => (r - 2) * 4 + s, sc = (h) => Poker.score(h)[0];
@@ -145,8 +168,8 @@ const tests = {
   },
   modes_auto() {
     let ok = true;
-    for (const mode of ["chinchiro", "poker"]) for (let s = 0; s < 60; s++) { const m = new GambleMatch(); m.setup(s, new AiBrain(["low", "mid", "high"][s % 3]), new AiBrain("mid"), { mode }); m.run_auto(); if (!m.is_over() || m.end_reason !== "HP") ok = false; }
-    check(ok, "친치로링·포커 AI 끼리 60매치씩 모두 생명력으로 끝남");
+    for (const mode of ["dice", "poker"]) for (let s = 0; s < 60; s++) { const m = new GambleMatch(); m.setup(s, new AiBrain(["low", "mid", "high"][s % 3]), new AiBrain("mid"), { mode }); m.run_auto(); if (!m.is_over() || m.end_reason !== "HP") ok = false; }
+    check(ok, "블라인드 다이스·포커 AI 끼리 60매치씩 모두 생명력으로 끝남");
   },
 };
 for (const [n, f] of Object.entries(tests)) { const p = P, q = F; f(); console.log(`[TEST] ${n} pass=${P - p} fail=${F - q}`); }

@@ -1,4 +1,7 @@
-// VERSION: v0.25.0-web.1 — 2026-12-04 — 게임 고르기(준비 화면): 가위바위보 · 친치로링(주사위 그릇 · 굴리기 Space · 멈춤 C) · 포커(5장 클릭 = 교환 표시 · 내기 Space · 다이 C) ·
+// VERSION: v0.26.0-web.1 — 2026-12-05 — 친치로링 → 블라인드 다이스(가린 그릇 둘 · Space 굴리기 · 둘 다 굴리면 동시 공개) · 새 스킬: 포인트 리셋(P) · 탐지 차단(K) — 나중에 낼 때 ·
+//   돋보기(M → 상대 몸 곳 클릭/숫자 키) — 먼저 낼 때 · 돋보기 곳에 표시가 뜨면 '진짜 속임수'/'딴짓' 알림·표시 · 스킬 버튼 높이 줄임(버튼이 늘어 패널 안에)
+//   사용자 지시 "속임수 사용쪽은 속임수 포인트 위치 리셋 … 탐지 차단 … 방어쪽은 돋보기 사용 … 친치로링을 빼고 블라인드 다이스로 게임 변경해 …"
+// 이전 VERSION: v0.25.0-web.1 — 2026-12-04 — 게임 고르기(준비 화면): 가위바위보 · 친치로링(주사위 그릇 · 굴리기 Space · 멈춤 C) · 포커(5장 클릭 = 교환 표시 · 내기 Space · 다이 C) ·
 //   엿본 결과·바꿔치기(친치로링 = 가짜 결과 고르기 · 포커 = 소매 카드)·결과 창을 모드에 맞게 · 3D 방은 가위바위보만(친치로링·포커는 2D 테이블) —
 //   사용자 지시 "친치로링, 포커도 각각 웹게임 방식으로 빠르게 구현해봐 밸런스 검증같은거 하지말고"
 // 이전 v0.24.0-web.1 — 2026-12-03 — 3D 방 화면 연결 (사용자 지시 "내가 올린 에셋으로 도박 게임 진행하는 방 만들어봐"): room3d.js(모델 'The Room' CC-BY-4.0)가 붙으면
@@ -18,7 +21,7 @@
 // 규칙은 core.js(GambleCore) 에만. 시험용으로 window.__gm 에 지금 매치를 보여 줌. 연구·교육용 데모 — 실제 돈과 관계없음.
 (function () {
   "use strict";
-  const { GameLog, RPS, Chinchiro, Poker, MODE_NAMES, CheatRules, AiBrain, GambleMatch, Phase } = window.GambleCore;
+  const { GameLog, RPS, BlindDice, Poker, MODE_NAMES, CheatRules, AiBrain, GambleMatch, Phase } = window.GambleCore;
   const W = 1280, H = 800, MAX_DT = 0.1;
   const FONT = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "WenQuanYi Zen Hei", sans-serif';
   const CN = RPS.CARD_NAMES;
@@ -37,19 +40,22 @@
     ["block", "속임수 막기", "B", "이번 판 상대 속임수 금지 · 1번", "first"],
     ["bluff_limit", "블러핑 제한", "L", "상대 2턴 동안 딴짓 1번만 · 1번", "first"],
     ["swap", "바꿔치기", "R", "진짜 카드 → 보여 줄 카드 · 공개 때 바뀜 · 1번", "first"],
+    ["reset", "포인트 리셋", "P", "내 포인트를 다른 곳으로(무작위) · 들킴 풀림 · 1번", "second"],
+    ["expose_block", "탐지 차단", "K", "이번 판 상대 밝혀내기 금지 · 1번", "second"],
+    ["magnify", "돋보기", "M", "상대 몸 한 곳 — 표시가 뜨면 진짜인지 바로 앎 · 1번", "first"],
     ["stake", "생명력 2칸 걸기", "X", "이번 판 진 쪽이 2칸 · 1번", "any"],
   ];
   // 모드마다 바뀌는 설명 (v0.24)
   const MODE_DESC = {
     rps: { cheat: "먼저 낸 카드가 보임 · 내 포인트에 표시", oneshot: "카드 보임 · 남은 곳 하나에 임시 포인트 · 1번", swap: "진짜 카드 → 보여 줄 카드 · 공개 때 바뀜 · 1번" },
-    chinchiro: { cheat: "먼저 굴린 결과가 보임 · 내 포인트에 표시", oneshot: "결과 보임 · 남은 곳 하나에 임시 포인트 · 1번", swap: "엿보는 상대에게 가짜 결과 · 1번" },
+    dice: { cheat: "먼저 굴린 주사위가 보임 · 내 포인트에 표시", oneshot: "주사위 보임 · 남은 곳 하나에 임시 포인트 · 1번", swap: "엿보는 상대에게 가짜 결과 · 1번" },
     poker: { cheat: "먼저 낸 패 5장이 보임 · 내 포인트에 표시", oneshot: "패 보임 · 남은 곳 하나에 임시 포인트 · 1번", swap: "소매 카드 1장 — 공개 때 1장 바꿈 · 1번" },
   };
   const MODE_RULES =
     '<h3>게임 고르기</h3><b>가위바위보</b> = 아래 규칙 그대로 · ' +
-    '<b>친치로링</b> = 주사위 3개를 그릇에 굴림(Space) · 한 판에 <b>3번까지</b> · 눈 없음이면 다시 굴려야 하고, 마음에 들면 <b>멈춤(C)</b> · 순위: 핀조로(1·1·1) &gt; 아라시(같은 눈 셋) &gt; 시고로(4·5·6) &gt; 눈 6…1(쌍 + 남은 하나의 눈) &gt; 눈 없음 &gt; 히후미(1·2·3, 바로 끝) · 먼저 굴린 결과는 그릇에 덮여 있음 — <b>속임수</b> = 그 결과가 보임 · <b>바꿔치기</b> = 엿보는 상대에게 가짜 결과(약하게 \'눈 1\' / 강하게 \'시고로\')를 보여 줌<br>' +
+    '<b>블라인드 다이스</b> = 선공 → 후공 순서로 주사위 2개를 그릇에 가려 굴림(Space) · 둘 다 굴리면 <b>동시에 공개</b>(내 주사위도 그때까지 가려짐) · <b>더블</b>(같은 눈 2개)이 이김 — 둘 다 더블이면 큰 더블 · 아니면 <b>합이 큰 쪽</b> · 결과가 같으면 비김 · <b>속임수</b> = 먼저 굴린 주사위가 보임(굴리기 전 2칸 걸기 판단에) · <b>바꿔치기</b> = 엿보는 상대에게 가짜 결과(약하게 \'합 3\' / 강하게 \'더블 6\')를 보여 줌<br>' +
     '<b>포커</b> = 각자 5장 · 바꿀 카드 클릭 후 <b>내기(Space)</b>(교환 1번, 0~5장) · 나중에 내는 사람은 <b>다이(C)</b> = 그 판 비김 · 족보: 스트레이트 플러시 &gt; 포카드 &gt; 풀하우스 &gt; 플러시 &gt; 스트레이트 &gt; 트리플 &gt; 투페어 &gt; 원페어 &gt; 하이카드 · <b>속임수</b> = 먼저 낸 패 5장이 보임 · <b>바꿔치기</b> = 소매 카드 1장을 받아 둠 → 공개 때 패의 한 장과 바꿔 가장 좋아지면 바뀜(상대 속임수엔 바꾸기 전 패가 보임)<br>' +
-    '두 게임 모두 2D 테이블(3D 방은 가위바위보만) · 진 쪽 생명력 −1 · 포인트·표시·딴짓·막기·밝혀내기·탐지기·2칸 걸기는 가위바위보와 같음<br><br>';
+    '두 게임(블라인드 다이스·포커) 모두 2D 테이블(3D 방은 가위바위보만) · 진 쪽 생명력 −1 · 포인트·표시·딴짓·막기·밝혀내기·탐지기·2칸 걸기는 가위바위보와 같음<br><br>';
   const RULES_HTML = MODE_RULES +
     '<h3>판</h3>각자 가위·바위·보 <b>종류별 6장</b>(설정) · 내 손과 상대 손 장수는 보임 · 낸 카드는 승부가 나면 빠지고, 비기면 손에 0장인 종류가 있는 사람만 빠짐 · 무효면 그대로 · 손이 다 비면 종류별 1장씩 다시 받음 · 바위 &gt; 가위 &gt; 보 &gt; 바위<br>' +
     '<b>생명력 5칸</b>(설정) — 지면 1칸 줄고 0칸이면 짐<br>' +
@@ -57,6 +63,7 @@
     '둘 다 몸의 <b>5곳</b>(설정) 중 한 곳에 <b>속임수 포인트</b>가 숨겨져 있음 (내 포인트는 나만 앎)<br><br>' +
     '<span class="s">나중에 내는 사람(공격)</span> <b>속임수</b> = 먼저 낸 카드가 보이지만 내 포인트에 <b>표시(!)</b>가 뜸 · <b>딴짓</b> = 포인트가 아닌 곳을 골라 표시 · 표시는 <b>2곳까지</b> · 매치 1번씩: <b>시선 끌기</b>(표시 없이 속임수) · <b>1회용 속임수</b>(카드가 보이고 <b>그 턴만 남은 곳 중 하나에 임시 포인트</b> + 표시 — 그곳을 짚히면 똑같이 무효 · 진짜 포인트는 안 들킴 · 포인트가 들켜도 씀 · <b>속임수 막기에는 걸림</b>)<br>' +
     '<span class="k">먼저 내는 사람(방어)</span> 카드 고르기 전 1번씩: <b>속임수 막기</b>(이번 판 상대 속임수·시선 끌기·1회용 금지) · <b>블러핑 제한</b>(상대가 나중에 내는 2턴 동안 딴짓 1번만) · <b>바꿔치기</b>(매치 1번) = 진짜로 낼 카드를 먼저 정하고 보여 줄 카드를 냄 — 상대 속임수엔 보여 준 카드가 보이고 공개 때 진짜로 바뀜 · <b>진 판에만</b> 스킬창에서 <b>밝혀내기</b> = 표시된 곳 — 포인트면 <b>무효 · 다시</b> + 그 사람은 속임수 못 씀 · <b>거짓말탐지기</b> = 썼는지만(1번) · 이기거나 비기면 묻지 않고 넘어감<br>' +
+    '<b>새 스킬 (매치 1번씩)</b> 공격: <b>포인트 리셋</b>(P) = 내 포인트를 지금 곳 말고 무작위로 옮김 · 들킴도 풀림 · 그 판 속임수 쓰기 전에만 · 상대에게 알려짐 · <b>탐지 차단</b>(K) = 이번 판 상대 밝혀내기 금지(거짓말탐지기는 됨) · 방어: <b>돋보기</b>(M → 상대 몸 한 곳 클릭) = 고르기 전에 걸어 둠 — 그곳에 표시가 뜨면 <b>진짜 속임수인지 딴짓인지 바로</b> 알려 줌<br>' +
     '<b>둘 다</b> 내 카드 고를 때 1번씩: <b>생명력 2칸 걸기</b>(그 판 진 쪽이 2칸)<br>' +
     '<b>메모</b> 상대 몸의 곳 클릭 = 의심(?) → 아님(✗) → 포인트(★) → 지움 · 내가 밝혀낸 곳은 저절로 적힘<br>' +
     '<span class="muted">설정 \'상대 행동\'에서 AI 행동을 하나씩 끌 수 있음 · 연구·교육용 데모, 실제 돈과 무관</span><br>' +
@@ -71,7 +78,7 @@
   try { oppAllow = JSON.parse(localStorage.getItem(ALLOW_KEY) || "{}") || {}; } catch (e) { oppAllow = {}; }
   const AI_ACTIONS = [["cheat", "속임수", "slave"], ["bluff", "딴짓", "slave"], ["attention", "시선 끌기", "slave"], ["oneshot", "1회용 속임수", "slave"],
     ["block", "속임수 막기", "king"], ["bluff_limit", "블러핑 제한", "king"], ["swap", "바꿔치기", "king"], ["expose", "밝혀내기", "king"], ["detector", "거짓말탐지기", "king"],
-    ["stake", "생명력 2칸 걸기 (둘 다)", "king"]];
+    ["reset", "포인트 리셋", "slave"], ["expose_block", "탐지 차단", "slave"], ["magnify", "돋보기", "king"], ["stake", "생명력 2칸 걸기 (둘 다)", "king"]];
   let notes = [], lastReveal = {}, lastEnd = {}, resultMode = "", memo = {}, askToastRound = -1;
   // 상대 몸 메모: "" 없음 · "q" 의심 · "x" 아님 · "o" 포인트 (클릭할 때마다 다음 것)
   const MEMO_NEXT = { "": "q", q: "x", x: "o", o: "" }, MEMO_TXT = { q: "?", x: "✗", o: "★" }, MEMO_NAME = { "": "지움", q: "의심", x: "아님", o: "포인트" };
@@ -91,7 +98,7 @@
   let view3d = null, view3dState = "off", load3d = null, anchors3d = null;
   let want3d = !/[?&]view=2d/.test(location.search);
   try { if (localStorage.getItem(VIEW_KEY) === "0") want3d = false; } catch (e) { /* 기억 못 해도 켬 */ }
-  const use3d = () => want3d && view3d !== null && (!game || game.mode === "rps"); // 3D 방은 가위바위보 카드 더미만 — 친치로링·포커는 2D 테이블 (v0.25)
+  const use3d = () => want3d && view3d !== null && (!game || game.mode === "rps"); // 3D 방은 가위바위보 카드 더미만 — 블라인드 다이스·포커는 2D 테이블 (v0.25)
   // 상대 몸 곳 자리: 3D 면 3D 몸 위치를 화면에 투영한 곳 (그리기·클릭 판정 모두)
   const spotXY = (i) => (use3d() && anchors3d ? anchors3d.spots[i] : OPP_SPOTS[i]);
   function start3d() { if (load3d && view3dState === "off") { view3dState = "loading"; GameLog.info("VIEW", { mode: "3d", event: "loading" }); load3d(); } }
@@ -156,6 +163,11 @@
     ctx.font = `700 ${Math.round(w * 0.46)}px ${FONT}`; ctx.fillText(nm[0], x + w / 2, y + h * 0.85);
     if (sel) { rect(x, y, w, h, "rgba(255,120,60,0.28)"); text(x + w / 2, y + h * 0.6, "바꿈", 16, "rgb(255,140,80)", 900); }
   }
+  // 돋보기 표시 (v0.26): 렌즈 + 결과 글자
+  function drawLens(x, y, label) {
+    ring(x, y, 11, "rgb(128,242,255)", 3); circle(x, y, 8, "rgba(128,242,255,0.25)"); line(x + 8, y + 8, x + 17, y + 17, "rgb(128,242,255)", 4);
+    if (label) text(x + 2, y - 16, label, 14, label === "딴짓" ? "rgb(200,200,200)" : "rgb(255,120,100)", 900);
+  }
   // 주사위 (v = 1~6)
   const PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
   function drawDie(x, y, sz, v) {
@@ -176,9 +188,10 @@
   // ───────────────────────── 화면 상태 ─────────────────────────
   const myPickTurn = () => game && game.actor() === 0 && (game.phase === Phase.FIRST_PICK || game.phase === Phase.SECOND_PICK) && game.picked[0] === -1;
   // 바꿔치기 때: 내가 먼저 냈고 상대가 고르는 중
+  let magnifyMode = false; // 돋보기: 상대 몸의 곳 고르는 중 (v0.26)
   let swapMode = false, myChecked = {}; // 바꿔치기: 진짜 카드 고르는 중 · 상대가 밝혀내기로 확인한 내 곳
   const iAmSecondNow = () => game && game.second === 0 && game.phase === Phase.SECOND_PICK;
-  function cardAt(p) { if (MODE() === "chinchiro") return -1; if (MODE() === "poker") { for (let i = 0; i < 5; i++) if (inRect(p, pokerRect(i))) return i; return -1; } if (use3d()) { const c = view3d.pick(p).card; return c >= 0 && game.hands[0][c] > 0 ? c : -1; } for (let i = 0; i < 3; i++) if (inRect(p, handRect(i))) return i; return -1; }
+  function cardAt(p) { if (MODE() === "dice") return -1; if (MODE() === "poker") { for (let i = 0; i < 5; i++) if (inRect(p, pokerRect(i))) return i; return -1; } if (use3d()) { const c = view3d.pick(p).card; return c >= 0 && game.hands[0][c] > 0 ? c : -1; } for (let i = 0; i < 3; i++) if (inRect(p, handRect(i))) return i; return -1; }
   function oppSpotAt(p) { if (!game || game.phase === Phase.IDLE) return -1; for (let i = 0; i < game.cfg.spots; i++) { const [x, y] = spotXY(i); if ((p[0] - x) ** 2 + (p[1] - y) ** 2 < 24 * 24) return i; } return -1; }
   const asking = () => game && game.phase === Phase.REVEALED && game.ask && game.first === 0;
   function spotAt(p) { if (!game || game.second !== 0 || game.phase === Phase.IDLE) return -1; for (let i = 0; i < game.cfg.spots; i++) if (inRect(p, myBoxRect(i))) return i; return -1; }
@@ -204,11 +217,12 @@
       else ring(x, y, 9, "rgba(255,255,255,0.18)", 2);
       text(x, y + (i === 4 ? -12 : 34), game.spot_names[i], 12, k ? "rgb(255,190,140)" : "rgba(255,255,255,0.45)", k ? 700 : 500);
       const mm = memo[i]; if (mm) { circle(x - 26, y - 20, 12, "rgba(0,0,0,0.75)"); ring(x - 26, y - 20, 12, MEMO_COL[mm], 2); text(x - 26, y - 14, MEMO_TXT[mm], 15, MEMO_COL[mm], 900); }
-      if (view.hover_opp === i) ring(x, y, 20, "rgba(255,255,255,0.5)", 2);
+      if (view.hover_opp === i) ring(x, y, 20, magnifyMode ? "rgba(128,242,255,0.9)" : "rgba(255,255,255,0.5)", 2);
+      const mg = game.magnify; if (mg && mg.by === 0 && mg.spot === i) drawLens(x + 26, y - 18, mg.saw ? (mg.saw === "bluff" ? "딴짓" : "진짜!") : "");
     }
     const md = MODE();
     if (md === "rps") text(400, 520, `상대 손: ${RPS.CARDS.map((c) => CN[c] + " " + game.hands[1][c]).join(" · ")}`, 13, "rgba(255,255,255,0.6)", 500);
-    else if (md === "chinchiro" && game.ms) text(400, 520, `상대 굴림 ${game.ms.tries[1]}/3 · 내 굴림 ${game.ms.tries[0]}/3`, 13, "rgba(255,255,255,0.6)", 500);
+    else if (md === "dice" && game.ms) text(420, 520, `굴림 나 ${game.ms.rolled[0] ? "O" : "-"} · 상대 ${game.ms.rolled[1] ? "O" : "-"}`, 13, "rgba(255,255,255,0.6)", 500);
     else if (md === "poker" && game.ms) text(400, 520, `상대 교환 ${game.ms.drawn[1] >= 0 ? game.ms.drawn[1] + "장" : "아직"}${game.picked[1] !== -1 && game.picked[1].fold ? " · 다이" : ""}`, 13, "rgba(255,255,255,0.6)", 500);
     if (game.stake_by >= 0 && !game.revealed) text(400, 568, `${game.stake_by === 0 ? "내가" : "상대가"} 생명력 2칸 걸기!`, 17, "rgb(255,120,90)", 900);
     if (game.blocked && !game.revealed) text(400, 594, `${game.first === 0 ? "내" : "상대"} 속임수 막기`, 15, "rgb(255,215,110)", 700);
@@ -227,12 +241,11 @@
     if (game.swapped && game.revealed) text(game.first === 0 ? myC[0] - 110 : opC[0] - 110, game.first === 0 ? myC[1] : opC[1], "바꿔치기!", 15, "rgb(255,204,102)");
     drawMyBox(); if (in3d) drawHandLabels3d(A); else drawHand();
   }
-  // 친치로링·포커 가운데: 상대 결과(공개 전엔 덮음) · 엿본 결과
+  // 블라인드 다이스·포커 가운데: 상대 결과(공개 전엔 덮음) · 엿본 결과
   function drawCenterMode(md) {
     const p1 = game.picked[1], seen = game.second === 0 && hasInfo() && !game.revealed;
-    if (md === "chinchiro") {
-      const rolled = game.ms && game.ms.tries[1] > 0;
-      if (rolled || p1 !== -1) drawBowl(OPP_CARD[0], OPP_CARD[1], game.revealed ? p1.dice : null, !game.revealed, game.revealed ? p1.name : "상대 그릇");
+    if (md === "dice") {
+      if (p1 !== -1) drawBowl(OPP_CARD[0], OPP_CARD[1], game.revealed ? p1.dice : null, !game.revealed, game.revealed ? p1.name : "상대 그릇 (가림)");
       if (seen) { rect(730, 170, 170, 100, "rgba(77,230,255,0.25)"); text(815, 164, "엿본 결과", 14, "rgb(128,242,255)"); game.info.dice.forEach((d, i) => drawDie(770 + i * 45, 212, 34, d)); text(815, 260, game.info.name, 14, "rgb(128,242,255)"); }
     } else {
       if (p1 !== -1) { const cs = p1.cards; for (let i = 0; i < 5; i++) drawPCard([530 + i * 46, 296, 42, 60], cs[i], game.revealed, false, false); if (game.revealed) text(640, 380, p1.fold ? "다이" : Poker.hand_name(cs), 16, "rgb(255,236,170)"); else if (p1.fold) text(640, 380, "다이", 16, "rgb(255,160,100)"); }
@@ -265,11 +278,10 @@
   }
   function drawHand() {
     const md = MODE();
-    if (md === "chinchiro") {
-      const d = game.ms ? (game.picked[0] !== -1 ? game.picked[0].dice : game.ms.dice[0]) : [];
-      const nm = d && d.length ? Chinchiro.eval(d).name : myPickTurn() ? "Space = 굴리기" : "";
-      drawBowl(640, 700, d, false, `내 그릇 ${game.ms ? game.ms.tries[0] : 0}/3 · ${nm}${game.picked[0] !== -1 ? " (확정)" : ""}`);
-      if (game.first === 0 && game.swap_to !== -1 && !game.revealed) text(880, 700, Chinchiro.FAKE[game.swap_to] ? `가짜로 보임: ${Chinchiro.eval(Chinchiro.FAKE[game.swap_to]).name}` : "", 14, "rgb(255,204,102)", 700);
+    if (md === "dice") { // 내 주사위도 공개 때까지 가려짐
+      const p0 = game.picked[0], done = p0 !== -1;
+      drawBowl(640, 700, done && game.revealed ? p0.dice : null, done && !game.revealed, done ? (game.revealed ? `내 결과 ${p0.name}` : "내 그릇 (가림 — 공개 때 봄)") : myPickTurn() ? "Space = 굴리기" : "내 그릇");
+      if (game.first === 0 && game.swap_to !== -1 && !game.revealed) text(900, 700, `가짜로 보임: ${BlindDice.eval(BlindDice.FAKE[game.swap_to]).name}`, 14, "rgb(255,204,102)", 700);
       return;
     }
     if (md === "poker") {
@@ -344,7 +356,8 @@
   canvas.addEventListener("pointerdown", (e) => {
     if (!game || e.button !== 0 || overlayOpen()) return;
     const p = stagePoint(e); mouse = p;
-    const os = oppSpotAt(p); if (os >= 0) { memo[os] = MEMO_NEXT[memo[os] || ""]; toast(`메모: 상대 ${game.spot_names[os]} = ${MEMO_NAME[memo[os]]}`, "info"); return; }
+    const os = oppSpotAt(p); if (os >= 0 && magnifyMode) { magnifyMode = false; doAct("magnify", os); return; }
+    if (os >= 0) { memo[os] = MEMO_NEXT[memo[os] || ""]; toast(`메모: 상대 ${game.spot_names[os]} = ${MEMO_NAME[memo[os]]}`, "info"); return; }
     const sp = spotAt(p); if (sp >= 0 && iAmSecondNow()) { doAct("bluff", sp); return; }
     const c = cardAt(p); if (c >= 0) handCard(c);
   });
@@ -359,17 +372,18 @@
     if (!$("result").hidden) { const n = parseInt(k.replace("Digit", ""), 10); if (n >= 1) { const b = document.querySelectorAll("#ask-row button")[n - 1]; if (b && !b.disabled) b.click(); } return; }
     if (overlayOpen()) return;
     const hit = ACTIONS.find((a) => "Key" + a[2] === k); if (hit) { clickAction(hit[0]); return; }
+    else if (k.startsWith("Digit") && magnifyMode) { magnifyMode = false; doAct("magnify", parseInt(k.slice(5), 10) - 1); }
     else if (k.startsWith("Digit") && iAmSecondNow()) doAct("bluff", parseInt(k.slice(5), 10) - 1);
     else if (k === "Space" || k === "KeyC") { e.preventDefault(); modeAct(k === "Space" ? "main" : "alt"); }
     else if (MODE() === "rps" && ["KeyQ", "KeyW", "KeyE"].includes(k)) handCard({ KeyQ: 0, KeyW: 1, KeyE: 2 }[k]);
   });
   // 손의 카드: 바꿔치기 중이면 진짜 카드 정하기 · 아니면 내기 (바꿔치기를 걸었으면 이것이 보여 줄 카드)
-  // 친치로링·포커 손 행동: main = 굴리기 / 내기 · alt = 멈춤 / 다이 · fake:weak|strong = 친치로링 바꿔치기
+  // 블라인드 다이스·포커 손 행동: main = 굴리기 / 내기 · alt = 다이(포커) · fake:weak|strong = 다이스 바꿔치기
   function modeAct(what) {
     if (!game || paused() || !myPickTurn() || MODE() === "rps") return;
     let r;
-    if (what.startsWith("fake:")) { swapMode = false; r = game.swap(what.slice(5)); if (r.ok) toast(`바꿔치기 — 엿보는 상대에겐 '${Chinchiro.eval(Chinchiro.FAKE[what.slice(5)]).name}'로 보임`, "good"); }
-    else if (MODE() === "chinchiro") r = game.pick(what === "main" ? "roll" : "keep");
+    if (what.startsWith("fake:")) { swapMode = false; r = game.swap(what.slice(5)); if (r.ok) toast(`바꿔치기 — 엿보는 상대에겐 '${BlindDice.eval(BlindDice.FAKE[what.slice(5)]).name}'로 보임`, "good"); }
+    else if (MODE() === "dice") { if (what !== "main") return; r = game.pick("roll"); }
     else { r = game.pick(what === "main" ? Array.from(pokerSel) : "fold"); if (r.ok) pokerSel = new Set(); }
     if (r && !r.ok) toast("지금은 못 해요 — " + why(r.why), "info");
     drain();
@@ -382,8 +396,9 @@
     drain();
   }
   function clickAction(id) {
+    if (id === "magnify") { const w = game ? game.why_not(0, "magnify") : "x"; if (w) { toast("지금은 못 해요 — " + why(w), "info"); return; } magnifyMode = !magnifyMode; if (magnifyMode) toast("돋보기 — 지켜볼 상대 몸의 곳을 클릭하세요 (숫자 키도 됨)", "info"); return; }
     if (id === "swap" && MODE() === "poker") { const r = game.swap("sleeve"); toast(r.ok ? `소매 카드 = ${Poker.card_name(game.ms.sleeve[0])} — 공개 때 가장 좋아지게 1장 바뀜` : "지금은 못 해요 — " + why(r.why), r.ok ? "good" : "info"); drain(); return; }
-    if (id === "swap") { const w = game ? game.why_not(0, "swap") : "x"; if (w) { toast("지금은 못 해요 — " + why(w), "info"); return; } if (MODE() === "chinchiro") { swapMode = !swapMode; if (swapMode) toast("바꿔치기 — 엿보는 상대에게 보여 줄 가짜 결과를 고르세요 (스킬창)", "info"); return; } swapMode = !swapMode; if (swapMode) toast("바꿔치기 — 진짜로 낼 카드를 먼저 고르세요", "info"); return; }
+    if (id === "swap") { const w = game ? game.why_not(0, "swap") : "x"; if (w) { toast("지금은 못 해요 — " + why(w), "info"); return; } if (MODE() === "dice") { swapMode = !swapMode; if (swapMode) toast("바꿔치기 — 엿보는 상대에게 보여 줄 가짜 결과를 고르세요 (스킬창)", "info"); return; } swapMode = !swapMode; if (swapMode) toast("바꿔치기 — 진짜로 낼 카드를 먼저 고르세요", "info"); return; }
     doAct(id);
   }
   function doAct(kind, arg) {
@@ -395,7 +410,7 @@
   function why(code) {
     return ({ not_your_turn: "내 차례가 아님", empty: "다 떨어짐", blocked: "상대가 속임수 막기를 씀", bluff_limited: "블러핑 제한 — 2턴 동안 딴짓 1번만", my_pick_only: "내 카드 고를 때만", first_pick_only: "먼저 낼 때 카드 고르기 전에만", while_opp_picks: "내가 낸 뒤 상대가 고르는 동안만", same_card: "같은 카드", one_type: "한 종류만 남음", same_as_swap: "진짜 카드와 다른 카드를 보여 줘야 함", not_second: "나중에 낼 때만", second_pick_only: "상대가 먼저 낸 뒤 내가 고를 때만", done: "이번 판에 이미 함",
       no_uses: "다 씀", point_found: "포인트가 들켜서 속임수 못 씀", marks_full: "표시는 2곳까지", point_here: "포인트인 곳 — 딴짓은 다른 곳", bad_spot: "없는 곳", not_now: "지금은 아님", bad_card: "그 카드로 못 바꿈",
-      after_result: "결과를 본 뒤에", not_marked: "표시가 안 된 곳", no_tries: "3번 다 굴림", roll_first: "먼저 굴리세요", must_roll: "눈 없음 — 다시 굴려야 함", fold_second_only: "다이는 나중에 낼 때만", bad_arg: "잘못된 선택" })[code] || code;
+      after_result: "결과를 본 뒤에", not_marked: "표시가 안 된 곳", after_cheat: "속임수를 쓴 뒤엔 못 옮김", expose_blocked: "상대가 탐지 차단 — 이번 판 밝혀내기 ✗", no_tries: "3번 다 굴림", roll_first: "먼저 굴리세요", must_roll: "눈 없음 — 다시 굴려야 함", fold_second_only: "다이는 나중에 낼 때만", bad_arg: "잘못된 선택" })[code] || code;
   }
 
   // ───────────────────────── 알림 ─────────────────────────
@@ -418,15 +433,19 @@
   function render(ev) {
     const SN = game.spot_names;
     switch (ev.type) {
-      case "round_start": notes = []; resultMode = ""; swapMode = false; pokerSel = new Set(); toast(`${ev.round + 1}판${ev.replay ? " (다시)" : ""} — ${ev.first === 0 ? "내가 먼저" : "상대가 먼저 → 그다음 내가 (속임수 가능)"}`, ev.replay ? "warn" : "info"); break;
+      case "round_start": notes = []; resultMode = ""; swapMode = false; magnifyMode = false; pokerSel = new Set(); toast(`${ev.round + 1}판${ev.replay ? " (다시)" : ""} — ${ev.first === 0 ? "내가 먼저" : "상대가 먼저 → 그다음 내가 (속임수 가능)"}`, ev.replay ? "warn" : "info"); break;
       case "mark": if (ev.seat === 1) { toast(`상대 ${SN[ev.spot]}에 표시(!)가 떴다`, "warn"); notes.push(`본 표시: ${SN[ev.spot]}`); } break;
       case "empty": if (ev.seat === 0) toast(`${CN[ev.card]} — 다 떨어짐! 다른 종류를 고르세요`, "bad"); break;
       case "stake": toast(`${ev.seat === 0 ? "생명력 2칸 걸기 — 이번 판 진 쪽이 2칸" : "상대가 생명력 2칸을 걸었다!"}`, "warn"); break;
+      case "reset": if (ev.seat === 0) { myChecked = {}; toast(`포인트 리셋 — 새 포인트: ${SN[game.point[0]]}${ev.was_found ? " · 들킴 풀림(속임수 다시 됨)" : ""}`, "good"); notes.push("내 포인트를 옮김"); } else { toast("상대가 포인트를 리셋 — 내 메모가 틀릴 수 있음", "warn"); notes.push("상대 포인트 리셋"); } break;
+      case "expose_block": toast(ev.seat === 0 ? "탐지 차단 — 이번 판 상대는 밝혀내기 못 함" : "상대가 탐지 차단 — 이번 판 밝혀내기 ✗ (탐지기는 됨)", ev.seat === 0 ? "good" : "warn"); notes.push(ev.seat === 0 ? "탐지 차단" : "상대 탐지 차단"); break;
+      case "magnify": toast(ev.seat === 0 ? `돋보기 — 상대 ${SN[ev.spot]}를 지켜봄` : `상대가 돋보기로 내 ${SN[ev.spot]}를 지켜봄`, ev.seat === 0 ? "good" : "warn"); break;
+      case "magnify_hit": if (ev.by === 0) { const m = `돋보기: 상대 ${SN[ev.spot]} 표시 = ${ev.real ? (ev.why === "oneshot" ? "진짜 속임수(1회용 임시 포인트)!" : "진짜 속임수(포인트)!") : "딴짓"}`; toast(m, ev.real ? "good" : "info"); notes.push(m); memo[ev.spot] = ev.real ? "o" : "x"; } else { toast(`들켰다 — 상대 돋보기가 내 ${SN[ev.spot]} 표시를 봄 (${ev.real ? "진짜" : "딴짓"})`, ev.real ? "bad" : "info"); } break;
       case "block": toast(ev.seat === 0 ? "속임수 막기 — 이번 판 상대는 속임수 못 씀" : "상대가 속임수 막기 — 이번 판 속임수·시선 끌기 ✗ (1회용은 됨)", ev.seat === 0 ? "good" : "warn"); break;
       case "bluff_limit": toast(ev.seat === 0 ? "블러핑 제한 — 상대는 2턴 동안 딴짓 1번만" : "상대가 블러핑 제한 — 내가 나중에 내는 2턴 동안 딴짓 1번만", ev.seat === 0 ? "good" : "warn"); break;
       case "round_end": if (ev.loser >= 0) notes.push(`${ev.loser === 0 ? "내" : "상대"} 생명력 −${ev.dmg}`); else if (ev.spent && (ev.spent[0] || ev.spent[1])) notes.push(`비겼지만 0장 종류가 있어 카드 소비: ${ev.spent[0] ? "나" : ""}${ev.spent[0] && ev.spent[1] ? "·" : ""}${ev.spent[1] ? "상대" : ""}`); break;
       case "cheat": if (ev.seat === 0) { const c = lbl(ev.card); toast(ev.way === "oneshot" ? `1회용 속임수 — 상대 = ${c} · 임시 포인트 = ${SN[game.oneshot_spot]} (짚히면 무효)` : ev.way === "attention" ? `시선 끌기 — 표시 없이 엿봄: 상대 = ${c}` : `속임수 — 상대 = ${c} · 대신 ${SN[game.point[0]]}에 표시`, "good"); notes.push(`엿본 것: ${c}`); } break;
-      case "roll": if (ev.seat === 0) toast(`굴림 ${ev.tries}/3 — ${ev.dice.join("·")} = ${ev.hand}${ev.hand === "히후미" ? " (바로 끝)" : ev.tries >= 3 ? " (확정)" : ev.hand === "눈 없음" ? " → 다시 굴리세요" : " → 멈춤(C) 또는 다시(Space)"}`, ev.hand === "히후미" || ev.hand === "눈 없음" ? "bad" : "info"); else toast(`상대가 그릇에 굴렸다 (${ev.tries}/3)`, "info"); break;
+      case "roll": toast(ev.seat === 0 ? "굴렸다 — 그릇에 가려짐 (둘 다 굴리면 공개)" : "상대가 그릇에 가려 굴렸다", "info"); break;
       case "draw": if (ev.seat === 1) toast(ev.fold ? "상대가 다이!" : `상대가 ${ev.n}장 바꿨다`, ev.fold ? "warn" : "info"); break;
       case "refill": toast(`${ev.seat === 0 ? "내" : "상대"} 손이 비어 종류별 1장씩 다시 받음`, "info"); notes.push(`${ev.seat === 0 ? "내" : "상대"} 손 다시 받음 (1·1·1)`); break;
       case "swap": if (ev.seat === 0) { notes.push(`바꿔치기: ${ev.from_label || CN[ev.from]} → ${ev.to_label || CN[ev.to]}`); } else notes.push("상대가 바꿔치기를 했다!"); break;
@@ -483,9 +502,9 @@
     let title = "", sub = "", mine = false;
     if (idle) title = "설정을 정하고 시작하세요";
     else if (MODE() !== "rps" && (ph === Phase.FIRST_PICK || ph === Phase.SECOND_PICK) && game.actor() === 0) {
-      const ch = MODE() === "chinchiro"; mine = true;
-      title = first ? (ch ? "내가 먼저 — 주사위를 굴리세요" : "내가 먼저 — 바꿀 카드를 고르고 내세요") : (ch ? "내 차례 — 속임수·딴짓 후 굴리세요" : "내 차례 — 속임수·딴짓 후 내거나 다이");
-      sub = swapMode ? "바꿔치기 — 스킬창에서 가짜 결과를 고르세요" : hasInfo() && !first ? `엿본 상대: ${lbl(game.info)}` : ch ? "Space 굴리기 · C 멈춤 · 3번까지" : `카드 클릭 = 바꿈 표시(${pokerSel.size}장) · Space 내기${first ? "" : " · C 다이"}`;
+      const ch = MODE() === "dice"; mine = true;
+      title = first ? (ch ? "내가 먼저 — 주사위를 가려 굴리세요" : "내가 먼저 — 바꿀 카드를 고르고 내세요") : (ch ? "내 차례 — 속임수·딴짓 후 굴리세요" : "내 차례 — 속임수·딴짓 후 내거나 다이");
+      sub = magnifyMode ? "돋보기 — 상대 몸의 곳을 클릭(또는 숫자 키)" : swapMode ? "바꿔치기 — 스킬창에서 가짜 결과를 고르세요" : hasInfo() && !first ? `엿본 상대: ${lbl(game.info)}` : ch ? "Space 굴리기 · 둘 다 굴리면 동시 공개" : `카드 클릭 = 바꿈 표시(${pokerSel.size}장) · Space 내기${first ? "" : " · C 다이"}`;
     }
     else if (ph === Phase.FIRST_PICK && first) { title = "내가 먼저 — 카드를 고르세요"; sub = swapMode ? "바꿔치기 — 진짜로 낼 카드를 고르세요" : game.swap_to >= 0 ? `진짜 카드 ${CN[game.swap_to]} — 보여 줄 카드를 고르세요` : "Q 바위 · W 보 · E 가위 (또는 클릭) · 고르기 전에 막기·제한·바꿔치기·2칸 걸기"; mine = true; }
     else if (ph === Phase.FIRST_PICK) { title = "상대가 먼저 고르는 중…"; sub = "상대가 고르면 내 차례 — 그때 속임수·딴짓·시선 끌기"; }
@@ -507,10 +526,10 @@
       setText("lamp-label", `이번 판 표시: ${game.marks.length ? game.marks.map((m) => game.spot_names[m]).join(" · ") : "없음"}`);
       const L = game.left, two = (k) => `${L[k][0]}·${L[k][1]}`;
       setText("sus-lines", `내 포인트: ${game.spot_names[game.point[0]]} (나만 앎)${game.point_found[0] ? " · 들킴(속임수 ✗)" : ""}${game.point_found[1] ? " · 상대 포인트 밝힘" : ""}` +
-        `${game.bluff_limit[0] ? " · 나 블러핑 제한" : ""}${game.bluff_limit[1] ? " · 상대 블러핑 제한" : ""}\n남은 횟수 (나·상대)\n공격  시선 ${two("attention")} · 1회용 ${two("oneshot")}\n방어  막기 ${two("block")} · 제한 ${two("bluff_limit")} · 탐지기 ${two("detector")}\n공용  2칸 ${two("stake")}${game.oneshot_spot >= 0 && game.second === 0 ? `\n이번 턴 임시 포인트: ${game.spot_names[game.oneshot_spot]}` : ""}`);
+        `${game.bluff_limit[0] ? " · 나 블러핑 제한" : ""}${game.bluff_limit[1] ? " · 상대 블러핑 제한" : ""}\n남은 횟수 (나·상대)\n공격  시선 ${two("attention")} · 1회용 ${two("oneshot")} · 리셋 ${two("reset")} · 차단 ${two("expose_block")}\n방어  막기 ${two("block")} · 제한 ${two("bluff_limit")} · 돋보기 ${two("magnify")} · 탐지기 ${two("detector")}\n공용  2칸 ${two("stake")}${game.oneshot_spot >= 0 && game.second === 0 ? `\n이번 턴 임시 포인트: ${game.spot_names[game.oneshot_spot]}` : ""}`);
     }
     setText("act-head", idle ? "내 행동" : first ? "내 행동 — 먼저 냄" : "내 행동 — 나중에 냄");
-    setText("act-hint", first ? "고르기 전: 막기·제한·바꿔치기 · 진 판엔 밝혀내기·탐지기" : "상대가 고른 뒤 · 표시는 2곳까지 · 상대 몸 클릭 = 메모");
+    setText("act-hint", first ? "고르기 전: 막기·제한·바꿔치기·돋보기 · 진 판엔 밝혀내기·탐지기" : "상대가 고른 뒤 · 표시 2곳까지 · 리셋은 속임수 전에");
     const pickNow = myPickTurn();
     for (const [id, , , desc, side] of ACTIONS) {
       const e = actionEls[id], show = pickNow && (side === "any" || (side === "first") === first);
@@ -518,7 +537,7 @@
       if (!show) continue;
       const w = game.why_not(0, id);
       e.btn.disabled = w !== "";
-      e.btn.classList.toggle("on", game.cheat_way === id || (id === "stake" && game.stake_by === 0) || (id === "swap" && (swapMode || (game.swap_to !== -1 && game.first === 0))) || (id === "block" && game.blocked && game.first === 0));
+      e.btn.classList.toggle("on", game.cheat_way === id || (id === "stake" && game.stake_by === 0) || (id === "swap" && (swapMode || (game.swap_to !== -1 && game.first === 0))) || (id === "block" && game.blocked && game.first === 0) || (id === "magnify" && (magnifyMode || (game.magnify && game.magnify.by === 0))) || (id === "expose_block" && game.expose_blocked && game.second === 0));
       const s = w ? why(w) : (MODE_DESC[MODE()][id] || desc); if (e.sub.textContent !== s) e.sub.textContent = s;
     }
     // 그때그때 생기는 스킬: 바꿔치기(상대가 고르는 동안) · 밝혀내기·거짓말탐지기·넘어가기(진 판)
@@ -529,11 +548,9 @@
       extra.push({ id: "detector", name: "거짓말탐지기", key: "D", sub: game.detector_said !== null ? `속임수를 ${game.detector_said ? "썼다!" : "안 썼다"}` : wd ? why(wd) : `썼는지만 · ${game.left.detector[0]}번 남음`, dis: !!wd, cls: "king", go: () => answer(() => game.judge("detector")) });
       extra.push({ id: "pass", name: "넘어가기", key: "↵", sub: "결과 그대로 (생명력 −" + (game.stake_by >= 0 ? 2 : 1) + ")", cls: "slave", go: () => answer(() => game.judge("pass")) });
     }
-    else if (pickNow && MODE() === "chinchiro") {
-      if (swapMode) for (const f of ["weak", "strong"]) extra.push({ id: "fake-" + f, name: `가짜: ${Chinchiro.eval(Chinchiro.FAKE[f]).name}`, key: "", sub: f === "weak" ? "약하게 보여 상대가 낮은 눈에 멈추게" : "강하게 보여 상대가 무리하게 다시 굴리게", cls: "king", go: () => modeAct("fake:" + f) });
-      const t = game.ms.tries[0], wr = game.why_not(0, "pick", "roll"), wk = game.why_not(0, "pick", "keep");
-      extra.push({ id: "roll", name: t ? "다시 굴리기" : "굴리기", key: "Space", sub: wr ? why(wr) : `${t}/3 · 3번째는 그대로 확정`, dis: !!wr, cls: "slave", go: () => modeAct("main") });
-      extra.push({ id: "keep", name: "멈춤", key: "C", sub: wk ? why(wk) : `이 결과로: ${Chinchiro.eval(game.ms.dice[0]).name}`, dis: !!wk, cls: "slave", go: () => modeAct("alt") });
+    else if (pickNow && MODE() === "dice") {
+      if (swapMode) for (const f of ["weak", "strong"]) extra.push({ id: "fake-" + f, name: `가짜: ${BlindDice.eval(BlindDice.FAKE[f]).name}`, key: "", sub: f === "weak" ? "약하게 보여 상대가 2칸을 걸게" : "강하게 보여 상대가 몸을 사리게", cls: "king", go: () => modeAct("fake:" + f) });
+      extra.push({ id: "roll", name: "굴리기 (가림)", key: "Space", sub: "주사위 2개 · 둘 다 굴리면 동시 공개", cls: "slave", go: () => modeAct("main") });
     } else if (pickNow && MODE() === "poker") {
       extra.push({ id: "draw", name: pokerSel.size ? `${pokerSel.size}장 바꾸고 내기` : "그대로 내기", key: "Space", sub: "바꿀 카드는 패를 클릭", cls: "slave", go: () => modeAct("main") });
       if (!first) extra.push({ id: "fold", name: "다이", key: "C", sub: "이번 판 비김 (생명력 그대로)", cls: "slave", go: () => modeAct("alt") });
@@ -550,14 +567,14 @@
     $("rules-setup").innerHTML = RULES_HTML; $("rules-help").innerHTML = RULES_HTML;
     const syncMode = () => { const r = $("cfg-mode").value === "rps"; $("cfg-per").disabled = !r; $("cfg-per").parentElement.style.opacity = r ? "1" : "0.4"; };
     $("cfg-mode").addEventListener("change", syncMode); syncMode();
-    $("setup-note").textContent = "키: 친치로링 Space 굴리기·C 멈춤 · 포커 카드 클릭·Space 내기·C 다이 · 3D/2D V · 가위바위보 Q·W·E · 카드 · 바꿔치기 R · 속임수 S · 1회용 G · 시선 끌기 F · 막기 B · 제한 L · 2칸 X · 딴짓 1~7 · 창 버튼 1~ · Enter";
+    $("setup-note").textContent = "키: 블라인드 다이스 Space 굴리기 · 포커 카드 클릭·Space 내기·C 다이 · 3D/2D V · 가위바위보 Q·W·E · 카드 · 바꿔치기 R · 속임수 S · 1회용 G · 시선 끌기 F · 막기 B · 제한 L · 2칸 X · 딴짓 1~7 · 창 버튼 1~ · Enter";
     const list = $("act-list");
     for (const [id, name, key, , side] of ACTIONS) {
       const b = document.createElement("button"); b.type = "button"; b.className = "act " + (side === "first" ? "king" : "slave"); b.id = "act-" + id; b.hidden = true;
       b.innerHTML = `<span class="name">${name}</span><span class="sub"></span><span class="key">${key}</span>`; b.addEventListener("click", () => clickAction(id));
       list.appendChild(b); actionEls[id] = { btn: b, sub: b.querySelector(".sub") };
     }
-    const ex = document.createElement("div"); ex.id = "act-extra"; ex.style.cssText = "display:flex;flex-direction:column;gap:5px"; list.appendChild(ex);
+    const ex = document.createElement("div"); ex.id = "act-extra"; ex.style.cssText = "display:flex;flex-direction:column;gap:4px"; list.appendChild(ex);
     $("btn-new").addEventListener("click", () => { $("cfg-level").value = $("opp").value; newMatch(); });
     $("opp").addEventListener("change", () => { $("cfg-level").value = $("opp").value; toast("새 매치부터 적용 — '새 매치'를 누르세요", "info"); });
     $("chk-time").addEventListener("change", () => { if (game) game.set_time_limit($("chk-time").checked); });
@@ -594,6 +611,6 @@
   function setHidden(id, h) { if (cache["hid:" + id] !== h) { cache["hid:" + id] = h; $(id).hidden = h; } }
   window.__gm = { get view3d() { return { state: view3dState, on: use3d(), api: view3d, anchors: anchors3d }; }, setWant3d, get game() { return game; }, newMatch, setupStart, doAct, resultDefault, toggleOpts, get oppAllow() { return oppAllow; }, get memo() { return memo; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
   build(); newMatch();
-  GameLog.info("WEB", { event: "ready", version: "v0.25.0-web.1", view: want3d ? "3d(wanted)" : "2d", cfg: CheatRules.CONFIG });
+  GameLog.info("WEB", { event: "ready", version: "v0.26.0-web.1", view: want3d ? "3d(wanted)" : "2d", cfg: CheatRules.CONFIG });
   requestAnimationFrame(frame);
 })();

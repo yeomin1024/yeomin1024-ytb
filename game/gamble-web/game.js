@@ -1,4 +1,5 @@
-// VERSION: v0.26.0-web.1 — 2026-12-05 — 친치로링 → 블라인드 다이스(가린 그릇 둘 · Space 굴리기 · 둘 다 굴리면 동시 공개) · 새 스킬: 포인트 리셋(P) · 탐지 차단(K) — 나중에 낼 때 ·
+// VERSION: v0.26.1-web.1 — 2026-12-05 — 블라인드 다이스 규칙 글 = 합이 큰 쪽 (더블 규칙 없앰 — 사용자 지시 "더블 관련 규칙은 없애고 그냥 큰수가 이기는걸로 수정해")
+// 이전 VERSION: v0.26.0-web.1 — 2026-12-05 — 친치로링 → 블라인드 다이스(가린 그릇 둘 · Space 굴리기 · 둘 다 굴리면 동시 공개) · 새 스킬: 포인트 리셋(P) · 탐지 차단(K) — 나중에 낼 때 ·
 //   돋보기(M → 상대 몸 곳 클릭/숫자 키) — 먼저 낼 때 · 돋보기 곳에 표시가 뜨면 '진짜 속임수'/'딴짓' 알림·표시 · 스킬 버튼 높이 줄임(버튼이 늘어 패널 안에)
 //   사용자 지시 "속임수 사용쪽은 속임수 포인트 위치 리셋 … 탐지 차단 … 방어쪽은 돋보기 사용 … 친치로링을 빼고 블라인드 다이스로 게임 변경해 …"
 // 이전 VERSION: v0.25.0-web.1 — 2026-12-04 — 게임 고르기(준비 화면): 가위바위보 · 친치로링(주사위 그릇 · 굴리기 Space · 멈춤 C) · 포커(5장 클릭 = 교환 표시 · 내기 Space · 다이 C) ·
@@ -53,7 +54,7 @@
   };
   const MODE_RULES =
     '<h3>게임 고르기</h3><b>가위바위보</b> = 아래 규칙 그대로 · ' +
-    '<b>블라인드 다이스</b> = 선공 → 후공 순서로 주사위 2개를 그릇에 가려 굴림(Space) · 둘 다 굴리면 <b>동시에 공개</b>(내 주사위도 그때까지 가려짐) · <b>더블</b>(같은 눈 2개)이 이김 — 둘 다 더블이면 큰 더블 · 아니면 <b>합이 큰 쪽</b> · 결과가 같으면 비김 · <b>속임수</b> = 먼저 굴린 주사위가 보임(굴리기 전 2칸 걸기 판단에) · <b>바꿔치기</b> = 엿보는 상대에게 가짜 결과(약하게 \'합 3\' / 강하게 \'더블 6\')를 보여 줌<br>' +
+    '<b>블라인드 다이스</b> = 선공 → 후공 순서로 주사위 2개를 그릇에 가려 굴림(Space) · 둘 다 굴리면 <b>동시에 공개</b>(내 주사위도 그때까지 가려짐) · <b>두 눈의 합이 큰 쪽</b>이 이김 · 합이 같으면 비김 · <b>속임수</b> = 먼저 굴린 주사위가 보임(굴리기 전 2칸 걸기 판단에) · <b>바꿔치기</b> = 엿보는 상대에게 가짜 결과(약하게 \'합 3\' / 강하게 \'합 12\')를 보여 줌<br>' +
     '<b>포커</b> = 각자 5장 · 바꿀 카드 클릭 후 <b>내기(Space)</b>(교환 1번, 0~5장) · 나중에 내는 사람은 <b>다이(C)</b> = 그 판 비김 · 족보: 스트레이트 플러시 &gt; 포카드 &gt; 풀하우스 &gt; 플러시 &gt; 스트레이트 &gt; 트리플 &gt; 투페어 &gt; 원페어 &gt; 하이카드 · <b>속임수</b> = 먼저 낸 패 5장이 보임 · <b>바꿔치기</b> = 소매 카드 1장을 받아 둠 → 공개 때 패의 한 장과 바꿔 가장 좋아지면 바뀜(상대 속임수엔 바꾸기 전 패가 보임)<br>' +
     '두 게임(블라인드 다이스·포커) 모두 2D 테이블(3D 방은 가위바위보만) · 진 쪽 생명력 −1 · 포인트·표시·딴짓·막기·밝혀내기·탐지기·2칸 걸기는 가위바위보와 같음<br><br>';
   const RULES_HTML = MODE_RULES +
@@ -611,6 +612,6 @@
   function setHidden(id, h) { if (cache["hid:" + id] !== h) { cache["hid:" + id] = h; $(id).hidden = h; } }
   window.__gm = { get view3d() { return { state: view3dState, on: use3d(), api: view3d, anchors: anchors3d }; }, setWant3d, get game() { return game; }, newMatch, setupStart, doAct, resultDefault, toggleOpts, get oppAllow() { return oppAllow; }, get memo() { return memo; }, setSpeed(n) { speed = Math.max(1, Math.min(16, Math.floor(n))); } };
   build(); newMatch();
-  GameLog.info("WEB", { event: "ready", version: "v0.26.0-web.1", view: want3d ? "3d(wanted)" : "2d", cfg: CheatRules.CONFIG });
+  GameLog.info("WEB", { event: "ready", version: "v0.26.1-web.1", view: want3d ? "3d(wanted)" : "2d", cfg: CheatRules.CONFIG });
   requestAnimationFrame(frame);
 })();

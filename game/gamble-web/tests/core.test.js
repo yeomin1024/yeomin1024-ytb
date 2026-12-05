@@ -1,4 +1,5 @@
-// VERSION: v0.26.0-web.1 — 2026-12-05 — 블라인드 다이스(친치로링 대신) · 포인트 리셋 · 탐지 차단 · 돋보기 시험
+// VERSION: v0.26.1-web.1 — 2026-12-05 — 블라인드 다이스 = 합 큰 쪽 (더블 규칙 없음)
+// 이전 VERSION: v0.26.0-web.1 — 2026-12-05 — 블라인드 다이스(친치로링 대신) · 포인트 리셋 · 탐지 차단 · 돋보기 시험
 // 이전 VERSION: v0.25.0-web.1 — 2026-12-04 — 친치로링·포커 모드 시험 (족보 · 속임수로 보이는 것 · 바꿔치기 · 다이 · AI 끼리 끝남)
 // 이전 VERSION: v0.23.0-web.1 — 2026-12-03 — 바꿔치기 = 고르기 전 미리 걸기(매치 1번) · 0장 종류가 있으면 비겨도 소비 · 손이 비면 1장씩
 // 이전 VERSION: v0.22.0-web.1 — 2026-12-03 — 1회용도 막기에 걸림 · 이기거나 비기면 묻지 않고 넘어감 · 지면 물음
@@ -113,8 +114,8 @@ const tests = {
   },
   dice_eval() {
     const r = (d) => BlindDice.eval(d).rank;
-    check(BlindDice.eval([3, 3]).name === "더블 3" && BlindDice.eval([2, 5]).name === "합 7", "블라인드 다이스 이름");
-    check(r([1, 1]) > r([6, 5]) && r([4, 4]) > r([2, 2]) && r([6, 5]) > r([4, 6]) && r([2, 5]) === r([3, 4]), "더블 > 합 · 큰 더블 · 큰 합 · 같은 합 = 비김");
+    check(BlindDice.eval([3, 3]).name === "합 6" && BlindDice.eval([2, 5]).name === "합 7", "블라인드 다이스 이름 = 합");
+    check(r([6, 5]) > r([4, 4]) && r([1, 1]) < r([1, 2]) && r([2, 5]) === r([3, 4]) && r([3, 3]) === r([2, 4]), "합 큰 쪽 · 더블 특별 없음 · 같은 합 = 비김");
   },
   dice_flow() {
     const m = mk(5, { cfg: { mode: "dice" } });
@@ -122,7 +123,7 @@ const tests = {
     check(m.pick("roll").ok && m.picked[0].dice.length === 2 && m.phase === Phase.SECOND_PICK, "굴림 = 바로 확정 → 상대 차례");
     check(m.act_by(1, "cheat").ok && m.info.rank === m.picked[0].rank, "속임수 = 먼저 굴린 결과가 보임");
     const w = mk(6, { cfg: { mode: "dice" } }); w.swap("strong"); w.pick("roll"); w.act_by(1, "cheat");
-    check(w.info.name === "더블 6", "바꿔치기 = 엿보는 상대에겐 가짜 결과");
+    check(w.info.name === "합 12", "바꿔치기 = 엿보는 상대에겐 가짜 결과");
     w.pick_by(1, "roll"); check(w.revealed && w.swapped, "둘 다 굴리면 동시 공개");
     const e = []; for (const x of m.pop_events()) e.push(x.type); check(!m.events.some((x) => x.type === "roll" && x.dice), "굴린 눈은 공개 전 이벤트에 없음");
   },

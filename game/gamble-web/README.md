@@ -1,6 +1,7 @@
 # Gamble Mind (웹판) — Godot 데모를 브라우저로
 
-VERSION: v0.26.0-web.1 — 2026-12-05 (게임 고르기: 가위바위보·블라인드 다이스·포커 · 새 스킬 포인트 리셋·탐지 차단·돋보기 — 규칙은 HANDOFF.md 1·1-1 · CHANGELOG)
+VERSION: v0.26.1-web.1 — 2026-12-05 (블라인드 다이스 = 합이 큰 쪽, 더블 규칙 없앰 · CHANGELOG)
+이전 v0.26.0-web.1 — 2026-12-05 (게임 고르기: 가위바위보·블라인드 다이스·포커 · 새 스킬 포인트 리셋·탐지 차단·돋보기 — 규칙은 HANDOFF.md 1·1-1 · CHANGELOG)
 이전 v0.25.0-web.1 — 2026-12-04 (게임 고르기: 가위바위보·친치로링·포커 — 규칙은 HANDOFF.md 1-1 · CHANGELOG)
 이전 v0.24.1-web.1 — 2026-12-03 (claude.ai 페이지에서 3D 가 안 뜨던 것 — 보안 정책이 data: 읽기를 막음 → blob: 로 · CHANGELOG)
 이전 v0.24.0-web.1 — 2026-12-03 (3D 방 — 사용자가 올린 모델 "The Room"(CC-BY-4.0) 안에서 같은 게임 · V 로 2D ↔ 3D · CHANGELOG)

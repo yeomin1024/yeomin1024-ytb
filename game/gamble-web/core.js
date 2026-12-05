@@ -1,4 +1,5 @@
-// VERSION: v0.26.0-web.1 — 2026-12-05 — 친치로링 → 블라인드 다이스(주사위 2개 · 가린 채 굴림 · 동시 공개 · 더블 > 합 큰 쪽 · 같으면 비김) ·
+// VERSION: v0.26.1-web.1 — 2026-12-05 — 블라인드 다이스 더블 규칙 없앰 → 합이 큰 쪽이 이김 · 같으면 비김 (사용자 지시 "더블 관련 규칙은 없애고 그냥 큰수가 이기는걸로 수정해") — BlindDice.eval
+// 이전 VERSION: v0.26.0-web.1 — 2026-12-05 — 친치로링 → 블라인드 다이스(주사위 2개 · 가린 채 굴림 · 동시 공개 · 더블 > 합 큰 쪽 · 같으면 비김) ·
 //   공격 쪽 새 스킬 '포인트 리셋'(내 포인트 무작위 재배정 · 들킴 풀림 · 매치 1번) · '탐지 차단'(이번 판 상대 밝혀내기 ✗ · 매치 1번) ·
 //   방어 쪽 새 스킬 '돋보기'(상대 몸 한 곳 지정 → 거기 표시가 뜨면 진짜 속임수인지 딴짓인지 바로 앎 · 매치 1번)
 //   사용자 지시 "속임수 사용쪽은 속임수 포인트 위치 리셋(속임수 포인트 위치 랜덤 재배정), 탐지 차단(1턴 동안 상대 밝혀내기 못함 ), 방어쪽은 돋보기 사용(5군데 중 한 곳은 딴짓하면 바로
@@ -77,10 +78,10 @@
   const MODE_NAMES = { rps: "가위바위보", dice: "블라인드 다이스", poker: "포커" };
   const shuffle = (rng, a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng.randf() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-  // 블라인드 다이스 (v0.26): 주사위 2개를 가린 채 굴림 → 둘 다 굴리면 동시 공개 · 더블(같은 눈) > 더블 아님 · 둘 다 더블이면 큰 눈 · 아니면 합이 큰 쪽 · 같으면 비김
+  // 블라인드 다이스 (v0.26.1): 주사위 2개를 가린 채 굴림 → 둘 다 굴리면 동시 공개 · 합이 큰 쪽이 이김 · 같으면 비김 (더블 규칙 없음)
   const BlindDice = {
     FAKE: { weak: [1, 2], strong: [6, 6] },
-    eval(d) { return d[0] === d[1] ? { rank: 100 + d[0], name: `더블 ${d[0]}` } : { rank: d[0] + d[1], name: `합 ${d[0] + d[1]}` }; },
+    eval(d) { return { rank: d[0] + d[1], name: `합 ${d[0] + d[1]}` }; },
     make(d) { return Object.assign({ dice: d.slice() }, BlindDice.eval(d)); },
     label(v) { return `${v.name} (${v.dice.join("·")})`; },
     begin_round(m) { m.ms = { rolled: [false, false] }; },
@@ -106,7 +107,7 @@
     },
     timeout_arg() { return "roll"; },
     ai_swap_arg(m) { return m.rng.randf() < 0.5 ? "weak" : "strong"; },
-    // AI: 엿본 결과가 약하면(더블 아님 · 합 6 이하) 굴리기 전에 2칸 걸기 — 결과는 운이라 엿본 정보는 걸기 판단에만 쓰임
+    // AI: 엿본 결과가 약하면(합 6 이하) 굴리기 전에 2칸 걸기 — 결과는 운이라 엿본 정보는 걸기 판단에만 쓰임
     ai_play(m, s, b, known) {
       if (known && known.rank <= 6 && m.why_not(s, "stake") === "" && b.allowed("stake") && m.rng.randf() < b.smart + 0.2) m.act_by(s, "stake");
       m.pick_by(s, "roll");
